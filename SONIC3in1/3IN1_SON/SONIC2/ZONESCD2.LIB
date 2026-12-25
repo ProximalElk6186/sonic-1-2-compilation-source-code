@@ -1,0 +1,69 @@
+	xdef	zone00scd,zone01scd,zone02scd,zone03scd,zone04scd,zone05scd
+	xdef	zone06scd,zone07scd,zone08scd,zone09scd,zone0ascd,zone0bscd
+	xdef	zone0cscd,zone0dscd,zone0escd,zone0fscd,zone10scd
+	xdef	zone00scdb,zone01scdb,zone02scdb,zone03scdb,zone04scdb,zone05scdb
+	xdef	zone06scdb,zone07scdb,zone08scdb,zone09scdb,zone0ascdb,zone0bscdb
+	xdef	zone0cscdb,zone0dscdb,zone0escdb,zone0fscdb,zone10scdb
+
+;------------------------------------------------------------------------------
+zone00scd:
+zone07scd:
+	include	zonescd/zone00sc.tbl
+zone00scdb:
+zone07scdb:
+	include	zonescd/zone00sb.tbl
+;------------------------------------------------------------------------------
+zone02scd:
+zone02scdb:
+;------------------------------------------------------------------------------
+zone04scd:
+zone04scdb:
+zone05scd:
+zone05scdb:
+	include	zonescd/zone04sc.tbl
+;------------------------------------------------------------------------------
+zone08scd:
+zone08scdb:
+*	include	zonescd/zone08sc.tbl
+;------------------------------------------------------------------------------
+zone0ascd:
+zone0ascdb:
+	include	zonescd/zone0asc.tbl
+;------------------------------------------------------------------------------
+zone0bscd:
+zone0bscdb:
+	include	zonescd/zone0bsc.tbl
+;------------------------------------------------------------------------------
+zone0cscd:
+	include	zonescd/zone0csc.tbl
+zone0cscdb:
+	include	zonescd/zone0csb.tbl
+;------------------------------------------------------------------------------
+zone0dscd:
+zone0escd:
+	include	zonescd/zone0dsc.tbl
+zone0dscdb:
+zone0escdb:
+	include	zonescd/zone0dsb.tbl
+;------------------------------------------------------------------------------
+zone0fscd:
+	include	zonescd/zone0fsc.tbl
+zone0fscdb:
+	include	zonescd/zone0fsb.tbl
+;------------------------------------------------------------------------------
+zone06scd:
+zone10scd:
+	include	zonescd/zone10sc.tbl
+zone06scdb:
+zone10scdb:
+	include	zonescd/zone10sb.tbl
+;------------------------------------------------------------------------------
+zone01scd:
+zone03scd:
+zone09scd:
+
+zone01scdb:
+zone03scdb:
+zone09scdb:
+
+;------------------------------------------------------------------------------

@@ -1,0 +1,43 @@
+
+ham_ram		equ	$ffff8000
+
+ham_zone_chr	equ	$b000/$20
+ham_zone_chr0	equ	ham_zone_chr+48
+ham_zone_chr1	equ	ham_zone_chr+94
+
+ham_red		equ	ham_zone_chr+$8058
+ham_blue	equ	ham_zone_chr+$805a
+ham_yellow	equ	ham_zone_chr+$a05c
+
+ham_red_d	equ	(ham_zone_chr+$0058)/2+$8000
+ham_blue_d	equ	(ham_zone_chr+$005a)/2+$8000
+ham_yellow_d	equ	(ham_zone_chr+$005c)/2+$a000
+
+_A		equ	$0004
+_B		equ	$0404
+_C		equ	$0804
+_D		equ	$0c04
+
+_F		equ	$1004
+_G		equ	$1404
+_H		equ	$1804
+_I		equ	$1c02
+_J		equ	$1e04
+_K		equ	$2204
+_L		equ	$2604
+_M		equ	$2a06
+
+
+_P		equ	$3004
+_Q		equ	$3404
+_R		equ	$3804
+_S		equ	$3c04
+_T		equ	$4004
+_U		equ	$4404
+_V		equ	$4804
+_W		equ	$4c06
+_X		equ	$5204
+_Y		equ	$5604
+
+_p		equ	$5a02
+EOD		equ	-1

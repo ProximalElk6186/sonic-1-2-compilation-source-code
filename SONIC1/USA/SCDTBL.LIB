@@ -1,0 +1,1146 @@
+
+	.public	scddirtbl,scdtbl,scdtblwk,scdtblwk2
+
+scddirtbl:
+	dc.b	$ff,$00,$88,$90,$a0,$b0,$b8,$c4	;$00
+	dc.b	$00,$00,$00,$00,$d0,$00,$00,$00	;$08
+	dc.b	$fc,$fc,$fc,$fc,$fc,$fc,$fc,$fc	;$10
+	dc.b	$f8,$f8,$f8,$f8,$f0,$f0,$d0,$d0	;$18
+	dc.b	$d4,$e0,$e0,$c8,$fc,$f8,$f0,$ea	;$20
+	dc.b	$e6,$e0,$e0,$ec,$cc,$f0,$c8,$c8	;$28
+	dc.b	$da,$d6,$c8,$d0,$d8,$e8,$04,$f0	;$30
+	dc.b	$d0,$c4,$7a,$6c,$6a,$f4,$54,$00	;$38
+
+	dc.b	$10,$14,$16,$18,$18,$18,$1c,$1c	;$40
+	dc.b	$20,$24,$2c,$28,$58,$58,$ff,$ff	;$48
+	dc.b	$e0,$22,$60,$54,$20,$ff,$20,$00	;$50
+	dc.b	$f8,$f8,$f8,$f8,$1c,$14,$08,$08	;$58
+	dc.b	$06,$04,$02,$ff,$fc,$fc,$fc,$f8	;$60
+	dc.b	$f4,$f0,$ec,$e8,$e0,$bc,$b4,$ac	;$68
+	dc.b	$a0,$94,$8c,$84,$10,$ff,$ff,$ff	;$70
+	dc.b	$04,$04,$d4,$d4,$04,$06,$08,$0c	;$78
+
+	dc.b	$0e,$0c,$14,$10,$0c,$0c,$08,$06	;$80
+	dc.b	$04,$04,$78,$6c,$60,$54,$48,$ff	;$88
+	dc.b	$ff,$44,$70,$58,$ff,$e4,$d0,$d0	;$90
+	dc.b	$04,$d0,$10,$24,$38,$ff,$ff,$10	;$98
+	dc.b	$20,$30,$0c,$14,$20,$2c,$34,$7c	;$a0
+	dc.b	$70,$58,$48,$84,$88,$90,$98,$9c	;$a8
+	dc.b	$a0,$b0,$b8,$bc,$28,$18,$20,$e8	;$b0
+	dc.b	$f4,$20,$18,$80,$80,$84,$88,$88	;$b8
+
+	dc.b	$8c,$90,$94,$94,$8c,$8c,$88,$84	;$c0
+	dc.b	$84,$80,$80,$8c,$90,$98,$a8,$a8	;$c8
+	dc.b	$b0,$b8,$c0,$08,$18,$30,$84,$88	;$d0
+	dc.b	$90,$98,$a8,$b0,$b4,$b8,$bc,$10	;$d8
+	dc.b	$20,$30,$08,$0a,$0c,$10,$e4,$ec	;$e0
+	dc.b	$e4,$e8,$e8,$e8,$f4,$d8,$ec,$f4	;$e8
+	dc.b	$fa,$fc,$38,$38,$38,$38,$e4,$00	;$f0
+	dc.b	$00,$00,$00,$e0,$20,$a0,$60,$ff	;$f8
+
+	comment				@
+	dc.b	$ff,$00,$00,$00,$00,$00,$00,$00	;$00
+	dc.b	$00,$00,$00,$00,$00,$00,$00,$00	;$08
+	dc.b	$fc,$fc,$fc,$fc,$fc,$fc,$fc,$fc	;$10
+	dc.b	$f8,$f8,$f8,$f8,$f0,$f0,$d0,$d0	;$18
+	dc.b	$c8,$c8,$c8,$c8,$fc,$f8,$f0,$ea	;$20
+	dc.b	$e6,$e0,$fc,$fc,$fc,$fc,$f8,$f8	;$28
+	dc.b	$da,$d6,$c8,$04,$10,$08,$04,$08	;$30
+	dc.b	$d0,$c4,$7a,$6c,$6a,$56,$54,$46	;$38
+	dc.b	$ff,$ff,$ff,$ff,$ff,$6c,$54,$cc	;$40
+	dc.b	$e4,$fc,$c8,$cc,$60,$58,$ff,$ff	;$48
+	dc.b	$e0,$fc,$60,$54,$44,$ff,$ff,$f8	;$50
+	dc.b	$f8,$f8,$f8,$f8,$ff,$ff,$ff,$ff	;$58
+
+	dc.b	$68,$58,$48,$ff,$fc,$fc,$fc,$f8	;$60
+	dc.b	$f4,$f0,$ec,$e8,$e0,$bc,$b4,$ac	;$68
+	dc.b	$a0,$94,$8c,$84,$f4,$ff,$ff,$ff	;$70
+	dc.b	$d4,$d4,$d4,$d4,$04,$06,$08,$0c	;$78
+
+	dc.b	$0e,$0c,$14,$10,$0c,$0c,$08,$06	;$80
+	dc.b	$04,$04,$78,$6c,$60,$54,$48,$ff	;$88
+	dc.b	$ff,$44,$70,$58,$ff,$e4,$d0,$d0	;$90
+	dc.b	$e8,$d0,$10,$24,$38,$ff,$ff,$10	;$98
+	dc.b	$20,$30,$0c,$14,$20,$2c,$34,$7c	;$a0
+	dc.b	$70,$58,$48,$84,$88,$90,$98,$9c	;$a8
+	dc.b	$a0,$b0,$b8,$bc,$28,$18,$20,$ff	;$b0
+	dc.b	$f4,$20,$18,$80,$80,$84,$88,$88	;$b8
+	dc.b	$8c,$90,$94,$94,$8c,$8c,$88,$84	;$c0
+	dc.b	$84,$80,$80,$8c,$90,$98,$a8,$a8	;$c8
+	dc.b	$b0,$b8,$c0,$08,$18,$30,$84,$88	;$d0
+	dc.b	$90,$98,$a8,$b0,$b4,$b8,$bc,$10	;$d8
+	dc.b	$20,$30,$00,$00,$00,$00,$00,$00	;$e0
+	dc.b	$00,$00,$00,$00,$00,$00,$00,$00	;$e8
+	dc.b	$00,$00,$00,$00,$00,$00,$00,$00	;$f0
+	dc.b	$00,$00,$00,$00,$00,$00,$00,$ff	;$f8
+					@
+* scroll colition data table
+scdtbl:
+	comment				@
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0001,$0001,$0001,$0001,$0001,$0001,$0001,$0001
+	dc.w	$0001,$0001,$0001,$0001,$0001,$0001,$0001,$0001
+	dc.w	$c000,$c000,$c000,$c000,$e000,$e000,$e000,$e000
+	dc.w	$f000,$f000,$f000,$f800,$f800,$f800,$fc00,$fc00
+	dc.w	$fe00,$fe00,$ff00,$ff00,$ff80,$ff80,$ffc0,$ffc0
+	dc.w	$ffe0,$ffe0,$fff0,$fff0,$fff8,$fffc,$fffc,$fffe
+	dc.w	$0000,$8000,$8000,$c000,$e000,$f000,$f800,$fc00
+	dc.w	$fe00,$ff00,$ff80,$ffc0,$ffe0,$fff0,$fff8,$fffe
+	dc.w	$0000,$8000,$e000,$f000,$fc00,$ff00,$ffc0,$fff0
+	dc.w	$fffc,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$c000,$f800,$ff00,$fff0,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$001f,$01ff
+	dc.w	$00ff,$00ff,$00ff,$00ff,$00ff,$00ff,$00ff,$00ff
+	dc.w	$00ff,$00ff,$00ff,$00ff,$00ff,$00ff,$00ff,$00ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$01ff,$01ff,$01ff,$01ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$01ff,$01ff,$01ff,$01ff
+	dc.w	$03ff,$03ff,$03ff,$03ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$03ff,$03ff,$03ff,$03ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$07ff,$07ff,$07ff,$07ff,$07ff,$07ff,$07ff,$07ff
+	dc.w	$07ff,$07ff,$07ff,$07ff,$07ff,$07ff,$07ff,$07ff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0001
+	dc.w	$0007,$003f,$00ff,$07ff,$3fff,$ffff,$ffff,$ffff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff
+	dc.w	$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff
+	dc.w	$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$0001,$0001,$0001,$0001,$0001,$0001,$0001,$0001
+	dc.w	$0003,$0003,$0003,$0003,$0003,$0003,$0003,$0003
+	dc.w	$0007,$0007,$0007,$0007,$0007,$0007,$0007,$0007
+	dc.w	$000f,$000f,$000f,$000f,$000f,$000f,$000f,$000f
+	dc.w	$001f,$001f,$001f,$001f,$001f,$001f,$001f,$001f
+	dc.w	$003f,$003f,$003f,$003f,$003f,$003f,$003f,$003f
+	dc.w	$007f,$007f,$007f,$007f,$007f,$007f,$007f,$007f
+	dc.w	$00ff,$00ff,$00ff,$00ff,$00ff,$00ff,$00ff,$00ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$01ff,$01ff,$01ff,$01ff
+	dc.w	$03ff,$03ff,$03ff,$03ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$07ff,$07ff,$07ff,$07ff,$07ff,$07ff,$07ff,$07ff
+	dc.w	$0fff,$0fff,$0fff,$0fff,$0fff,$0fff,$0fff,$0fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff
+	dc.w	$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0001,$0001,$0001,$0001,$0003,$0003,$0003,$0003
+	dc.w	$0007,$0007,$0007,$0007,$000f,$000f,$000f,$000f
+	dc.w	$001f,$001f,$001f,$001f,$003f,$003f,$003f,$003f
+	dc.w	$007f,$007f,$007f,$007f,$00ff,$00ff,$00ff,$00ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$07ff,$07ff,$07ff,$07ff,$0fff,$0fff,$0fff,$0fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$3fff,$3fff,$3fff,$3fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0001,$0001,$0003,$0003,$0007,$0007,$000f,$000f
+	dc.w	$001f,$001f,$003f,$003f,$007f,$007f,$00ff,$00ff
+	dc.w	$01ff,$01ff,$03ff,$03ff,$07ff,$07ff,$0fff,$0fff
+	dc.w	$1fff,$1fff,$3fff,$3fff,$7fff,$7fff,$ffff,$ffff
+	dc.w	$0003,$000f,$003f,$00ff,$03ff,$0fff,$3fff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0003,$000f,$003f,$00ff,$03ff,$0fff,$3fff,$ffff
+	dc.w	$000f,$001f,$007f,$01ff,$07ff,$1fff,$7fff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0003
+	dc.w	$0000,$0000,$0000,$0001,$0007,$000f,$001f,$003f
+	dc.w	$00ff,$01ff,$03ff,$0fff,$1fff,$7fff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$000f,$00ff,$0fff,$ffff
+	dc.w	$0001,$0001,$0001,$0001,$0001,$0001,$0001,$0001
+	dc.w	$0001,$0001,$0003,$0003,$0003,$0003,$0003,$0003
+	dc.w	$0003,$0007,$0007,$0007,$0007,$0007,$000f,$000f
+	dc.w	$000f,$000f,$001f,$001f,$001f,$003f,$003f,$003f
+	dc.w	$007f,$007f,$007f,$00ff,$00ff,$00ff,$01ff,$01ff
+	dc.w	$03ff,$03ff,$07ff,$07ff,$0fff,$0fff,$1fff,$1fff
+	dc.w	$3fff,$7fff,$7fff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$0003,$0003
+	dc.w	$0007,$000f,$001f,$001f,$003f,$007f,$00ff,$01ff
+	dc.w	$03ff,$07ff,$07ff,$0fff,$1fff,$7fff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0001,$0001,$0003,$0007,$000f,$001f
+	dc.w	$003f,$007f,$00ff,$01ff,$03ff,$07ff,$0fff,$1fff
+	dc.w	$000f,$001f,$001f,$003f,$003f,$007f,$00ff,$00ff
+	dc.w	$01ff,$03ff,$03ff,$07ff,$0fff,$1fff,$1fff,$3fff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0003,$001f
+	dc.w	$007f,$03ff,$1fff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0fff,$1fff,$1fff,$1fff,$3fff,$3fff,$7fff,$7fff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0003,$003f,$0fff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0003
+	dc.w	$001f,$01ff,$1fff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0001
+	dc.w	$0003,$0007,$000f,$003f,$007f,$00ff,$03ff,$07ff
+	dc.w	$1fff,$7fff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0007,$003f,$03ff,$7fff,$ffff,$ffff
+	dc.w	$007f,$00ff,$03ff,$0fff,$3fff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$0007,$001f
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0001,$0001,$0003,$0007,$0007
+	dc.w	$0001,$0001,$0001,$0001,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$07ff,$07ff,$0fff,$0fff,$1fff,$1fff,$3fff,$3fff
+	dc.w	$7fff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0003,$000f,$003f,$00ff,$03ff
+	dc.w	$1fff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$003f,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$fffe,$fffe,$fffe,$fffe,$fffe,$fffe,$fffc,$fffc
+	dc.w	$fffc,$fffc,$fff8,$fff8,$fff8,$fff0,$fff0,$fff0
+	dc.w	$ffe0,$ffe0,$ffc0,$ffc0,$ff80,$ff80,$ff00,$ff00
+	dc.w	$fe00,$fe00,$fc00,$f800,$f800,$f000,$e000,$e000
+	dc.w	$c000,$8000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$001f,$001f,$001f,$003f,$003f,$003f,$007f,$007f
+	dc.w	$007f,$00ff,$00ff,$01ff,$01ff,$01ff,$03ff,$03ff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$fffc,$fff0,$ffc0,$ff00,$f800,$c000,$0000,$0000
+	dc.w	$0001,$0001,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0fff,$07ff,$07ff,$07ff,$03ff,$03ff,$01ff,$01ff
+	dc.w	$00ff,$00ff,$00ff,$007f,$007f,$003f,$003f,$003f
+	dc.w	$001f,$000f,$000f,$0007,$0007,$0003,$0003,$0001
+	dc.w	$0001,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$7fff,$7fff,$3fff,$3fff,$1fff
+	dc.w	$1fff,$0fff,$07ff,$07ff,$03ff,$03ff,$01ff,$00ff
+	dc.w	$00ff,$007f,$007f,$003f,$001f,$001f,$000f,$0007
+	dc.w	$0007,$0003,$0001,$0001,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$7fff,$7fff,$3fff
+	dc.w	$1fff,$1fff,$0fff,$07ff,$03ff,$03ff,$01ff,$00ff
+	dc.w	$007f,$007f,$003f,$001f,$000f,$0007,$0007,$0003
+	dc.w	$0001,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$7fff,$3fff,$1fff,$1fff,$0fff,$07ff
+	dc.w	$03ff,$01ff,$00ff,$007f,$003f,$001f,$000f,$0007
+	dc.w	$0003,$0001,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$7fff,$1fff,$0fff,$07ff,$03ff,$00ff
+	dc.w	$ffff,$3fff,$0fff,$03ff,$00ff,$003f,$001f,$0007
+	dc.w	$0001,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$007f,$003f,$000f,$0007,$0003,$0001,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$fffe,$fffc
+	dc.w	$fff8,$ffe0,$ffc0,$ff80,$ff00,$fe00,$fc00,$f800
+	dc.w	$e000,$c000,$8000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0001,$0003,$0007,$000f,$001f,$003f,$007f,$00ff
+	dc.w	$01ff,$03ff,$07ff,$0fff,$1fff,$3fff,$7fff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$7fff
+	dc.w	$3fff,$1fff,$0fff,$07ff,$01ff,$00ff,$007f,$003f
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$fffe,$fffc,$fff8,$fff0,$ffe0
+	dc.w	$ffc0,$ff80,$ff00,$fc00,$f000,$e000,$c000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$001f,$000f,$0007,$0003,$0001,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$3f00,$3ff0,$3fff,$3fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$7fff,$3fff
+	dc.w	$1fff,$0fff,$07ff,$03ff,$01ff,$00ff,$007f,$003f
+	dc.w	$7fff,$7fff,$7fff,$7fff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0001,$0001,$0001,$0001,$0003,$0003,$0003,$0003
+	dc.w	$0007,$0007,$0007,$0007,$000f,$000f,$000f,$000f
+	dc.w	$001f,$001f,$001f,$001f,$003f,$003f,$003f,$003f
+	dc.w	$007f,$007f,$007f,$007f,$00ff,$00ff,$00ff,$00ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$07ff,$07ff,$07ff,$07ff,$0fff,$0fff,$0fff,$0fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$3fff,$3fff,$3fff,$3fff
+	dc.w	$001f,$000f,$0007,$0007,$0003,$0001,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1fff,$0fff,$07ff,$07ff,$03ff,$01ff,$01ff,$00ff
+	dc.w	$00ff,$007f,$003f,$003f,$001f,$001f,$000f,$000f
+	dc.w	$3fff,$3fff,$3fff,$1fff,$1fff,$1fff,$0fff,$0fff
+	dc.w	$0fff,$0fff,$07ff,$07ff,$07ff,$03ff,$03ff,$03ff
+	dc.w	$03ff,$01ff,$01ff,$01ff,$01ff,$01ff,$00ff,$00ff
+	dc.w	$00ff,$00ff,$007f,$007f,$007f,$007f,$007f,$003f
+	dc.w	$003f,$003f,$003f,$003f,$003f,$001f,$001f,$001f
+	dc.w	$001f,$001f,$001f,$000f,$000f,$000f,$000f,$000f
+	dc.w	$000f,$000f,$000f,$000f,$0007,$0007,$0007,$0007
+	dc.w	$0007,$0007,$0007,$0007,$0007,$0007,$0007,$0003
+	dc.w	$0003,$0003,$0003,$0003,$0003,$0003,$0003,$0003
+	dc.w	$0003,$0003,$0003,$0003,$0003,$0001,$0001,$0001
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0001,$0001
+	dc.w	$0001,$0001,$0001,$0001,$0001,$0001,$0001,$0001
+	dc.w	$0003,$0003,$0003,$0003,$0003,$0003,$0003,$0003
+	dc.w	$0003,$0007,$0007,$0007,$0007,$0007,$0007,$0007
+	dc.w	$000f,$000f,$000f,$000f,$000f,$000f,$000f,$001f
+	dc.w	$001f,$001f,$001f,$001f,$001f,$003f,$003f,$003f
+	dc.w	$003f,$003f,$007f,$007f,$007f,$007f,$007f,$00ff
+	dc.w	$00ff,$00ff,$00ff,$00ff,$01ff,$01ff,$01ff,$01ff
+	dc.w	$03ff,$03ff,$03ff,$03ff,$07ff,$07ff,$07ff,$07ff
+	dc.w	$0fff,$0fff,$0fff,$1fff,$1fff,$1fff,$3fff,$3fff
+	dc.w	$3fff,$7fff,$7fff,$7fff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0001
+	dc.w	$0001,$0003,$0003,$0007,$0007,$000f,$000f,$001f
+	dc.w	$001f,$003f,$003f,$007f,$00ff,$00ff,$01ff,$03ff
+	dc.w	$03ff,$07ff,$0fff,$1fff,$1fff,$3fff,$7fff,$ffff
+	dc.w	$0000,$0001,$0003,$0007,$000f,$001f,$003f,$007f
+	dc.w	$00ff,$01ff,$03ff,$07ff,$1fff,$3fff,$7fff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$fe00,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$c000,$f800,$ff00,$fff0,$ffff,$ffff,$ffff
+	dc.w	$c000,$e000,$f800,$fc00,$ff00,$ffc0,$fff0,$fffc
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$8000,$c000,$e000,$f000,$f000,$f800,$fc00,$fe00
+	dc.w	$ff00,$ff80,$ffc0,$ffe0,$fff8,$fffc,$fffe,$ffff
+	dc.w	$ff00,$ff00,$ff80,$ff80,$ffc0,$ffc0,$ffe0,$ffe0
+	dc.w	$fff0,$fff0,$fff8,$fffc,$fffc,$fffe,$ffff,$ffff
+	dc.w	$e000,$e000,$e000,$e000,$f000,$f000,$f000,$f000
+	dc.w	$f800,$f800,$f800,$fc00,$fc00,$fc00,$fe00,$fe00
+	dc.w	$8000,$8000,$8000,$8000,$8000,$8000,$8000,$8000
+	dc.w	$8000,$c000,$c000,$c000,$c000,$c000,$c000,$c000
+	dc.w	$000f,$0007,$0007,$0007,$0003,$0003,$0003,$0001
+	dc.w	$0001,$0001,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$f000,$f000,$f000,$f000,$f000,$f000,$f000,$f000
+	dc.w	$f000,$f000,$f000,$f000,$f000,$f000,$f000,$f000
+	dc.w	$f000,$f000,$f000,$f000,$f000,$f000,$f000,$f000
+	dc.w	$f000,$f800,$fc00,$fe00,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$7fff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$3fff,$3fff
+	dc.w	$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$1fff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0003,$0007,$001f,$003f,$00ff
+	dc.w	$0001,$0007,$000f,$003f,$007f,$01ff,$03ff,$0fff
+	dc.w	$1fff,$7fff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$3fff,$3fff
+	dc.w	$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$1fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$0fff
+	dc.w	$0fff,$0fff,$0fff,$0fff,$0fff,$07ff,$07ff,$07ff
+	dc.w	$07ff,$07ff,$07ff,$07ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$01ff,$00ff,$00ff,$00ff
+	dc.w	$00ff,$00ff,$007f,$007f,$007f,$007f,$003f,$003f
+	dc.w	$003f,$003f,$001f,$001f,$001f,$000f,$000f,$000f
+	dc.w	$000f,$0007,$0007,$0007,$0003,$0003,$0003,$0001
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$7fff,$7fff,$3fff
+	dc.w	$3fff,$3fff,$1fff,$1fff,$0fff,$0fff,$07ff,$07ff
+	dc.w	$03ff,$03ff,$01ff,$00ff,$00ff,$007f,$007f,$003f
+	dc.w	$001f,$000f,$000f,$0007,$0003,$0003,$0001,$0000
+	dc.w	$ffff,$7fff,$3fff,$3fff,$1fff,$0fff,$0fff,$07ff
+	dc.w	$03ff,$03ff,$01ff,$01ff,$00ff,$00ff,$007f,$007f
+	dc.w	$003f,$003f,$001f,$001f,$000f,$000f,$0007,$0007
+	dc.w	$0007,$0003,$0003,$0001,$0001,$0001,$0000,$0000
+	dc.w	$ffff,$7fff,$7fff,$7fff,$3fff,$3fff,$3fff,$1fff
+	dc.w	$1fff,$1fff,$1fff,$0fff,$0fff,$0fff,$07ff,$07ff
+	dc.w	$07ff,$07ff,$03ff,$03ff,$03ff,$03ff,$01ff,$01ff
+	dc.w	$01ff,$01ff,$01ff,$00ff,$00ff,$00ff,$00ff,$00ff
+	dc.w	$007f,$007f,$007f,$007f,$003f,$003f,$003f,$003f
+	dc.w	$003f,$003f,$003f,$001f,$001f,$001f,$001f,$001f
+	dc.w	$001f,$000f,$000f,$000f,$000f,$000f,$000f,$000f
+	dc.w	$000f,$0007,$0007,$0007,$0007,$0007,$0007,$0007
+	dc.w	$0007,$0007,$0003,$0003,$0003,$0003,$0003,$0003
+	dc.w	$0003,$0003,$0003,$0003,$0003,$0003,$0001,$0001
+	dc.w	$ff00,$ff00,$ff00,$ff00,$ff00,$ff00,$ff00,$fe00
+	dc.w	$fe00,$fe00,$fe00,$fc00,$fc00,$fc00,$f800,$f800
+	dc.w	$f800,$f000,$f000,$e000,$e000,$c000,$8000,$8000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$fffe,$fffc,$fff8,$fff0,$ffe0,$ffc0,$ff80
+	dc.w	$ff00,$fc00,$f800,$e000,$8000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$fffc,$ffe0,$fe00
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ff00,$f000,$c000,$8000,$8000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$fffc,$fff0,$fe00,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$fffe,$fffe,$fffe,$fffe,$fffc
+	dc.w	$fffc,$fff8,$fff8,$fff0,$fff0,$ffe0,$ffc0,$ffc0
+	dc.w	$ff80,$ff00,$fe00,$fc00,$f000,$e000,$c000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$7fff
+	dc.w	$0fff,$1fff,$3fff,$7fff,$7fff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0003,$000f,$003f,$00ff,$03ff,$0fff,$3fff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0003,$000f,$003f,$00ff,$03ff,$0fff,$3fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$1fff,$0fff
+	dc.w	$0fff,$0fff,$0fff,$0fff,$0fff,$07ff,$07ff,$07ff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0001
+	dc.w	$0003,$0007,$001f,$003f,$00ff,$03ff,$0fff,$3fff
+	dc.w	$7fff,$7fff,$7fff,$3fff,$3fff,$3fff,$3fff,$1fff
+	dc.w	$1fff,$0fff,$0fff,$07ff,$07ff,$03ff,$01ff,$01ff
+	dc.w	$00ff,$007f,$003f,$001f,$0007,$0003,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$3fff
+	dc.w	$0fff,$00ff,$0003,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$0007,$0001,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$7fff,$7fff
+	dc.w	$7fff,$7fff,$3fff,$3fff,$3fff,$1fff,$1fff,$0fff
+	dc.w	$0fff,$07ff,$03ff,$03ff,$01ff,$00ff,$007f,$003f
+	dc.w	$001f,$000f,$0003,$0001,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$7fff,$1fff,$03ff,$003f
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$3fff,$3fff,$3fff,$3fff
+	dc.w	$1fff,$1fff,$0fff,$0fff,$0fff,$07ff,$07ff,$03ff
+	dc.w	$01ff,$01ff,$00ff,$00ff,$007f,$003f,$001f,$000f
+	dc.w	$000f,$0007,$0003,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$7fff,$3fff,$1fff,$0fff
+	dc.w	$03ff,$00ff,$007f,$001f,$0003,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$0fff,$007f
+	dc.w	$ff00,$ff00,$ff00,$ff00,$ff00,$ff00,$ff00,$ff00
+	dc.w	$ff00,$ff00,$ff00,$fe00,$fe00,$fe00,$fe00,$fe00
+	dc.w	$fe00,$fe00,$fe00,$fc00,$fc00,$fc00,$f800,$f800
+	dc.w	$f800,$f000,$f000,$e000,$e000,$c000,$8000,$8000
+	dc.w	$ffff,$fffe,$fffc,$fff8,$fff0,$ffe0,$ffc0,$ff80
+	dc.w	$ff00,$fc00,$f800,$e000,$8000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$fffc,$ffe0,$fe00
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$8000,$8000,$8000,$8000,$8000,$8000,$8000,$8000
+	dc.w	$8000,$c000,$c000,$c000,$c000,$c000,$c000,$c000
+	dc.w	$e000,$e000,$e000,$e000,$f000,$f000,$f000,$f000
+	dc.w	$f800,$f800,$f800,$fc00,$fc00,$fc00,$fe00,$fe00
+	dc.w	$ff00,$ff00,$ff80,$ff80,$ffc0,$ffc0,$ffe0,$ffe0
+	dc.w	$fff0,$fff0,$fff8,$fffc,$fffc,$fffe,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$8000,$c000,$e000,$f000,$f000,$f800,$fc00,$fe00
+	dc.w	$ff00,$ff80,$ffc0,$ffe0,$fff8,$fffc,$fffe,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$c000,$e000,$f800,$fc00,$ff00,$ffc0,$fff0,$fffc
+	dc.w	$0000,$c000,$f800,$ff00,$fff0,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$fe00,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0fff,$03ff,$01ff,$00ff,$003f,$000f,$0003,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$00ff,$00ff,$007f,$007f,$003f,$003f,$001f,$000f
+	dc.w	$0007,$0007,$0003,$0001,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$7fff,$3fff,$1fff
+	dc.w	$1fff,$1fff,$3fff,$3fff,$7fff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$01ff,$01ff,$03ff,$03ff,$07ff,$07ff,$0fff,$0fff
+	dc.w	$1fff,$1fff,$3fff,$3fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$3fff,$3fff,$1fff
+	dc.w	$1fff,$0fff,$07ff,$03ff,$01ff,$007f,$001f,$0000
+	dc.w	$ffff,$ffff,$7fff,$7fff,$3fff,$3fff,$1fff,$1fff
+	dc.w	$1fff,$0fff,$07ff,$03ff,$01ff,$007f,$001f,$0000
+	dc.w	$8000,$8000,$8000,$8000,$8000,$8000,$8000,$8000
+	dc.w	$8000,$8000,$8000,$8000,$8000,$8000,$8000,$8000
+	dc.w	$8000,$8000,$c000,$c000,$c000,$c000,$c000,$c000
+	dc.w	$c000,$c000,$c000,$c000,$c000,$c000,$e000,$e000
+	dc.w	$e000,$e000,$e000,$e000,$e000,$e000,$e000,$f000
+	dc.w	$f000,$f000,$f000,$f000,$f000,$f000,$f000,$f800
+	dc.w	$f800,$f800,$f800,$f800,$f800,$fc00,$fc00,$fc00
+	dc.w	$fc00,$fc00,$fc00,$fc00,$fe00,$fe00,$fe00,$fe00
+	dc.w	$ff00,$ff00,$ff00,$ff00,$ff00,$ff80,$ff80,$ff80
+	dc.w	$ff80,$ff80,$ffc0,$ffc0,$ffc0,$ffc0,$ffe0,$ffe0
+	dc.w	$ffe0,$ffe0,$fff0,$fff0,$fff0,$fff8,$fff8,$fff8
+	dc.w	$fff8,$fffc,$fffc,$fffc,$fffe,$fffe,$fffe,$ffff
+	dc.w	$0000,$0000,$8000,$8000,$8000,$c000,$c000,$e000
+	dc.w	$e000,$e000,$f000,$f000,$f800,$f800,$fc00,$fc00
+	dc.w	$fe00,$fe00,$ff00,$ff00,$ff80,$ff80,$ffc0,$ffc0
+	dc.w	$ffe0,$fff0,$fff0,$fff8,$fffc,$fffc,$fffe,$ffff
+	dc.w	$0000,$8000,$c000,$c000,$e000,$f000,$f000,$f800
+	dc.w	$fc00,$fe00,$fe00,$ff00,$ff00,$ff80,$ffc0,$ffc0
+	dc.w	$ffe0,$ffe0,$fff0,$fff0,$fff8,$fff8,$fffc,$fffc
+	dc.w	$fffc,$fffe,$fffe,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$8000,$c000,$c000,$c000,$e000,$e000,$e000,$f000
+	dc.w	$f000,$f000,$f000,$f800,$f800,$f800,$fc00,$fc00
+	dc.w	$fc00,$fc00,$fe00,$fe00,$fe00,$fe00,$ff00,$ff00
+	dc.w	$ff00,$ff00,$ff00,$ff80,$ff80,$ff80,$ff80,$ff80
+	dc.w	$ffc0,$ffc0,$ffc0,$ffc0,$ffe0,$ffe0,$ffe0,$ffe0
+	dc.w	$ffe0,$ffe0,$ffe0,$fff0,$fff0,$fff0,$fff0,$fff0
+	dc.w	$fff0,$fff8,$fff8,$fff8,$fff8,$fff8,$fff8,$fff8
+	dc.w	$fff8,$fffc,$fffc,$fffc,$fffc,$fffc,$fffc,$fffc
+	dc.w	$fffc,$fffc,$fffe,$fffe,$fffe,$fffe,$fffe,$fffe
+	dc.w	$fffe,$fffe,$fffe,$fffe,$fffe,$fffe,$ffff,$ffff
+	dc.w	$ff00,$ff00,$ff00,$ff00,$ff00,$ff00,$ff00,$ff00
+	dc.w	$ff80,$ff80,$ff80,$ff80,$ff80,$ff80,$ff80,$ff80
+	dc.w	$ffe0,$ffe0,$ffe0,$ffe0,$fff0,$fff0,$fff0,$fff0
+	dc.w	$fff8,$fff8,$fff8,$fffc,$fffc,$fffc,$fffe,$fffe
+	dc.w	$0000,$0000,$8000,$8000,$c000,$c000,$e000,$e000
+	dc.w	$f000,$f000,$f800,$fc00,$fc00,$fe00,$ff00,$ff00
+	dc.w	$ff80,$ffc0,$ffe0,$fff0,$fff0,$fff8,$fffc,$fffe
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$8000,$c000,$e000,$f800,$fc00,$fe00,$ff00
+	dc.w	$ffc0,$ffe0,$fff8,$fffc,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$c000,$f000,$fc00
+	dc.w	$ff00,$ffc0,$fff8,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$f000,$ff00,$fffe,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$ff00
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$3fff,$3fff,$3fff,$1fff,$1fff
+	dc.w	$1fff,$0fff,$0fff,$07ff,$07ff,$03ff,$01ff,$01ff
+	dc.w	$00ff,$007f,$003f,$001f,$000f,$0007,$0003,$0001
+	dc.w	$ffff,$3fff,$1fff,$07ff,$01ff,$003f,$0007,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ff80,$ffc0,$ffc0,$ffc0,$ffc0,$ffc0,$ffc0,$ffc0
+	dc.w	$ffe0,$ffe0,$ffe0,$ffe0,$fff0,$fff0,$fff0,$fff0
+	dc.w	$fff8,$fff8,$fff8,$fffc,$fffc,$fffc,$fffe,$fffe
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$8000,$8000,$c000,$c000,$e000,$e000
+	dc.w	$f000,$f000,$f800,$fc00,$fc00,$fe00,$ff00,$ff00
+	dc.w	$ff80,$ffc0,$ffe0,$fff0,$fff0,$fff8,$fffc,$fffe
+	dc.w	$0000,$8000,$c000,$e000,$f800,$fc00,$fe00,$ff00
+	dc.w	$ffc0,$ffe0,$fff8,$fffc,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$c000,$f000,$fc00
+	dc.w	$ff00,$ffc0,$fff8,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$f000,$ff00,$fffe,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$ff00
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$7fff,$7fff,$7fff,$3fff,$3fff,$3fff,$1fff,$1fff
+	dc.w	$1fff,$0fff,$0fff,$07ff,$07ff,$03ff,$01ff,$01ff
+	dc.w	$00ff,$007f,$003f,$001f,$000f,$0007,$0003,$0001
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$3fff,$1fff,$07ff,$01ff,$003f,$0007,$0000
+	dc.w	$07ff,$07ff,$07ff,$03ff,$03ff,$03ff,$03ff,$03ff
+	dc.w	$01ff,$01ff,$01ff,$01ff,$01ff,$00ff,$00ff,$00ff
+	dc.w	$00ff,$00ff,$007f,$007f,$007f,$007f,$003f,$003f
+	dc.w	$003f,$003f,$001f,$001f,$001f,$001f,$000f,$000f
+	dc.w	$000f,$000f,$0007,$0007,$0007,$0003,$0003,$0003
+	dc.w	$0001,$0001,$0001,$0000,$0000,$0000,$0000,$0000
+	dc.w	$7fff,$3fff,$3fff,$3fff,$1fff,$1fff,$1fff,$0fff
+	dc.w	$0fff,$0fff,$07ff,$07ff,$03ff,$03ff,$01ff,$01ff
+	dc.w	$003f,$007f,$007f,$00ff,$01ff,$03ff,$03ff,$07ff
+	dc.w	$0fff,$1fff,$1fff,$3fff,$7fff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0001,$0001,$0003,$0007,$000f,$000f,$001f
+	dc.w	$03ff,$07ff,$07ff,$0fff,$1fff,$3fff,$3fff,$7fff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0001,$0003,$0003,$0007
+	dc.w	$000f,$001f,$001f,$003f,$007f,$00ff,$00ff,$01ff
+	dc.w	$3fff,$7fff,$7fff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0003,$0007,$0007,$000f,$001f,$003f,$003f,$007f
+	dc.w	$00ff,$01ff,$01ff,$03ff,$07ff,$0fff,$0fff,$1fff
+	dc.w	$007f,$007f,$007f,$00ff,$00ff,$00ff,$01ff,$01ff
+	dc.w	$01ff,$03ff,$03ff,$03ff,$07ff,$07ff,$0fff,$0fff
+	dc.w	$0007,$000f,$003f,$007f,$01ff,$03ff,$0fff,$1fff
+	dc.w	$7fff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$001f,$003f,$007f,$007f,$00ff,$00ff,$01ff,$03ff
+	dc.w	$03ff,$07ff,$0fff,$0fff,$1fff,$1fff,$3fff,$7fff
+	dc.w	$003f,$007f,$007f,$007f,$00ff,$00ff,$00ff,$01ff
+	dc.w	$01ff,$01ff,$03ff,$03ff,$03ff,$03ff,$07ff,$07ff
+	dc.w	$07ff,$0fff,$0fff,$0fff,$0fff,$0fff,$0fff,$1fff
+	dc.w	$1fff,$1fff,$1fff,$1fff,$1fff,$3fff,$3fff,$3fff
+	dc.w	$3fff,$3fff,$3fff,$3fff,$3fff,$3fff,$7fff,$7fff
+	dc.w	$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff,$7fff
+	dc.w	$3fff,$03ff,$003f,$0003,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$3fff,$03ff,$003f,$0003
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$3fff,$03ff,$003f,$0003,$0000,$0000,$0000,$0000
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$3fff,$03ff,$003f,$0003
+	dc.w	$07ff,$0fff,$1fff,$3fff,$7fff,$7fff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+	dc.w	$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff,$ffff
+
+scdtblwk	equ	$ff8000		*ram80+$000	;$2000
+scdtblwk2	equ	$ffa000		*rama0+$000	;$2000
+					@
+*	end
+scdtblwk:
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0101,$0101,$0101,$0101,$0101,$0101,$0101,$0101
+	dc.w	$FEFE,$FEFE,$FDFD,$FDFD,$FCFC,$FCFB,$FBFB,$FAFA
+	dc.w	$F9F9,$F8F8,$F7F7,$F6F6,$F5F5,$F4F4,$F3F2,$F2F1
+	dc.w	$00FF,$FFFE,$FDFC,$FBFA,$F9F8,$F7F6,$F5F4,$F3F1
+	dc.w	$00FF,$FDFC,$FAF8,$F6F4,$F210,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$FEFB,$F8F4,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0001,$0509
+	dc.w	$0808,$0808,$0808,$0808,$0808,$0808,$0808,$0808
+	dc.w	$0909,$0909,$0909,$0909,$0909,$0909,$0909,$0909
+	dc.w	$0A0A,$0A0A,$0A0A,$0A0A,$0A0A,$0A0A,$0A0A,$0A0A
+	dc.w	$0B0B,$0B0B,$0B0B,$0B0B,$0B0B,$0B0B,$0B0B,$0B0B
+	dc.w	$0000,$0000,$0000,$0001,$0306,$080B,$0E10,$1010
+	dc.w	$0D0D,$0D0D,$0D0D,$0D0D,$0D0D,$0D0D,$0D0D,$0D0D
+	dc.w	$0E0E,$0E0E,$0E0E,$0E0E,$0E0E,$0E0E,$0E0E,$0E0E
+	dc.w	$0F0F,$0F0F,$0F0F,$0F0F,$0F0F,$0F0F,$0F0F,$0F0F
+
+	dc.w	$0101,$0101,$0101,$0101,$0202,$0202,$0202,$0202
+	dc.w	$0303,$0303,$0303,$0303,$0404,$0404,$0404,$0404
+	dc.w	$0505,$0505,$0505,$0505,$0606,$0606,$0606,$0606
+	dc.w	$0707,$0707,$0707,$0707,$0808,$0808,$0808,$0808
+	dc.w	$0909,$0909,$0909,$0909,$0A0A,$0A0A,$0A0A,$0A0A
+	dc.w	$0B0B,$0B0B,$0B0B,$0B0B,$0C0C,$0C0C,$0C0C,$0C0C
+	dc.w	$0D0D,$0D0D,$0D0D,$0D0D,$0E0E,$0E0E,$0E0E,$0E0E
+	dc.w	$0F0F,$0F0F,$0F0F,$0F0F,$1010,$1010,$1010,$1010
+	dc.w	$0101,$0101,$0202,$0202,$0303,$0303,$0404,$0404
+	dc.w	$0505,$0505,$0606,$0606,$0707,$0707,$0808,$0808
+	dc.w	$0909,$0909,$0A0A,$0A0A,$0B0B,$0B0B,$0C0C,$0C0C
+	dc.w	$0D0D,$0D0D,$0E0E,$0E0E,$0F0F,$0F0F,$1010,$1010
+	dc.w	$0101,$0202,$0303,$0404,$0505,$0606,$0707,$0808
+	dc.w	$0909,$0A0A,$0B0B,$0C0C,$0D0D,$0E0E,$0F0F,$1010
+	dc.w	$0204,$0608,$0A0C,$0E10,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0204,$0608,$0A0C,$0E10
+
+	dc.w	$0405,$0709,$0B0D,$0F10,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0002
+	dc.w	$0000,$0001,$0304,$0506,$0809,$0A0C,$0D0F,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0408,$0C10
+	dc.w	$0101,$0101,$0101,$0101,$0101,$0202,$0202,$0202
+	dc.w	$0203,$0303,$0303,$0404,$0404,$0505,$0506,$0606
+	dc.w	$0707,$0708,$0808,$0909,$0A0A,$0B0B,$0C0C,$0D0D
+	dc.w	$0E0F,$0F10,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0001,$0202,$0304,$0505,$0607,$0809
+	dc.w	$0A0B,$0B0C,$0D0F,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0101,$0203,$0405,$0607,$0809,$0A0B,$0C0D
+	dc.w	$0405,$0506,$0607,$0808,$090A,$0A0B,$0C0D,$0D0E
+	dc.w	$0000,$0000,$0000,$0205,$070A,$0D10,$1010,$1010
+	dc.w	$0C0D,$0D0D,$0E0E,$0F0F,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0002,$060C,$1010
+	dc.w	$0000,$0000,$0000,$0002,$0509,$0D10,$1010,$1010
+
+	dc.w	$0000,$0000,$0000,$0001,$0203,$0406,$0708,$0A0B
+	dc.w	$0D0F,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0306,$0A0F,$1010
+	dc.w	$0708,$0A0C,$0E10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0001,$0305
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$0102,$0303
+	dc.w	$0101,$0101,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0B0B,$0C0C,$0D0D,$0E0E,$0F10,$1010,$1010,$1010
+	dc.w	$0000,$0002,$0406,$080A,$0D10,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0610
+	dc.w	$1010,$1010,$1010,$1010,$F1F1,$F1F1,$F1F1,$F2F2
+	dc.w	$F2F2,$F3F3,$F3F4,$F4F4,$F5F5,$F6F6,$F7F7,$F8F8
+	dc.w	$F9F9,$FAFB,$FBFC,$FDFD,$FEFF,$0000,$0000,$0000
+	dc.w	$0505,$0506,$0606,$0707,$0708,$0809,$0909,$0A0A
+	dc.w	$1010,$1010,$1010,$1010,$F2F4,$F6F8,$FBFE,$0000
+	dc.w	$0101,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+
+	dc.w	$0C0B,$0B0B,$0A0A,$0909,$0808,$0807,$0706,$0606
+	dc.w	$0504,$0403,$0302,$0201,$0100,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$100F,$0F0E,$0E0D
+	dc.w	$0D0C,$0B0B,$0A0A,$0908,$0807,$0706,$0505,$0403
+	dc.w	$0302,$0101,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$100F,$0F0E,$0D0D,$0C0B,$0A0A,$0908
+	dc.w	$0707,$0605,$0403,$0302,$0100,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$0F0E,$0D0D,$0C0B
+	dc.w	$0A09,$0807,$0605,$0403,$0201,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$0F0D,$0C0B,$0A08
+	dc.w	$100E,$0C0A,$0806,$0503,$0100,$0000,$0000,$0000
+	dc.w	$0706,$0403,$0201,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$F1F2
+	dc.w	$F3F5,$F6F7,$F8F9,$FAFB,$FDFE,$FF00,$0000,$0000
+	dc.w	$1010,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+
+	dc.w	$0102,$0304,$0506,$0708,$090A,$0B0C,$0D0E,$0F10
+	dc.w	$1010,$1010,$1010,$100F,$0E0D,$0C0B,$0908,$0706
+	dc.w	$1010,$1010,$1010,$1010,$1010,$10F1,$F2F3,$F4F5
+	dc.w	$F6F7,$F8FA,$FCFD,$FE00,$0000,$0000,$0000,$0000
+	dc.w	$0504,$0302,$0100,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$060A,$0E0E,$0F0F,$0F0F
+	dc.w	$1010,$1010,$1010,$0F0E,$0D0C,$0B0A,$0908,$0706
+	dc.w	$0F0F,$0F0F,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0101,$0101,$0202,$0202
+	dc.w	$0303,$0303,$0404,$0404,$0505,$0505,$0606,$0606
+	dc.w	$0707,$0707,$0808,$0808,$0909,$0909,$0A0A,$0A0A
+	dc.w	$0B0B,$0B0B,$0C0C,$0C0C,$0D0D,$0D0D,$0E0E,$0E0E
+	dc.w	$0504,$0303,$0201,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0D0C,$0B0B,$0A09,$0908,$0807,$0606,$0505,$0404
+	dc.w	$0E0E,$0E0D,$0D0D,$0C0C,$0C0C,$0B0B,$0B0A,$0A0A
+	dc.w	$0A09,$0909,$0909,$0808,$0808,$0707,$0707,$0706
+
+	dc.w	$0606,$0606,$0605,$0505,$0505,$0504,$0404,$0404
+	dc.w	$0404,$0404,$0303,$0303,$0303,$0303,$0303,$0302
+	dc.w	$0202,$0202,$0202,$0202,$0202,$0202,$0201,$0101
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0010
+	dc.w	$0000,$0000,$0000,$0101,$0101,$0101,$0101,$0101
+	dc.w	$0202,$0202,$0202,$0202,$0203,$0303,$0303,$0303
+	dc.w	$0404,$0404,$0404,$0405,$0505,$0505,$0506,$0606
+	dc.w	$0606,$0707,$0707,$0708,$0808,$0808,$0909,$0909
+	dc.w	$0A0A,$0A0A,$0B0B,$0B0B,$0C0C,$0C0D,$0D0D,$0E0E
+	dc.w	$0E0F,$0F0F,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0001,$0102,$0203,$0304,$0405
+	dc.w	$0506,$0607,$0808,$090A,$0A0B,$0C0D,$0D0E,$0F10
+	dc.w	$0001,$0203,$0405,$0607,$0809,$0A0B,$0D0E,$0F10
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$F910
+	dc.w	$0000,$0000,$0000,$0000,$00FE,$FBF8,$F410,$1010
+	dc.w	$FEFD,$FBFA,$F8F6,$F4F2,$1010,$1010,$1010,$1010
+
+	dc.w	$FFFE,$FDFC,$FCFB,$FAF9,$F8F7,$F6F5,$F3F2,$F110
+	dc.w	$F8F8,$F7F7,$F6F6,$F5F5,$F4F4,$F3F2,$F2F1,$1010
+	dc.w	$FDFD,$FDFD,$FCFC,$FCFC,$FBFB,$FBFA,$FAFA,$F9F9
+	dc.w	$FFFF,$FFFF,$FFFF,$FFFF,$FFFE,$FEFE,$FEFE,$FEFE
+	dc.w	$0403,$0303,$0202,$0201,$0101,$0000,$0000,$0000
+	dc.w	$FCFC,$FCFC,$FCFC,$FCFC,$FCFC,$FCFC,$FCFC,$FCFC
+	dc.w	$FCFC,$FCFC,$FCFC,$FCFC,$FCFB,$FAF9,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$0F0F
+	dc.w	$0F0F,$0F0F,$0F0F,$0E0E,$0E0E,$0E0E,$0E0E,$0E0D
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0002,$0305,$0608
+	dc.w	$0103,$0406,$0709,$0A0C,$0D0F,$1010,$1010,$1010
+	dc.w	$1010,$0F0F,$0F0F,$0F0F,$0F0F,$0F0F,$0F0F,$0E0E
+	dc.w	$0E0E,$0E0E,$0E0E,$0E0D,$0D0D,$0D0D,$0D0D,$0D0C
+	dc.w	$0C0C,$0C0C,$0C0B,$0B0B,$0B0B,$0B0B,$0A0A,$0A0A
+	dc.w	$0909,$0909,$0908,$0808,$0808,$0707,$0707,$0606
+
+	dc.w	$0606,$0505,$0504,$0404,$0403,$0303,$0202,$0201
+	dc.w	$1010,$1010,$100F,$0F0E,$0E0E,$0D0D,$0C0C,$0B0B
+	dc.w	$0A0A,$0908,$0807,$0706,$0504,$0403,$0202,$0100
+	dc.w	$100F,$0E0E,$0D0C,$0C0B,$0A0A,$0909,$0808,$0707
+	dc.w	$0606,$0505,$0404,$0303,$0302,$0201,$0101,$0000
+	dc.w	$100F,$0F0F,$0E0E,$0E0D,$0D0D,$0D0C,$0C0C,$0B0B
+	dc.w	$0B0B,$0A0A,$0A0A,$0909,$0909,$0908,$0808,$0808
+	dc.w	$0707,$0707,$0606,$0606,$0606,$0605,$0505,$0505
+	dc.w	$0504,$0404,$0404,$0404,$0403,$0303,$0303,$0303
+	dc.w	$0303,$0202,$0202,$0202,$0202,$0202,$0202,$0101
+	dc.w	$F8F8,$F8F8,$F8F8,$F8F9,$F9F9,$F9FA,$FAFA,$FBFB
+	dc.w	$FBFC,$FCFD,$FDFE,$FFFF,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$10F1,$F2F3,$F4F5,$F6F7
+	dc.w	$F8FA,$FBFD,$FF00,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$10F2,$F5F9,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1000,$0000,$0000
+
+	dc.w	$1010,$1010,$1010,$1010,$1010,$10F8,$FCFE,$FFFF
+	dc.w	$1010,$1010,$1010,$1010,$F2F4,$F900,$0000,$0000
+	dc.w	$1010,$10F1,$F1F1,$F1F2,$F2F3,$F3F4,$F4F5,$F6F6
+	dc.w	$F7F8,$F9FA,$FCFD,$FE00,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$000F
+	dc.w	$0C0D,$0E0F,$0F10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0002,$0406,$080A,$0C0E,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0002,$0406,$080A,$0C0E
+	dc.w	$0D0D,$0D0D,$0D0D,$0D0C,$0C0C,$0C0C,$0C0B,$0B0B
+	dc.w	$0000,$0000,$0000,$0001,$0203,$0506,$080A,$0C0E
+	dc.w	$0F0F,$0F0E,$0E0E,$0E0D,$0D0C,$0C0B,$0B0A,$0909
+	dc.w	$0807,$0605,$0302,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$100E,$0C08,$0200,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1003,$0100,$0000
+	dc.w	$1010,$1010,$1010,$1010,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$0F0F,$0F0F,$0E0E,$0E0D,$0D0C
+
+	dc.w	$0C0B,$0A0A,$0908,$0706,$0504,$0201,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$0F0D,$0A06
+	dc.w	$1010,$1010,$1010,$100F,$0F0F,$0F0F,$0E0E,$0E0E
+	dc.w	$0D0D,$0C0C,$0C0B,$0B0A,$0909,$0808,$0706,$0504
+	dc.w	$0403,$0200,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$0F0E,$0D0C,$0A08,$0705,$0200,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$0C07
+	dc.w	$F8F8,$F8F8,$F8F8,$F8F8,$F8F8,$F8F9,$F9F9,$F9F9
+	dc.w	$F9F9,$F9FA,$FAFA,$FBFB,$FBFC,$FCFD,$FDFE,$FFFF
+	dc.w	$10F1,$F2F3,$F4F5,$F6F7,$F8FA,$FBFD,$FF00,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$10F2,$F5F9
+	dc.w	$0000,$0000,$0000,$0000,$FFFF,$FFFF,$FFFF,$FFFF
+	dc.w	$FFFE,$FEFE,$FEFE,$FEFE,$FDFD,$FDFD,$FCFC,$FCFC
+	dc.w	$FBFB,$FBFA,$FAFA,$F9F9,$F8F8,$F7F7,$F6F6,$F5F5
+	dc.w	$F4F4,$F3F2,$F2F1,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$FFFE,$FDFC,$FCFB,$FAF9
+
+	dc.w	$F8F7,$F6F5,$F3F2,$F110,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$FEFD,$FBFA,$F8F6,$F4F2
+	dc.w	$00FE,$FBF8,$F410,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$F910,$1010,$1010,$1010,$1010
+	dc.w	$0C0A,$0908,$0604,$0200,$0000,$0000,$0000,$0000
+	dc.w	$0808,$0707,$0606,$0504,$0303,$0201,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$100F,$0E0D
+	dc.w	$0D0D,$0E0E,$0F10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0909,$0A0A,$0B0B,$0C0C,$0D0D,$0E0E,$0F0F,$0F0F
+	dc.w	$0F0F,$0F0F,$0F0E,$0E0D,$0D0C,$0B0A,$0907,$0500
+	dc.w	$1010,$0F0F,$0E0E,$0D0D,$0D0C,$0B0A,$0907,$0500
+	dc.w	$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF,$FFFF
+	dc.w	$FFFF,$FEFE,$FEFE,$FEFE,$FEFE,$FEFE,$FEFE,$FDFD
+	dc.w	$FDFD,$FDFD,$FDFD,$FDFC,$FCFC,$FCFC,$FCFC,$FCFB
+	dc.w	$FBFB,$FBFB,$FBFA,$FAFA,$FAFA,$FAFA,$F9F9,$F9F9
+	dc.w	$F8F8,$F8F8,$F8F7,$F7F7,$F7F7,$F6F6,$F6F6,$F5F5
+
+	dc.w	$F5F5,$F4F4,$F4F3,$F3F3,$F3F2,$F2F2,$F1F1,$F110
+	dc.w	$0000,$FFFF,$FFFE,$FEFD,$FDFD,$FCFC,$FBFB,$FAFA
+	dc.w	$F9F9,$F8F8,$F7F7,$F6F6,$F5F4,$F4F3,$F2F2,$F110
+	dc.w	$00FF,$FEFE,$FDFC,$FCFB,$FAF9,$F9F8,$F8F7,$F6F6
+	dc.w	$F5F5,$F4F4,$F3F3,$F2F2,$F2F1,$F110,$1010,$1010
+	dc.w	$FFFE,$FEFE,$FDFD,$FDFC,$FCFC,$FCFB,$FBFB,$FAFA
+	dc.w	$FAFA,$F9F9,$F9F9,$F8F8,$F8F8,$F8F7,$F7F7,$F7F7
+	dc.w	$F6F6,$F6F6,$F5F5,$F5F5,$F5F5,$F5F4,$F4F4,$F4F4
+	dc.w	$F4F3,$F3F3,$F3F3,$F3F3,$F3F2,$F2F2,$F2F2,$F2F2
+	dc.w	$F2F2,$F1F1,$F1F1,$F1F1,$F1F1,$F1F1,$F1F1,$1010
+	dc.w	$F8F8,$F8F8,$F8F8,$F8F8,$F7F7,$F7F7,$F7F7,$F7F7
+	dc.w	$F5F5,$F5F5,$F4F4,$F4F4,$F3F3,$F3F2,$F2F2,$F1F1
+	dc.w	$0000,$FFFF,$FEFE,$FDFD,$FCFC,$FBFA,$FAF9,$F8F8
+	dc.w	$F7F6,$F5F4,$F4F3,$F2F1,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$00FF,$FEFD,$FBFA,$F9F8
+	dc.w	$F6F5,$F3F2,$1010,$1010,$1010,$1010,$1010,$1010
+
+	dc.w	$0000,$0000,$00FE,$FCFA,$F8F6,$F310,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$FCF8,$F110
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$00F8
+	dc.w	$1010,$1010,$1010,$100F,$0F0F,$0F0E,$0E0E,$0D0D
+	dc.w	$0D0C,$0C0B,$0B0A,$0909,$0807,$0605,$0403,$0201
+	dc.w	$100E,$0D0B,$0906,$0300,$0000,$0000,$0000,$0000
+	dc.w	$F7F6,$F6F6,$F6F6,$F6F6,$F5F5,$F5F5,$F4F4,$F4F4
+	dc.w	$F3F3,$F3F2,$F2F2,$F1F1,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$FFFF,$FEFE,$FDFD
+	dc.w	$FCFC,$FBFA,$FAF9,$F8F8,$F7F6,$F5F4,$F4F3,$F2F1
+	dc.w	$00FF,$FEFD,$FBFA,$F9F8,$F6F5,$F3F2,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$00FE,$FCFA
+	dc.w	$F8F6,$F310,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$FCF8,$F110,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$00F8,$1010,$1010,$1010,$1010
+	dc.w	$0F0F,$0F0E,$0E0E,$0D0D,$0D0C,$0C0B,$0B0A,$0909
+
+	dc.w	$0807,$0605,$0403,$0201,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$100E,$0D0B,$0906,$0300
+	dc.w	$0B0B,$0B0A,$0A0A,$0A0A,$0909,$0909,$0908,$0808
+	dc.w	$0808,$0707,$0707,$0606,$0606,$0505,$0505,$0404
+	dc.w	$0404,$0303,$0302,$0202,$0101,$0100,$0000,$0000
+	dc.w	$0F0E,$0E0E,$0D0D,$0D0C,$0C0C,$0B0B,$0A0A,$0909
+	dc.w	$0607,$0708,$090A,$0A0B,$0C0D,$0D0E,$0F10,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0001,$0102,$0304,$0405
+	dc.w	$0A0B,$0B0C,$0D0E,$0E0F,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0102,$0203,$0405,$0506,$0708,$0809
+	dc.w	$0E0F,$0F10,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0203,$0304,$0506,$0607,$0809,$090A,$0B0C,$0C0D
+	dc.w	$0707,$0708,$0808,$0909,$090A,$0A0A,$0B0B,$0C0C
+	dc.w	$0304,$0607,$090A,$0C0D,$0F10,$1010,$1010,$1010
+	dc.w	$0506,$0707,$0808,$090A,$0A0B,$0C0C,$0D0D,$0E0F
+	dc.w	$0607,$0707,$0808,$0809,$0909,$0A0A,$0A0A,$0B0B
+
+	dc.w	$0B0C,$0C0C,$0C0C,$0C0D,$0D0D,$0D0D,$0D0E,$0E0E
+	dc.w	$0E0E,$0E0E,$0E0E,$0F0F,$0F0F,$0F0F,$0F0F,$0F0F
+	dc.w	$0E0A,$0602,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$0E0A,$0602,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$0E0A,$0602,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$0E0A,$0602
+	dc.w	$0B0C,$0D0E,$0F0F,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+
+scdtblwk2:
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0010
+	dc.w	$1010,$0C08,$0502,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$100E,$0C0A,$0806,$0403,$0100
+	dc.w	$0F0D,$0C0B,$0A09,$0807,$0605,$0403,$0201,$0100
+	dc.w	$0F0E,$0E0D,$0C0C,$0B0B,$0A0A,$0909,$0808,$0707
+	dc.w	$0606,$0505,$0504,$0404,$0303,$0303,$0202,$0202
+	dc.w	$0000,$0000,$0000,$0001,$0101,$0102,$0202,$0203
+	dc.w	$0000,$0000,$0000,$0000,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0303,$0404,$0405,$0505,$0606,$0707,$0708,$0809
+	dc.w	$0000,$0010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0810
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0810,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0810,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0810,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0810,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0810,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0810,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0810,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0408,$0C10
+	dc.w	$0000,$0000,$0000,$0000,$0408,$0C10,$1010,$1010
+	dc.w	$0000,$0000,$0408,$0C10,$1010,$1010,$1010,$1010
+	dc.w	$0408,$0C10,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0204,$0608,$0A0C,$0E10
+	dc.w	$0204,$0608,$0A0C,$0E10,$1010,$1010,$1010,$1010
+	dc.w	$0909,$0A0A,$0B0B,$0C0C,$0D0D,$0E0E,$0F0F,$1010
+	dc.w	$0101,$0202,$0303,$0404,$0505,$0606,$0707,$0808
+
+	dc.w	$090A,$0A0B,$0B0C,$0C0D,$0D0E,$0E0F,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0101
+	dc.w	$0203,$0304,$0505,$0607,$0808,$090A,$0B0C,$0C0D
+	dc.w	$0101,$0101,$0202,$0202,$0303,$0303,$0404,$0404
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0610
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0306,$0A0F,$1010
+	dc.w	$0000,$0002,$0406,$080A,$0D10,$1010,$1010,$1010
+	dc.w	$0D0F,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0001,$0203,$0406,$0708,$0A0B
+	dc.w	$0A0B,$0B0C,$0D0F,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0001,$0203,$0405,$0607,$0809,$0A0B,$0C0E
+	dc.w	$0000,$0103,$0405,$0708,$0A0B,$0D0F,$1010,$1010
+	dc.w	$0505,$0506,$0606,$0707,$0708,$0809,$0909,$0A0A
+	dc.w	$080A,$0C0F,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0202,$0202,$0303,$0303,$0303,$0404,$0404,$0505
+	dc.w	$0505,$0506,$0606,$0607,$0707,$0708,$0808,$0909
+
+	dc.w	$0000,$0000,$0001,$0202,$0304,$0505,$0607,$0809
+	dc.w	$0E0F,$0F10,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0203,$0303,$0303,$0404,$0404,$0505,$0506,$0606
+	dc.w	$0B0B,$0C0C,$0D0D,$0E0E,$0F10,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$0102,$0203
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0002,$0305
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$00FC
+	dc.w	$0708,$0A0C,$0E10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0707,$0708,$0808,$0909,$0A0A,$0B0B,$0C0C,$0D0D
+	dc.w	$0101,$0101,$0101,$0101,$0101,$0202,$0202,$0202
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$F2F8
+	dc.w	$1010,$1010,$1010,$1010,$F2F4,$F6F8,$FBFE,$0000
+	dc.w	$F6F7,$F8FA,$FBFD,$FE00,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0205,$070A,$0D10,$1010,$1010
+	dc.w	$F2F2,$F3F3,$F3F4,$F4F4,$F5F5,$F6F6,$F7F7,$F8F8
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$00FE
+
+	dc.w	$0000,$0000,$FFFC,$FAF8,$F5F3,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$00FF,$FDFB,$F9F7
+	dc.w	$F5F3,$F110,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$00FF,$FEFC,$FAF9,$F7F5,$F4F2,$F110,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$00FF,$FEFC
+	dc.w	$FBF9,$F8F6,$F5F4,$F2F1,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$00FE,$FDFC,$FBF9,$F8F7
+	dc.w	$F6F5,$F4F2,$F110,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$FFFE,$FDFC,$FBFA,$F9F8,$F7F6
+	dc.w	$F6F5,$F5F4,$F3F2,$F1F1,$1010,$1010,$1010,$1010
+	dc.w	$FFFF,$FEFE,$FDFD,$FCFC,$FBFB,$FAF9,$F9F8,$F8F7
+	dc.w	$0000,$0000,$0000,$0000,$00FF,$FEFE,$FDFC,$FBFA
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$F1F2
+	dc.w	$F5F6,$F7F8,$F8F9,$FAFB,$FCFD,$FEFF,$FF00,$0000
+	dc.w	$FEFE,$FEFE,$FEFE,$FEFE,$FEFE,$FEFE,$FEFE,$FEFE
+	dc.w	$0E0E,$0E0E,$0E0E,$0E0E,$0E0E,$0E0E,$0E0E,$0E0E
+
+	dc.w	$0102,$0304,$0506,$0708,$090A,$0B0C,$0D0E,$0F10
+	dc.w	$F9F8,$F7F6,$F5F4,$F4F3,$F2F1,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$10F1,$F2F3,$F4F5
+	dc.w	$F9F9,$FAFB,$FCFC,$FDFD,$FEFF,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$00FF,$FEFD,$FCFB
+	dc.w	$0004,$0808,$0808,$0808,$0707,$0707,$0606,$0606
+	dc.w	$FAF9,$F8F7,$F6F5,$F4F3,$F2F1,$1010,$1010,$1010
+	dc.w	$0C10,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0408
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0408,$0C10,$1010
+	dc.w	$0000,$0000,$0000,$0408,$0C10,$1010,$1010,$1010
+	dc.w	$0000,$0408,$0C10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$00FF,$FEFC,$FBFA
+	dc.w	$0000,$00FF,$FEFC,$FBF9,$F7F6,$F4F2,$1010,$1010
+	dc.w	$0000,$FDFA,$F6F3,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$FFFA,$F6F1,$1010,$1010,$1010
+
+	dc.w	$0000,$0000,$0000,$0000,$0000,$FBF5,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$FCF1,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$F310
+	dc.w	$0101,$0101,$0101,$0101,$0101,$0101,$0101,$0101
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$000A
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0007,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0309,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0004,$090E,$1010,$1010,$1010
+	dc.w	$0000,$0205,$080C,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0C0F,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$0305,$0709
+	dc.w	$0102,$0305,$0607,$090A,$0C0D,$0F10,$1010,$1010
+	dc.w	$0102,$0304,$0405,$0607,$0809,$0A0B,$0C0D,$0E0F
+	dc.w	$0202,$0202,$0202,$0201,$0101,$0101,$0101,$0101
+	dc.w	$0707,$0606,$0605,$0505,$0404,$0404,$0303,$0303
+	dc.w	$1010,$0F0E,$0E0D,$0C0C,$0B0B,$0A0A,$0909,$0808
+
+	dc.w	$100F,$0E0D,$0B0A,$0908,$0706,$0504,$0403,$0201
+	dc.w	$1010,$1010,$1010,$1010,$0E0C,$0A08,$0605,$0302
+	dc.w	$1010,$100C,$0805,$0200,$0000,$0000,$0000,$0000
+	dc.w	$1007,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$FFFC,$F9F6
+	dc.w	$1010,$1010,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$0706,$0504,$0404,$0404,$0404,$0404
+	dc.w	$0404,$0404,$0404,$0404,$0404,$0404,$0404,$0404
+	dc.w	$F210,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$00FA,$F110,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0101,$0203,$0304,$0505
+	dc.w	$0607,$0708,$0909,$0A0B,$0B0C,$0D0D,$0E0F,$0F10
+	dc.w	$FEF2,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$F9F1,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$FBF4,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$00FB,$F6F2,$1010,$1010,$1010
+
+	dc.w	$0000,$0000,$0000,$0000,$0000,$FEFB,$F7F4,$F110
+	dc.w	$FBF9,$F6F4,$F210,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$FEFD,$FBF9,$F8F7,$F5F4,$F2F1
+	dc.w	$FFFE,$FCFB,$F9F8,$F6F4,$F210,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$FEFC,$FAF7,$F5F2
+	dc.w	$FFFC,$F9F5,$F210,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$00FE,$FAF5,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$00FC,$F510,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$00FF,$F710,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$00FE,$F210
+	dc.w	$1010,$1010,$10F2,$F5F9,$0000,$0000,$0000,$0000
+	dc.w	$F8FA,$FBFD,$FF00,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$10F1,$F2F3,$F4F5,$F6F7
+	dc.w	$FBFC,$FCFD,$FDFE,$FFFF,$0000,$0000,$0000,$0000
+	dc.w	$F8F8,$F8F8,$F8F8,$F8F9,$F9F9,$F9FA,$FAFA,$FBFB
+	dc.w	$F5F5,$F5F5,$F5F5,$F5F5,$F5F5,$F5F5,$F5F5,$F5F5
+
+	dc.w	$10F2,$F3F3,$F4F4,$F4F4,$F5F5,$F5F5,$F5F5,$F5F5
+	dc.w	$F5F5,$F5F5,$F5F5,$F5F6,$F6F6,$F6F6,$F7F7,$F8F8
+	dc.w	$1010,$1010,$1010,$1010,$1010,$F2F3,$F5F7,$F9FD
+	dc.w	$F9F9,$FAFB,$FCFC,$FDFE,$FF00,$0000,$0000,$0000
+	dc.w	$0001,$0101,$0101,$0101,$0101,$0101,$0101,$0101
+	dc.w	$0B0D,$0E0F,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0808,$0909,$0A0A,$0B0B,$0C0C,$0D0D,$0E0E,$0F0F
+	dc.w	$0000,$0101,$0202,$0303,$0404,$0505,$0606,$0707
+	dc.w	$0000,$00F9,$F310,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0101,$0202,$0303,$0404,$0506,$0607,$0809
+	dc.w	$00FD,$F9F7,$F5F3,$F210,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$FFFE,$FDFC,$FCFB,$FAFA
+	dc.w	$F9F9,$F8F8,$F7F7,$F7F7,$F6F6,$F6F6,$F6F6,$F5F5
+	dc.w	$F5F5,$F5F5,$F5F5,$F5F5,$F5F5,$F5F5,$F5F4,$F4F3
+	dc.w	$F8F8,$F8F8,$F8F8,$F8F8,$F8F8,$F8F8,$F8F8,$F8F8
+	dc.w	$FAF6,$F3F1,$1010,$1010,$1010,$1010,$1010,$1010
+
+	dc.w	$0000,$0000,$FFFE,$FCFB,$FAF9,$F8F7,$F6F6,$F5F4
+	dc.w	$F4F3,$F3F2,$F2F2,$F1F1,$F1F1,$1010,$1010,$1010
+	dc.w	$F9F4,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$00FE,$FBF9,$F8F6,$F4F3,$F2F1,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$FFFE,$FDFD
+	dc.w	$FCFB,$FAF9,$F8F8,$F7F7,$F6F5,$F5F4,$F4F4,$F3F3
+	dc.w	$F2F2,$F2F2,$F1F1,$F1F1,$F110,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$10F5,$0000,$0000,$0000,$0000
+	dc.w	$10F2,$F3F5,$F7FA,$FD00,$0000,$0000,$0000,$0000
+	dc.w	$F3F4,$F4F5,$F5F6,$F7F7,$F8F9,$FAFB,$FCFD,$FEFF
+	dc.w	$1010,$1010,$1010,$10F1,$F1F1,$F1F2,$F2F2,$F3F3
+	dc.w	$0800,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$100F,$0804,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$100D,$0A08,$0604,$0200,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$0E0D,$0B0A
+	dc.w	$0807,$0605,$0302,$0100,$0000,$0000,$0000,$0000
+
+	dc.w	$1010,$1010,$1010,$1010,$0F0E,$0D0C,$0C0B,$0A09
+	dc.w	$0808,$0706,$0605,$0404,$0303,$0202,$0101,$0000
+	dc.w	$0F0F,$0E0E,$0E0D,$0D0D,$0C0C,$0C0C,$0B0B,$0B0B
+	dc.w	$0A0A,$0A0A,$0A0A,$0A09,$0909,$0909,$0909,$0909
+	dc.w	$0000,$0000,$FFFF,$FEFD,$FCFC,$FBFB,$FAFA,$F9F9
+	dc.w	$0000,$0000,$0000,$0000,$FEFC,$FAF9,$F8F6,$F5F4
+	dc.w	$F3F2,$F110,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0B0C,$0E10,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0004,$0608,$0A0C,$0E10,$1010,$1010,$1010,$1010
+	dc.w	$00FB,$F9F7,$F6F5,$F4F3,$F3F2,$F2F1,$F1F1,$F1F1
+	dc.w	$FEFC,$FAF7,$F6F5,$F4F3,$F3F2,$F2F1,$F1F1,$F1F1
+	dc.w	$1000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$100E,$0200,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1009,$0100,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$100B,$0400,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$0B06,$0200,$0000,$0000
+
+	dc.w	$1010,$1010,$1010,$1010,$1010,$100E,$0B07,$0401
+	dc.w	$0E0B,$0906,$0402,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$100E,$0C0A,$0807,$0504,$0201
+	dc.w	$0F0E,$0C0B,$0908,$0705,$0302,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$100E,$0C0A,$0705
+	dc.w	$100F,$0C09,$0502,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$0E0A,$0500,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$0C05,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$0F07,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$0E02
+	dc.w	$1010,$1010,$1010,$1010,$0800,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$100C,$0805,$0200
+	dc.w	$0E0C,$0A08,$0605,$0302,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$100F,$0E0D,$0B0A,$0908
+	dc.w	$0706,$0504,$0403,$0201,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$0F0E,$0E0D,$0C0C
+
+	dc.w	$0B0B,$0A0A,$0909,$0808,$0707,$0606,$0605,$0505
+	dc.w	$0404,$0404,$0303,$0303,$0202,$0202,$0202,$0201
+	dc.w	$0101,$0101,$0101,$0101,$0000,$0000,$0000,$0000
+	dc.w	$F9F5,$F210,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$00FF,$FDFB,$FAF8,$F7F6,$F5F4,$F3F2,$F110
+	dc.w	$FFFF,$FEFD,$FDFC,$FCFB,$FBFB,$FAFA,$FAF9,$F9F9
+	dc.w	$1010,$1010,$1010,$1010,$100F,$0804,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$100D,$0A08
+	dc.w	$0604,$0200,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$0E0D,$0B0A,$0807,$0605,$0302,$0100
+	dc.w	$0F0E,$0D0C,$0C0B,$0A09,$0808,$0706,$0605,$0404
+	dc.w	$0303,$0202,$0101,$0000,$0000,$0000,$0000,$0000
+	dc.w	$1010,$1010,$1010,$1010,$0F0F,$0E0E,$0E0D,$0D0D
+	dc.w	$0C0C,$0C0C,$0B0B,$0B0B,$0A0A,$0A0A,$0A0A,$0A09
+	dc.w	$0909,$0909,$0909,$0909,$0808,$0808,$0808,$0808
+	dc.w	$00FD,$FAF7,$F5F3,$F210,$1010,$1010,$1010,$1010
+
+	dc.w	$0000,$0000,$0000,$0000,$FFFE,$FDFC,$FBFA,$F9F8
+	dc.w	$F7F7,$F6F5,$F5F4,$F4F3,$F3F3,$F2F2,$F2F1,$F1F1
+	dc.w	$0000,$0000,$00FD,$F8F3,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$FEFA,$F6F2,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$FEFB,$F8F5
+	dc.w	$00FF,$FCF9,$F6F4,$F210,$1010,$1010,$1010,$1010
+	dc.w	$0304,$0507,$0809,$0B0C,$0D0F,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0001,$0304,$0507
+	dc.w	$0809,$0B0C,$0D0F,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0001,$0304,$0507,$0809,$0B0C
+	dc.w	$0D0F,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0001,$0304,$0507,$0809,$0B0C,$0D0F,$1010
+	dc.w	$0000,$0000,$0204,$070A,$0D10,$1010,$1010,$1010
+	dc.w	$0708,$0809,$0A0A,$0B0C,$0C0D,$0E0E,$0F10,$1010
+	dc.w	$0001,$0204,$0607,$090A,$0C0E,$0F10,$1010,$1010
+	dc.w	$0000,$0000,$0002,$0609,$0C0F,$1010,$1010,$1010
+
+	dc.w	$0000,$0309,$0F10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$000A,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$FFFF,$FFFF,$FEFE,$FEFE,$FDFD,$FDFD,$FCFC
+	dc.w	$FCFC,$FBFB,$FBFB,$FAFA,$FAFA,$F9F9,$F9F9,$F8F8
+	dc.w	$F8F8,$F7F7,$F7F7,$F6F6,$F6F6,$F5F5,$F5F5,$F4F4
+	dc.w	$F4F4,$F3F3,$F3F3,$F2F2,$F2F2,$F1F1,$F1F1,$1010
+	dc.w	$0A0C,$0D0E,$0F10,$1010,$1010,$1010,$1010,$1010
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+	dc.w	$0000,$0000,$0000,$0000,$0000,$0000,$0000,$0000
+
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+	dc.w	$1010,$1010,$1010,$1010,$1010,$1010,$1010,$1010
+
+

@@ -1,0 +1,250 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+addrtb                           00271990        .\obj\HEGTB.obj
+backcut                          0027247C        .\obj\HEGCNT.obj
+backscan                         0027230C        .\obj\HEGCNT.obj
+backtb                           00278C04        .\obj\HEGSETB.obj
+bgmtb                            00271A9C        .\obj\HEGTB.obj
+bufscan                          00271F02        .\obj\HEGCNT.obj
+chamus                           0027259E        .\obj\HEGCNT.obj
+chamus2                          002725CA        .\obj\HEGCNT.obj
+command                          00272A5A        .\obj\HEGCMD.obj
+delcont                          0027260C        .\obj\HEGCNT.obj
+envetb                           002719A8        .\obj\HEGTB.obj
+enve_chk                         00272926        .\obj\HEGPSG.obj
+enve_set                         0027292E        .\obj\HEGPSG.obj
+fin_chk                          0027267C        .\obj\HEGCNT.obj
+flag_set                         00271D60        .\obj\HEGCNT.obj
+fm_clear                         0027256A        .\obj\HEGCNT.obj
+fm_cnt                           00271CCA        .\obj\HEGCNT.obj
+fm_frq_get                       00271D22        .\obj\HEGCNT.obj
+fm_frq_wrt                       00271E18        .\obj\HEGCNT.obj
+fm_nextd                         00271CEC        .\obj\HEGCNT.obj
+fm_rythm_cnt                     00271C4E        .\obj\HEGCNT.obj
+fm_scan                          00271BD4        .\obj\HEGCNT.obj
+fm_se_scan                       00271BFC        .\obj\HEGCNT.obj
+fout                             002724E6        .\obj\HEGCNT.obj
+fout_chk                         00272504        .\obj\HEGCNT.obj
+fout_fm                          00272518        .\obj\HEGCNT.obj
+fout_psg                         00272540        .\obj\HEGCNT.obj
+gate_chk                         00271D9E        .\obj\HEGCNT.obj
+jbackend                         00272BF4        .\obj\HEGCMD.obj
+jbase                            00272B9E        .\obj\HEGCMD.obj
+jbias                            00272BBE        .\obj\HEGCMD.obj
+jblock_end                       00272BEE        .\obj\HEGCMD.obj
+jcall                            00272E52        .\obj\HEGCMD.obj
+jend                             00272D58        .\obj\HEGCMD.obj
+jev                              00272E26        .\obj\HEGCMD.obj
+jfdt                             00272AEC        .\obj\HEGCMD.obj
+jfenv                            00272C26        .\obj\HEGCMD.obj
+jfenv0                           00272C4E        .\obj\HEGCMD.obj
+jfvr                             00272D30        .\obj\HEGCMD.obj
+jgate                            00272BB4        .\obj\HEGCMD.obj
+jitem_end                        00272B14        .\obj\HEGCMD.obj
+jjump                            00272E2C        .\obj\HEGCMD.obj
+jlrpan                           00272ACC        .\obj\HEGCMD.obj
+jnois                            00272E06        .\obj\HEGCMD.obj
+jpvadd                           00272BE6        .\obj\HEGCMD.obj
+jrept                            00272E38        .\obj\HEGCMD.obj
+jret                             00272AF8        .\obj\HEGCMD.obj
+jset_tflg                        00272AF2        .\obj\HEGCMD.obj
+jsng_base                        00272BD0        .\obj\HEGCMD.obj
+jtab                             00272BAE        .\obj\HEGCMD.obj
+jtempo_chg                       00272BC6        .\obj\HEGCMD.obj
+jvadd                            00272BA4        .\obj\HEGCMD.obj
+jvroff                           00272E20        .\obj\HEGCMD.obj
+jvron                            00272D52        .\obj\HEGCMD.obj
+keyscan                          00271F4C        .\obj\HEGCNT.obj
+key_off                          002726FE        .\obj\HEGCNT.obj
+key_off0                         0027270A        .\obj\HEGCNT.obj
+key_on                           002726E2        .\obj\HEGCNT.obj
+leng_set                         00271D40        .\obj\HEGCNT.obj
+nul_flg_set                      00271D58        .\obj\HEGCNT.obj
+opn1_wrt                         0027272E        .\obj\HEGCNT.obj
+opn2_wrt                         00272764        .\obj\HEGCNT.obj
+opn_wrt                          00272722        .\obj\HEGCNT.obj
+opn_wrt_chk                      00272716        .\obj\HEGCNT.obj
+pause_chk                        00271E50        .\obj\HEGCNT.obj
+pause_chk_on                     00271E62        .\obj\HEGCNT.obj
+pcm_end                          002745DC        .\obj\HEGPCM.obj
+pcm_top                          00272E7C        .\obj\HEGPCM.obj
+prtb                             00271AE8        .\obj\HEGTB.obj
+psg_att_set                      0027296A        .\obj\HEGPSG.obj
+psg_clear                        002729B6        .\obj\HEGPSG.obj
+psg_cnt                          00272850        .\obj\HEGPSG.obj
+psg_nextd                        00272878        .\obj\HEGPSG.obj
+psg_null                         002728CA        .\obj\HEGPSG.obj
+psg_off                          002729A0        .\obj\HEGPSG.obj
+psg_off0                         002729A6        .\obj\HEGPSG.obj
+psg_scale                        002729CE        .\obj\HEGPSG.obj
+psg_scan                         00271BEA        .\obj\HEGCNT.obj
+psg_se_scan                      00271C14        .\obj\HEGCNT.obj
+rythm_cmdchk                     00271C5E        .\obj\HEGCNT.obj
+rythm_nextd                      00271C54        .\obj\HEGCNT.obj
+rythm_scan                       00271BC8        .\obj\HEGCNT.obj
+rythm_set                        00271C8C        .\obj\HEGCNT.obj
+S81                              002745DC        .\obj\HEGSNG81.obj
+S82                              00274D44        .\obj\HEGSNG82.obj
+S83                              00275194        .\obj\HEGSNG83.obj
+S84                              002755F2        .\obj\HEGSNG84.obj
+S85                              00275A60        .\obj\HEGSNG85.obj
+S86                              00275EAC        .\obj\HEGSNG86.obj
+S87                              002763FC        .\obj\HEGSNG87.obj
+S88                              002765E2        .\obj\HEGSNG88.obj
+S89                              002766D0        .\obj\HEGSNG89.obj
+S8A                              002769FC        .\obj\HEGSNG8A.obj
+S8B                              00276BA8        .\obj\HEGSNG8B.obj
+S8C                              00276E42        .\obj\HEGSNG8C.obj
+S8D                              0027705E        .\obj\HEGSNG8D.obj
+S8E                              0027727A        .\obj\HEGSNG8E.obj
+S8F                              002773D0        .\obj\HEGSNG8F.obj
+S90                              00277520        .\obj\HEGSNG90.obj
+S91                              0027767E        .\obj\HEGSNG91.obj
+S92                              0027894C        .\obj\HEGSNG92.obj
+S93                              00278A76        .\obj\HEGSNG93.obj
+SA0                              00278C08        .\obj\HEGSE1.obj
+SA1                              00278C1E        .\obj\HEGSE1.obj
+SA2                              00278C48        .\obj\HEGSE1.obj
+SA3                              00278C68        .\obj\HEGSE1.obj
+SA4                              00278C9A        .\obj\HEGSE1.obj
+SA5                              00278CD0        .\obj\HEGSE1.obj
+SA6                              00278CFC        .\obj\HEGSE1.obj
+SA7                              00278D2C        .\obj\HEGSE1.obj
+SA8                              00278D5C        .\obj\HEGSE1.obj
+SA9                              00278D90        .\obj\HEGSE1.obj
+SAA                              00278DA2        .\obj\HEGSE1.obj
+SAB                              00278DE4        .\obj\HEGSE1.obj
+SAC                              00278E04        .\obj\HEGSE1.obj
+SAD                              00278E38        .\obj\HEGSE1.obj
+SAE                              00278E6E        .\obj\HEGSE1.obj
+SAF                              00278EB8        .\obj\HEGSE1.obj
+SB0                              00278EE6        .\obj\HEGSE2.obj
+SB1                              00278F18        .\obj\HEGSE2.obj
+SB2                              00278F44        .\obj\HEGSE2.obj
+SB3                              00278F94        .\obj\HEGSE2.obj
+SB4                              00278FDE        .\obj\HEGSE2.obj
+SB5                              0027903A        .\obj\HEGSE2.obj
+SB6                              00279068        .\obj\HEGSE2.obj
+SB7                              00279086        .\obj\HEGSE2.obj
+SB8                              002790C2        .\obj\HEGSE2.obj
+SB9                              002790E0        .\obj\HEGSE2.obj
+SBA                              00279144        .\obj\HEGSE2.obj
+SBB                              0027916C        .\obj\HEGSE2.obj
+SBC                              00279198        .\obj\HEGSE2.obj
+SBD                              002791DA        .\obj\HEGSE2.obj
+SBE                              0027922E        .\obj\HEGSE2.obj
+SBF                              00279268        .\obj\HEGSE2.obj
+SC0                              002792DA        .\obj\HEGSE3.obj
+SC1                              00279308        .\obj\HEGSE3.obj
+SC2                              00279342        .\obj\HEGSE3.obj
+SC3                              0027936C        .\obj\HEGSE3.obj
+SC4                              002793E6        .\obj\HEGSE3.obj
+SC5                              0027940E        .\obj\HEGSE3.obj
+SC6                              00279476        .\obj\HEGSE3.obj
+SC7                              002794B8        .\obj\HEGSE3.obj
+SC8                              002794E6        .\obj\HEGSE3.obj
+SC9                              002794F8        .\obj\HEGSE3.obj
+SCA                              00279526        .\obj\HEGSE3.obj
+SCB                              00279554        .\obj\HEGSE3.obj
+SCC                              002795A0        .\obj\HEGSE3.obj
+SCD                              002795DA        .\obj\HEGSE3.obj
+SCE                              002795E8        .\obj\HEGSE3.obj
+SCF                              00279616        .\obj\HEGSE3.obj
+SD0                              0027964E        .\obj\HEGBSE.obj
+secut                            002723E0        .\obj\HEGCNT.obj
+sescan                           002721C6        .\obj\HEGCNT.obj
+setb                             00278B44        .\obj\HEGSETB.obj
+se_song_tb                       002722CC        .\obj\HEGCNT.obj
+songscan                         00271FD2        .\obj\HEGCNT.obj
+sound                            00271B4C        .\obj\HEGCNT.obj
+SUKIMA                           00278D3F        .\obj\HEGSE1.obj
+TIMB84                           002759C9        .\obj\HEGSNG84.obj
+TIMB85                           00275E15        .\obj\HEGSNG85.obj
+TIMB92                           00278A12        .\obj\HEGSNG92.obj
+vibr_add                         00271DFE        .\obj\HEGCNT.obj
+vibr_chk                         00271DC6        .\obj\HEGCNT.obj
+vibr_count                       00271DDA        .\obj\HEGCNT.obj
+vibr_delay                       00271DCE        .\obj\HEGCNT.obj
+vibr_frq_set                     00271E24        .\obj\HEGCNT.obj
+vibr_frq_wrt                     00271E32        .\obj\HEGCNT.obj
+vibr_limit                       00271DE2        .\obj\HEGCNT.obj
+voice_set                        00272C5C        .\obj\HEGCMD.obj
+vol_set                          00272CB4        .\obj\HEGCMD.obj
+z80_voice_set                    00271FAC        .\obj\HEGCNT.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* .\obj\HEGTB.obj                                                            *
+*    CODE                           271990             271B4B       0001BC   *
+* .\obj\HEGCNT.obj                                                           *
+*    CODE                           271B4C             27284F       000D04   *
+* .\obj\HEGPSG.obj                                                           *
+*    CODE                           272850             272A59       00020A   *
+* .\obj\HEGCMD.obj                                                           *
+*    CODE                           272A5A             272E7B       000422   *
+* .\obj\HEGPCM.obj                                                           *
+*    CODE                           272E7C             2745DB       001760   *
+* .\obj\HEGSNG81.obj                                                         *
+*    CODE                           2745DC             274D43       000768   *
+* .\obj\HEGSNG82.obj                                                         *
+*    CODE                           274D44             275193       000450   *
+* .\obj\HEGSNG83.obj                                                         *
+*    CODE                           275194             2755F1       00045E   *
+* .\obj\HEGSNG84.obj                                                         *
+*    CODE                           2755F2             275A5F       00046E   *
+* .\obj\HEGSNG85.obj                                                         *
+*    CODE                           275A60             275EAB       00044C   *
+* .\obj\HEGSNG86.obj                                                         *
+*    CODE                           275EAC             2763FB       000550   *
+* .\obj\HEGSNG87.obj                                                         *
+*    CODE                           2763FC             2765E1       0001E6   *
+* .\obj\HEGSNG88.obj                                                         *
+*    CODE                           2765E2             2766CF       0000EE   *
+* .\obj\HEGSNG89.obj                                                         *
+*    CODE                           2766D0             2769FB       00032C   *
+* .\obj\HEGSNG8A.obj                                                         *
+*    CODE                           2769FC             276BA7       0001AC   *
+* .\obj\HEGSNG8B.obj                                                         *
+*    CODE                           276BA8             276E41       00029A   *
+* .\obj\HEGSNG8C.obj                                                         *
+*    CODE                           276E42             27705D       00021C   *
+* .\obj\HEGSNG8D.obj                                                         *
+*    CODE                           27705E             277279       00021C   *
+* .\obj\HEGSNG8E.obj                                                         *
+*    CODE                           27727A             2773CF       000156   *
+* .\obj\HEGSNG8F.obj                                                         *
+*    CODE                           2773D0             27751F       000150   *
+* .\obj\HEGSNG90.obj                                                         *
+*    CODE                           277520             27767D       00015E   *
+* .\obj\HEGSNG91.obj                                                         *
+*    CODE                           27767E             27894B       0012CE   *
+* .\obj\HEGSNG92.obj                                                         *
+*    CODE                           27894C             278A75       00012A   *
+* .\obj\HEGSNG93.obj                                                         *
+*    CODE                           278A76             278B43       0000CE   *
+* .\obj\HEGSETB.obj                                                          *
+*    CODE                           278B44             278C07       0000C4   *
+* .\obj\HEGSE1.obj                                                           *
+*    CODE                           278C08             278EE5       0002DE   *
+* .\obj\HEGSE2.obj                                                           *
+*    CODE                           278EE6             2792D9       0003F4   *
+* .\obj\HEGSE3.obj                                                           *
+*    CODE                           2792DA             27964D       000374   *
+* .\obj\HEGBSE.obj                                                           *
+*    CODE                           27964E             279687       00003A   *
+******************************************************************************
+
+                  Linker Output Filename : .\com\HEGBNK.s28
+                  Disk Listing  Filename : .\com\HEGBNK.map
+                  Symbol Table  Filename : .\com\HEGBNK.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

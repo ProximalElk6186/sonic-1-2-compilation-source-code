@@ -1,0 +1,1319 @@
+Assemble;
+BAtch;
+BEEP;
+Break;
+Calculate;
+CGET;
+CLOck;
+CLOSE;
+COmpare;
+CONtrol_code;
+COVerage;
+CPUT;
+DEFM;
+DIsassemble;
+DISPlay;
+Dump;
+ECho;
+EDelete;
+EMSelect;
+EOF;
+ERx;
+ESAve;
+EShow;
+EVent;
+Examine;
+EXECute;
+Fill;
+FNkey;
+GET;
+Go;
+GOTO;
+HElp;
+History;
+ICERESet;
+IDentification;
+IF;
+Journal;
+Key;
+LET;
+Load;
+LOG;
+LOOPOUT;
+MACro;
+MAp;
+MDelete;
+MLoad;
+MODlen;
+Move;
+MSAve;
+MShow;
+NOJournal;
+NOLog;
+ONbreak;
+OPEN;
+PAUSE;
+PErformance;
+PIn;
+PROmpt;
+PUT;
+Quit;
+Register;
+REM;
+REPEAT;
+RESet;
+SAve;
+SCOpe;
+SEarch;
+SHEll;
+Step;
+STOp;
+STUB;
+SYMlen;
+TRIgger;
+VErify;
+View;
+WAIT;
+WHILE;
+;
+;
+;
+;
+;
+;
+;
+;
+end;
+\\
+     << ERX >>  SYMBOLIC DEBUG COMMAND SUMMARY ( for 68000 )
+    ============================================================
+-------------------  Emulator  Control commands  ------------------------
+Assemble           Break          CLOck          COmpare        COVerage
+DIsassemble        Dump           EDelete        EMSelect       ESAve
+EShow              EVent          Examine        Fill           Go
+History            ICERESet       IDentification Load           MAp
+Move               ONbreak        PErformance    PIn            Register
+RESet              SAve           SCOpe          SEarch         Step
+STOp               STUB           TRIgger        Verify
+
+-------------------  Operation   Control Commands  ----------------------
+BAtch              BEEP           Calculate      CGET           CLOSE
+CONtrol_code       CPUT           DEFModule      DISPlay        ECho
+EOF                ERX            EXECute        FNkey          GET
+GOTO               HElp           IF             Journal        Key
+LET                LOG            LOOPOUT        MACro          MDelete
+MLoad              MODlen         MSAve          MShow          NOJournal
+NOLog              OPEN           PAUSE          PROmpt         PUT
+Quit               REM            REPEAT         SHEll          SYMlen
+View               WAIT           WHILE
+
+\\
+ASSEMBLE [A]
+
+The ASSEMBLE command invokes the in-line assembler to modify a 
+program stored in memory. It allows you to use mnemonics to alter 
+the memory contents instead of machine codes. <CR> alone will exit 
+the assembler. 
+%
+>A mem_addr <CR> 
+xxxxxx  {Assembly code} <CR> 
+xxxxxx  <CR>
+
+(ex.)
+    >a begin_prog <CR> (begins assembling at symbol "begin_prog")
+
+    >a 1000 <CR> (begins assembling at address 1000H)
+    001000 <CR> (terminates input)
+\\
+BATCH         [BA]
+
+The BATCH command executes batch files. A batch file contains a 
+series of commands to be executed. Default file extension is 
+".CMD". 
+%
+>BA file_name[.cmd] <CR> 
+
+(ex.)
+    >ba setup <CR>  (executes batch file named "setup")
+    >ba test.1 <CR> (executes batch file named "test.1")
+\\
+BEEP          [BEEP]
+
+The BEEP command sounds the system bell. As an example, you can 
+use the BEEP command to indicate the completion of a batch file.
+%
+>BEEP <CR>
+
+(ex.)
+    >beep <CR> (enables system bell)
+\\
+BREAK         [B]
+
+The BREAK command specifies a break condition that allows you to 
+stop program execution on a variety of different parameters. When 
+the conditions satisfying the parameters are met, program execution 
+halts and control of the emulator is returned to the user. 
+%
+>B <CR> 
+>B address[,status][,passcount] <CR> 
+>B/R beg_addr,end_addr[,status][,passcount] <CR> 
+>B event_symbol[=switch] <CR> 
+>B/M beg_sym_name,end_sym_name[=switch] <CR> 
+>B/M beg_sym_line,end_sym_line[=switch] <CR> 
+
+switch = ON (enables break function; this is the default)
+       = OFF (disables break function)
+(ex.)
+    >b <CR> (displays status of Break command)
+    >b 12f8,mr,50 <CR> (sets hardware breakpoint at addr 12f8H)
+    >b/r 3000,4fff,mr <CR> (sets a range of hardware breakpoints)
+    >b/m start,end=on <CR> (sets multiple breakpoints within "start" 
+                          and "end") 
+\\
+CALCULATE     [C]
+
+The CALCULATE command performs addition, subtraction, 
+multiplication, division, bit-wise AND, bit-wise OR, bit-wise XOR 
+and bit-wise NOT of hexadecimal, decimal, octal and binary 
+numbers. It also performs base conversions. The results are 
+displayed in hexadecimal, decimal, octal and binary notation. 
+%
+>C exp +,-,*,/,&,|,^,~ exp <CR>
+
+(ex.)
+    >c 123+65fh <CR> (adds decimal and hex values)
+    Hex = 06DA
+    Dec = 1754(1754)
+    Oct = 3332
+    Bin = 0000,0000,0000,0000,0000,0110,1101,1010
+
+    >c 1 <CR> (converts decimal value)
+    >c feh&99h <CR> (performs a bit-wise AND operation) 
+    >c 3230^52 <CR> (performs a bit-wise OR operation)
+\\
+CGET          [CGET]
+
+The CGET (Console GET) command fetches numeric values or ASCII
+characters from the console and assigns them to a variable.
+%
+>CGET @n <CR>
+>CGET !n <CR>
+
+n = 0 to 31.
+(ex.)
+    >cget @1 <CR> ("@" stores numeric values)
+    12345 <--- user input
+    >cput @1 <CR>
+    000004d2H
+    >
+
+    >cget !3 <CR> ("!" stores ASCII characters)
+    this is a test\n <--- user input
+    >cput !3 <CR>
+    this is a test
+    >
+\\
+CLOCK         [CLO]
+
+The CLOCK command sets the clock configuration for the CPU via the 
+keyboard. Threeinternal speeds are selectable and one external 
+input is available through the target system to match the target
+system's unique clock configuration. (10MHz is the initial setting.)
+%
+>CLO [clock_mode] <CR> 
+
+(ex.)
+    >clo 3 <CR> (sets the clock speed to 2.5MHz)
+
+    >clo <CR> (displays and allows alteration of Clock setting)
+    Clock Mode is 3
+    0. External (TTL)
+    1. Internal (10MHz)
+    2. Internal (5MHz) 
+    3. Internal (2.5MHz)
+    Select (0-3) ? 2 <CR>
+\\
+
+CLOSE         [CLOSE]
+
+The CLOSE command closes a previously opened file and then informs 
+you if the file was closed successfully. The variable "sts" will 
+contain a non-zero value if the close was unsuccessful. 
+%
+>CLOSE #file_no <CR>
+
+file_no = 1 to 8.
+(ex.)
+    >close #1 <CR> (closes the file associated with file #1) 
+    
+    >close #2 <CR> (closes the file associated with file #2) 
+    >if #sts <> 0  <CR> (checks for successful closure)
+    >cput "File close failure" <CR> (prints error if close failed) 
+    >endi <CR>
+\\
+COMPARE       [CO]
+
+The COMPARE command compares the contents of specified memory 
+blocks within the ERX or target system and then displays the non-
+matching data along with their locations. The comparison can be 
+made between different memory blocks as mapped to the ERX, or 
+between one block of memory within the ERX and one within the 
+target system. 
+%
+>CO beg_addr,end_addr,cmp_addr[,direction] <CR>
+>CO beg_addr,+num_bytes,cmp_addr[,direction] <CR>
+
+direction = UE (beg_addr is user memory, cmp_addr is ERX memory)
+          = EU (beg_addr is ERX memory, cmp_addr is user memory)
+            
+            Note: If "direction" is omitted, memory locations are
+            selected according to the MAP command.
+
+(ex.)
+    >co 0,0ff,1000 <CR> (compares memory range to addr 1000H)
+    >co 0,+100,1000 <CR> (compares memory range to addr 1000H)
+    >co 0,2ff,0,ue <CR> (compares user memory to ERX memory)
+    >co 0,2ff,0,eu <CR> (compares ERX memory to user memory)
+\\
+List of Control Codes and their functions:
+%
+<ctrl_t> = abort for batch process
+<ctrl_e> = recall command function (backward)
+<ctrl_x> = recall command function (forward)
+<ctrl_a> = rerun last time command
+<ctrl_y> = same as shell command
+<ctrl_z> = same as quit command
+<ctrl_c> = abort for ERX
+<ctrl_s> = X-OFF
+<ctrl_q> = X-ON
+\\
+COVERAGE [COV]
+
+The COVERAGE command reports the number of times (in percentage
+representation) that the ERX spends executing a range of
+instructions during program execution compared to the total 
+emulation time. 
+%
+>COV/CL <CR>
+>COV event_symbol=switch <CR>
+>COV[/disp] event_symbol <CR>
+
+event_symbol = The symbol name that represents the address 
+               range.
+ 
+/disp = D (pass address percentage display - default)
+      = U (unpass address display)
+      = P (pass address display)
+(ex.)
+    >cov/cl <CR> (initializes area for coverage)
+    >cov fred=on <CR> (sets coverage range for symbol value)
+    >cov <CR> (displays coverage range)
+    >cov/u 0,0fff <CR> (display all unpassed symbols from range)
+\\
+CPUT          [CPUT]
+
+The CPUT command (Console PUT) command displays numeric values or 
+ASCII characters to the console. 
+%
+>CPUT @n <CR> 
+>CPUT !n <CR> 
+
+n = 0 to 15.
+(ex.)
+    >cput @1 <CR> ("@" displays Numeric values)
+    00000007H
+
+    >cput !1 <CR> ("!" displays string values)
+    abcdefghijk
+\\
+DEFAULT MODULE [DEFM]
+
+The DEFAULT MODULE command allows you to change the default 
+module. After the change, all memory disassembly, inspection, etc. 
+commences from the new module. DEFM alone, displays the current 
+default module name ($$ is the initial setting.)
+%
+>DEFM [def_mod_name] <CR>
+
+(ex.)
+     >DEFM MAIN <CR>
+\\
+DISASSEMBLE   [DI]
+
+The DISASSEMBLE command translates the memory contents from 
+machine codes to assembly language mnemonics, and then displays 
+the converted contents. 
+%
+>DI [mem:][beg_addr][,end_addr] <CR>
+>DI [mem:][beg_addr][,+num_bytes] <CR>
+
+mem = SD (Supervisor Data memory)
+      SP (Supervisor Program memory; the default)
+      UP (User Program memory)
+      UD (User Data memory)
+
+(ex.)
+    >di 0,20 <CR> (disassembles memory from addr 0 to 20H)
+    >di 100,+30 <CR> disassembles memory from addr 100 + 30 bytes)
+    >di start,end <CR> disassembles memory from symbol to symbol)
+    >di start,start+20h <CR> (disassembles memory from symbol to
+                              symbol + 20 bytes)
+\\
+DISPLAY       [DISP]
+
+The DISPLAY command enables and disables the display of symbols 
+during disassembly. 
+%
+>DISP [switch] <CR>
+
+switch = ON (initial setting)
+       = OFF
+
+(ex.)
+    >disp off <CR>            (series of commands showing how the
+    >di start,end <CR>         Display command enables and 
+    >disp on <CR>              disables the display of symbols
+    >di start,end <CR>         during disassembly)
+\\
+DUMP          [D]
+
+The DUMP command displays the memory contents in both hexadecimal 
+and ASCII code. 
+%
+>D[/B|/W|/L|/S] [mem:]beg_addr[,end_addr] <CR>
+>D[/B|/W|/L|/S] [mem:]beg_addr[,+num_bytes] <CR>
+
+    /B (byte length display)
+    /W (word length display)
+    /L (longword length display)
+    /S (symbol display)
+
+mem = SD (Supervisor Data memory)
+      SP (Supervisor Program memory; the default)
+      UP (User Program memory)
+      UD (User Data memory)
+
+(ex.)
+    >d 0,100 <CR> (displays memory from addr 0 to 100H)
+    >d 100,+100 <CR> (displays memory from addr 100+100 bytes)
+    >d/w 100,L80 <CR> (displays word mem from addr 100+80 bytes) 
+    >d/s start <CR> (displays memory from a symbol)
+\\
+ECHO          [EC]
+
+The ECHO command enables or disables the display of the command 
+lines within a batch or macro file.
+%
+>EC switch <CR> 
+
+switch = ON  (initial setting)
+       = OFF
+    
+(ex.)
+    >ec off <CR> (disables Echo feature)
+    >ec on <CR> (enables Echo feature)
+\\
+EDELETE       [ED]
+
+The EDELETE command deletes a preset event point either by symbol 
+name or number. Wildcard ("*") characters may be used. 
+%
+>ED beg_addr,end_addr <CR>
+>ED sym_name <CR>
+>ED sym_line <CR>
+>ED beg_sym_name,end_sym_name <CR>
+>ED beg_sym_line,end_sym_line <CR>
+
+(ex.)
+    >ed 1000,3000 <CR> (deletes range of preset event points)
+    >ed start <CR> (deletes symbol event point) 
+    >ed module_* <CR> (deletes range of event points)
+    >ed &20 <CR> (deletes event point residing at symbol line)
+    >ed start,end <CR> (deletes range of symbol event points)
+    >ed &34,&51 <CR> (deletes range of symbol line event points)
+\\
+EMSelect      [EMS]
+
+The EMSELECT (Emulation Method Select) command allows you to 
+control signal I/O between the ERX and the target system.
+%
+>EMS [select][=switch] <CR>
+
+select = A,B,C,D,E,F,G,H,I,J,K or L
+
+switch = EN, DI, 1-7, 8,128,2K,4K,8K,16K or 32K
+
+(ex.)
+     >ems c=en <CR> (enables function "c")
+     >ems l=8k <CR> (sets timeout clock count to 8k)
+\\
+EOF      [EOF]
+
+The EOF (End Of File) command informs you if the end-of-file has 
+or has not been reached. The user-defined variable will contain 
+zero if end-of-file is reached. 
+%
+>EOF #file_no,@ret_value <CR>
+
+ret_value  = 0 (end of file)
+           = non-zero (not end of file)
+ 
+(ex.)
+    >eof #1,@1 <CR> (sets a condition to indicate if the end-of-
+    >if @1== 0 <CR>      file has been reached)
+    >goto get_end <CR>
+    >endi <CR>
+\\
+ERX      [ERX]
+
+The ERX command is the executable program for the ERX emulator.
+%
+DOS>ERX [batch_file[.cmd]] <CR>
+
+(ex.)
+    DOS>erx <CR> (invokes the communications program)
+    DOS>erx setup <CR> (invokes the setup program for ERX)
+\\
+ESAVE         [ESA]
+
+The ESAVE command stores the parameters of an event point or a 
+series of event points that were previously defined with the EVENT 
+command. 
+%
+>ESA file_name[.evt] <CR>
+
+(ex.)
+    >esa event1 <CR> (saves an event named "event1")
+\\
+ESHOW         [ES]
+
+The ESHOW command displays the event point(s) and the parameters 
+of the event point(s). Wildcard ("*") characters may be used.
+%
+>ES <CR>
+>ES beg_addr,end_addr <CR>
+>ES sym_name <CR>
+>ES sym_line <CR>
+>ES beg_sym_name,end_sym_name <CR>
+>ES beg_sym_line,end_sym_line <CR>
+
+(ex.)
+    >es <CR> (displays event status)
+    >es 1000,3000 <CR> (displays event status by address range)
+    >es start <CR> (displays event named "start")
+    >es module_*  <CR> (displays range of event names)
+    >es &20 <CR> (displays event by symbol line)
+    >es start,end <CR> (displays events by symbol name range)
+    >es &34,&51 <CR> (displays event by symbol line range)
+\\
+EVENT         [EV]
+
+The EVENT command defines an event in the program. An event can be 
+defined by a symbol name; a memory function; an address location 
+or range; a memory type; and a data value or range of values. Once 
+specified, an event can act as a breakpoint or a trigger.
+%
+>EV <CR> 
+Symbol              :            = event_symbol <CR> 
+Faddress            : --         = SP,SD,UP,UD,P,D,S,U <CR> 
+Address             : XXXXXX     = beg_addr[,end_addr] <CR> 
+Status              : --         = M,MR,MW,IA,ANY <CR> 
+Data                : ----       = beg_data[,end_data] <CR> 
+Passcount           : ----       = 1 to FFFFH <CR> 
+External            : --         = HI,LO,PE,NE,OFF <CR> 
+Sequential          : --         = #1-#4,$1-$4 <CR> 
+
+(ex.)
+    >ev <CR>
+    Symbol     :            = check_1 <CR> (names an event)
+    Faddress   : --         = UP <CR> (sets user program memory)
+    Address    : XXXXXX     = 104c,105f <CR> (sets event range)
+    Status     : ----       = mr/ (sets memory read value; exits)
+\\
+EXAMINE       [E]
+
+The EXAMINE command inspects one or more memory locations and 
+optionally modifies them. The locations can be displayed and 
+changed with either ASCII or hexadecimal values. 
+%
+>E[/B|/W|/L][/N] [mem:]beg_addr[=mod_data] <CR>
+
+mem = SD (Supervisor Data memory)
+      SP (Supervisor Program memory; the default)
+      UP (User Program memory)
+      UD (User Data memory)
+
+(ex.)
+    >e 100=55 <CR> (examines and changes addr 100)
+    >e/w 20 <CR> (allows examination and change from addr 1000)
+    SP:000020  1234 = 1E45 <CR> 
+    SP:0000XX  6F32 = 6f33 <CR>
+    SP:0000XX  1004 = /<CR> ("slash" terminates entry)
+\\
+EXECUTE       [EXEC]
+
+The EXECUTE command allows the execution of a single DOS command 
+from within the ERX environment.
+%
+>EXEC dos_command <CR>
+
+(ex.)
+    >exec dir c: <CR> (examines directory on drive C)
+    >exec type demo.lst <CR> (executes DOS "Type" command)
+\\
+FILL          [F]
+
+The FILL command fills a block of memory with either hexadecimal 
+or ASCII codes. Default: Fill in byte values.
+%
+>F[/B|/W|/L][/N] [mem:]beg_addr,[end_addr],data <CR>
+>F[/B|/W|/L][/N] [mem:]beg_addr,[+num_bytes],data <CR>
+
+mem = SD (Supervisor Data memory)
+      SP (Supervisor Program memory; the default)
+      UP (User Program memory)
+      UD (User Data memory)
+
+(ex.)
+    >f 0,100,88 <CR> (fills memory from addr 0 to 100H with 88)
+    >f/w/n 1000,2000,55AA <CR> (fills memory with word data) 
+    >f 4000,+500,'ABCDEFGHIJKL' <CR> (fills mem with ASCII codes) 
+\\
+FNKEY         [FN]
+
+The FNKEY (FunctioN KEY) allows the execution of a pre-defined 
+function key from within a macro or batch file. The function is 
+specified by the KEY command.
+%
+>FN <CR> >FN 1|2|3|4|5|6|7|8|9|10 <CR> 
+
+(ex.)
+    >fn 4 <CR> (executes the function defined at key "F4")
+\\
+GET      [GET]
+
+The GET command command fetches numeric values or ASCII characters 
+from a file and assigns them to a variable.
+%
+>GET #file_no,!n <CR> 
+
+file_no = 1 to 8.
+n       = 0 to 15.
+(ex.)
+    >get #1,!1 <CR> ("!" stores ASCII values)
+\\
+
+GO       [G]
+
+The GO command executes the user program.
+%
+>G[/W] [beg_addr][,end_addr] <CR>
+
+/W = same as WAIT command.
+(ex.)
+    >g <CR> (executes program from pc)
+    >g 100 <CR> (executes program from address)
+    >g 200,300 <CR> (executes program from address to address)
+\\
+GOTO          [GOTO]
+
+The GOTO command allows you to branch to a label located within a 
+batch file or macro.
+%
+>GOTO label <CR>
+
+(ex.)
+    >goto label_1 <CR> (branches to label named "label_1")
+      .
+      .
+      .
+    >:label_1 <CR>
+\\
+HELP          [HE]
+
+The HELP command summons the on-line help menu for the ERX and
+provides on-line syntax and examples for ERX commands.
+%
+>HE [command] <CR>
+
+(ex.)
+    >he <CR> (displays ERX commands)
+    >he fill <CR> (displays syntax for a specific command, e.g., 
+                  "Fill" command) 
+\\
+HISTORY       [H]
+
+The HISTORY command records program execution in real time and 
+then displays it in either machine or disassembled format. 
+%
+>H/S|/SI <CR> 
+>H <CR>
+Start Event       = event_symbol[,switch] <CR>  (switch = ON/OFF)
+End Event         = event_symbol[,switch] <CR>
+Autostart   : ON  = switch <CR> 
+Length      : $   = length <CR> (length = 1 to 8191 or $ for max)
+Multi       : ON  = switch <CR>
+Freeze      : OFF = switch <CR> 
+Break       : OFF = switch <CR>
+
+>H/M|/D|/V [beg_point][,end_point][,FA=func_address][,A=address]
+ [,ST=status][,SI=size][,D=data][,E=switch] <CR> (displays stored 
+ program execution)
+
+(ex.)
+    >h/s <CR> (displays History status) 
+    >h <CR> (allows specification of History command attributes)
+\\
+ICERESET           [ICERES]
+
+The ICERESET command halts emulation and resets the CPU and I/O of 
+the Personality pod (causes the Reset pin to go low). NOTE: The
+registers should be reset with the REGISTER: Reset command after
+issuing an ICERESET.
+%
+>ICERES <CR>
+
+(ex.)
+     >g <CR>
+     +>
+     +>iceres <CR> 
+     >
+\\
+IDENTIFICATION     [ID]
+
+The IDENTIFICATION command displays the ERX model, and software 
+versions. 
+%
+>ID <CR>
+
+(ex.)
+    >id <CR> (displays ERX model and software version)
+    ERX for 68000     Software Version 1.00
+\\
+IF       [IF]
+
+The IF command allows conditional execution of commands dependent 
+upon specific register, memory or port contents. Note: You may 
+also specify arithmetic and bit-wise operators. 
+%
+>IF condition <CR>
+
+condition = symbol       
+          = mb(memory address; byte value)  
+          = mw(memory address; word value)  
+          = pb(port address; byte value)
+          = pw(port address; word value)
+          = reg(register)                  
+          = @n           
+          = +,-,*,/,&,|,^,~,==,>,>=,<,<=,<>
+
+(ex.)
+    >if @10==0 <CR> (sets a condition to be implemented)
+    >goto end_process <CR>
+    >else
+    >goto next_process <CR>
+    >endi <CR>
+\\
+JOURNAL       [J]
+
+The JOURNAL command opens a file for storing all subsequent 
+commands until a NOJOURNAL command is issued. 
+%
+>J file_name[.cmd] <CR>
+
+(ex.)
+    >j test <CR> (opens a file named "test" for storing commands)
+\\
+KEY      [K]
+
+The KEY command programs the function keys to a command or series 
+of commands.
+%
+>K <CR> 
+>K 1|2|3|4|5|6|7|8|9|10="command_string[\n]" <CR>
+
+(ex.)
+    >k <CR> (displays all previous defined keys)
+    >k 3="h" <CR> (programs function key "3" to display History)
+    >k 7="r;di 0 10;g main.loop\n" <CR> (programs function key "7"
+                                       to execute series of 
+                                       commands)
+\\
+LET      [LET]
+
+The LET command assigns values to variables.
+%
+>LET var=val <CR>
+
+var = symbol                    val = symbol       
+    = mb(mem addr; byte value)      = mb(mem addr; byte value)  
+    = mw(mem addr; word value)      = mw(mem addr; word value)  
+    = pb(port addr; byte value)     = pb(port addr; byte value) 
+    = pw(port addr; word value)     = pw(port addr; word value) 
+    = reg(register)                 = reg(register)                  
+    = @n                            = @n
+    = !n                            = !n 
+    = +,-,*,/,&,|,^,~,==,>,>=,<,<=,<>
+
+(ex.)
+    >let mb(work_1)=@4+mb(work_2) <CR> 
+\\
+LOAD          [L]
+
+The LOAD command downloads object files from the host computer in 
+either Intel (I), Motorola (M) or dump (D) format. (Motorola format is 
+the default). The LOAD command also loads an event file that was 
+previously created.
+%
+>L[/I|/M|/D] [object_file_name[.abs]][,event_file_name[.evt]] <CR> 
+
+(ex.)
+    >l/m test1 <CR> (loads Motorola format file named "test1")
+    >l/i demo.hex <CR> (loads Intel format file named "demo.hex")
+    >l test1,event1.evt <CR> (loads file and event point)
+    >l ,evnt3 <CR> (loads only an event file)
+\\
+LOG      [LOG]
+
+The LOG command opens and records your emulation session to a file.
+%
+>LOG filename[.log] <CR>
+
+(ex.)
+    >log testlog <CR> (opens a file named "testlog")
+    >log log.txt <CR> (opens a file named "log.txt")
+\\
+LOOPOUT       [LOOPOUT]
+
+The LOOPOUT command breaks out of a loop condition from within a 
+macro or batch file.
+%
+>LOOPOUT <CR>
+
+(ex.)
+     >let @1=10 <CR>
+     >repeat 100 <CR>
+     >d @1 <CR>
+     >let @1=@1+10h <CR>
+     >if @1==0 <CR>
+     >loopout <CR>
+     >endi
+     >endr <CR>
+\\
+MACRO         [MAC]
+
+The MACRO command creates an unlimited number of user-defined 
+commands that can be locally created and loaded/saved from/to
+a disk file. The MACRO command prompts for command lines until a 
+blank line is read. 
+%
+>MAC macro_name <CR>
+
+(ex.)
+    >mac initl <CR> (creates a macro named "initl")
+    MACRO>r reset <CR> (resets the registers)
+    MACRO>reset <CR> (examines the registers)
+    MACRO>r pc=%1 <CR> (changes the pc register to %1)
+    MACRO> <CR>
+    >
+    >initl 1000 <CR>
+\\
+MAP      [MA]
+
+The MAP command categorizes the ERX/target system memory functions 
+as either read/write (RW), read-only (RO), user (US), or no (NO) 
+memory (guarded access). The mapping granularity is 4K-byte 
+blocks.
+%
+>MA [beg_addr[,end_addr]=area] <CR>  
+>MA beg_addr[,+num_bytes]=area <CR> 
+
+area = RW, RO, US or NO
+
+(ex.)
+    >ma <CR> (displays mapping status) 
+    >ma 0,1234=ro <CR> (maps from 0 to 1234H as read-only)
+    >ma 4000=no <CR> (maps addr 4000H as no memory)
+\\
+MDELETE       [MD]
+
+The MDELETE (Macro DELETE) command deletes a macro loaded within 
+the ERX environment.
+%
+>MD macro_name <CR>
+
+(ex.)
+    >md pro_start <CR> (deletes a macro named "pro_start")
+\\
+MLOAD         [ML]
+
+The MLOAD (Macro LOAD) command loads a macro (or macros) stored in
+the host computer.
+%
+>ML file_name[.mac] <CR>
+
+(ex.)
+    >ml usermacro <CR> (loads a macro named "usermacro")
+\\
+MODLEN        [MOD]
+
+The MODLEN (MODule LENgth) command displays or sets the length of
+module names to be used on the screen display.
+%
+>MOD [length] <CR> 
+
+length = 0 (default) to 31
+
+(ex.)
+    >mod 10 <CR> (sets module length to 10)
+    >mod <CR> (displays all module lengths)
+    module_name length: 10
+\\
+MOVE          [M]
+
+The MOVE command moves the memory contents between different 
+locations within the ERX, or between the ERX and the target 
+system. 
+%
+>M[/N] beg_addr,end_addr,mov_addr[,direction] <CR>
+>M[/N] beg_addr,end_addr,+num_bytes[,direction] <CR>
+
+N = Move memory but do not verify the move.
+
+direction = UE (source is target, destination is ERX)
+          = EU (source is ERX, destination is target)
+            (if omitted, direction is set according to map spec)
+(ex.)
+    >m 0,100,1000 <CR> (move range of memory to addr 1000H)
+    >m 1000,2000,1000,ue <CR> (move range in target to ERX addr 
+                               1000H) 
+    >m/n 1000,2000,1000,eu <CR> (move range in ERX to target at 
+                                 addr 1000 but do not verify 
+                                 the move) 
+\\
+MSAVE         [MSA]
+
+The MSAVE (Macro SAVE) command saves a macro to a file in the host 
+computer. 
+%
+>MSA file_name[.mac] <CR>
+
+(ex.)
+    >msa user_macro <CR> (saves a macro named "user_macro")
+\\
+MSHOW         [MS]
+
+The MSHOW (Macro SHOW) command displays the name and contents of 
+all the macros. 
+%
+>MS [macro_name] <CR>
+
+(ex.)
+    >ms <CR> 
+\\
+NOJOURNAL     [NOJ]
+
+The NOJOURNAL command terminates command journaling.
+%
+>NOJ <CR>
+
+(ex.)
+    >noj <CR> 
+\\
+NOLOG         [NOL]
+
+The NOLOG command terminates emulation logging.
+%
+>NOL <CR>
+
+(ex.)
+    >nol <CR> 
+\\
+ONBREAK		[ON]
+%
+>ON <CR>
+>ON symbol,"commands" <CR>
+>ON symbol=switch <CR>
+
+commands : command[;command;....]
+ 
+switch   : ON  (Default)
+           OFF
+           CLR
+(ex.)
+	>on sio_port,"ex buff_1=41;ex buff_2=42"
+	>on pio_port="bat clr"
+	>on *.#*,"view/s !bsym"
+\\
+OPEN          [OPEN]
+
+The OPEN command opens a file in the host computer for reading (r) 
+or writing (w). 
+%
+>OPEN #file_no,file_name,mode <CR>
+
+file_no = 1 to 8.
+(ex.)
+    >open #1,text1.doc,r <CR> (opens a file named "text1.doc")
+\\
+PAUSE         [PAUSE]
+
+The PAUSE command suspends execution of a batch file until a key 
+on the keyboard is depressed.
+%
+>PAUSE <CR>
+
+(ex.)
+    >pause <CR> 
+\\
+PERFORMANCE   [PE]
+
+The PERFORMANCE command records and displays the total emulation 
+time, the number of event points passed during program execution, 
+the time duration between event points, the average time of each 
+event duration and the percentage of total event duration to total
+emulation time. 
+%
+>PE <CR> 
+>PE S=beg_event[,switch],E=end_event[,switch] <CR>
+>PE/D <CR>
+
+switch = ON (initial setting)
+       = OFF 
+(ex.)
+    >pe <CR> (displays performance status)
+    >pe s=&1,e=&5 <CR> (enables performance function over range)
+    >pe s=&1,off,e=&5,off <CR> (disables performance function)
+    >pe/d <CR> (displays results of performance function)
+\\
+PIN      [PI]
+
+The PIN command masks or unmasks selected input signals.
+%
+>PI [signal[=switch]] <CR>
+
+switch = EN (enables or unmasks selected input signal)
+       = DI (disables or masks selected input signal)
+(ex.)
+    >pi <CR> (displays Pin command status)
+    >pi nmi <CR> (displays status of nmi pin)
+    >pi nmi=di <CR> (masks nmi pin)
+    >pi int2=en <CR> (unmasks int2 pin)
+\\
+PROMPT        [PRO]
+
+The PROMPT command alters the ERX prompt to any alphanumeric
+character string.
+%
+>PRO [string] <CR>
+
+(ex.)
+    >pro demo <CR> (changes ERX prompt to "demo")
+    demo>
+\\
+PUT      [PUT]
+
+The PUT command writes variable contents to a file.
+%
+>PUT #file_no,!n <CR>
+
+file_no = 1 to 8.
+n       = 0 to 15.
+(ex.)
+    >let !2,"abcdefghi\n" <CR> 
+    >put #1,!2 <CR>
+    >goto file_close <CR>
+\\
+QUIT          [Q]
+
+The QUIT command terminates ERX and returns control to DOS.
+%
+>Q <CR>
+
+(ex.)
+    >q <CR>
+    Exiting ERX
+\\
+REGISTER [R]
+
+The REGISTER command displays the status of a register or all the 
+registers, and optionally modifies the register(s) contents.
+%
+>R [reg[=data]] <CR> 
+>R RESET <CR> 
+
+(ex.)
+    >r <CR> (displays registers' contents)
+    >r reset <CR> (initializes all the registers)
+    >r pc=1000 <CR> (changes pc to 1000)
+    >r pc <CR> (examines and allows changes from register "pc")
+    PC  00000000 = 2000 <CR>
+    SSP 00000010 = 10000 <CR>
+    USP 003F0000 = ^ <CR> (displays previous register)
+    SSP 00100000 = ^ <CR> (displays previous register)
+    PC  00002000 = / <CR> (terminates entry)
+\\
+REM      [REM]
+
+The REM (REMark) command allows you to insert comments into batch 
+files.
+%
+>REM [comment] <CR>
+
+(ex.)
+    >rem "Do you come here often? What's your sign?" <CR>
+\\
+REPEAT        [REPEAT]
+
+The REPEAT command executes a command or a block of commands as 
+long as a condition is logically valid. 
+%
+>REPEAT [exp] <CR>
+                           
+exp = symbol       
+    = mb(memory address; byte value)  
+    = mw(memory address; word value)  
+    = pb(port address; byte value)
+    = pw(port address; word value)
+    = reg(register)                  
+    = @n           
+    = +,-,*,/,&,|,^,~
+
+(ex.)
+    >repeat @1 <CR> 
+       :
+       :
+    >endr
+\\
+RESET         [RES]
+
+The RESET command resets the CPU in the Personality module. The
+RESET command does not halt emulation.
+%
+>RES <CR> 
+
+(ex.)
+    >res <CR>
+\\
+SAVE          [SA]
+
+The SAVE command saves an Intel (I), Motorola (M) or dump (D) 
+format file to the host computer. 
+%
+>SA[/I|/M|/D] filename[.abs],beg_addr,end_addr[,start_addr] <CR>
+>SA[/I|/M|/D] filename[.abs],beg_addr,+num_bytes[,start_addr] <CR>
+
+(ex.)
+    >sa test,0,1000,0 <CR> (saves file named "test" to addr 0H)
+    >sa fred,100,+40,800 <CR> (saves file named "fred" to addr 
+                               800)
+\\
+SCOPE         [SCO]
+
+The SCOPE command displays the program counter during program
+execution.
+%
+>SCO [number] <CR>
+
+number = 1 to $ (continue to the end)
+
+(ex.)
+    >sco 3 <CR> (displays the last 3 pc values) 
+    SP:DFF926
+    SP:E4497A
+    SP:F348F3
+
+    >sco $ <CR> (display last n pc values until esc) 
+    SP:253726
+    SP:E4497A
+    SP:1237DF
+    SP:3597A3
+    SP: ...
+\\
+SEARCH        [SE]
+
+The SEARCH command searches the memory contents and displays the 
+matching or unmatching data, if any. 
+%
+>SE[/B|/W|/L][/D] [mem:]beg_addr,[end_addr],search_data <CR>
+>SE[/B|/W|/L][/D] [mem:]beg_addr,[+num_bytes],search_data <CR>
+
+mem = SD (Supervisor Data memory)
+      SP (Supervisor Program memory; the default)
+      UP (User Program memory)
+      UD (User Data memory)
+
+(ex.)
+    >se/b 0,1000,45 <CR> (searches range on a byte basis)
+    >se/w 100,+30,55 <CR> (searches range on a word basis)
+    >se/d 200,1FFF,40 <CR> (searches range for unmatching data)
+\\
+SHEll         [SHE]
+
+The SHELL command allows a DOS shell to be run while preserving 
+all symbols and the ERX environment.
+%
+>SHE <CR> 
+
+(ex.)
+    >she <CR> 
+    DOS>dir a: <CR>
+     :
+    DOS>exit <CR> (returns to ERX)
+    >
+\\
+STEP          [S]
+
+The STEP command allows you to step through program execution in 
+non-real time either by examining every line or examining only 
+Jump instructions.
+%
+>S[/J] [step] <CR> 
+
+step = 1 (defalut) to 65535
+     = $ (continuous)
+
+(ex.)
+    >s 3 <CR> (displays three consecutive instruction lines)
+    >s/j 5 <CR> (displays five consecutive Jump instructions)
+    >s $ <CR> (displays instruction lines in a continuous manner) 
+\\
+STOP          [STO]
+
+The STOP command breaks program execution that was previously 
+initiated with the GO command. 
+%
+>STO <CR>
+
+(ex.)
+     >g 100 <CR> (begins program execution)
+     >sto <CR> (breaks program execution)
+\\
+STUB          [STUB]
+
+The STUB (SubsTitute sUBroutine) command substitutes an ERX 
+command for a subroutine that has yet to be developed. In this 
+way, a program that calls a subroutine will be supplied an ERX 
+command in order to verify that the subroutine call occured.
+%
+>STUB [address,"commands"] <CR>
+>STUB address=switch <CR>
+
+commands = ERXcommand#1[;ERXcommand#2][;ERXcommand#n;...]
+
+switch = ON (enables the specification; default condition)
+       = OFF (masks the specification)
+       = CLR (clears the specification)
+(ex.)
+    >stub <CR> (displays the status of the Stub command)
+    >stub sio_port,"ex buff_1=41;ex buff_2=42" <CR>
+    >stub pio_port="bat clr" <CR> (executes batch command)
+    >stub 1000=OFF <CR> (disables Stub at addr 1000H)
+\\
+SYMLEN        [SYM]
+
+The SYMLEN (SYMbol LENgth) command varies the number of symbol-
+name characters to be used for output.
+%
+>SYM [number] <CR> 
+
+number = 0 to 31 (default is 15)
+
+(ex.)
+    >sym 12 <CR> (sets symbol-name length to twelve characters)
+    >sym <CR> (displays status of Symlen command)
+    Symbol_name length: 12
+\\
+TRIGGER       [TRI]
+
+The TRIGGER command enables the output of an external trigger from 
+the ERX when a designated symbol is encountered during program 
+execution. The EXT.TRG. probe line on the ERX carries the signal. 
+%
+>TRI [event_symbol[=switch]] <CR>
+
+switch = ON (enables symbol for trigger recognition)
+       = OFF (masks symbol for trigger recognition)
+(ex.)
+    >tri <CR> (displays status of Trigger command)
+    >tri main <CR> (specifies "main" symbol as external trigger)
+    >tri &34=on <CR> (enables "&34" as external trigger)
+    >tri port.*=off <CR> (masks all "port" symbols from external 
+                         trigger recognition)
+\\
+VERIFY        [VE]
+
+The VERIFY command compares an Intel (I), Motorola (M) or dump (D) 
+format file in the host computer to a file in ERX memory and 
+acknowledges the match, if any. 
+%
+>VE[/I|/M|/D] filename[.abs] <CR>
+
+(ex.)
+    >ve/i hex <CR> (compares Intel file named "hex")
+    >ve/m prog1 <CR> (compares Motorola file named "prog1")
+    >ve/d fred <CR> (compares memory dump file named "fred")
+\\
+VIEW		[V]
+%
+>V <CR>
+>V file_name[,start_line][,end_line] <CR>
+>V/S symbol[,line] <CR>
+>V/P [path] <CR>
+>V/E [extention] <CR>
+>V/C [ON|OFF] <CR>
+
+none parameter  : display source lines from pc register.
+start_line      : start line no. of source file. (default=1)
+end_line        : end line no. of source file. (default=10lines)
+line            : number of line. (default=1line)
+path            : directory path for file_name. (default=current)
+extention       : extention of file_name. (default=C)
+ON              : display with color strings.
+OFF             : display monochrome strings.
+
+(ex.)	>v
+	>v main,10,18
+	>v/s main.#15,10
+	>v/p c:\sample\source
+	>v/e src
+	>v/c on
+\\
+WAIT          [WAIT]
+
+The WAIT command is used within a batch file to suspend the 
+execution of batch commands during emulation until a breakpoint is 
+encountered. When emulation breaks, the next batch command is 
+executed.
+%
+>WAIT <CR>
+
+(ex.)
+    >g;wait <CR> (starts emulation, but waits until a breakpoint 
+                  is encountered before executing the next batch 
+                  instruction)
+    >g/w <CR> (performs the same operation as shown above)
+\\
+WHILE         [WHILE]
+
+The WHILE command repeats a command or a block of commands as long 
+as a specified condition remains logically true.
+%
+>WHILE exp <CR>
+
+exp = symbol
+    = mb(memory address; byte value)
+    = mw(memory address; word value)
+    = pb(port address; byte value)
+    = pw(port address; word value)
+    = reg(register)
+    = @n
+    =  +,-,*,/,&,|,^,~,==,>,>=,<,<=,<>
+
+(ex.)
+    >while @2==0 <CR>
+      :
+      :
+    >endw
+\\\
+

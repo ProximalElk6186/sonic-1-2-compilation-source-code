@@ -1,0 +1,10 @@
+hx68 -a edit.asm -oobj/edit.o
+hx68 -a devtbl.asm -oobj/devtbl.o
+hx68 -a y_enemys.asm -oobj/y_enemys.o
+hlink with sonic.l to sonic.exe sc map sonic.m
+re
+orgs
+smdload sonic.exe
+re
+go
+sy sonic

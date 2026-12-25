@@ -1,0 +1,755 @@
+
+	１次　リンクエラー　ラベルリスト
+
+	Global Symbol Filename : Global Symbol Name 
+
+
+ .\obj\main.obj        : select
+ .\obj\main.obj        : ending
+ .\obj\main.obj        : option
+ .\obj\main.obj        : rdselect
+
+
+ .\obj\int.obj        : logosonic_int
+ .\obj\int.obj        : scrollwrt
+
+
+ .\obj\logo.obj        : action
+
+
+ .\obj\adva.obj        : advascroll
+
+
+ .\obj\game.obj        : scroll
+ .\obj\game.obj        : mapinit
+ .\obj\game.obj        : mapwrt
+ .\obj\game.obj        : efectwrt
+
+
+ .\obj\spgame2.obj        : scoreinit
+ .\obj\spgame2.obj        : ham_ram_cg
+ .\obj\spgame2.obj        : actionsub
+ .\obj\spgame2.obj        : frameout
+ .\obj\spgame2.obj        : MakeMessage
+ .\obj\spgame2.obj        : speedset2
+ .\obj\spgame2.obj        : InitGetMessage
+
+
+ .\obj\cont.obj        : dualmodesub
+ .\obj\cont.obj        : dualmodesub2
+
+
+ .\obj\result.obj        : efectwrtsub
+ .\obj\result.obj        : dualmodesub
+
+
+ .\obj\select.obj        : efectwrtsub
+ .\obj\select.obj        : soundset
+ .\obj\select.obj        : bgmset
+ .\obj\select.obj        : boxwrt
+
+
+ .\obj\ending.obj        : bitdev
+ .\obj\ending.obj        : bgmset
+ .\obj\ending.obj        : clchgctr
+ .\obj\ending.obj        : scrinit
+ .\obj\ending.obj        : soundset
+ .\obj\ending.obj        : mapdevr
+ .\obj\ending.obj        : set_actwk2
+ .\obj\ending.obj        : fox_pt_chg
+ .\obj\ending.obj        : y_emy_init3
+ .\obj\ending.obj        : actionsub
+ .\obj\ending.obj        : speedset2
+ .\obj\ending.obj        : patchg
+ .\obj\ending.obj        : frameout
+
+
+ .\obj\scroll.obj        : unlze
+ .\obj\scroll.obj        : divdevset
+ .\obj\scroll.obj        : colorset2
+
+
+ .\obj\scrchk.obj        : bgmset
+ .\obj\scrchk.obj        : divdevset
+ .\obj\scrchk.obj        : actwkchk
+ .\obj\scrchk.obj        : colorset2
+ .\obj\scrchk.obj        : soundset
+
+
+ .\obj\hashi.obj        : actwkchk2
+ .\obj\hashi.obj        : rideonchk2
+ .\obj\hashi.obj        : sinset
+
+
+ .\obj\buranko.obj        : actwkchk2
+ .\obj\buranko.obj        : ridechksub_h
+ .\obj\buranko.obj        : sinset
+ .\obj\buranko.obj        : emycol_r
+
+
+ .\obj\shima.obj        : ridechksub
+ .\obj\shima.obj        : atariridesub
+ .\obj\shima.obj        : sinset
+
+
+ .\obj\break.obj        : ridechksub_t
+ .\obj\break.obj        : ridechksub
+
+
+ .\obj\door.obj        : atariridesub
+
+
+ .\obj\friend.obj        : random
+
+
+ .\obj\ring.obj        : sinset
+
+
+ .\obj\advasp.obj        : soundset
+ .\obj\advasp.obj        : bgmset
+
+
+ .\obj\zone.obj        : divdevset
+ .\obj\zone.obj        : wincntadrset
+ .\obj\zone.obj        : bitdev
+ .\obj\zone.obj        : bitdevr
+
+
+ .\obj\action.obj        : scorepatset
+ .\obj\action.obj        : scorepatsetd
+ .\obj\action.obj        : scorepatsetd2
+
+
+ .\obj\player.obj        : playdieset
+
+
+ .\obj\player2.obj        : playdieset
+
+
+ .\obj\save.obj        : dualmodesub
+ .\obj\save.obj        : patchg
+ .\obj\save.obj        : frameoutchk
+
+
+ .\obj\bten.obj        : dualmodesub
+
+
+ .\obj\bobin.obj        : dualmodesub
+ .\obj\bobin.obj        : patchg
+ .\obj\bobin.obj        : frameoutchk
+
+
+ .\obj\awa.obj        : dualmodesub
+ .\obj\awa.obj        : speedset2
+ .\obj\awa.obj        : frameout
+ .\obj\awa.obj        : actionsub
+
+
+ .\obj\colichg.obj        : dualmodesub
+
+
+ .\obj\kaiten.obj        : dualmodesub
+ .\obj\kaiten.obj        : frameoutchk
+
+
+ .\obj\prodai.obj        : dualmodesub
+ .\obj\prodai.obj        : sinset
+ .\obj\prodai.obj        : frameoutchk
+
+
+ .\obj\gem.obj        : dualmodesub
+ .\obj\gem.obj        : frameout
+ .\obj\gem.obj        : actionsub
+
+
+ .\obj\wfall.obj        : dualmodesub
+ .\obj\wfall.obj        : dualmodesub2
+ .\obj\wfall.obj        : frameout
+ .\obj\wfall.obj        : actionsub
+
+
+ .\obj\etcspr.obj        : dualmodesub
+ .\obj\etcspr.obj        : actionsub
+ .\obj\etcspr.obj        : frameout
+ .\obj\etcspr.obj        : actwkchk
+
+
+ .\obj\sloop.obj        : sinset
+
+
+ .\obj\sisoo.obj        : frameoutchkx
+ .\obj\sisoo.obj        : dualmodesub
+ .\obj\sisoo.obj        : actwkchk2
+ .\obj\sisoo.obj        : speedset
+
+
+ .\obj\cablecar.obj        : dualmodesub
+ .\obj\cablecar.obj        : ridechksub
+ .\obj\cablecar.obj        : frameoutchk
+ .\obj\cablecar.obj        : speedset2
+ .\obj\cablecar.obj        : actwkchk2
+
+
+ .\obj\dai.obj        : dualmodesub
+ .\obj\dai.obj        : ridechksub
+ .\obj\dai.obj        : frameout
+ .\obj\dai.obj        : actionsub
+ .\obj\dai.obj        : speedset2
+
+
+ .\obj\dash.obj        : dualmodesub
+ .\obj\dash.obj        : frameoutchk
+
+
+ .\obj\mega.obj        : actwkchk2
+ .\obj\mega.obj        : dualmodesub2
+ .\obj\mega.obj        : frameoutchk
+ .\obj\mega.obj        : speedset2
+
+
+ .\obj\terminal.obj        : frameoutchkn
+
+
+ .\obj\ytama.obj        : dualmodesub
+ .\obj\ytama.obj        : patchg
+ .\obj\ytama.obj        : frameoutchk
+ .\obj\ytama.obj        : actwkchk2
+ .\obj\ytama.obj        : speedset2
+ .\obj\ytama.obj        : frameout
+
+
+ .\obj\bryuka.obj        : dualmodesub
+ .\obj\bryuka.obj        : atariridesub
+ .\obj\bryuka.obj        : frameoutchk
+ .\obj\bryuka.obj        : breakgosub
+ .\obj\bryuka.obj        : speedset2
+ .\obj\bryuka.obj        : frameout
+ .\obj\bryuka.obj        : actionsub
+ .\obj\bryuka.obj        : actwkchk
+
+
+ .\obj\movescr.obj        : frameout
+ .\obj\movescr.obj        : frameoutchkn
+ .\obj\movescr.obj        : atariridesub2
+ .\obj\movescr.obj        : fcolridechk
+ .\obj\movescr.obj        : pcolplay
+ .\obj\movescr.obj        : atariridesub_t
+
+
+ .\obj\padjet.obj        : actwkchk2
+ .\obj\padjet.obj        : atariridesub
+ .\obj\padjet.obj        : frameoutchk
+
+
+ .\obj\spikring.obj        : dualmodesub
+ .\obj\spikring.obj        : actwkchk2
+
+
+ .\obj\oilg.obj        : ridechksub2
+ .\obj\oilg.obj        : playdieset
+
+
+ .\obj\spring.obj        : frameoutchk
+ .\obj\spring.obj        : dualmodesub
+ .\obj\spring.obj        : atariridesub_s
+ .\obj\spring.obj        : atariridesub3
+ .\obj\spring.obj        : frameout
+ .\obj\spring.obj        : actwkchk
+ .\obj\spring.obj        : speedset2
+ .\obj\spring.obj        : atariridesub
+
+
+ .\obj\switch.obj        : dualmodesub
+ .\obj\switch.obj        : atariridesub
+ .\obj\switch.obj        : frameoutchk
+
+
+ .\obj\cork.obj        : dualmodesub
+ .\obj\cork.obj        : atariridesub
+ .\obj\cork.obj        : frameoutchk
+ .\obj\cork.obj        : actwkchk2
+ .\obj\cork.obj        : breakgosub
+ .\obj\cork.obj        : speedset2
+ .\obj\cork.obj        : frameout
+ .\obj\cork.obj        : actionsub
+ .\obj\cork.obj        : frameoutchkn
+
+
+ .\obj\pivot.obj        : frameoutchk
+ .\obj\pivot.obj        : actionsub
+ .\obj\pivot.obj        : dualmodesub
+
+
+ .\obj\sikakeya.obj        : dualmodesub
+ .\obj\sikakeya.obj        : patchg
+ .\obj\sikakeya.obj        : frameoutchk
+ .\obj\sikakeya.obj        : actwkchk
+ .\obj\sikakeya.obj        : speedset2
+ .\obj\sikakeya.obj        : frameout
+
+
+ .\obj\ochi.obj        : dualmodesub
+ .\obj\ochi.obj        : actwkchk2
+ .\obj\ochi.obj        : atariridesub
+ .\obj\ochi.obj        : frameoutchk
+ .\obj\ochi.obj        : speedset2
+ .\obj\ochi.obj        : frameout
+ .\obj\ochi.obj        : actionsub
+
+
+ .\obj\leaf.obj        : frameout
+ .\obj\leaf.obj        : actwkchk
+ .\obj\leaf.obj        : random
+ .\obj\leaf.obj        : sinset
+ .\obj\leaf.obj        : actionsub
+
+
+ .\obj\bjump.obj        : frameoutchk
+ .\obj\bjump.obj        : dualmodesub
+ .\obj\bjump.obj        : patchg
+ .\obj\bjump.obj        : atariridesub_t2
+
+
+ .\obj\steam.obj        : dualmodesub
+ .\obj\steam.obj        : atariridesub3
+ .\obj\steam.obj        : frameoutchk
+ .\obj\steam.obj        : actwkchk
+ .\obj\steam.obj        : frameout
+ .\obj\steam.obj        : actionsub
+
+
+ .\obj\hammar.obj        : dualmodesub
+ .\obj\hammar.obj        : atariridesub
+
+
+ .\obj\tobira.obj        : dualmodesub
+ .\obj\tobira.obj        : actwkchk2
+ .\obj\tobira.obj        : atariridesub
+ .\obj\tobira.obj        : frameoutchk
+
+
+ .\obj\bwall.obj        : dualmodesub
+ .\obj\bwall.obj        : atariridesub3
+ .\obj\bwall.obj        : frameout
+
+
+ .\obj\shooter.obj        : frameoutchkn
+ .\obj\shooter.obj        : patchg
+ .\obj\shooter.obj        : actionsub
+
+
+ .\obj\spikeblk.obj        : dualmodesub
+ .\obj\spikeblk.obj        : actwkchk2
+ .\obj\spikeblk.obj        : atariridesub
+ .\obj\spikeblk.obj        : frameoutchk
+ .\obj\spikeblk.obj        : frameoutchkx
+
+
+ .\obj\nut.obj        : dualmodesub
+ .\obj\nut.obj        : atariridesub
+ .\obj\nut.obj        : frameoutchk
+ .\obj\nut.obj        : speedset2
+ .\obj\nut.obj        : emycol_d
+
+
+ .\obj\movedai.obj        : actwkchk2
+ .\obj\movedai.obj        : dualmodesub
+ .\obj\movedai.obj        : atariridesub
+ .\obj\movedai.obj        : frameoutchkx
+
+
+ .\obj\dai2.obj        : dualmodesub
+ .\obj\dai2.obj        : atariridesub
+ .\obj\dai2.obj        : frameoutchkx
+ .\obj\dai2.obj        : speedset2
+
+
+ .\obj\kassya.obj        : actionsub
+ .\obj\kassya.obj        : frameout
+ .\obj\kassya.obj        : dualmodesub
+ .\obj\kassya.obj        : actwkchk
+ .\obj\kassya.obj        : ridechksub
+ .\obj\kassya.obj        : speedset2
+
+
+ .\obj\crank.obj        : dualmodesub
+ .\obj\crank.obj        : atariridesub
+
+
+ .\obj\haguruma.obj        : actwkchk2
+ .\obj\haguruma.obj        : dualmodesub2
+ .\obj\haguruma.obj        : atariridesub
+
+
+ .\obj\belt.obj        : frameoutchkn
+
+
+ .\obj\spint.obj        : dualmodesub
+ .\obj\spint.obj        : actwkchk
+ .\obj\spint.obj        : atariridesub
+ .\obj\spint.obj        : actionsub
+ .\obj\spint.obj        : frameout2
+
+
+ .\obj\tekyu.obj        : actionsub3
+ .\obj\tekyu.obj        : dualmodesub
+ .\obj\tekyu.obj        : actwkchk2
+ .\obj\tekyu.obj        : sinset
+ .\obj\tekyu.obj        : actionsub
+ .\obj\tekyu.obj        : frameout2
+ .\obj\tekyu.obj        : frameout
+ .\obj\tekyu.obj        : atariridesub
+ .\obj\tekyu.obj        : frameoutchk
+
+
+ .\obj\ldai.obj        : dualmodesub
+ .\obj\ldai.obj        : atariridesub
+ .\obj\ldai.obj        : togedamegesub
+ .\obj\ldai.obj        : frameoutchkx
+
+
+ .\obj\pata.obj        : dualmodesub
+ .\obj\pata.obj        : atariridesub
+ .\obj\pata.obj        : frameoutchk
+
+
+ .\obj\step.obj        : frameoutchkx
+ .\obj\step.obj        : actwkchk2
+ .\obj\step.obj        : dualmodesub2
+ .\obj\step.obj        : atariridesub
+
+
+ .\obj\rdai.obj        : dualmodesub
+ .\obj\rdai.obj        : actwkchk2
+ .\obj\rdai.obj        : actionsub
+ .\obj\rdai.obj        : ridechksub
+
+
+ .\obj\fjump.obj        : actionsub
+ .\obj\fjump.obj        : frameout
+ .\obj\fjump.obj        : dualmodesub
+ .\obj\fjump.obj        : atariridesub3
+ .\obj\fjump.obj        : patchg
+
+
+ .\obj\tswitch.obj        : dualmodesub
+ .\obj\tswitch.obj        : frameoutchk
+
+
+ .\obj\tuta.obj        : dualmodesub
+ .\obj\tuta.obj        : frameoutchk
+
+
+ .\obj\sdoor.obj        : actionsub3
+ .\obj\sdoor.obj        : dualmodesub
+ .\obj\sdoor.obj        : actwkchk2
+ .\obj\sdoor.obj        : atariridesub
+ .\obj\sdoor.obj        : actionsub
+ .\obj\sdoor.obj        : frameout2
+ .\obj\sdoor.obj        : frameout
+ .\obj\sdoor.obj        : sinset
+
+
+ .\obj\dai3.obj        : dualmodesub
+ .\obj\dai3.obj        : atariridesub
+ .\obj\dai3.obj        : frameoutchkx
+ .\obj\dai3.obj        : speedset2
+ .\obj\dai3.obj        : emycol_d
+ .\obj\dai3.obj        : emycol_u
+
+
+ .\obj\kdai.obj        : actionsub3
+ .\obj\kdai.obj        : dualmodesub
+ .\obj\kdai.obj        : actwkchk2
+ .\obj\kdai.obj        : sinset
+ .\obj\kdai.obj        : ridechksub
+ .\obj\kdai.obj        : actionsub
+ .\obj\kdai.obj        : frameout2
+ .\obj\kdai.obj        : frameout
+ .\obj\kdai.obj        : frameoutchkx
+
+
+ .\obj\fun.obj        : dualmodesub
+ .\obj\fun.obj        : frameoutchk
+
+
+ .\obj\bane.obj        : actionsub3
+ .\obj\bane.obj        : frameout
+ .\obj\bane.obj        : dualmodesub
+ .\obj\bane.obj        : atariridesub3
+
+
+ .\obj\flipper.obj        : frameoutchk
+ .\obj\flipper.obj        : dualmodesub
+ .\obj\flipper.obj        : atariridesub_t
+ .\obj\flipper.obj        : patchg
+ .\obj\flipper.obj        : sinset
+ .\obj\flipper.obj        : atariridesub3
+
+
+ .\obj\hasi0c.obj        : dualmodesub
+ .\obj\hasi0c.obj        : frameoutchkn
+ .\obj\hasi0c.obj        : atariridesub
+ .\obj\hasi0c.obj        : frameoutchkx
+
+
+ .\obj\toge0c.obj        : actionsub
+ .\obj\toge0c.obj        : frameout
+
+
+ .\obj\box0c.obj        : dualmodesub
+ .\obj\box0c.obj        : speedset2
+ .\obj\box0c.obj        : atariridesub
+ .\obj\box0c.obj        : frameoutchkx
+
+
+ .\obj\ele0c.obj        : dualmodesub
+ .\obj\ele0c.obj        : speedset2
+ .\obj\ele0c.obj        : ridechksubr
+ .\obj\ele0c.obj        : frameoutchk
+
+
+ .\obj\tubo0c.obj        : dualmodesub
+ .\obj\tubo0c.obj        : patchg
+ .\obj\tubo0c.obj        : frameoutchk
+ .\obj\tubo0c.obj        : atariridesub3
+ .\obj\tubo0c.obj        : actwkchk
+ .\obj\tubo0c.obj        : dualmodesub2
+ .\obj\tubo0c.obj        : sinset
+
+
+ .\obj\bamper.obj        : dualmodesub
+ .\obj\bamper.obj        : patchg
+ .\obj\bamper.obj        : frameoutchk
+ .\obj\bamper.obj        : actionsub
+
+
+ .\obj\ita0c.obj        : dualmodesub
+ .\obj\ita0c.obj        : patchg
+ .\obj\ita0c.obj        : frameoutchk
+ .\obj\ita0c.obj        : actwkchk
+ .\obj\ita0c.obj        : frameout
+
+
+ .\obj\fixpole.obj        : frameoutchkn
+
+
+ .\obj\oct.obj        : speedset2
+ .\obj\oct.obj        : patchg
+ .\obj\oct.obj        : frameoutchk
+ .\obj\oct.obj        : frameout
+ .\obj\oct.obj        : actionsub
+ .\obj\oct.obj        : speedset
+
+
+ .\obj\seahorse.obj        : actwkchk
+ .\obj\seahorse.obj        : patchg
+ .\obj\seahorse.obj        : frameoutchk
+ .\obj\seahorse.obj        : frameout
+ .\obj\seahorse.obj        : actionsub
+ .\obj\seahorse.obj        : speedset2
+ .\obj\seahorse.obj        : chk_pl_dir
+ .\obj\seahorse.obj        : chk_max_speed
+ .\obj\seahorse.obj        : clr_speed
+
+
+ .\obj\wasp.obj        : speedset2
+ .\obj\wasp.obj        : patchg
+ .\obj\wasp.obj        : frameoutchkd
+ .\obj\wasp.obj        : frameout
+ .\obj\wasp.obj        : dualmodesub
+ .\obj\wasp.obj        : actwkchk2
+ .\obj\wasp.obj        : dualmodesub2
+
+
+ .\obj\wfish.obj        : frameoutchk
+ .\obj\wfish.obj        : dualmodesub
+ .\obj\wfish.obj        : patchg
+ .\obj\wfish.obj        : speedset2
+
+
+ .\obj\bosscomm.obj        : dualmodesub
+ .\obj\bosscomm.obj        : frameout
+ .\obj\bosscomm.obj        : actionsub
+ .\obj\bosscomm.obj        : scoreup
+ .\obj\bosscomm.obj        : divdevset
+
+
+ .\obj\bilboss1.obj        : dualmodesub
+ .\obj\bilboss1.obj        : dualmodesub2
+ .\obj\bilboss1.obj        : bgmrestart
+ .\obj\bilboss1.obj        : animalcgset
+ .\obj\bilboss1.obj        : scoreup
+ .\obj\bilboss1.obj        : divdevset
+ .\obj\bilboss1.obj        : actionsub
+ .\obj\bilboss1.obj        : frameout
+ .\obj\bilboss1.obj        : frameoutchk
+ .\obj\bilboss1.obj        : speedset
+ .\obj\bilboss1.obj        : soundset
+ .\obj\bilboss1.obj        : speedset2
+
+
+ .\obj\bilboss2.obj        : dualmodesub
+ .\obj\bilboss2.obj        : dualmodesub2
+ .\obj\bilboss2.obj        : actionsub
+ .\obj\bilboss2.obj        : speedset
+ .\obj\bilboss2.obj        : emycol_d
+ .\obj\bilboss2.obj        : actwkchk2
+ .\obj\bilboss2.obj        : bgmrestart
+ .\obj\bilboss2.obj        : animalcgset
+ .\obj\bilboss2.obj        : frameout2
+ .\obj\bilboss2.obj        : frameout
+ .\obj\bilboss2.obj        : scoreup
+ .\obj\bilboss2.obj        : divdevset
+ .\obj\bilboss2.obj        : patchg
+ .\obj\bilboss2.obj        : soundset
+ .\obj\bilboss2.obj        : frameoutchk
+
+
+ .\obj\bilboss3.obj        : actionsub
+ .\obj\bilboss3.obj        : actwkchk
+ .\obj\bilboss3.obj        : soundset
+ .\obj\bilboss3.obj        : patchg
+ .\obj\bilboss3.obj        : frameoutchk
+ .\obj\bilboss3.obj        : emycol_d
+ .\obj\bilboss3.obj        : dualmodesub
+ .\obj\bilboss3.obj        : ytama
+ .\obj\bilboss3.obj        : scoreup
+ .\obj\bilboss3.obj        : divdevset
+ .\obj\bilboss3.obj        : bgmrestart
+ .\obj\bilboss3.obj        : animalcgset
+ .\obj\bilboss3.obj        : frameout
+
+
+ .\obj\bilboss4.obj        : actwkchk
+ .\obj\bilboss4.obj        : actwkchk2
+ .\obj\bilboss4.obj        : actionsub
+ .\obj\bilboss4.obj        : soundset
+ .\obj\bilboss4.obj        : scoreup
+ .\obj\bilboss4.obj        : divdevset
+ .\obj\bilboss4.obj        : bgmrestart
+ .\obj\bilboss4.obj        : animalcgset
+ .\obj\bilboss4.obj        : random
+ .\obj\bilboss4.obj        : frameout
+ .\obj\bilboss4.obj        : atariridesub
+ .\obj\bilboss4.obj        : patchg
+ .\obj\bilboss4.obj        : ridechksub
+
+
+ .\obj\bilboss5.obj        : actionsub
+ .\obj\bilboss5.obj        : random
+ .\obj\bilboss5.obj        : actwkchk
+ .\obj\bilboss5.obj        : scoreup
+ .\obj\bilboss5.obj        : divdevset
+ .\obj\bilboss5.obj        : bgmrestart
+ .\obj\bilboss5.obj        : animalcgset
+ .\obj\bilboss5.obj        : speedset
+ .\obj\bilboss5.obj        : frameout
+
+
+ .\obj\bilboss6.obj        : soundset
+ .\obj\bilboss6.obj        : actwkchk
+ .\obj\bilboss6.obj        : actionsub
+ .\obj\bilboss6.obj        : scoreup
+ .\obj\bilboss6.obj        : divdevset
+ .\obj\bilboss6.obj        : bgmrestart
+ .\obj\bilboss6.obj        : animalcgset
+ .\obj\bilboss6.obj        : frameout
+ .\obj\bilboss6.obj        : actwkchk2
+ .\obj\bilboss6.obj        : patchg
+
+
+ .\obj\bilboss7.obj        : actwkchk
+ .\obj\bilboss7.obj        : actionsub
+ .\obj\bilboss7.obj        : bgmrestart
+ .\obj\bilboss7.obj        : animalcgset
+ .\obj\bilboss7.obj        : scoreup
+ .\obj\bilboss7.obj        : divdevset
+ .\obj\bilboss7.obj        : speedset
+ .\obj\bilboss7.obj        : patchg
+ .\obj\bilboss7.obj        : soundset
+ .\obj\bilboss7.obj        : frameout
+ .\obj\bilboss7.obj        : speedset2
+
+
+ .\obj\bilboss8.obj        : actionsub
+ .\obj\bilboss8.obj        : bgmrestart
+ .\obj\bilboss8.obj        : animalcgset
+ .\obj\bilboss8.obj        : frameout
+ .\obj\bilboss8.obj        : frameoutchk
+ .\obj\bilboss8.obj        : random
+ .\obj\bilboss8.obj        : actwkchk
+ .\obj\bilboss8.obj        : soundset
+ .\obj\bilboss8.obj        : sinset
+ .\obj\bilboss8.obj        : speedset2
+ .\obj\bilboss8.obj        : dualmodesub
+ .\obj\bilboss8.obj        : actwkchk2
+ .\obj\bilboss8.obj        : patchg
+
+
+ .\obj\blspact.obj        : spitemactwkchk
+ .\obj\blspact.obj        : actionsub
+
+
+ .\obj\blspact2.obj        : actionsub
+ .\obj\blspact2.obj        : patchg
+
+
+ .\obj\spitems.obj        : actionsub
+ .\obj\spitems.obj        : patchg
+ .\obj\spitems.obj        : frameout
+ .\obj\spitems.obj        : sinset
+ .\obj\spitems.obj        : spitemactwkchk
+ .\obj\spitems.obj        : spitemactwkchk2
+ .\obj\spitems.obj        : speedset
+ .\obj\spitems.obj        : atan
+ .\obj\spitems.obj        : GetRingCount
+
+
+ .\obj\y_enemys.obj        : patchg
+ .\obj\y_enemys.obj        : speedset
+ .\obj\y_enemys.obj        : speedset2
+ .\obj\y_enemys.obj        : frameout
+ .\obj\y_enemys.obj        : frameout2
+ .\obj\y_enemys.obj        : frameoutchkn
+ .\obj\y_enemys.obj        : frameoutchk
+ .\obj\y_enemys.obj        : frameoutchkd
+ .\obj\y_enemys.obj        : actwkchk
+ .\obj\y_enemys.obj        : actwkchk2
+ .\obj\y_enemys.obj        : dualmodesub
+ .\obj\y_enemys.obj        : actionsub
+ .\obj\y_enemys.obj        : atariridesub
+ .\obj\y_enemys.obj        : ridechksub
+ .\obj\y_enemys.obj        : actionsub3
+ .\obj\y_enemys.obj        : soundset
+ .\obj\y_enemys.obj        : bgmset
+ .\obj\y_enemys.obj        : bossbomb
+ .\obj\y_enemys.obj        : playwrtsub
+ .\obj\y_enemys.obj        : foxwrtsub
+ .\obj\y_enemys.obj        : soundsetf
+ .\obj\y_enemys.obj        : random
+ .\obj\y_enemys.obj        : flashout2
+
+
+ .\obj\staff.obj        : dualmodesub
+
+
+ .\obj\masin.obj        : actwkchk
+ .\obj\masin.obj        : frameout
+
+
+ .\obj\coli.obj        : ringcolchk
+ .\obj\coli.obj        : bampercolchk
+ .\obj\coli.obj        : jumpcolsub
+
+
+ .\obj\efect.obj        : bitdevr
+
+
+ .\obj\score.obj        : spatsetsub
+ .\obj\score.obj        : spatset2sub
+
+
+ .\obj\edit.obj        : dualmodesub
+
+

@@ -1,0 +1,8 @@
+HEGCNT.ASM:594: movea.l sound_top+hd_prtb*4,a0  ; a1 = priority address
+HEGCNT.ASM:741: movea.l sound_top+hd_dltb*4,a4  ; a4 = dltb address
+HEGCNT.ASM:745: movea.l sound_top+hd_bgmtb*4,a4 ; a4 = bgmtb address
+HEGCNT.ASM:949: movea.l sound_top+hd_setb*4,a0  ; a0 = setb address
+HEGCNT.ASM:1071:        movea.l sound_top+hd_backtb*4,a0 ; a0 = backtb address
+HEGPSG.ASM:146: movea.l sound_top+hd_envetb*4,a0 ; a0 = setb address
+
+

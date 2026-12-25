@@ -1,0 +1,4 @@
+sound	equ	0071b4ch+$200000	;@@@
+pcm_end	equ	00745dch+$200000	;@@@
+pcm_top	equ	0072e7ch+$200000	;@@@
+

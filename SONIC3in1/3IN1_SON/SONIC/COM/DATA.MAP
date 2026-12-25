@@ -1,0 +1,210 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+akuacg                           0002C3DE        .\obj\data1.obj
+arumacg                          0003705E        .\obj\data3.obj
+awacg                            00030A3E        .\obj\data3.obj
+azarcg                           0003B80A        .\obj\data3.obj
+b7legcg                          0005EFC8        .\obj\data6.obj
+backtocg                         0002C196        .\obj\data1.obj
+bakuhacg                         0003629A        .\obj\data3.obj
+bariacg                          0002BD5C        .\obj\data1.obj
+batcg                            00038212        .\obj\data3.obj
+bencg                            000308D4        .\obj\data3.obj
+bfirecg                          0005F548        .\obj\data6.obj
+blockcg                          000331C6        .\obj\data3.obj
+bobincg                          00033E4E        .\obj\data3.obj
+boss1cg                          0005CC62        .\obj\data6.obj
+boss2cg                          0005D4C6        .\obj\data6.obj
+boss7cg                          0005E034        .\obj\data6.obj
+boucg                            00031348        .\obj\data3.obj
+break4                           00033C9E        .\obj\data3.obj
+breakcg                          0002F21C        .\obj\data2.obj
+brkabecg                         0002FD3E        .\obj\data3.obj
+brobocg                          00038756        .\obj\data3.obj
+btencg                           0003ABEE        .\obj\data3.obj
+burancocg                        00033ABC        .\obj\data3.obj
+burankocg                        0002F468        .\obj\data3.obj
+butacg                           00035646        .\obj\data3.obj
+chaoscg                          0002F2A0        .\obj\data2.obj
+contcg                           0003AEF0        .\obj\data3.obj
+dai6cg                           00034F2A        .\obj\data3.obj
+derucg                           0002F092        .\obj\data2.obj
+diefirecg                        0002C144        .\obj\data1.obj
+door6cg                          0003538C        .\obj\data3.obj
+ebigringcg                       0003AA7A        .\obj\data3.obj
+edchaoscg                        0005F668        .\obj\data6.obj
+elecg                            00034F82        .\obj\data3.obj
+endblkcg                         00061CEE        .\obj\data6.obj
+endbosscg                        00060A44        .\obj\data6.obj
+endhanacg                        0006175E        .\obj\data6.obj
+endplaycg                        0005F866        .\obj\data6.obj
+enkeicg                          0003C692        .\obj\data4.obj
+fbutacg                          0003B926        .\obj\data3.obj
+fecg                             0003217A        .\obj\data3.obj
+fetamacg                         000340FC        .\obj\data3.obj
+fire6cg                          00035200        .\obj\data3.obj
+firecg                           000325D2        .\obj\data3.obj
+fish2cg                          00036DD4        .\obj\data3.obj
+fishcg                           00036B6C        .\obj\data3.obj
+fliccg                           0003BA5C        .\obj\data3.obj
+golecg                           0003A53E        .\obj\data3.obj
+greencg                          0002F41E        .\obj\data3.obj
+hachicg                          00035EF4        .\obj\data3.obj
+hashicg                          0002F582        .\obj\data3.obj
+hashiracg                        000339DA        .\obj\data3.obj
+hassyacg                         00033DAA        .\obj\data3.obj
+imocg                            00038BCC        .\obj\data3.obj
+itemcg                           00039658        .\obj\data3.obj
+iwacg                            0003206A        .\obj\data3.obj
+jump2cg                          0003A462        .\obj\data3.obj
+jumpcg                           0003A360        .\obj\data3.obj
+jyamacg                          0002FC10        .\obj\data3.obj
+kagebcg                          0002FDDC        .\obj\data3.obj
+kamerecg                         0003780C        .\obj\data3.obj
+kanicg                           00035A06        .\obj\data3.obj
+kassyacg                         000314FE        .\obj\data3.obj
+kazaricg                         000319E0        .\obj\data3.obj
+kemuricg                         0002BC1E        .\obj\data1.obj
+kiraricg                         0002BD22        .\obj\data1.obj
+kowarecg                         00033978        .\obj\data3.obj
+kusacg                           0003257E        .\obj\data3.obj
+lbosscg                          00061388        .\obj\data6.obj
+logocg                           0001DC00        .\obj\data0.obj
+logomap                          0001E062        .\obj\data0.obj
+masincg                          0005D7B0        .\obj\data6.obj
+mawaricg                         000343DE        .\obj\data3.obj
+metalcg                          0002C5E4        .\obj\data2.obj
+metpat                           0002C564        .\obj\data2.obj
+mizucg                           0002FF60        .\obj\data3.obj
+mogakicg                         0002C03A        .\obj\data1.obj
+moguracg                         00036482        .\obj\data3.obj
+movecg                           0002F66E        .\obj\data3.obj
+musicg                           00037582        .\obj\data3.obj
+mutekicg                         0002BEF2        .\obj\data1.obj
+niwacg                           0003B532        .\obj\data3.obj
+nokocg                           0003467A        .\obj\data3.obj
+ochicg                           000324C6        .\obj\data3.obj
+overcg                           0003A1CE        .\obj\data3.obj
+pengcg                           0003B68E        .\obj\data3.obj
+pistoncg                         0005E860        .\obj\data6.obj
+playcg                           00021AFE        .\obj\data1.obj
+playnocg                         0003945E        .\obj\data3.obj
+playpat                          000211E2        .\obj\data1.obj
+playwrtpat                       000217FE        .\obj\data1.obj
+pyukacg                          00034D4C        .\obj\data3.obj
+ringcg                           00039564        .\obj\data3.obj
+risucg                           0003BB96        .\obj\data3.obj
+rkagecg                          0003438A        .\obj\data3.obj
+rogocg                           00062574        .\obj\data6.obj
+savecg                           0003A9BA        .\obj\data3.obj
+sballcg                          000335EE        .\obj\data3.obj
+scorecg                          00039368        .\obj\data3.obj
+sdsoniccg                        0003B1A0        .\obj\data3.obj
+sekichyucg                       00031B50        .\obj\data3.obj
+senpukicg                        00033734        .\obj\data3.obj
+sisoocg                          000333B2        .\obj\data3.obj
+sp1upcg                          0002E692        .\obj\data2.obj
+spawacg                          0002DFE0        .\obj\data2.obj
+spawamap                         0002DCE0        .\obj\data2.obj
+spcg                             0003487E        .\obj\data3.obj
+spefeccg                         0002E788        .\obj\data2.obj
+spgolecg                         0002E4D4        .\obj\data2.obj
+sphashcg                         0002E7E6        .\obj\data2.obj
+sphouscg                         0002EF2A        .\obj\data2.obj
+sprevcg                          0002E5C2        .\obj\data2.obj
+spupcg                           0002ED36        .\obj\data2.obj
+spzon1cg                         0002E878        .\obj\data2.obj
+spzon2cg                         0002E93A        .\obj\data2.obj
+spzon3cg                         0002EA08        .\obj\data2.obj
+spzon4cg                         0002EAD4        .\obj\data2.obj
+spzon5cg                         0002EB9C        .\obj\data2.obj
+spzon6cg                         0002EC66        .\obj\data2.obj
+staffcg                          00061F76        .\obj\data6.obj
+suimencg                         0002FE3C        .\obj\data3.obj
+swichcg                          00032408        .\obj\data3.obj
+switchcg                         0003401A        .\obj\data3.obj
+tamacg                           0002F6B6        .\obj\data3.obj
+tekyucg                          00033FB8        .\obj\data3.obj
+tencg                            0003A11E        .\obj\data3.obj
+tetsukyucg                       00030754        .\obj\data3.obj
+tilecg                           0002D050        .\obj\data2.obj
+tilemap                          0002CF1C        .\obj\data2.obj
+titlecg                          0001E26E        .\obj\data0.obj
+titlemap                         0001E15A        .\obj\data0.obj
+titlesp                          0001F27A        .\obj\data0.obj
+tmcg                             00020C48        .\obj\data0.obj
+tobiracg                         0003114A        .\obj\data3.obj
+togecg                           0002F854        .\obj\data3.obj
+togehcg                          0002F8D0        .\obj\data3.obj
+togehcg2                         0002FAE4        .\obj\data3.obj
+tonderucg                        00020D3A        .\obj\data0.obj
+tonderumap                       00020C7C        .\obj\data0.obj
+ugokudaicg                       00031094        .\obj\data3.obj
+ukabuiwacg                       00031E08        .\obj\data3.obj
+ukuishicg                        00031F40        .\obj\data3.obj
+unicg                            000389EE        .\obj\data3.obj
+usacg                            0003850E        .\obj\data3.obj
+usagicg                          0003B3DA        .\obj\data3.obj
+warpcg                           0002F142        .\obj\data2.obj
+yacg                             000311EC        .\obj\data3.obj
+yadocg                           00037E2A        .\obj\data3.obj
+yararecg                         00039AB8        .\obj\data3.obj
+yogancg                          000328B0        .\obj\data3.obj
+yukabcg                          000313AC        .\obj\data3.obj
+yukaecg                          00035102        .\obj\data3.obj
+yukafcg                          00034A1C        .\obj\data3.obj
+yukagcg                          000353DC        .\obj\data3.obj
+yukahcg                          00035434        .\obj\data3.obj
+yukaicg                          00035530        .\obj\data3.obj
+zone1blk                         0003BCF2        .\obj\data4.obj
+zone1cg                          0003DCF2        .\obj\data4.obj
+zone1map                         0003F09A        .\obj\data4.obj
+zone2blk                         000411AA        .\obj\data4.obj
+zone2cg                          000414D4        .\obj\data4.obj
+zone2map                         0004301C        .\obj\data4.obj
+zone3blk                         0004580C        .\obj\data4.obj
+zone3cg                          00046016        .\obj\data4.obj
+zone3map                         0004885A        .\obj\data4.obj
+zone4blk                         0004A01A        .\obj\data5.obj
+zone4cg                          0004A7FE        .\obj\data5.obj
+zone4map                         0004E352        .\obj\data5.obj
+zone5blk                         00050782        .\obj\data5.obj
+zone5cg                          000510F0        .\obj\data5.obj
+zone5map                         0005481C        .\obj\data5.obj
+zone6blk                         00056BCC        .\obj\data5.obj
+zone6cg                          00057A66        .\obj\data5.obj
+zone6map                         0005A212        .\obj\data5.obj
+zonecg                           00038D5A        .\obj\data3.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* .\obj\data0.obj                                                            *
+*    CODE                           01DC00             0211E1       0035E2   *
+* .\obj\data1.obj                                                            *
+*    CODE                           0211E2             02C563       00B382   *
+* .\obj\data2.obj                                                            *
+*    CODE                           02C564             02F41D       002EBA   *
+* .\obj\data3.obj                                                            *
+*    CODE                           02F41E             03BCF1       00C8D4   *
+* .\obj\data4.obj                                                            *
+*    CODE                           03BCF2             04A019       00E328   *
+* .\obj\data5.obj                                                            *
+*    CODE                           04A01A             05CC61       012C48   *
+* .\obj\data6.obj                                                            *
+*    CODE                           05CC62             0627FB       005B9A   *
+******************************************************************************
+
+                  Linker Output Filename : .\COM\data.s28
+                  Disk Listing  Filename : .\COM\data.map
+                  Symbol Table  Filename : .\COM\data.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

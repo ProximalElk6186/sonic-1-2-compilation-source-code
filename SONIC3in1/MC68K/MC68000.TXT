@@ -1,0 +1,352 @@
+*************************************************************************
+*************************************************************************
+*									*
+*		ＭＣ６８０００ニーモニック早見表			*
+*									*
+*************************************************************************
+*************************************************************************
+
+	<EA> .. 下記のレジスター及びアドレスが、対象となる
+
+		Dn			An
+		(An)			Dn(An)
+		offset_W(An)		offset_B(An,IX)
+		(An)+			-(An)
+
+		(label_W)		(label_L)
+		(label_W+offset)	(label_L+offset)
+
+	()   .. メモリーアドレスを示す
+		(<EA>) .. このような表記の場合、メモリーアクセスのみ
+		対象である
+
+*************************************************************************
+*************************************************************************
+*									*
+*			検索要目時					*
+*									*
+*************************************************************************
+*************************************************************************
+
+移動
+	半交換			SWAP	SIZE W		XNZVC/-**00
+	全交換			EXG	SIZE L		XNZVC/-----
+	移動			LEA	SIZE L		XNZVC/-----
+	移動（特権命令を含む）	MOVE	SIZE B/W/L	XNZVC/-**00
+	アドレス値移動		MOVEA	SIZE B/W/L	XNZVC/-----
+	レジスター保護移動	MOVEM	SIZE W/L	XNZVC/-----
+	転送移動		MOVEP	SIZE W/L	XNZVC/-----
+	実数移動		MOVEQ	SIZE L		XNZVC/-**00
+演算
+	加算二化十進数		ABCD	SIZE B		XNZVC/*U*U*
+	加算			ADD	SIZE B/W/L	XNZVC/*****
+	加算アドレス		ADDA	SIZE W/L	XNZVC/-----
+	加算実数		ADDI	SIZE B/W/L	XNZVC/*****
+	加算高速実数		ADDQ	SIZE B/W/L	XNZVC/*****
+	加算Ｘフラグ		ADDQ	SIZE B/W/L	XNZVC/*****
+	減算二進化十進		SBCD	SIZE B		XNZVC/*U*U*
+	減算			SUB	SIZE B/W/L	XNZVC/*****
+	減算アドレス		SUBA	SIZE W/L	XNZVC/-----
+	減算実数		SUBI	SIZE B/W/L	XNZVC/*****
+	減算高速実数		SUBQ	SIZE B/W/L	XNZVC/*****
+	減算Ｘフラグ		SUBX	SIZE B/W/L	XNZVC/*****
+	除算符号付き		DIVS	SIZE W		XNZVC/-***0
+	除算符号無し		DIVU	SIZE W		XNZVC/-***0
+	乗算符号付き		MULS	SIZE W		XNZVC/-**00
+	乗算符号無し		MULU	SIZE W		XNZVC/-**00
+	論理積			AND	SIZE B/W/L	XNZVC/-**00
+	論理積			ANDI	SIZE B/W/L	XNZVC/-**00
+	論理和データ		OR	SIZE B/W/L	XNZVC/-**00
+	論理和実数		ORI	SIZE B/W/L	XNZVC/-**00
+	排他論理和データ	EOR	SIZE B/W/L	XNZVC/-**00
+	排他論理和実数		EORI	SIZE B/W/L	XNZVC/-**00
+	２の補数化二進化十進	NBCD	SIZE B		XNZVC/*U*U*
+	２の補数化		NEG 	SIZE B/W/L	XNZVC/*****
+	２の補数化Ｘ減算込	NEGX	SIZE B/W/L	XNZVC/*****
+	符号付き算術用に拡張	EXT	SIZE W/L	XNZVC/-**00
+比較
+	比較判定		TST	SIZE B/W/L	XNZVC/-**00
+	比較データ		CMP	SIZE B/W/L	XNZVC/-****
+	比較アドレス		CMPA	SIZE W/L	XNZVC/-****
+	比較実数		CMPI	SIZE B/W/L	XNZVC/-****
+	比較メモリー		CMPM	SIZE B/W/L	XNZVC/-****
+ビット
+	判定後消去		BCLR	SIZE *B/*W	XNZVC/--*--
+	判定後セット		BSET	SIZE *B/*W	XNZVC/--*--
+	判定後反転		BCHG	SIZE *B/*W	XNZVC/--*--
+	判定のみ		BTST	SIZE *B/*W	XNZVC/--*--
+	セット or クリアー	Scc	SIZE B		XNZVC/-----
+	全ビットの反転		NOT	SIZE B/W/L	XNZVC/-**00
+	クリアーのみ		CLR	SIZE B/W/L	XNZVC/-0100
+	論理シフト左		LSL	SIZE B/*W/L	XNZVC/***0*
+	論理シフト右		LSR	SIZE B/*W/L	XNZVC/***0*
+	算術シフト左		ASL	SIZE B/*W/L	XNZVC/*****
+	算術シフト左		ASR	SIZE B/*W/L	XNZVC/*****
+	ローテート左		ROL	SIZE B/*W/L	XNZVC/-**0*
+	ローテート右		ROR	SIZE B/*W/L	XNZVC/-**0*
+	ローテート左Ｘ込み	ROXL	SIZE B/*W/L	XNZVC/-**0*
+	ローテート右Ｘ込み	ROXR	SIZE B/*W/L	XNZVC/-**0*
+分岐
+	ジャンプ条件		Bcc	SIZE B/W	XNZVC/-----
+	ジャンプ無条件		BRA	SIZE B/W	XNZVC/-----
+	ジャンプ無条件		JMP	SIZE L		XNZVC/-----
+	コール無条件		BSR	SIZE B/W	XNZVC/-----
+	コール無条件		JSR	SIZE L		XNZVC/-----
+	復帰特権ステータス込み	RTE	SIZE -		XNZVC/*****
+	復帰ステータス込み	RTR	SIZE -		XNZVC/*****
+	復帰			RTS	SIZE -		XNZVC/-----
+	ループ条件		DBcc	SIZE W		XNZVC/-----
+	ループ無条件		DBRA	SIZE W		XNZVC/-----
+保護
+	待避			PEA	SIZE L		XNZVC/-----
+	待避			LINK	SIZE L		XNZVC/-----
+	復帰			UNLK	SIZE -		XNZVC/-----
+例外処理
+	既成例外処理		TRAP	SIZE -		XNZVC/-----
+	既成例外処理		TRAPV	SIZE -		XNZVC/-----
+	トラップ／境界チェック	CHK	SIZE W		XNZVC/-*UUU
+	特権停止		STOP	SIZE -		XNZVC/*****
+	何もしない		NOP	SIZE -		XNZVC/-----
+	外部デバイスのリセット	RESET	SIZE -		XNZVC/-----
+	マルチプロセスチェッカーTAS	SIZE -		XNZVC/-**00
+
+*************************************************************************
+演算／加算
+	ABCD.B		(Dy),(Dx)	※拡張ビットＸの内容を加算する
+	ABCD.B		-(Ay),-(Ax)	※拡張ビットＸの内容を加算する
+	ADD.B/W/L	<EA>,Dn
+	ADD.B/W/L	Dn,<EA>
+	ADDA.W/L	<EA>,An
+	ADDI.B/W/L	#実数,<EA>
+	ADDQ.B/W/L	#実数,<EA>	※実数は、１～８
+	ADDX.B/W/L	Dy,Dx		※拡張ビットＸの内容を加算する
+	ADDX.B/W/L	-(Ay),-(Ax)	※拡張ビットＸの内容を加算する
+演算／論理積
+	AND.B/W/L	<EA>,Dn
+	AND.B/W/L	Dn,<EA>
+	ANDI.B/W/L	#実数,<EA>
+
+ビット操作／算術シフト
+	ASL.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	ASL.B/W/L	#実数,Dy	※実数は、１～８
+	ASL.W		メモリー<EA>	※メモリーに対してはワード１ビットのみ
+	ASR.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	ASR.B/W/L	#実数,Dy	※実数は、１～８
+	ASR.W		メモリー<EA>	※メモリーに対してはワード１ビットのみ
+
+分岐／条件ジャンプ	Bcc
+	BCC.B/W		<LABEL>		Cry Clear		(JR NC)
+	BCS.B/W		<LABEL>		Cry Set			(JR C)
+	BEQ.B/W		<LABEL>		Equal			(JR Z)
+	BGE.B/W		<LABEL>		Greater or Equal	(JR Z + NC)
+	BGT.B/W		<LABEL>		Greater			(JR NC)
+	BHI.B/W		<LABEL>		Hight			(-)
+	BLE.B/W		<LABEL>		Less or Equal		(JR Z + C)
+	BLS.B/W		<LABEL>		Low or same		(-)
+	BLT.B/W		<LABEL>		Less			(JR C)
+	BMI.B/W		<LABEL>		Minus			(JR M)
+	BNE.B/W		<LABEL>		Not Equal		(JR NZ)
+	BPL.B/W		<LABEL>		Plus			(JR P)
+	BVC.B/W		<LABEL>		oVerflow Clear		(JR PO)
+	BVS.B/W		<LABEL>		oVerflow Set		(JR PE)
+
+ビット操作／判定後消去
+	BCLR.W		Dn,<EA>		※Ｄｎは、０～６３
+	BCLR.B		#実数,<EA>	※実数は、０～７
+
+分岐／無条件ジャンプ
+	BRA.B/W		<LABEL>		BRanch Always		(JR)
+
+ビット操作／判定後セット
+	BSET.W		Dn,<EA>		※Ｄｎは、０～６３
+	BSET.B		#実数,<EA>	※実数は、０～７
+
+ビット操作／判定後反転
+	BCHG.W		Dn,<EA>		※Ｄｎは、０～６３
+	BCHG.B		#実数,<EA>	※実数は、０～７
+
+分岐／無条件コール
+	BSR.B/W		<LABEL>		Branch SubRoutine	(CALL)
+
+ビット操作／判定のみ
+	BTST.W		Dn,<EA>		※Ｄｎは、０～３１
+	BTST.B		#実数,<EA>	※実数は、０～７
+	BTST.L		#実数,Dn	※実数は、０～６３
+
+トラップ／境界チェック
+	CHK.W		<EA>,Dn
+
+ビット操作／クリアー
+	CLR.B/W/L	<EA>
+
+比較／比較のみ
+	CMP.B/W/L	<EA>,Dn
+	CMPA.W/L	<EA>,An
+	CMPI.B/W/L	#実数,<EA>
+	CMPM.B/W/L	(Ay),(Ax)
+
+分岐／条件ループ	DBcc		条件成立かＤｎ＝－１に成るまでループ
+	DBCC.W		Dn,<LABEL>	Cry Clear		(JR NC)
+	DBF.W		Dn,<LABEL>	Test never true,decrement and Branch
+	DBCS.W		Dn,<LABEL>	Cry Set			(JR C)
+	DBEQ.W		Dn,<LABEL>	Equal			(JR Z)
+	DBGE.W		Dn,<LABEL>	Greater or Equal	(JR Z + NC)
+	DBGT.W		Dn,<LABEL>	Greater			(JR NC)
+	DBHI.W		Dn,<LABEL>	Hight			(-)
+	DBLE.W		Dn,<LABEL>	Less or Equal		(JR Z + C)
+	DBLS.W		Dn,<LABEL>	Low or same		(-)
+	DBLT.W		Dn,<LABEL>	Less			(JR C)
+	DBMI.W		Dn,<LABEL>	Minus			(JR M)
+	DBNE.W		Dn,<LABEL>	Not Equal		(JR NZ)
+	DBPL.W		Dn,<LABEL>	Plus			(JR P)
+	DBT.W		Dn,<LABEL>	test always True,decrement and Branch
+	DBVC.W		Dn,<LABEL>	oVerflow Clear		(JR PO)
+	DBVS.W		Dn,<LABEL>	oVerflow Set		(JR PE)
+
+分岐／無条件ループ	DBcc		条件成立かＤｎ＝－１に成るまでループ
+	DBRA.W		Dn,<LABEL>	Decrement and BRAnch
+
+演算／除算
+	DIVS.W		<EA>,Dn		Dn/<EA>= Dn_low ... Dn_hi ※符号付き
+	DIVU.W		<EA>,Dn		Dn/<EA>= Dn_low ... Dn_hi ※符号無し
+
+演算／排他論理和
+	EOR.B/W/L	Dn,<EA>		<EA> XOR Dn = <EA>
+	EORI.B/W/L	#実数,<EA>	<EA> XOR #実数 = <EA>
+
+移動／交換
+	EXG.L		Rx,Ry
+
+算術／拡張
+	EXT.W/L		Dn		符号付き算術用にＢ＞Ｗ／Ｗ＞Ｌに拡張
+
+分岐／無条件ジャンプ
+	JMP.L		<EA>
+
+分岐／無条件コール
+	JSR.L		<EA>
+
+移動／移動
+	LEA		<EA>,An		<EA>=An
+
+保護／待避
+	LINK		An,#<ディスプレースメント>
+
+ビット操作／論理シフト
+	LSL.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	LSL.B/W/L	#実数,Dy	※実数は、１～８
+	LSL.W		(<EA>)		※メモリーに対してはワード１ビットのみ
+	LSR.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	LSR.B/W/L	#実数,Dy	※実数は、１～８
+	LSR.W		(<EA>)		※メモリーに対してはワード１ビットのみ
+
+移動／移動
+	MOVE.B/W/L	<EA>,<EA>
+	MOVE.W		<EA>,CCR	※対象はＷだが内容はＢ	XNZVC/*****
+	MOVE.W		<EA>,SR		※特権命令		XNZVC/*****
+	MOVE.W		SR,<EA>					XNZVC/-----
+	MOVE.L		<EA>,USP	※特権命令		XNZVC/-----
+	MOVE.L		USP,<EA>	※特権命令		XNZVC/-----
+	MOVEA.W/L	<EA>,An
+	MOVEM.W/L	<レジスターリスト>,(<EA>)
+	MOVEM.W/L	(<EA>),<レジスターリスト>
+	MOVEP.W/L	Dx,d(Ay)
+	MOVEP.W/L	d(Ay),Dx
+	MOVEQ.L		#実数,Dn
+
+演算／乗算
+	MULS.W		<EA>,Dn		<EA>*Dn_W=Dn_L	※符号付き
+	MULU.W		<EA>,Dn		<EA>*Dn_W=Dn_L	※符号無し
+
+演算／２の補数化（×（－１））
+	NBCD.B		<EA>		0-<EA>二進化十進-<X>=<EA>
+	NEG.B/W/L	<EA>		0-<EA>=<EA>
+	NEGX.B/W/L	<EA>		0-<EA>-<X>=<EA>
+
+例外処理／何もしない
+	NOP
+
+ビット処理・１の補数化（全ビットの反転）
+	NOT.B/W/L	<EA>
+
+演算／論理和
+	OR.B/W/L	Dn,<EA>		<EA> OR Dn = <EA>
+	ORI.B/W/L	#実数,<EA>	<EA> OR #実数 = <EA>
+
+保護／待避
+	PEA		<EA>
+
+例外処理／外部デバイスのリセット
+	RESET
+
+ビット操作／ローテート
+	ROL.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	ROL.B/W/L	#実数,Dy	※実数は、１～８
+	ROL.W		(<EA>)		※メモリーに対してはワード１ビットのみ
+	ROR.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	ROR.B/W/L	#実数,Dy	※実数は、１～８
+	ROR.W		(<EA>)		※メモリーに対してはワード１ビットのみ
+	ROXL.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	ROXL.B/W/L	#実数,Dy	※実数は、１～８
+	ROXL.W		(<EA>)		※メモリーに対してはワード１ビットのみ
+	ROXR.B/W/L	Dx,Dy		※Ｄｘは、０～６３
+	ROXR.B/W/L	#実数,Dy	※実数は、１～８
+	ROXR.W		(<EA>)		※メモリーに対してはワード１ビットのみ
+
+分岐／復帰（リターン）
+	RTE				※特権命令
+	RTR
+	RTS
+
+算術／減算
+	SBCD.B		Dy,Dx		Dx-Dy-X=Dy
+	SBCD.B		-(Ay),-(Ax)	(Ax)-(Ay)-X=(Ay)
+
+ビット操作／セット or クリアー	Scc	※条件成立で全ビットオン他でオフ
+	SCC.B		<EA>		Cry Clear		(JR NC)
+	SF.B		<EA>		Test never true,decrement and Branch
+	SCS.B		<EA>		Cry Set			(JR C)
+	SEQ.B		<EA>		Equal			(JR Z)
+	SGE.B		<EA>		Greater or Equal	(JR Z + NC)
+	SGT.B		<EA>		Greater			(JR NC)
+	SHI.B		<EA>		Hight			(-)
+	SLE.B		<EA>		Less or Equal		(JR Z + C)
+	SLS.B		<EA>		Low or same		(-)
+	SLT.B		<EA>		Less			(JR C)
+	SMI.B		<EA>		Minus			(JR M)
+	SNE.B		<EA>		Not Equal		(JR NZ)
+	SPL.B		<EA>		Plus			(JR P)
+	ST.B		<EA>		test always True,decrement and Branch
+	SVC.B		<EA>		oVerflow Clear		(JR PO)
+	SVS.B		<EA>		oVerflow Set		(JR PE)
+
+例外処理／停止
+	STOP		#実数		※特権命令
+
+算術／減算
+	SUB.B/W/L	<EA>,Dn		Dn-<EA>=Dn
+	SUB.B/W/L	Dn,<EA>		<EA>-Dn=<EA>
+	SUBA.W/L	<EA>,An		An-<EA>=An
+	SUBI.B/W/L	#実数,<EA>	<EA>-#実数=<EA>
+	SUBQ.B/W/L	#実数,<EA>	<EA>-#実数=<EA>	※実数は、１～８
+	SUBX.B/W/L	Dy,Dx		Dy-Dx-X=Dx
+	SUBX.B/W/L	(Ay),(Ax)	(Ay)-(Ax)-X=(Ax)
+
+移動／交換
+	SWAP.W		Dn		上位／下位のビット交換
+
+マルチプロセス／チェッカー
+	TAS		<EA>
+
+分岐／既成外処理
+	TRAP		#<ベクタ番号>	※ベクタ番号は０～１５
+	TRAPV				※例外ベクタ番号は７，２８番地
+
+算術／判定
+	TST.B/W/L	<EA>
+
+保護／復帰
+	UNLK		An
+
+*************************************************************************
+

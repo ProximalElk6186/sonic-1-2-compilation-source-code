@@ -1,0 +1,599 @@
+	XDEF	itemTable
+
+itemTable	
+	dc.w	path01-itemTable,path11-itemTable
+	dc.w	path21-itemTable,path31-itemTable
+	dc.w	path41-itemTable,path51-itemTable
+	dc.w	path61-itemTable,path71-itemTable
+	dc.w	path81-itemTable,path91-itemTable
+;
+; -1 means end of list
+; -2 means checkpoint
+; -3 means chaos emerald
+;
+;
+;	dc.b	TYPE + frame number, angle
+;	dc.b	-1 ends list
+;
+
+RINGTYPE	equ	$00	
+BOMBTYPE	equ	$40	; used to be $80
+
+path11:
+path21:
+path31:
+path41:
+path51:
+path61:
+path71:
+path81:
+path91:
+
+path01:
+	dc.b	-1
+p02:
+	dc.b	-1
+p03:
+	dc.b	-1
+p04:
+	dc.b	-1
+p05:
+	dc.b	-1
+p06:
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$04+BOMBTYPE,$50
+	dc.b	$06+RINGTYPE,$50
+	dc.b	$08+RINGTYPE,$50
+	dc.b	-1
+p07:
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$30
+	dc.b	$04+BOMBTYPE,$30
+	dc.b	$06+RINGTYPE,$30
+	dc.b	$08+RINGTYPE,$30
+	dc.b	-1
+p08:
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$04+BOMBTYPE,$50
+	dc.b	$06+RINGTYPE,$50
+	dc.b	$08+RINGTYPE,$50
+	dc.b	-1
+p09:
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$30
+	dc.b	$04+BOMBTYPE,$30
+	dc.b	$06+RINGTYPE,$30
+	dc.b	$08+RINGTYPE,$30
+	dc.b	-1
+p10:
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$04+BOMBTYPE,$60
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$60
+	dc.b	-1
+p11:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	-1
+p12:
+	dc.b	$00+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$04+BOMBTYPE,$20
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$20
+	dc.b	-1
+p13:
+	dc.b	-1
+p14:
+	dc.b	-1
+p15:
+	dc.b	-1	; 1st CP 	20/35 rings to go
+p16:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	-1
+p17:
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$08+RINGTYPE,$58
+	dc.b	-1
+p18:
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$70
+	dc.b	-1
+p19:
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$08+RINGTYPE,$58
+	dc.b	-1
+p20:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	-1
+p21:
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$28
+	dc.b	-1
+p22:
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$10
+	dc.b	-1
+p23:
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$28
+	dc.b	-4
+p24:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	-1
+p25:
+	dc.b	-1
+p26:
+	dc.b	-2	; 2nd CP 	40/80 rings to go (20/45)
+p27:
+	dc.b	-1
+p28:
+	dc.b	-1
+p29:
+	dc.b	$05+RINGTYPE,$70
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+	dc.b	-1
+p30:
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$05+RINGTYPE,$70
+	dc.b	-1
+p31:
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$70
+	dc.b	-1
+p32:
+	dc.b	$05+RINGTYPE,$10
+	dc.b	$07+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	-1
+p33:
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$05+RINGTYPE,$10
+	dc.b	-1
+p34:
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$10
+	dc.b	-1
+p35:
+	dc.b	$05+RINGTYPE,$70
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+	dc.b	-1
+p36:
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$05+RINGTYPE,$70
+	dc.b	-1
+p37:
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$70
+	dc.b	-1
+p38:
+	dc.b	$05+RINGTYPE,$10
+	dc.b	$07+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	-1
+p39:
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$05+RINGTYPE,$10
+	dc.b	-1
+p40:
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$10
+	dc.b	-1
+p41:
+	dc.b	-2	; 3rd CP 	70/140 rings to go (30/56)
+p42:
+	dc.b	-1
+p43:
+	dc.b	-1	
+p44:
+	dc.b	-3
+p45:
+	dc.b	-1	
+p46:
+	dc.b	-1	
+p47:
+	dc.b	-1	
+
+
+
+	IFNE 0
+path01:
+	dc.b	-1
+p02:
+	dc.b	-1
+p03:
+	dc.b	-1
+p04:
+	dc.b	-1
+p05:
+	dc.b	-1
+p06:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$06+RINGTYPE,$50
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$20
+	dc.b	$0e+RINGTYPE,$30
+	dc.b	-1
+p07:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	-1
+p08:
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$01+RINGTYPE,$54
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$5d
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$64
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$6c
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0c+RINGTYPE,$6c
+	dc.b	$0d+RINGTYPE,$68
+	dc.b	$0e+RINGTYPE,$64
+	dc.b	$0f+RINGTYPE,$60
+	dc.b	$10+RINGTYPE,$5c
+	dc.b	$11+RINGTYPE,$58
+	dc.b	$12+RINGTYPE,$54
+	dc.b	$13+RINGTYPE,$50
+	dc.b	$14+RINGTYPE,$50
+	dc.b	$15+RINGTYPE,$50
+	dc.b	$16+RINGTYPE,$50
+	dc.b	$17+RINGTYPE,$50
+	dc.b	-1
+p09:
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$03+RINGTYPE,$50
+	dc.b	$04+RINGTYPE,$50
+	dc.b	$05+RINGTYPE,$50
+	dc.b	$06+RINGTYPE,$50
+	dc.b	$07+RINGTYPE,$50
+	dc.b	$08+RINGTYPE,$50
+	dc.b	$09+RINGTYPE,$4c
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$44
+	dc.b	-1
+p10:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$03+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$07+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$40
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0d+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$40
+	dc.b	$0f+RINGTYPE,$40
+	dc.b	-1
+p11:
+	dc.b	$00+RINGTYPE,$44
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$4c
+	dc.b	$03+RINGTYPE,$50
+	dc.b	$04+RINGTYPE,$50
+	dc.b	$05+RINGTYPE,$50
+	dc.b	$06+RINGTYPE,$50
+	dc.b	-1
+p12:
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$01+RINGTYPE,$54
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$5d
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$64
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$6c
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0c+RINGTYPE,$6c
+	dc.b	$0d+RINGTYPE,$68
+	dc.b	$0e+RINGTYPE,$64
+	dc.b	$0f+RINGTYPE,$60
+	dc.b	$10+RINGTYPE,$5c
+	dc.b	$11+RINGTYPE,$58
+	dc.b	$12+RINGTYPE,$54
+	dc.b	$13+RINGTYPE,$50
+	dc.b	$14+RINGTYPE,$4c
+	dc.b	$15+RINGTYPE,$48
+	dc.b	$16+RINGTYPE,$44
+	dc.b	$17+RINGTYPE,$40
+	dc.b	-1
+p13:
+	dc.b	$00+RINGTYPE,$3c
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$34
+	dc.b	$03+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$14
+	dc.b	$0f+RINGTYPE,$18
+	dc.b	$10+RINGTYPE,$1c
+	dc.b	$11+RINGTYPE,$20
+	dc.b	$12+RINGTYPE,$24
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$14+RINGTYPE,$2c
+	dc.b	$15+RINGTYPE,$30
+	dc.b	$16+RINGTYPE,$34
+	dc.b	$17+RINGTYPE,$38
+	dc.b	-1
+p14:
+	dc.b	$00+RINGTYPE,$3c
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$34
+	dc.b	$03+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$14
+	dc.b	$0f+RINGTYPE,$18
+	dc.b	$10+RINGTYPE,$1c
+	dc.b	$11+RINGTYPE,$20
+	dc.b	$12+RINGTYPE,$24
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$14+RINGTYPE,$2c
+	dc.b	$15+RINGTYPE,$30
+	dc.b	$16+RINGTYPE,$34
+	dc.b	$17+RINGTYPE,$38
+	dc.b	-1
+p15:
+	dc.b	$00+RINGTYPE,$3c
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$34
+	dc.b	$03+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	-1
+p16:
+	dc.b	-2
+p17:
+	dc.b	-3
+p18:
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$70
+	dc.b	-1
+p19:
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$08+RINGTYPE,$58
+	dc.b	-1
+p20:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	-1
+p21:
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$28
+	dc.b	-1
+p22:
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$10
+	dc.b	-1
+p23:
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$28
+	dc.b	-1
+p24:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	-1
+p25:
+	dc.b	-1
+p26:
+	dc.b	-2	; 2nd CP 	40/80 rings to go (20/45)
+p27:
+	dc.b	-1
+p28:
+	dc.b	-1
+p29:
+	dc.b	$05+RINGTYPE,$70
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+	dc.b	-1
+p30:
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$05+RINGTYPE,$70
+	dc.b	-1
+p31:
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$70
+	dc.b	-1
+p32:
+	dc.b	$05+RINGTYPE,$10
+	dc.b	$07+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	-1
+p33:
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$05+RINGTYPE,$10
+	dc.b	-1
+p34:
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$10
+	dc.b	-1
+p35:
+	dc.b	$05+RINGTYPE,$70
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+	dc.b	-1
+p36:
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$05+RINGTYPE,$70
+	dc.b	-1
+p37:
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$70
+	dc.b	-1
+p38:
+	dc.b	$05+RINGTYPE,$10
+	dc.b	$07+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	-1
+p39:
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$05+RINGTYPE,$10
+	dc.b	-1
+p40:
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$10
+	dc.b	-1
+p41:
+	dc.b	-1	; 3rd CP 	70/140 rings to go (30/56)
+p42:
+	dc.b	-3
+	ENDC
+
+
+
+
+
+********************************************************************************

@@ -1,0 +1,15 @@
+30101S2
+l zone2_b1.
+l zone2_b2.
+p
+2
+6
+3
+bs zone2
+zone2blk
++c
+cc zone2
+zone2cg
+ps zone2
+q
+

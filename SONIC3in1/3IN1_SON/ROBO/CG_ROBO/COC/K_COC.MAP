@@ -1,0 +1,43 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+k_coc_00                         0EDC06        k_coc_m.obj
+k_coc_01                         0EDC2E        k_coc_m.obj
+k_coc_02                         0EDC5C        k_coc_m.obj
+k_coc_03                         0EDC7E        k_coc_m.obj
+k_coc_04                         0EDCAA        k_coc_m.obj
+k_coc_05                         0EDCD6        k_coc_m.obj
+k_coc_06                         0EDD06        k_coc_m.obj
+k_coc_07                         0EDD38        k_coc_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0ECA20    0EDD63                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* k_coc.obj                                                                  *
+*    CODE                           0ECA20             0EDC05       0011E6   *
+* k_coc_m.obj                                                                *
+*    CODE                           0EDC06             0EDD63       00015E   *
+******************************************************************************
+
+                  Linker Output Filename : k_coc.s28
+                  Disk Listing  Filename : k_coc.map
+                  Symbol Table  Filename : k_coc.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

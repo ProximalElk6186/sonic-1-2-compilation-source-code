@@ -1,0 +1,358 @@
+*{^Idc?b^I^G^G^G^G^G^G^G^G^G^G$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>,$^>^>^G^G^B^;}
+
+	xdef	zonemaptbl
+
+zonemaptbl:
+	dc.w	zone00_0a-zonemaptbl,zone00_0b-zonemaptbl
+	dc.w	zone00_1a-zonemaptbl,zone00_1b-zonemaptbl
+	dc.w	zone01_0a-zonemaptbl,zone01_0b-zonemaptbl
+	dc.w	zone01_1a-zonemaptbl,zone01_1b-zonemaptbl
+	dc.w	zone02_0a-zonemaptbl,zone02_0b-zonemaptbl
+	dc.w	zone02_1a-zonemaptbl,zone02_1b-zonemaptbl
+	dc.w	zone03_0a-zonemaptbl,zone03_0b-zonemaptbl
+	dc.w	zone03_1a-zonemaptbl,zone03_1b-zonemaptbl
+	dc.w	zone04_0a-zonemaptbl,zone04_0b-zonemaptbl
+	dc.w	zone04_1a-zonemaptbl,zone04_1b-zonemaptbl
+	dc.w	zone05_0a-zonemaptbl,zone05_0b-zonemaptbl
+	dc.w	zone05_1a-zonemaptbl,zone05_1b-zonemaptbl
+	dc.w	zone06_0a-zonemaptbl,zone06_0b-zonemaptbl
+	dc.w	zone06_1a-zonemaptbl,zone06_1b-zonemaptbl
+	dc.w	zone07_0a-zonemaptbl,zone07_0b-zonemaptbl
+	dc.w	zone07_1a-zonemaptbl,zone07_1b-zonemaptbl
+	dc.w	zone08_0a-zonemaptbl,zone08_0b-zonemaptbl
+	dc.w	zone08_1a-zonemaptbl,zone08_1b-zonemaptbl
+	dc.w	zone09_0a-zonemaptbl,zone09_0b-zonemaptbl
+	dc.w	zone09_1a-zonemaptbl,zone09_1b-zonemaptbl
+	dc.w	zone0a_0a-zonemaptbl,zone0a_0b-zonemaptbl
+	dc.w	zone0a_1a-zonemaptbl,zone0a_1b-zonemaptbl
+	dc.w	zone0b_0a-zonemaptbl,zone0b_0b-zonemaptbl
+	dc.w	zone0b_1a-zonemaptbl,zone0b_1b-zonemaptbl
+	dc.w	zone0c_0a-zonemaptbl,zone0c_0b-zonemaptbl
+	dc.w	zone0c_1a-zonemaptbl,zone0c_1b-zonemaptbl
+	dc.w	zone0d_0a-zonemaptbl,zone0d_0b-zonemaptbl
+	dc.w	zone0d_1a-zonemaptbl,zone0d_1b-zonemaptbl
+	dc.w	zone0e_0a-zonemaptbl,zone0e_0b-zonemaptbl
+	dc.w	zone0e_1a-zonemaptbl,zone0e_1b-zonemaptbl
+	dc.w	zone0f_0a-zonemaptbl,zone0f_0b-zonemaptbl
+	dc.w	zone0f_1a-zonemaptbl,zone0f_1b-zonemaptbl
+	dc.w	zone10_0a-zonemaptbl,zone10_0b-zonemaptbl
+	dc.w	zone10_1a-zonemaptbl,zone10_1b-zonemaptbl
+
+zone00_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone00/zone000?smp
+zone00_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone00/zone001?smp
+
+zone00_0b:
+zone00_1b:
+*	dc.b	128-1,16-1	;h & v
+
+*	incbin	edit/zone00/zone00b0?smp
+
+	dc.b	04-1,02-1	;h & v
+
+	dc.b	$f8,$f9,$fa,$fb
+	dc.b	$fc,$fd,$fe,$ff
+
+zone01_0a:
+zone01_1a:
+zone01_0b:
+zone01_1b:
+zone02_0a:
+zone02_1a:
+zone02_0b:
+zone02_1b:
+	dc.b	01-1,01-1	;h & v
+
+	dc.b	00,00
+
+	ifnz	0
+zone02_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone02/zone020?smp
+
+zone02_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone02/zone021?smp
+
+zone02_0b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone02/zone020?smp
+
+zone02_1b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone02/zone023?smp
+	endif
+
+zone03_0a:
+zone03_1a:
+zone03_0b:
+zone03_1b:
+	dc.b	01-1,01-1	;h & v
+
+	dc.b	00,00
+
+zone04_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone04/zone040?smp
+zone04_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone04/zone041?smp
+
+zone04_0b:
+zone04_1b:
+zone05_0b:
+zone05_1b:
+*	dc.b	128-1,16-1	;h & v
+
+*	incbin	edit/zone04/zone043?smp
+
+	dc.b	09-1,16-1	;h & v
+
+	dc.b	$60,$61,$62,$63,$64,$F2,$FF,$FE,$FD
+	dc.b	$70,$71,$72,$73,$74,$60,$FC,$DE,$CF
+	dc.b	$E0,$E1,$E2,$E3,$E4,$70,$C5,$C4,$BA
+	dc.b	$F0,$F1,$F2,$F3,$F4,$E2,$B5,$A5,$93
+
+	dc.b	$60,$61,$62,$63,$64,$F2,$FF,$FE,$FD
+	dc.b	$70,$71,$72,$73,$74,$60,$FC,$DE,$CF
+	dc.b	$E0,$E1,$E2,$E3,$E4,$70,$C5,$C4,$BA
+	dc.b	$F0,$F1,$F2,$F3,$F4,$E2,$B5,$A5,$93
+
+	dc.b	$60,$61,$62,$63,$64,$F2,$FF,$FE,$FD
+	dc.b	$70,$71,$72,$73,$74,$60,$FC,$DE,$CF
+	dc.b	$E0,$E1,$E2,$E3,$E4,$70,$C5,$C4,$BA
+	dc.b	$F0,$F1,$F2,$F3,$F4,$E2,$B5,$A5,$93
+
+	dc.b	$60,$61,$62,$63,$64,$F2,$FF,$FE,$FD
+	dc.b	$70,$71,$72,$73,$74,$60,$FC,$DE,$CF
+	dc.b	$E0,$E1,$E2,$E3,$E4,$70,$C5,$C4,$BA
+	dc.b	$F0,$F1,$F2,$F3,$F4,$E2,$B5,$A5,$93
+
+zone05_0a:
+zone05_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone04/zone042?smp
+
+zone06_0a:
+zone06_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone10/zone101?smp
+
+zone06_0b:
+zone06_1b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone10/zone102?smp
+
+zone07_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone00/zone002?smp
+zone07_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone00/zone003?smp
+
+zone07_0b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone00/zone00a?smp
+
+zone07_1b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone00/zone00b?smp
+
+zone08_0a:
+zone08_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone08/zone080?smp
+
+zone08_0b:
+zone08_1b:
+*	dc.b	128-1,16-1	;h & v
+
+*	incbin	edit/zone08/zone081?smp
+
+	dc.b	08-1,09-1	;h & v
+
+	dc.b	$A3,$A3,$A3,$A3,$A3,$A3,$A3,$A3
+	dc.b	$A0,$A1,$A0,$A1,$A0,$A1,$A0,$A1
+	dc.b	$C0,$C1,$C2,$C3,$C4,$C5,$C6,$C7
+	dc.b	$D0,$D1,$D2,$D3,$D4,$D5,$D6,$D7
+	dc.b	$E0,$E1,$E2,$E3,$E4,$E5,$E6,$E7
+	dc.b	$B0,$B1,$B0,$B1,$B0,$B1,$B0,$B1
+	dc.b	$A2,$A2,$A2,$A2,$A2,$A2,$A2,$A2
+	dc.b	$B2,$B2,$B2,$B2,$B2,$B2,$B2,$B2
+	dc.b	$B2,$B2,$B2,$B2,$B2,$B2,$B2,$B2
+
+zone09_0a:
+zone09_1a:
+zone09_0b:
+zone09_1b:
+	dc.b	01-1,01-1	;h & v
+
+	dc.b	00,00
+
+zone0a_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0a/zone0a0?smp
+
+zone0a_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0a/zone0a1?smp
+
+zone0a_0b:
+zone0a_1b:
+*	dc.b	128-1,16-1	;h & v
+
+*	incbin	edit/zone0a/zone0a2?smp
+
+	dc.b	06-1,04-1	;h & v
+
+	dc.b	$00,$00,$00,$00,$00,$00
+	dc.b	$02,$4F,$02,$1F,$02,$1F
+	dc.b	$49,$4A,$4B,$23,$54,$6C
+	dc.b	$4C,$4D,$4E,$32,$5A,$74
+
+zone0b_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0b/zone0b0?smp
+
+zone0b_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0b/zone0b1?smp
+
+zone0b_0b:
+zone0b_1b:
+	dc.b	04-1,04-1	;h & v
+
+	dc.b	$58,$5C,$63,$64
+	dc.b	$65,$66,$6E,$6F
+	dc.b	$73,$80,$86,$A3
+	dc.b	$B0,$E7,$E8,$E9
+
+zone0c_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0c/zone0c0?smp
+
+zone0c_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0c/zone0c1?smp
+
+zone0c_0b:
+zone0c_1b:
+	dc.b	04-1,02-1	;h & v
+
+	dc.b	$b1,$b2,$b3,$b4
+	dc.b	$b5,$b6,$b7,$b8
+
+zone0d_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0d/zone0d0?smp
+
+zone0d_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0d/zone0d1?smp
+
+zone0d_0b:
+zone0d_1b:
+	dc.b	06-1,07-1	;h & v
+
+	dc.b	$A0,$A1,$A2,$00,$A4,$A5
+	dc.b	$B0,$B1,$B2,$B3,$B4,$B5
+	dc.b	$C0,$C1,$C2,$C3,$C4,$C5
+	dc.b	$D0,$D1,$D2,$D3,$D4,$D5
+	dc.b	$E0,$E1,$E2,$E3,$E4,$E5
+	dc.b	$E0,$E3,$E2,$E3,$E4,$E5
+	dc.b	$E0,$E4,$E2,$E1,$E4,$E5
+
+	ifnz	0
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0d/zone0d4?smp
+
+
+	dc.b	12-1,12-1	;h & v
+
+	dc.b	$00,$e1,$c0,$e1,$d0,$f0,$f1,$e1,$00,$f3,$e1,$00
+	dc.b	$c4,$c4,$e5,$e2,$e0,$f2,$c5,$c5,$c5,$f4,$c4,$c4
+	dc.b	$d1,$d1,$d2,$d1,$d2,$d1,$d1,$d2,$d1,$d1,$d1,$d2
+	dc.b	$c7,$b0,$c7,$c7,$c7,$c7,$c7,$c7,$c7,$b0,$c7,$c7
+	dc.b	$c5,$f5,$00,$00,$e1,$00,$e1,$00,$e1,$f5,$c5,$c5
+	dc.b	$00,$f6,$00,$f4,$c5,$c5,$c5,$b0,$e3,$e4,$00,$00
+	dc.b	$00,$e6,$e7,$e8,$00,$00,$00,$e6,$f7,$f7,$f2,$00
+	dc.b	$d3,$d4,$d5,$d6,$d7,$d8,$d3,$d4,$d5,$d6,$d7,$d8
+	dc.b	$e1,$e1,$b0,$f8,$f9,$e1,$e1,$e1,$f2,$e1,$e1,$e1
+	dc.b	$00,$00,$f5,$d9,$e0,$b8,$b9,$ca,$cb,$00,$b0,$00
+	dc.b	$e1,$e1,$f6,$e1,$e1,$c8,$c9,$f4,$e9,$e1,$f5,$f9
+	dc.b	$f8,$f9,$e9,$00,$00,$00,$00,$00,$e9,$00,$f6,$e6
+;;;	even
+
+	endif
+
+zone0e_0a:
+zone0e_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0d/zone0d2?smp
+
+zone0e_0b:
+zone0e_1b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0d/zone0d3?smp
+
+zone0f_0a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0f/zone0f0?smp
+
+zone0f_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0f/zone0f1?smp
+
+zone0f_0b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0f/zone0f2?smp
+
+zone0f_1b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone0f/zone0f3?smp
+
+zone10_0a:
+zone10_1a:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone10/zone100?smp
+
+zone10_0b:
+zone10_1b:
+	dc.b	128-1,16-1	;h & v
+
+	incbin	edit/zone10/zone103?smp

@@ -1,0 +1,4 @@
+INT.ASM:35:     btst.b  #6,mdstatus             ; mega drive status (NTSC or PAL)
+INT.ASM:80:     btst.b  #6,mdstatus             ; mega drive status (NTSC or PAL)
+MAIN.ASM:88:    andi.b  #%11000000,d0           ; (Jp or Us,NTSC or PAL)
+

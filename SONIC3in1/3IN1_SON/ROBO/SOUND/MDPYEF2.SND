@@ -1,0 +1,1051 @@
+;========================================================================
+;
+;		ＭＳＸぷよぷよからの効果音です。移植も有りです。
+;
+;========================================================================
+
+EF_VL	EQU	-1		;家庭用の時は－４程度
+
+;
+;////////////////////////////////////////////////////////////////
+;		メッセージ表示音
+;////////////////////////////////////////////////////////////////
+EFP01:
+	DB	1
+	ARJUST
+	DB	7,1,18H+EF_VL,0,0,-8,0,5
+	DW	DEFP01,CNT+$4600
+
+
+DEFP01:	DB	CMCHON,G6,N1,CMVAR,-5,G5
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		選択音
+;////////////////////////////////////////////////////////////////
+EFP02:
+	DB	1
+	ARJUST
+	DB	7,1,31+EF_VL,0,0,8,0,5
+	DW	DEFP02,CNT+$0B00
+
+DEFP02:
+	DB	E6,N1,DS5
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		普通の決定音
+;////////////////////////////////////////////////////////////////
+EFP03:
+	DB	1
+	ARJUST
+	DB	8,1,31+EF_VL,0,1,3,0,5
+	DW	DEFP03,CNT+$0C00
+
+DEFP03:
+	DB	CMSETR,REG0,3
+DEFP03R1:
+	DB	CMCHON,F6,N1,F5,N6,CMCHOF,CMVAR,-7
+	DB	CMREPT,REG0
+	DW	DEFP03R1
+	DB	CMEND
+
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ぷよ回転音
+;////////////////////////////////////////////////////////////////
+EFP04:
+	DB	1
+	ARJUST
+	DB	7,2,28+EF_VL,0,0,0,0,2
+	DW	DEFP04,CNT+$0000
+
+
+DEFP04:
+	DB	CMNONO,7
+	DB	G5,N2,G8,N3,CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ふうせんを割る
+;////////////////////////////////////////////////////////////////
+EFP05:
+	DB	1
+	ARJUST
+	DB	9,1,29+EF_VL,0,0,0,0,2
+	DW	DEFP05,CNT+$4600
+
+
+DEFP05:DB	F2,N1,D2,CMFLAG,2,CMTONE,0,CMNONO,7
+	DB	CMVAR,2,E7,N2
+	DB	CMFADE,90H,040H
+DEFP05R1:
+	DB	C7,N6,CMBIAS,-1
+	DB	CMBRFS
+	DW	DEFP05R1
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		着地　３			$15
+;////////////////////////////////////////////////////////////////
+EFP06:
+	DB	1
+	ARJUST
+	DB	8,1,29+EF_VL,0,0,0,0,5
+	DW	DEFP06,CNT+$4600
+
+DEFP06:
+	DB	CMCHON,CMFADE,90H,0FFH,AS2,N1,G2
+	DB	CMSWEP,84H,G2,N8
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　１			$16
+;////////////////////////////////////////////////////////////////
+EFP07:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,0,0,5
+	DW	DEFP07,CNT+$0500
+
+DEFP07:
+	DB	CMVAR,-5
+	DB	CMFADE,87H,50H
+	DB	CMTONE,19H,CMBIAS,-8
+DEFP071:
+	DB	CMSWEP,$83,G5,N3,E6	;A5
+	DB	CMBRFS
+	DW	DEFP071
+
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　２			$17
+;////////////////////////////////////////////////////////////////
+EFP08:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,2,0,5
+	DW	DEFP07,CNT+$0500
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　３			$18
+;////////////////////////////////////////////////////////////////
+EFP09:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,4,0,5
+	DW	DEFP07,CNT+$0500
+
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　４			$19
+;////////////////////////////////////////////////////////////////
+EFP0A:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,6,0,5
+	DW	DEFP07,CNT+$0500
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　５			$1A
+;////////////////////////////////////////////////////////////////
+EFP0B:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,7,0,5
+	DW	DEFP07,CNT+$0500
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　６			$1B
+;////////////////////////////////////////////////////////////////
+EFP0C:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,9,0,5
+	DW	DEFP07,CNT+$0500
+
+
+
+;////////////////////////////////////////////////////////////////
+;		消える音　７			$1C
+;////////////////////////////////////////////////////////////////
+EFP0D:
+	DB	1
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,11,0,5
+	DW	DEFP07,CNT+$0500
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		レベル　アップ			$1D
+;////////////////////////////////////////////////////////////////
+EFP0E:
+	DB	1
+	ARJUST
+	DB	0AH,1+40H,31+EF_VL,0,0,0,0,5		;
+	DW	DEFP37,CNT+$0C00
+
+DEFP37:
+	DB	CMTONE,8
+	DB	CMSETR,REG0,$0C
+DEFP371:
+	DB	CMSWEP,$82,C5,N3,CMBIAS,2
+	DB	CMREPT,REG0
+	DW	DEFP371
+
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		カーバンクル　歩く		$1E
+;////////////////////////////////////////////////////////////////
+EFP0F:
+	DB	1
+	ARJUST
+	DB	7,1,21+EF_VL,0,0,0,0,5
+	DW	DEFP0F,CNT+$2700
+
+DEFP0F:
+	DB	CMSWEP,2,C7,N3,CMSWEP,$82,CMVAR,-5,C4,CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ビッグ　ぷよぷよ　落下
+;////////////////////////////////////////////////////////////////
+EFP10:
+	DB	2
+	ARJUST
+	DB	0AH,1,31+EF_VL,0,0,-2,0,5
+	DW	DEFP10,CNT+$4600
+	DB	0BH,1,26+EF_VL,0,0,-2,0,4
+	DW	DEFP10F,CNT+$4600
+
+
+DEFP10F:
+	DB	NL,N12,CMTUNE,-2
+DEFP10:DB	CMCHON,CMFADE,90H+EF_VL,040H
+	DB	CMSWEP,2,A3,N4,CMSWEP,0,CMVIBR,11H
+	DB	CMSETR,REG0,4
+DEFP10R1:
+	DB	G3,N12,CMBIAS,2
+	DB	CMREPT,REG0
+	DW	DEFP10R1
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		得点追加
+;////////////////////////////////////////////////////////////////
+EFP11:
+	DB	1
+	ARJUST
+	DB	7,1,28+EF_VL,0,0,3,0,5
+	DW	DEFP11,CNT+$0C00
+
+DEFP11:
+	DB	CMTUNE,-7
+	DB	CMFADE,98H+EF_VL,0FFH
+	DB	D5,N1,D6,G7,N4
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		床　くずれる（ゲームオーバー）		$21
+;////////////////////////////////////////////////////////////////
+EFP12:
+	DB	3
+	ARJUST
+	DB	9,$41,26+EF_VL,0,0,8,0,0
+	DW	DEFP12,CNT+$4900
+	DB	0AH,$41,26+EF_VL,0,0,8,0,1
+	DW	DEFP12F,CNT+$4900
+	DB	0BH,$41,20+EF_VL,0,0,0,0,2
+	DW	DEFP122,CNT+$4600
+
+
+
+DEFP12F:
+	DB	NL,N4
+DEFP12:
+;	DB	CMSETR,REG0,4
+;DEFP121:
+;	DB	CMVIBR,0EH,C4,N18,CMBIAS,-6	;SW,$01
+;	DB	CMREPT,REG0
+;	DW	DEFP121
+;	DB	CMBIAS,6*4
+	DB	CMVIBR,0EH,C4,LONG,18*4
+	DB	CMCHON,CMSWEP,$84		;PORT
+	DB	C6,N1,G2,LONG,48		;C4,G0
+	DB	CMEND
+
+
+DEFP122:
+	DB	CMSETR,REG0,4
+DEFP1221:
+	DB	CMSWEP,$01,C7,N12		;$41
+	DB	CMSWEP,$82,C4,N12		;$80+$42
+	DB	CMREPT,REG0
+	DW	DEFP1221
+	DB	CMEND
+
+
+;=======================================================================
+;
+;		ここからは、新たに作成したものです。
+
+
+;////////////////////////////////////////////////////////////////
+;		ビッグぷよが、ぷよをつぶす
+;////////////////////////////////////////////////////////////////
+EFP13:
+	DB	1
+	ARJUST
+	DB	7,2,1FH+EF_VL,0,0,0,0,2
+	DW	DEFP13,CNT+$0000
+
+
+DEFP13:
+	DB	CMNONO,7
+	DB	D4,N1,$6A,$62
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		からすのはばたき
+;////////////////////////////////////////////////////////////////
+EFP14:
+	DB	1
+	ARJUST
+	DB	8,2,13H+EF_VL,0,0,0,0,2
+	DW	DEFP14,CNT+$0000
+
+
+DEFP14:DB	CMNONO,7
+
+	DB	C5,N48
+	DB	CMEND
+
+	IF 0
+
+	DB	CMSETR,REG0,6
+DEFP14R1:
+	DB	C5,N1,CMBIAS,6,CMVAR,2
+	DB	CMREPT,REG0
+	DW	DEFP14R1
+	DB	CMVAR,-6,C5,N4,CMBIAS,-18,CMVAR,-4
+	DB	$34,N3
+	DB	CMEND
+
+	ENDIF
+
+
+;////////////////////////////////////////////////////////////////
+;		からすの「カー」
+;////////////////////////////////////////////////////////////////
+EFP15:
+	DB	2
+	ARJUST
+	DB	8,1,14H+EF_VL,0,0FH,0,0,5
+	DW	DEFP15,CNT+$4A00
+	DB	9,1,0EH+EF_VL,0,0FH,0,0,2
+	DW	DEFP15F,CNT+$4A00
+
+
+DEFP15F:DB	NL,N16,CMTUNE,-3
+DEFP15:DB	CMCHON,CMFADE,1FH+EF_VL,0FFH
+	DB	F5,LONG,30,CMFADE,90H,0FFH,F5,N18
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		かみなり（中）
+;////////////////////////////////////////////////////////////////
+EFP16:
+	DB	2
+	ARJUST
+	DB	9,1,1FH+EF_VL,0,0,0,0,2
+	DW	DEFP16A,CNT+$3C00
+	DB	0AH,1,1FH+EF_VL,0,0,0,0,5
+	DW	DEFP16B,CNT+$4600
+
+
+DEFP16A:
+	DB	AS7,N1,CMFLAG,2,CMTONE,0,CMNONO,7
+	DB	B7,N2,A4,N1
+	DB	CMFLAG,1,CMTONE,3CH,B6,N2,E8,N1
+	DB	CMFLAG,2,CMTONE,0,CMNONO,7,CMBIAS,-12
+	DB	CMFADE,90H+EF_VL,040H
+DEFP16AR1:
+	DB	B7,N2,AS7,GS7,E7,CMBIAS,-4
+	DB	CMBRFS
+	DW	DEFP16AR1
+	DB	CMEND
+
+
+DEFP16B:
+	DB	CMCHON,E3,N1,D3,A2,E2,A1,CMVAR,-6,CMENVE,22H,CMBIAS,6
+	DB	CMSETR,REG0,4
+DEFP16BR1:
+	DB	E2,NL,A1,D3,F2,F1,CMBIAS,-2
+	DB	CMREPT,REG0
+	DW	DEFP16BR1
+	DB	CMEND
+
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		クレジット音（貯金箱に入れる感じ）
+;////////////////////////////////////////////////////////////////
+EFP17:
+	DB	3
+	ARJUST
+	DB	7,1,1FH+EF_VL,8,14H,0,0,5
+	DW	DEFP17A,CNT+$1400
+	DB	8,1,1FH+EF_VL,8,14H,0,0,4
+	DW	DEFP17Ae,CNT+$1400
+	DB	9,1,1FH+EF_VL,8,14H,0,0,3
+	DW	DEFP17Aee,CNT+$1400
+
+
+DEFP17Aee:
+	DB	NL,N2,CMTUNE,-7
+DEFP17Ae:
+	DB	CMTUNE,-4
+DEFP17A:DB	D5,N2,CMENVE,0,A5
+	DB	CMFADE,9AH,0D0H,D6,N24
+	DB	CMEND
+
+
+
+
+	IF 0
+
+	DB	4
+	ARJUST
+	DB	7,1,1FH+EF_VL,19H,2,8,100,5
+	DW	DEFP17,CNT+$0B00
+	DB	8,1,1BH+EF_VL,19H,2,8,100,4
+	DW	DEFP17F,CNT+$0B00
+	DB	9,1,16H+EF_VL,0,2,8,100,3
+	DW	DEFP17FF,CNT+$0B00
+	DB	9,1,10H+EF_VL,0,2,8,100,2
+	DW	DEFP17FFF,CNT+$0B00
+
+
+DEFP17FFF:
+	DB	NL,N4
+DEFP17FF:
+	DB	NL,N4,CMTUNE,-2
+DEFP17F:
+	DB	NL,N3,CMTUNE,-1
+DEFP17:DB	C5,N4,B4,A4,B4
+	DB	E4,N2,G4,C5,N18
+	DB	CMEND
+
+	ENDIF
+
+
+;////////////////////////////////////////////////////////////////
+;		横移動（ぷっぷっ）
+;////////////////////////////////////////////////////////////////
+EFP18:
+	DB	1
+	ARJUST
+	DB	8,1,17H+EF_VL,0,12H,0,0,5
+	DW	DEFP18,CNT+$4600
+
+
+DEFP18:	DB	F5,N2,CMEND
+
+;DEFP18:DB	CMSWEP,$82,D5,N3
+;	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ランクインの音
+;////////////////////////////////////////////////////////////////
+EFP19:
+	DB	3
+	ARJUST
+	DB	9,1,1FH+EF_VL,0,1,6,110,5
+	DW	DEFP19,CNT+$0700
+	DB	0AH,1,1FH,0,1,-6,110,4
+	DW	DEFP19,CNT+$0700
+	DB	0BH,1,1CH,0,1,-6,110,3
+	DW	DEFP19,CNT+$0700
+
+
+DEFP19F:DB	CMTUNE,-3
+DEFP19:	DB	G4,N3,NL,C4,C4,NL,N4,G4,N2,NL,C5,NL
+	DB	A5,N24
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ランキング画面表示音１（レンガ１コ表示毎）
+;////////////////////////////////////////////////////////////////
+EFP1A:
+	DB	1
+	ARJUST
+	DB	8,1,1FH+EF_VL,0,0,0,0,2
+	DW	DEFP1A,CNT+$4600
+
+
+DEFP1A:	DB	E2,N1,CMFLAG,2,CMTONE,0,CMNONO,7
+	DB	C7,N2,CMVAR,-5,C5,CMVAR,-5,C4
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ランキング画面表示音２（通常）
+;////////////////////////////////////////////////////////////////
+EFP1B:
+	DB	2
+	ARJUST
+	DB	8,2,1FH+EF_VL,0,0,0,0,2
+	DW	DEFP1BA,CNT+$0000
+	DB	9,1,1FH+EF_VL,0,0,0,0,5
+	DW	DEFP1BB,CNT+$3D00
+
+
+
+
+DEFP1BA:DB	CMNONO,7,C3,N1,C6,C3,C6,C3
+	DB	CMFLAG,1
+DEFP1BAJ1:
+FL01:	DB	CMTONE,49H,CMVIBR,12H
+	DB	CMFADE,90H+EF_VL,0A0H
+	DB	E6,N18
+	DB	CMEND
+
+DEFP1BB:DB	A4,N1,NL,A3,NL,A2,CMTUNE,-5
+	DB	CMJUMP
+	DW	DEFP1BAJ1
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		地震（透明ぷよの落ちる音）
+;////////////////////////////////////////////////////////////////
+EFP1C:
+	DB	2
+	ARJUST
+	DB	9,1,1FH+EF_VL,0,0,0,0,5
+	DW	DEFP1CA,CNT+$4600
+	DB	0AH,1,1FH+EF_VL,0,0,0,0,4
+	DW	DEFP1CB,CNT+$4600
+
+
+DEFP1CA:
+	DB	CMSETR,REG0,12
+DEFP1CAR1:
+	DB	E3,N1,B2,N2,CMVAR,-2
+	DB	CMREPT,REG0
+	DW	DEFP1CAR1
+	DB	CMEND
+
+DEFP1CB:
+	DB	CMFADE,90H+EF_VL,0FFH
+	DB	A2,N1,G2,E2
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		ウインドウを開く音（ギリギリッ）
+;////////////////////////////////////////////////////////////////
+EFP1D:
+	DB	1
+	ARJUST
+	DB	9,1,1AH+EF_VL,0,0,0,0,5
+	DW	DEFP1DA,CNT+$4600
+
+
+DEFP1DA:DB	CMSWEP,83H,A3,N2,C4,N6
+	DB	CMEND
+
+
+	IF 0
+
+	DB	2
+	ARJUST
+	DB	9,1,1CH+EF_VL,0,0,-5,0,2
+	DW	DEFP1DA,CNT+$3000
+
+
+DEFP1DA:DB	CMFADE,1FH+EF_VL,0D0H
+	DB	CMSETR,REG0,5
+DEFP1DAR1:
+	DB	B6,N1,CMFLAG,3,CMNONO,7,CMVAR,2
+	DB	D4,CMFLAG,1,CMVAR,-2
+	DB	CMREPT,REG0
+	DW	DEFP1DAR1
+	DB	CMEND
+
+	ENDIF
+
+
+;////////////////////////////////////////////////////////////////
+;		透明ぷよ落ちた（右の人用）
+;////////////////////////////////////////////////////////////////
+EFP1ER:
+	DB	1
+	ARJUST
+	DB	8,1,1FH+EF_VL,0,13H,0,0,5
+	DW	DEFP1E,RIG+$1900
+
+
+DEFP1E:	DB	D4,N3,A4,D5,N9
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		透明ぷよ落ちた（左の人用）
+;////////////////////////////////////////////////////////////////
+EFP1EL:
+	DB	1
+	ARJUST
+	DB	8,1,1FH+EF_VL,0,13H,0,0,5
+	DW	DEFP1E,LEF+$1900
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		透明ぷよ大量に落ちた（右の人用）
+;////////////////////////////////////////////////////////////////
+EFP1F:
+	DB	1
+	ARJUST
+	DB	8,1+$40,30+EF_VL,0,0,0,0,5
+	DW	DEFP1F,RIG+$2B00
+
+
+DEFP1F:
+	DB	CMCHOK
+	DB	C4,N1,C3,C2,C1
+	DB	CMFADE,$80+$10+EF_VL,$60
+DEFP1F1:
+	DB	CMSWEP,6
+	DB	C3,N3,G3,G2
+	DB	CMBRFS
+	DW	DEF111
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		透明ぷよ大量に落ちた（左の人用）
+;////////////////////////////////////////////////////////////////
+EFP20:
+	DB	1
+	ARJUST
+	DB	8,1+$40,30+EF_VL,0,0,0,0,5
+	DW	DEFP1F,LEF+$2B00
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		雷のおと（小）
+;////////////////////////////////////////////////////////////////
+EFP21:
+	DB	1
+	ARJUST
+	DB	7,1,10H+EF_VL,0,0,0,0,5
+	DW	DEFP21,CNT+$4600
+
+
+DEFP21:	DB	CMFADE,1FH+EF_VL,0D0H
+DEFP21R1:
+	DB	E3,N1,A2,F3,D3,G2,B2,CMBIAS,-1
+	DB	CMBRFS
+	DW	DEFP21R1
+	DB	CMEND
+
+
+
+
+;////////////////////////////////////////////////////////////////
+;		デモ：ぷよが大量に落ちてくる音
+;////////////////////////////////////////////////////////////////
+EFP22:
+	DB	2
+	ARJUST
+	DB	8,1,10H+EF_VL,0,0,0,20,4
+	DW	DEFP22A,CNT+$4600
+	DB	9,1,10H+EF_VL,0,0,0,20,3
+	DW	DEFP22Ae,CNT+$4600
+
+
+DEFP22Ae:
+	DB	NL,N1,CMTUNE,-3
+DEFP22A:
+	DB	CMKAKO
+	DW	DEFP22FIN
+	DB	CMFADE,1BH+EF_VL,010H
+	DB	CMVIBR,16H,CMCHON
+	DB	E6,LONG,255
+DEFP22FIN:
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		デモ：アルルの頭にぷよベシン
+;////////////////////////////////////////////////////////////////
+EFP23:
+	DB	2
+	ARJUST
+	DB	7,1,1FH+EF_VL,0,0,0,0,5
+	DW	DEFP23A,CNT+$0600
+	DB	8,1,1FH+EF_VL,0,0,0,0,4
+	DW	DEFP23Ae,CNT+$0600
+
+
+DEFP23Ae:
+	DB	CMTUNE,-1
+DEFP23A:DB	G2,N3,AS2,N1
+	DB	CMVIBR,17H,CMFADE,88H+EF_VL,040H
+	DB	CS3,LONG,75
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		タイトル：文字が震える（ぶるろん）
+;////////////////////////////////////////////////////////////////
+EFP24:
+	DB	2
+	ARJUST
+	DB	7,1,1BH+EF_VL,0,18H,0,0,5
+	DW	DEFP24A,CNT+$4600
+	DB	8,1,17H+EF_VL,0,18H,0,0,4
+	DW	DEFP24Ae,CNT+$4600
+
+
+DEFP24Ae:
+	DB	NL,N4,CMTUNE,-8
+DEFP24A:DB	CMFADE,88H+EF_VL,060H
+	DB	CMSWEP,83H,A3,N4,CMSWEP,0,D4,LONG,60
+	DB	CMEND
+
+;////////////////////////////////////////////////////////////////
+;		カーバンクル・ジャーンプ！
+;////////////////////////////////////////////////////////////////
+EFP25:
+	DB	1
+	ARJUST
+	DB	7,1,1EH+EF_VL,0,19H,0,0,5
+	DW	DEFP25A,CNT+$1900
+
+
+DEFP25A:DB	CMFADE,90H+EF_VL,070H
+	DB	D4,N36
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		花火のドーン！
+;////////////////////////////////////////////////////////////////
+EFP26:
+	DB	3
+	ARJUST
+	DB	8,1,1FH+EF_VL+1,0,0,-2,0,4
+	DW	DEFP26Be,CNT+$4600
+	DB	9,1,1FH+EF_VL+1,0,0,0,0,2
+	DW	DEFP26A,CNT+$4600
+	DB	0AH,1,1FH+EF_VL+1,0,0,0,0,5
+	DW	DEFP26B,CNT+$4600
+
+
+;　--- テレビからの聞こえがいいバージョン ---
+DEFP26A:
+	DB	CMSWEP,2,F2,N2,CMFLAG,2,CMTONE,0,CMNONO,7
+	DB	E4,N3,CMLRON,$40
+	DB	CMFLAG,1,CMTONE,46H,A2,N3,CMVAR,-2,CMLRON,0	;3C
+	DB	CMFLAG,2,CMTONE,0,CMNONO,7,CMBIAS,-45,CMENVE,$23
+	DB	CMFADE,90H+EF_VL,080H	;40H
+DEFP26AR1:
+	DB	B7,N2,CMLRON,$A0,AS7,CMLRON,$60,GS7
+	DB	CMLRON,$C0,E7,CMLRON,$40,FS7,CMLRON,0,CMBIAS,-2
+	DB	CMBRFS
+	DW	DEFP26AR1
+	DB	CMEND
+
+DEFP26Be:
+	DB	NL,N3,CMTUNE,-3
+DEFP26B:
+	DB	CMSWEP,2,A2,N1,CS2,D2,NL,CMLRON,$C0,CMVAR,-2
+	DB	D2,N1,CMLRON,$30,C2,D2,CMLRON,$60,C2,NL,N4
+	DB	CMVIBR,1,CMSWEP,0,CMLRON,0
+	DB	CMFADE,90H+EF_VL,040H	;50H
+DEFP26BR1:
+	DB	D2,N2,CMLRON,$60,C2,CMLRON,$A0,G1
+	DB	CMLRON,$40,A1,CMLRON,$C0,G2,CMLRON,0,B1
+	DB	CMCJUM,4
+	DW	DEFP26BJ1
+	DB	CMJUMP
+	DW	DEFP26BJ2
+DEFP26BJ1:
+	DB	NL,N3
+DEFP26BJ2:
+	DB	CMBRFS
+	DW	DEFP26BR1
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		Ｈｕｒｒｙ　ｕｐ！の点滅音（１秒毎）
+;////////////////////////////////////////////////////////////////
+EFP27:
+	DB	1
+	ARJUST
+	DB	0BH,1,1FH+EF_VL,24H,1,0,0,4
+	DW	DEFP27A,CNT+$4C00
+;	DB	0BH,1,16H+EF_VL,0,1AH,0,0,4
+;	DW	DEFP27A,CNT+$1C00
+
+
+DEFP27A:
+	DB	CMCHON
+	DB	CMPORT,20H,A4,N3,E5,N36,CMVAR,-5
+	DB	CMFADE,8EH+EF_VL,0FFH
+DEFP27AR1:
+	DB	E5,N1,CMBIAS,-1
+	DB	CMBRFS
+	DW	DEFP27AR1
+	DB	CMEND
+
+
+	DB	CMEND
+
+
+;　　'CMFADEが変
+;DEFP27A:
+;	DB	CMCHON,CMFADE,1DH+EF_VL,0FFH
+;	DB	CMPORT,50H,B4,N4,E6,N36
+;DEFP27AJ1:
+;	DB	NL,N1
+;	DB	CMBRFS
+;	DW	DEFP27AJ1
+;	DB	CMPORT,0,CMTUNE,-4,CMVAR,-15,E5,N36
+;	DB	CMEND
+
+
+;DEFP27A:
+;	DB	CMCHON,CMFADE,1DH+EF_VL,0FFH
+;	DB	CMPORT,50H,B4,N4,B5,N36
+;	DB	CMFADE,1DH+EF_VL-15,0FFH,CMPORT,0,CMTUNE,-4,CMVAR,-15,B5
+;	DB	CMEND
+
+
+	IF 0
+
+	DB	C7,N2,CMVAR,-2,CMFADE,90H+EF_VL,0C0H,CS6,N18,CMVOLM,10H+EF_VL
+	DB	CMFADE,88H+EF_VL,0C0H,CS6,N18
+;	DB	CMENVE,0,CMVAR,-8,CS6,N16
+	DB	CMEND
+
+	ENDIF
+
+
+
+;////////////////////////////////////////////////////////////////
+;		自転車のベル（絶対何かで使うどー）
+;////////////////////////////////////////////////////////////////
+EFP28:
+	DB	2
+	ARJUST
+	DB	0AH,1+$40,15H+EF_VL,1,0,0,0,4
+	DW	DEFP28A,CNT+$4D00
+	DB	0BH,1+$40,15H+EF_VL,1,0,0,0,5
+	DW	DEFP28Ae,CNT+$4D00
+
+
+DEFP28Ae:
+	DB	NL,N2,CMTUNE,-1
+DEFP28A:
+	DB	AS5,N4,CMVAR,5,AS5,CMVAR,5,AS5,N36
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		WARNING音　その２
+;////////////////////////////////////////////////////////////////
+EFP29:
+	DB	1
+	ARJUST
+	DB	0BH,1,16H+EF_VL,0,1AH,0,0,4
+	DW	DEFP29A,CNT+$1C00
+
+
+DEFP29A:
+	DB	CMCHON,CMFADE,1DH+EF_VL,0FFH
+	DB	CMPORT,7FH,B4,N1,B5,N24		;90H
+	DB	CMFADE,1DH+EF_VL-15,0FFH,CMPORT,0,CMTUNE,-4,CMVAR,-15,B5
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		向こうにぷよを送ったぞ音１（ぼわわわん）
+;////////////////////////////////////////////////////////////////
+EFP2A:
+	DB	1
+	DB	0BH,1,1CH+EF_VL,0,0,0,0,5
+FL1:	DW	DEFP2AA,CNT+$4600
+
+
+DEFP2AA:
+	DB	CMCHON
+	DB	D3,N1,D4,CMCHOF,CMSWEP,86H
+	DB	CMFADE,90H+EF_VL,060H
+DEFP2AAR1:
+	DB	G3,N12,CMBRFS
+	DW	DEFP2AAR1
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		向こうにぷよを送ったぞ音２（きゃらりらるりん）
+;////////////////////////////////////////////////////////////////
+EFP2B:
+	DB	2
+	ARJUST
+	DB	0AH,1,18H+EF_VL,3,0,-6,0,5
+	DW	DEFP2BA,CNT+$4D00
+	DB	0BH,1,14H+EF_VL,3,0,-6,0,4
+	DW	DEFP2BAe,CNT+$4D00
+
+
+DEFP2BAe:
+	DB	NL,N8,CMTUNE,-4
+DEFP2BA:
+	DB	CMFADE,1FH+EF_VL,0FFH
+	DB	C6,N3,C5,E5,G5,D6,CMENVE,9
+	DB	G6,N18
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		向こうにぷよを送ったぞ音３（ぅわびびゅうぅぅ）
+;////////////////////////////////////////////////////////////////
+EFP2C:
+	DB	2
+	ARJUST
+	DB	0AH,1,1EH+EF_VL,0,0,0,0,4
+	DW	DEFP2CA,CNT+$4C00
+	DB	0BH,1,1AH+EF_VL,0,0,0,0,5
+	DW	DEFP2CAe,CNT+$4C00
+
+
+DEFP2CAe:
+	DB	NL,N9,CMTUNE,-2
+DEFP2CA:
+	DB	CMVAR,-9,CMSWEP,4,CMCHON,G4,N2,CMVAR,5,G4,N1,CMVAR,4,CMCHOF
+	DB	CMFADE,88H+EF_VL,030H
+	DB	CMSWEP,83H,CMVAR,-4,B3,N8,CMVAR,4,F4,C5,G5,C6
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		パノッティのアメリカンクラッカー音（かこん）
+;////////////////////////////////////////////////////////////////
+EFP2D:
+	DB	1
+	ARJUST
+	DB	0AH,1,1EH+EF_VL,0,0,0,0,5
+	DW	DEFP2DA,CNT+$4400
+
+
+DEFP2DA:
+	DB	CMCHON,B6,N1,CMVAR,1
+	DB	FS5,CMVAR,-4,FS5,CMVAR,-4,FS5,CMVAR,-4,FS5
+	DB	CMEND
+
+
+
+;////////////////////////////////////////////////////////////////
+;		パノッティのアメリカンクラッカー音　その２
+;////////////////////////////////////////////////////////////////
+EFP2E:
+	DB	1
+	ARJUST
+	DB	0AH,1,1EH+EF_VL,0,0,-26,0,5
+	DW	DEFP2EA,CNT+$4400
+
+
+DEFP2EA:
+	DB	CMCHON,B6,N1,CMVAR,1,CMTONE,46H,CMBIAS,13
+ 	DB	FS5,CMVAR,-3,FS5,CMVAR,-3,FS5,CMVAR,-3,FS5
+	DB	CMEND
+
+
+
+EFP2F:
+
+
+
+
+
+

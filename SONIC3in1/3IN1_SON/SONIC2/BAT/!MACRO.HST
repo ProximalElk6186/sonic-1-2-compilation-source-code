@@ -1,0 +1,39 @@
+BGSPR.ASM:15:dclwb	macro	\1,\2,\3,\4,\5
+BLSPACT.ASM:593:cpm	macro
+BLSPACT.ASM:823:sstm	macro
+COLOR.ASM:1209:cdat	macro	\1,\2,\3
+DEVTBL.ASM:112:dco	macro	\1,\2
+DEVTBL.ASM:117:dcn	macro	\1,\2,\3,\4,\5,\6
+EDIT.ASM:310:dcblw	macro	\1,\2,\3,\4,\5
+FRIEND.ASM:35:dcwwl	macro	\1,\2,\3
+LOGO.ASM:17:box128	macro	\1,\2,\3,\4
+MACRO.LIB:4:spno	macro	\1,\2,\3,\4
+MACRO.LIB:19:align	macro
+MACRO.LIB:29:di	macro
+MACRO.LIB:33:ei	macro
+MACRO.LIB:40:tv_on	macro
+MACRO.LIB:47:tv_off	macro
+MACRO.LIB:61:boxset	macro	\1,\2,\3,\4
+MACRO.LIB:72:boxset2	macro	\1,\2,\3,\4
+MACRO.LIB:90:boxfil	macro	\1,\2,\3,\4
+MACRO.LIB:107:ldirvm	macro	\1,\2,\3
+MACRO.LIB:124:ldircm	macro	\1,\2,\3
+MACRO.LIB:141:filvram macro	\1,\2,\3
+MACRO.LIB:157:memclr	macro	\1,\2
+MACRO.LIB:173:memcopy	macro	\1,\2,\3
+MACRO.LIB:189:ravdma	macro	\1,\2,\3,\4
+MACRO.LIB:216:racdma	macro	\1,\2,\3,\4
+MACRO.LIB:242:filldma	macro	\1,\2,\3,\4
+MACRO.LIB:267:copydma	macro	\1,\2,\3,\4
+MACRO.LIB:294:svram	macro	\1
+MACRO.LIB:298:svreg	macro	\1,\2
+MACRO.LIB:302:scram	macro	\1
+MACRO.LIB:306:svsram	macro	\1
+SELECT.ASM:284:dclv	macro	\1,\2,\3,\4,\5
+SELECT.ASM:560:dclv2	macro	\1,\2
+SPGAME.ASM:270:spmap	macro	\1,\2
+SPGAME2.ASM:892:rgt	macro
+SPRSCR.ASM:563:dclw	macro	\1,\2,\3
+TABLE.ASM:73:dcwl	macro	\1,\2,\3
+Y_LOGOSO.PRG:19:svd0	macro	\1
+

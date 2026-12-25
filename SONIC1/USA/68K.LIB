@@ -1,0 +1,44 @@
+‚a‚ƒ‚ƒ@oD‚a^D‚vp@ƒ‚Œ‚‚‚‚…‚Œ„
+
+‚b‚l‚o@‚wC‚x@@i‚x|‚w‚ðŽÀs‚µ‚Ä‚¢‚éj
+
+ðŒŽ®
+	•„†–³‚µ	•„†•t‚«
+‚wƒ‚x	‚g‚h		‚f‚s
+‚w…‚x	‚b‚b		‚f‚d
+‚w‚x	‚d‚p		‚d‚p
+‚w‚‚x	‚m‚d		‚m‚d
+‚w„‚x	‚b‚r		‚k‚s
+‚w†‚x	‚k‚r		‚k‚d
+
+	‚o‚k
+	‚l‚h
+	‚u‚b
+	‚u‚r
+
+
+
+
+
+Bcc (.b/.w)  <label>
+
+cmp x,y      (y-x)
+
+x<y	hi	gt
+x<=y	cc	ge
+x=y	eq	eq
+x<>	ne	ne
+x>y	cs	lt
+x=>y	ls	le
+
+	pl
+	mi
+	vc
+	vs
+
+
+
+
+
+
+

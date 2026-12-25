@@ -1,0 +1,45 @@
+BG00     
+BG01     
+BG02     
+BG03     
+BG04     
+BG05     
+BG06     
+BG07     
+BG08     
+BG09     
+BG0A     
+BG0B     
+BG0C     
+BG0D     
+BG10     
+BG41     
+BG42     
+BG43     
+MENU     
+
+bg00	BG00     
+bg01	BG01     
+bg02	BG02     
+bg03	BG03     
+bg04	BG04     
+bg05	BG05     
+bg06	BG06     
+bg07	BG07     
+bg08	BG08     
+bg09	BG09     
+bg0a	BG0A     
+bg0b	BG0B     
+bg0c	BG0C     
+bg0d	BG0D     
+bg41	BG41     
+bg42	BG42     
+bg43a	BG43     
+char
+face
+font
+	menu
+
+
+graphmd
+

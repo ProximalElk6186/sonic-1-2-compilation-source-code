@@ -1,0 +1,269 @@
+;-------------------------------------------------------
+;	di/ei
+;-------------------------------------------------------
+di	macro
+	move.w	#$2700,sr
+	endm
+
+ei	macro
+	move.w	#$2300,sr
+	endm
+
+;-------------------------------------------------------
+;	tv on/off
+;-------------------------------------------------------
+tv_on	macro
+	move.w	reg1,d0
+	ori.b	#01000000b,d0
+	move.w	d0,vdp_cmd
+;	move.w	#($80+01)*256+01110100b,vdp_cmd
+	endm
+
+tv_off	macro
+	move.w	reg1,d0
+	andi.b	#10111111b,d0
+	move.w	d0,vdp_cmd
+;	move.w	#($80+01)*256+00110100b,vdp_cmd
+	endm
+
+;-------------------------------------------------------
+;	boxwrt set
+;	  set	xx = sourse top address (rom area)
+;		yy = vram top address
+;		zz = h_size (byte)
+;		nn = v_size (byte)
+;-------------------------------------------------------
+boxset	macro	xx,yy,zz,nn
+	lea	xx,a1
+	move.l	#(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14),d0
+	moveq	#zz-1,d1
+	moveq	#nn-1,d2
+	bsr	boxwrt
+	endm
+
+;-------------------------------------------------------
+;	boxfil set
+;	  set	xx = fill data
+;		yy = vram top address
+;		zz = h_size (byte)
+;		nn = v_size (byte)
+;-------------------------------------------------------
+boxfil	macro	xx,yy,zz,nn
+	move.l	#(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14),d0
+	moveq	#zz-1,d1
+	moveq	#nn-1,d2
+	move.w	#xx,d4
+	bsr	boxfill
+	endm
+
+;-------------------------------------------------------
+;	ldirvm
+;	  set	xx = sourse top address (ram area)
+;		yy = vram top address
+;		zz = length (word)
+;-------------------------------------------------------
+
+ldirvm	macro	xx,yy,zz
+	lea	vdp_data,a6
+	move.l	#(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14),4(a6)
+	lea	xx,a5
+	move.w	#zz-1,d1
+loop	defl	$
+	move.w	(a5)+,(a6)
+	dbra	d1,loop
+	endm
+
+;-------------------------------------------------------
+;	ldir color ram
+;	  set	xx = sourse top address (rom area)
+;		yy = vram top address
+;		zz = length (word)
+;-------------------------------------------------------
+
+ldircm	macro	xx,yy,zz
+	lea	vdp_data,a6
+	move.l	#($c000+yy)*$10000,4(a6)
+	lea	xx,a5
+	move.w	#zz-1,d1
+loop	defl	$
+	move.w	(a5)+,(a6)
+	dbra	d1,loop
+	endm
+
+;-------------------------------------------------------
+;	fill vram
+;	  set	xx = vram top address
+;		yy = length (word)
+;		zz = fill data (word)
+;-------------------------------------------------------
+
+filvram macro	xx,yy,zz
+	lea	vdp_data,a6
+	move.l	#(($3fff.and.xx)+$4000)*$10000+(($1c000.and.xx).shr.14),4(a6)
+	move.w	#zz,d0
+	move.w	#yy-1,d1
+loop	defl	$
+	move.w	d0,(a6)
+	dbra	d1,loop
+	endm
+
+;-------------------------------------------------------
+;	clear memory (longword)
+;	  set	xx = memory address
+;		yy = length (word)
+;-------------------------------------------------------
+
+memclr	macro	xx,yy
+	lea	xx,a1
+	moveq	#0,d0
+	move.w	#yy,d1
+loop	defl	$
+	move.l	d0,(a1)+
+	dbra	d1,loop
+	endm
+
+;-------------------------------------------------------
+;	copy memory (longword)
+;	  set	xx = sourse address (ram)
+;		yy = dest. address (ram)
+;		zz = length (word)
+;-------------------------------------------------------
+
+memcopy	macro	xx,yy,zz
+	lea	xx,a1
+	lea	yy,a2
+	move.w	#zz-1,d1
+loop	defl	$
+	move.l	(a1)+,(a2)+
+	dbra	d1,loop
+	endm
+
+;-------------------------------------------------------
+;	dma (ram to vram)
+;	  set	xx = sourse address (ram)
+;		yy = dest. address (vram)
+;		zz = length (word)
+;		nn = auto inc. (reg.#15)
+;-------------------------------------------------------
+ravdma	macro	xx,yy,zz,nn
+	lea	vdp_cmd,a5
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+nn,(a5)
+	endif
+	move.l	#(($80+20)*$100+(.high.(zz)))*$10000+($80+19)*$100+((zz).and.$ff),(a5)
+		;					; 20
+ww	set	((xx).shr.1).and.$ffff
+	move.l	#(($80+22)*$100+.high.ww)*$10000+(80h+21)*100h+(ww.and.$ff),(a5)
+	move.w	#($80+23)*$100+(((xx).shr.17).and.$7f),(a5)		; 20+12
+
+	move.w	#$4000.or.($3fff.and.(yy)),(a5)
+	move.w	#$80.or.((yy).shr.14),dmastack
+	move.w	dmastack,(a5)
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+2,(a5)
+	endif
+	endm
+
+;-------------------------------------------------------
+;	dma (ram to color ram)
+;	  set	xx = sourse address (ram)
+;		yy = dest. address (vram)
+;		zz = length (word)
+;		nn = auto inc. (reg.#15)
+;-------------------------------------------------------
+
+racdma	macro	xx,yy,zz,nn
+	lea	vdp_cmd,a5
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+nn,(a5)
+	endif
+	move.l	#(($80+20)*$100+(.high.(zz)))*$10000+($80+19)*$100+((zz).and.$ff),(a5)
+ww	set	((xx).shr.1).and.$ffff
+	move.l	#(($80+22)*$100+.high.ww)*$10000+($80+21)*$100+(ww.and.$ff),(a5)
+	move.w	#($80+23)*$100+(((xx).shr.17).and.$7f),(a5)
+
+	move.w	#$c000+yy,(a5)
+	move.w	#$0080,dmastack
+	move.w	dmastack,(a5)
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+2,(a5)
+	endif
+	endm
+
+;-------------------------------------------------------
+;	dma (fill vram)
+;	  set	xx = dest. address (vram)
+;		yy = length (byte)
+;		zz = fill data
+;		nn = auto inc. (reg.#15)
+;-------------------------------------------------------
+
+filldma	macro	xx,yy,zz,nn
+	lea	vdp_cmd,a5
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+nn,(a5)
+	endif
+	move.l	#(($80+20)*$100+(.high.(yy-1)))*$10000+($80+19)*$100+((yy-1).and.$ff),(a5)
+	move.w	#($80+23)*$100+%10000000,(a5)
+	move.l	#($4000.or.($3fff.and.xx))*$10000+($80.or.((xx).shr.14)),(a5)
+	move.w	#zz,vdp_data
+loop	defl	$
+	move.w	(a5),d1
+	btst.l	#1,d1
+	bne.b	loop
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+2,(a5)
+	endif
+	endm
+
+;-------------------------------------------------------
+;	copy dma (vram to vram)
+;	  set	xx = sourse address (vram)
+;		yy = dest. address (vram)
+;		zz = length (word)
+;		nn = auto inc. (reg.#15)
+;-------------------------------------------------------
+copydma	macro	xx,yy,zz,nn
+	lea	vdp_cmd,a5
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+nn,(a5)
+	endif
+	move.l	#(($80+20)*$100+(.high.(zz)))*$10000+($80+19)*$100+((zz).and.$ff),(a5)
+
+	move.l	#(($80+22)*$100+.high.xx)*$10000+($80+21)*$100+(xx.and.$ff),(a5)
+	move.w	#($80+23)*$100+$c0,(a5)
+
+	move.l	#($4000.or.($3fff.and.yy))*$10000+($c0.or.((yy).shr.14)),(a5)
+
+loop	defl	$
+	move.w	(a5),d1
+	btst.l	#1,d1
+	bne.b	loop
+
+	ifntrue (nn=2)
+	move.w	#($80+15)*256+2,(a5)
+	endif
+	endm
+
+;-------------------------------------------------------
+;	set_up address
+;	  set	xx = address
+;-------------------------------------------------------
+
+svram	macro	xx
+	move.l	#(($3fff.and.xx)+$4000)*$10000+(($1c000.and.xx).shr.14),vdp_cmd
+	endm
+
+svreg	macro	xx,yy
+	move.l	#(($3fff.and.xx)+$4000)*$10000+(($1c000.and.xx).shr.14),yy
+	endm
+
+scram	macro	xx
+	move.l	#($c000+xx)*$10000,vdp_cmd
+	endm
+
+svsram	macro	xx
+	move.l	#(($3fff.and.xx)+$4000)*$10000+$10,vdp_cmd
+	endm
+
+

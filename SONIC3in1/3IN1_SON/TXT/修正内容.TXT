@@ -1,0 +1,394 @@
+							１９９５年　５月　９日
+
+					
+	     \b「６in１」制作手順と変更点
+
+
+
+	以下に「６in１」を制作する為の手順と変更点を列挙しました。
+
+
+１．ＲＯＭレイアウト
+
+	００００００
+	　　～		ソニック　２		８Ｍ
+	１０００００
+	　　～		ロボトニック		８Ｍ
+	２０００００
+	　　～		ソニック　１		４Ｍ
+	２８００００
+	　　～		セレクター		４Ｍ
+	３０００００
+						２４Ｍ
+
+
+２．変更の問題点
+
+	・「V_INT / H_INT」をどのように各ゲーム時に合わせて変更するか？
+
+	・「V_INT / H_INT」をゲームに合わせて処理するためのワークラムを取るか？
+
+	・プログラム中に特殊な処理を行っていないか？
+
+		例：データやプログラムが００００００～００ＦＦＦＦに存在する事
+		　　を前提に作られたプログラム。
+
+		　　以前は「000800H」に有ったが、今回の変更で「100800H」に移動
+		　　し正常に動かなくなった。
+
+			LEA	?TBL(PC),A0
+			ADD.W	D0,D0
+			MOVEA.W	(A0,D0.W),A1
+			JSR	(A1)
+		?TBL:
+			DC.W	?PRO_00
+		?PRO_00:
+
+	・その外アドレスに依存した処理。ＶＤＰアクセス時にアドレスを値として使
+	　用している場合。
+
+
+３．変更手順
+
+	1)．ＰＡＬで動作するように修正。
+
+	2)．上記のＲＯＭレイアウトで動作するようにアドレスを変更する。
+	　　※この時にセレクター用のラムの確保や基本的な処理の変更は済ませてし
+	　　　まう。
+
+	3)．各ベクターやチェックサムを変更し、基本的な動作をコントロールする処
+	　　理の作成。
+
+	4)．セレクト画面を組込み。
+
+	5)．終了。
+
+
+４．修正箇所
+
+	※全てのタイトルは、アセンブル環境を統一する。
+	※インクルードファイル等の記述は都合によりすべて書き換え。
+
+	　電源投入時かの判断を外し必ず電源投入時処理を通す。これは、先に６ｉｎ
+	１のセレクターが行い。ここでのチェックではリセットされたものと判断され
+	るので変更します。実際セレクターが働けば、ＲＡＭの内容は必ず破壊されて
+	いるものとして扱います。
+
+
+
+
+
+
+
+●スーパーハングオン（３ｉｎ１）
+●コラムス（３ｉｎ１）
+●ワールドサッカー（３ｉｎ１）
+
+	※以上３タイトルは「￥６ＩＮ１ＶＯＬ１」内部の「ＴＸＴ」を参照して下さ
+	い。
+
+
+●エイリアンストーム
+
+	※プログラム内にワードアドレス化を使用した部分が有り、アドレス移動時に
+	「External Data Value Relocated Out of Low 32k.」とのエラーが出た。
+	全てをチェックし排除した。
+
+	3D.ASM:25:.WORD_ADRL
+	3DBRKSET.ASM:29:.WORD_ADRL
+	3DENSET.ASM:25:.WORD_ADRL
+	3DENTBL.ASM:11:.WORD_ADRL
+	3DPLAY.ASM:28:.WORD_ADRL
+	ACT.ASM:52:.WORD_ADRL
+	ACTPLAY0.ASM:14:.WORD_ADRL
+	ACTPLAY1.ASM:16:.WORD_ADRL
+	ACTPLAY2.ASM:19:.WORD_ADRL
+	ADV.ASM:20:.WORD_ADRL
+	BRAIN3D.ASM:17:.WORD_ADRL
+	ENBOSS1.ASM:24:.WORD_ADRL
+	ENBOSS3.ASM:23:.WORD_ADRL
+	ENEMY1.ASM:28:.WORD_ADRL
+	ENEMY2.ASM:19:.WORD_ADRL
+	ENEMY3.ASM:18:.WORD_ADRL
+	ENEMY4.ASM:22:.WORD_ADRL
+	ENEMY5.ASM:23:.WORD_ADRL
+	ENEMY6.ASM:23:.WORD_ADRL
+	ENEMY7.ASM:23:.WORD_ADRL
+	ENEMYC.ASM:34:.WORD_ADRL
+	ENEMYH1.ASM:26:.WORD_ADRL
+	ENEMYH2.ASM:24:.WORD_ADRL
+	ENEMYH3.ASM:23:.WORD_ADRL
+	ENEMYSET.ASM:24:.WORD_ADRL
+	ENEMYTBL.ASM:36:.WORD_ADRL
+	ENGRN3D.ASM:23:.WORD_ADRL
+	ENGRN3DB.ASM:18:.WORD_ADRL
+	ENJUMP3D.ASM:19:.WORD_ADRL
+	ENLASER.ASM:16:.WORD_ADRL
+	ENMUSI3D.ASM:17:.WORD_ADRL
+	ENRED3D.ASM:19:.WORD_ADRL
+	GAME.ASM:40:.WORD_ADRL
+	HIS.ASM:23:.WORD_ADRL
+	HISPLAY.ASM:18:.WORD_ADRL
+	HITO3D.ASM:16:.WORD_ADRL
+	HITOBITO.ASM:16:.WORD_ADRL
+	MAGIC.ASM:61:.WORD_ADRL
+	MAIN.ASM:23:.WORD_ADRL
+	RANKDATA.ASM:12:.WORD_ADRL
+	SELECT.ASM:39:.WORD_ADRL
+	SUB.ASM:18:.WORD_ADRL
+	UFO.ASM:24:.WORD_ADRL
+	VECT.ASM:12:.WORD_ADRL
+
+
+※デモ中のスイッチデータが無かった。そこで、製品版よりデータを引き出してファイ
+ル化し使用した。
+
+
+
+※１６ｂｉｔアドレスしか対応していない。オフセット加算を追加。
+
+IOINC.LIB/74
+			movea.w	(TRG_MODE),a1		;
+			↓
+			movea.w	(TRG_MODE),a1		;
+			ADDA.L	#$100000,A1
+
+
+※エラーが出るので擬似命令を変更。
+
+MAIN.ASM:359
+
+        ***** # TOO LARGE *****
+	cnt		set	(vr_tbe-vdpreg_tbl)/2-1
+		↓
+	cnt		EQU	(vr_tbe-vdpreg_tbl)/2-1
+
+        ***** # TOO LARGE *****
+	;ddevS1	equ	$
+		↓
+	;ddevS1:
+
+※値の扱いを強制的に１６ｂｉｔにする擬似命令を外し３２ｂｉｔでも扱える様にした。
+	全ファイルに対して行った。
+
+	WORD_ADRH	.SECTION	HIGH32K
+	WORD_ADRL	.SECTION	LOW32K
+		～
+	.WORD_ADRL
+		↓
+	;WORD_ADRH	.SECTION	HIGH32K
+	;WORD_ADRL	.SECTION	LOW32K
+		～
+	;.WORD_ADRL
+
+
+※サウンドバンクの変更。
+
+IOCTRL.LIB:137:         move.b  #$17,SD_BANK            ;@@@ SOUND DATA TOP $178000 move.b      #$17,SD_BANK ; SOUND DATA TOP $078000
+
+
+※昔のなごりのセガハードイニシャルプログラムのエリアを削除。
+
+MAIN.ASM:47:;;;	blkw	12,$4e71		;@@@
+
+
+※ハードウエアのイニシャルプログラムを削除。（セレクターが行う）
+
+MAIN.ASM:47;	include	.\INC\hdclr.lib
+
+
+※セレクターで使用できる様「stack」をグローバルにする。
+
+VECT.ASM:12:	GLOBAL	STACK	;@@@
+
+
+※デバックの都合上、エラー及び使用していない「trap」の飛ぶアドレスを統一。
+
+VECT.ASM:62:;;;error0:				@@@
+VECT.ASM:93:error0		EQU	$200			;@@@
+
+
+※「６ｉｎ１」システムの判断用フラグセットとリセットかの判断を追加。
+
+MAIN.ASM:112:		CMP.L	#"SEGA",(VECTOR_PR_ID)	;@@@ ←変更 ; power on check cntl_A,cntl_B
+MAIN.ASM:115:		MOVE.L	#"SEGA",(VECTOR_PR_ID)	;@@@ ←変更
+
+
+※上記の理由によりハードフラグでのリセット判断を削除。
+
+MAIN.ASM:104:;;;	TST.L	$A10008			; power on check cntl_A,cntl_B
+MAIN.ASM:105:;;;H_S2	BNE	resetinit		; reset hot_start
+
+
+※「エイリアンストーム」のチェックサムを削除。
+
+MAIN.ASM:66:;;;		lea	end_addr,a0		; get check sum
+
+
+※不要になったチェックサムエラーを削除。
+
+MAIN.ASM:86:;;;	*	check sum error!!			*
+
+MAIN.ASM:35:;;;check_sum	equ	1		;@@@ 0 = no check ( debug )
+MAIN.ASM:57:;;;;		check sum check		;@@@
+
+
+※全体のメモリークリアーを「６ｉｎ１」システムバッファーをクリアーしない様に変更
+
+MAIN.ASM:121:		move	#($10000-$20)/4-1,d0	;@@@ move	#($10000)/4-1,d0
+
+
+●モナコグランプリ
+
+※ファイル名が同じ物が幾つか有りファイル管理上不都合が生じたので同名ファイルの
+名前を変更した。
+
+
+※ハードウエアのイニシャルプログラムを削除。（セレクターが行う）
+　また、このハードウエアのイニシャルを変更してラム全体のクリアーも合わせて行っ
+　ていた
+
+MAIN.ASM:52:;;;*		MEGA DRIVE HARD INITIAL PROGRAM
+
+
+※「エイリアンストーム」のチェックサムを削除。（「６ｉｎ１」システムが行う）
+
+MAIN.ASM:43:;;;chk_sum		equ	on	;@@@
+
+
+※不要になったチェックサムエラーを削除。
+
+MAIN.ASM:205:;;;	*	check sum error!!			*
+
+
+※「divs」命令を実行するに当たり上位ワードがクリアーされていない為にバグに成っ
+たのを修正。
+
+DEMO2.ASM:326:	MOVEQ.L	#0,D1	;@@@
+
+
+※セレクターで使用できる様「stack」をグローバルにする。
+
+VECTOR.ASM:10:		GLOBAL	stack,h_int		;@@@
+
+
+※デバックの都合上、エラー及び使用していない「trap」の飛ぶアドレスを統一。
+
+VECTOR.ASM:147:bas_error	EQU	$200			;@@@
+
+
+※アドレスが２４ｂｉｔに拡張されたので１６ｂｉｔアドレス検索を１６ｂｉｔオフセッ
+トアドレス検索に変更。
+
+WAKU.LIB:272:			MOVEA.L	A1,A2		;@@@
+WAKU.LIB:273:			ADDA.W	(a1,d0),a2	;@@@	movea.w	(a1,d0),a2
+WAKU.LIB:365:;;;?waku_jump:					;@@@
+WAKU.LIB:370:?waku_jump:					;@@@
+
+
+※「６ｉｎ１」システムバッファーからゲームが使用するラベルアドレスを変更して
+追い出した。
+
+EQU.ASS:570:spd_limit_cs	equ	sysram0+$62	;@@@ 2 
+EQU.ASS:572:pass_ram	equ	sysram0+$64	;@@@ $40(?)	pass_ram	equ	sysram0+$80		; $40(?)
+EQU.ASS:574:h_int		equ	sysram0+$A4	;@@@h_int	equ	sysram0+$d2
+EQU.ASS:575:resetflg	equ	sysram0+$cE	;@@@resetflg	equ	sysram0+$fc
+
+
+※全体のメモリークリアーを「６ｉｎ１」システムバッファーをクリアーしない様に変更
+
+MAIN.ASM:149:		LEA	$FFFF0000,A0		;@@@ 追加
+
+
+※「６ｉｎ１」システムの判断用フラグセットとリセットかの判断を追加。
+
+MAIN.ASM:143:		CMP.L	#"SEGA",(VECTOR_PR_ID)	;@@@ ←変更
+MAIN.ASM:147:		MOVE.L	#"SEGA",(VECTOR_PR_ID)	;@@@ ←変更
+
+
+※上記の理由によりハードフラグでのリセット判断を削除。
+
+MAIN.ASM:162:;;;		move.l	#'init',resetflg
+MAIN.ASM:164:;;;		cmpi.l	#'init',resetflg
+
+
+※サウンドドライバーのＺ８０ラムに転送する際アドレスを直値で指定していた物を
+ラベルに変更。
+
+MAIN.ASM:33:		extern	sound_control,sound_off,Z80_SOUND_DATA	;@@@
+MAIN.ASM:315: 		lea	Z80_SOUND_DATA,a5	;@@@	lea	$763f0,a5
+
+MNCCNT.ASM:1:		GLOBAL	Z80_SOUND_DATA		;@@@
+MNCCNT.ASM:2:Z80_SOUND_DATA:					;@@@
+
+
+※サウンドバンクの変更。
+
+Z80_RAM.ASM:3:	dc.b	$1F,$80				;@@@ Bank address	dc.b	$07,$80
+
+
+●サンダーブレード
+
+	　オリジナル作成時に使用していたアセンブラと今回「６ｉｎ１」で使用した
+	アセンブラが異なっていた為に、異なるコードを生成。原因究明に時間がかかっ
+	た。
+
+※ファイルが多数有り、うざったいのでデータファイルはまとめた。
+
+	DATA0.ASM ～ DATA16.ASM → DATA.ASM & DATA_.ASM
+
+	DATA14.ASM → SOUND.ASM ; 名前の変更
+
+
+※オフセットが１６ｂｉｔの為に移動後のテーブルにアクセスできないので修正。
+
+ACT.ASM:342:	LEA	plypattbl(PC),A1	;@@@	movea.w	d1,a1
+ACT.ASM:343:	MOVE.B	(A1,D1.W),D0		;@@@	move.b	plypattbl(a1),d0
+
+ACTION.ASM:256:	LEA	zoomtbl,A1	;@@@	movea.w	d0,a1
+ACTION.ASM:257:	MOVE.B	(A1,D0.W),D0	;@@@	move.b	zoomtbl(a1),d0
+
+ACTION.ASM:360:	LEA	zoomtbl,A1	;@@@	movea.w	d0,a1
+ACTION.ASM:361:	MOVE.B	(A1,D0.W),D0	;@@@	move.b	zoomtbl(a1),d0
+
+ACTION.ASM:555:	LEA	zoomtbl2,A1	;@@@	movea.w	d0,a1
+ACTION.ASM:556:	MOVE.B	(A1,D0.W),D0	;@@@	move.b	zoomtbl2(a1),d0
+
+
+※サウンドのバンク切り替えを対応させる為のパッチを追加。
+
+IO.ASM:239:	BSR	SOUND_PACH	;@@@
+IO.ASM:253:; サウンドのバンク切り替えを変更する為のパッチプログラム
+
+
+※セレクターで使用できる様「stack」をグローバルにする。
+
+MAIN.ASM:10:	.public start,stack		;@@@
+
+
+※デバックの都合上、エラー及び使用していない「trap」の飛ぶアドレスを統一。
+
+MAIN.ASM:40:error		EQU	$200		;@@@
+MAIN.ASM:43:;;;error:		;@@@
+
+※「６ｉｎ１」システムの判断用フラグセットを追加。
+
+MAIN.ASM:65:		MOVE.L	#"SEGA",(VECTOR_PR_ID)	;@@@ ←変更
+
+
+※「サンダーブレード」のチェックサムを削除。
+
+MAIN.ASM:69:;;;	movea.l	#cs_startadr,a0		;@@@
+
+
+※全体のメモリークリアーを「６ｉｎ１」システムバッファーをクリアーしない様に変更
+
+MAIN.ASM:83:	move.w	#($200-$20)/4-1,d6	;@@@ move.w	#$200/4-1,d6
+
+
+※不要になったチェックサムエラーを削除。
+
+MAIN.ASM:147:;;;;-------------------------------------------------------@@@
+
+									以上
+

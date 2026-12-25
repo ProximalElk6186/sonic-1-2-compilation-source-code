@@ -1,0 +1,260 @@
+;------------------------------------------------------------------------------
+
+;	zone 100 action set table
+
+	ifne	0
+;airplan
+	dc.w	$0140,$0090+norv+nflag
+	dc.b	y_airplan_act,airplan0_ia
+;sorakumo1
+	dc.w	$0220,$0060+norv+nflag
+	dc.b	y_sorakumo_act,sorakumo1_ia
+;sorakumo2
+	dc.w	$0220,$0080+norv+nflag
+	dc.b	y_sorakumo_act,sorakumo2_ia
+;sorakumo3
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_sorakumo_act,sorakumo3_ia
+;propera
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;fan
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_fan_act,fan1_ia
+;gamera
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;cup
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+
+	endc
+
+
+
+
+************** SKY CHASE ZONE *********************************************************
+asettbl100:
+
+
+
+;airplan
+	dc.w	$0120,$0090+norv+sflag
+	dc.b	y_airplan_act,airplan0_ia
+
+;colichg
+	dc.w	$01a0,$0070+norv+nflag
+	dc.b	colichg_act,ppbbv+$03
+
+;sorakumo1
+	dc.w	$0220,$0060+norv+nflag
+	dc.b	y_sorakumo_act,sorakumo1_ia
+;sorakumo2
+	dc.w	$0220,$0080+norv+nflag
+	dc.b	y_sorakumo_act,sorakumo2_ia
+;sorakumo3
+	dc.w	$0220,$00a0+norv+nflag
+	dc.b	y_sorakumo_act,sorakumo3_ia
+
+;valkrie
+	dc.w	$0320,$0030+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$0380,$0050+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$03e0,$0040+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;cup
+	dc.w	$0400,$0090+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$0480,$0070+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+
+;cup
+	dc.w	$0500,$0090+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0530,$0080+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0560,$0070+norv+nflag
+	dc.b	y_cup_act,cup_ia
+
+;gamera
+	dc.w	$0600,$0080+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;gamera
+	dc.w	$0700,$0060+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+
+;gamera
+	dc.w	$0880,$0070+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;valkrie
+	dc.w	$0a40,$0040+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$0a40,$00a0+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;cup
+	dc.w	$0b00,$0090+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0b30,$0080+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$0b40,$0040+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$0b40,$00a0+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+
+;cup
+	dc.w	$0b60,$0070+norv+nflag
+	dc.b	y_cup_act,cup_ia
+
+;cup
+	dc.w	$0c00,$0060+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0c30,$0050+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0c60,$0040+norv+nflag
+	dc.b	y_cup_act,cup_ia
+
+;cup
+	dc.w	$0d80,$0060+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;gamera
+	dc.w	$0d80,$0090+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;cup
+	dc.w	$0db0,$0050+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0de0,$0040+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;gamera
+	dc.w	$0e80,$0070+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+
+
+;cup
+	dc.w	$0f00,$0540+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$0f00,$0590+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;cup
+	dc.w	$0f00,$05d0+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0f20,$0558+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0f20,$05b8+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$0f40,$0570+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;cup
+	dc.w	$0f40,$0570+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0f40,$05a0+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$0f60,$0588+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$0f7f,$0550+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+
+;valkrie
+	dc.w	$0f80,$0520+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$0fa0,$0540+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;fan
+	dc.w	$0fc0,$0324+norv+nflag
+	dc.b	y_fan_act,fan1_ia
+;fan
+	dc.w	$0fc0,$0334+norv+nflag
+	dc.b	y_fan_act,fan1_ia
+;valkrie
+	dc.w	$0fff,$0560+udrv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$1040,$0040+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;valkrie
+	dc.w	$1080,$0040+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;gamera
+	dc.w	$1080,$0530+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;gamera
+	dc.w	$1080,$05d0+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;valkrie
+	dc.w	$10c0,$0020+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;propera
+	dc.w	$10d8,$0140+udrv+nflag
+	dc.b	y_propera_act,propera_ia
+;valkrie
+	dc.w	$1140,$0050+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;cup
+	dc.w	$1180,$0030+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;valkrie
+	dc.w	$1180,$0070+norv+nflag
+	dc.b	y_valkrie_act,valkrie_ia
+;gamera
+	dc.w	$1180,$0580+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;cup
+	dc.w	$1190,$0060+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;cup
+	dc.w	$11a0,$0090+norv+nflag
+	dc.b	y_cup_act,cup_ia
+;gamera
+	dc.w	$1280,$0530+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+;gamera
+	dc.w	$1280,$05d0+norv+nflag
+	dc.b	y_gamera_act,gamera_ia
+
+
+
+
+
+
+
+
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+;	zone 101 action set table
+
+asettbl101:
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------

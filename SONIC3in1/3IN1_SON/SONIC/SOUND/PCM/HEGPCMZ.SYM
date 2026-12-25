@@ -1,0 +1,9 @@
+bankset        0018H
+bank_store        1FFAH
+delay_str        1FFEH
+drst        002DH
+dr_req        1FFFH
+no_check        006CH
+speech        0060H
+stacp        1FF4H
+voice_tb_adr        1FF8H

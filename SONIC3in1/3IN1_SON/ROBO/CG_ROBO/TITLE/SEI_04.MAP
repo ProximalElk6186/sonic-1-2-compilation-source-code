@@ -1,0 +1,13 @@
+;
+;	【マップ　テーブル】
+;
+
+; SEI_04
+;	(Hsize   8 Vsize   8)
+
+	set
+
+label	equ	$
+	dc.b	$00,$00
+
+	spt	$00,$00,$0B8D+_,$00

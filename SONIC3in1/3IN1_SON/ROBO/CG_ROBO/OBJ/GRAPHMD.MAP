@@ -1,0 +1,54 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+bg12                             07599E        bg00.obj
+bg13                             07599E        bg00.obj
+bg14                             075C56        bg00.obj
+bg15                             076D04        bg00.obj
+bg16                             077076        bg00.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             070000    0835FD                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* bg02.obj                                                                   *
+*    CODE                           070000             071D11       001D12   *
+* bg06.obj                                                                   *
+*    CODE                           071D12             0729DB       000CCA   *
+* chara.obj                                                                  *
+*    CODE                           0729DC             07408B       0016B0   *
+* bg04.obj                                                                   *
+*    CODE                           07408C             074FCD       000F42   *
+* bg00.obj                                                                   *
+*    CODE                           074FCE             077A75       002AA8   *
+* bg01.obj                                                                   *
+*    CODE                           077A76             07CD07       005292   *
+* bg0c.obj                                                                   *
+*    CODE                           07CD08             07FBE7       002EE0   *
+* bg42.obj                                                                   *
+*    CODE                           07FBE8             08010F       000528   *
+* bg0b.obj                                                                   *
+*    CODE                           080110             0835FD       0034EE   *
+******************************************************************************
+
+                  Linker Output Filename : graphmd.s28
+                  Disk Listing  Filename : graphmd.map
+                  Symbol Table  Filename : graphmd.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

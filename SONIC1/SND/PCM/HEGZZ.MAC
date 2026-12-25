@@ -1,0 +1,80 @@
+macro dr
+l HEGDR.hex
+
+macro dr1
+l HEGDR1.hex
+
+macro symdr
+l HEGDR.sym
+
+macro dt
+l HEGDT.hex
+
+macro vt
+l HEGVT.hex
+
+macro pcm
+l HEGPCM.hex
+
+macro sympcm
+l HEGPCMZ.sym
+
+macro init
+i 2
+e 1ff8=0
+e 1ff9=80
+e 1ffa=7
+e 1ffb=80
+e 1ffc=0
+e 1ffd=0
+e 1ffe=0
+e 1fff=1
+
+macro init2
+i 1
+ma 0000,1fff=rw
+ma 2000,7fff=us
+ma 8000,ffff=rw
+e 1ff8=0
+e 1ff9=80
+e 1ffa=7
+e 1ffb=80
+e 1ffc=0
+e 1ffd=0
+e 1ffe=0
+e 1fff=1
+
+macro ky
+e 1fff=%1
+g
+
+macro dl
+e 800B=%1
+e 1FFF=81
+g
+
+macro KK
+e 1FFF=81
+g
+
+macro ti
+e 223=%1
+e 1fff=83
+g
+
+
+macro SE1
+e 1FFF=81
+G 1E34
+
+
+macro SE2
+e 1FFF=89
+G 005E
+
+
+
+
+
+
+

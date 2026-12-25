@@ -1,0 +1,604 @@
+
+	ifne	0
+;fan
+	dc.w	$0260,$0490+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;coockdai
+	dc.w	$0260,$0490+norv+nflag
+	dc.b	y_coockdai_act,coockdai_ia
+;cannon
+	dc.w	$02a0,$0490+norv+nflag
+	dc.b	y_cannon_act,cannon_ia
+
+;ita0  ( TEIKITEKI NI PATAPATA )
+	dc.w	$0260,$0490+norv+nflag
+	dc.b	y_ita_act,$00+$00
+
+;ita1  ( JET DE KAITEN )
+	dc.w	$0260,$0490+norv+nflag
+	dc.b	y_ita_act,$00+$02
+
+;ita2  ( NORUTO KAITEN )
+	dc.w	$0260,$0490+norv+nflag
+	dc.b	y_ita_act,$00+$04
+
+;ita3  ( YOKO NO PATAPATA )
+	dc.w	$0260,$0490+norv+nflag
+	dc.b	y_ita_act,$00+$06
+
+;beem
+	dc.w	$02e0,$04b0+norv+nflag
+	dc.b	y_beem_act,beem_ia
+;roll
+	dc.w	$0320,$0490+norv+nflag
+	dc.b	y_roll_act,roll_ia
+;b_fire
+	dc.w	$03a0,$0490+norv+nflag
+	dc.b	y_b_fire_act,b_fire_ia
+
+;elevator ( UE NI UGOKU )
+	dc.w	$03e0,$04b0+norv+nflag
+	dc.b	y_elevator_act,elevatoru_ia
+;elevator ( SHITA NI UGOKU )
+	dc.w	$03e0,$04b0+norv+nflag
+	dc.b	y_elevator_act,elevatord_ia
+
+;itacan
+	dc.w	$0420,$0490+norv+nflag
+	dc.b	y_itacan_act,$20+$00
+
+;dai
+	dc.w	$0420,$0490+norv+nflag
+	dc.b	dai_act,$38			
+
+;catapalt
+	dc.w	$0560,$04f0+norv+sflag
+	dc.b	y_catapalt_act,$3d		;Run length $3d Block
+;fixpole
+	dc.w	$0560,$04f0+norv+nflag
+	dc.b	fixpole_act,$00
+
+;chain
+	dc.w	$1bc0,$02d0+norv+nflag
+	dc.b	tuta_act,$00			;$00 down move $10 up move
+
+	endc
+
+;------------------------------------------------------------------------------
+
+;	zone 060 action set table
+
+asettbl060:
+
+
+;------------------------------------------------------------------------------
+;airplan
+	dc.w	$0060,$04e4+norv+sflag
+	dc.b	y_airplan_act,airplan1_ia
+;------------------------------------------------------------------------------
+;beem
+	dc.w	$01a0,$0490+norv+sflag
+	dc.b	y_beem_act,beem_ia
+;beem
+	dc.w	$01a8,$0470+norv+sflag
+	dc.b	y_beem_act,beem_ia
+;beem
+	dc.w	$01e0,$0520+norv+sflag
+	dc.b	y_beem_act,beem_ia
+;beem
+	dc.w	$01e8,$0540+norv+sflag
+	dc.b	y_beem_act,beem_ia
+;------------------------------------------------------------------------------
+;beem
+	dc.w	$0200,$04f0+norv+sflag
+	dc.b	y_beem_act,beem_ia
+;beem
+	dc.w	$0208,$0490+norv+sflag
+	dc.b	y_beem_act,beem_ia
+
+;------------------------------------------------------------------------------
+;catapalt
+	dc.w	$022b,$04ef+lrrv+sflag
+	dc.b	y_catapalt_act,$16		;Run length $14 Block
+
+;color change point
+	dc.w	$05c6,$01b8+norv+nflag
+	dc.b	clselect_act,$02
+;color change point
+	dc.w	$05c6,$0438+norv+nflag
+	dc.b	clselect_act,$03
+;propera
+	dc.w	$05d8,$0240+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;propera
+	dc.w	$05d8,$02c0+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;propera
+	dc.w	$05d8,$0340+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;propera
+	dc.w	$05d8,$03c0+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;------------------------------------------------------------------------------
+;elevator ( UE NI UGOKU )
+	dc.w	$0658,$03e3+lrrv+nflag
+	dc.b	y_elevator_act,elevatoru_ia
+;item
+	dc.w	$067b,$0171+norv+sflag
+	dc.b	item_act,$01
+;item
+	dc.w	$0698,$03f1+norv+sflag
+	dc.b	item_act,$05
+;ita2  ( NORUTO KAITEN )
+	dc.w	$06b0,$01f0+norv+nflag
+	dc.b	y_ita_act,$00+$04
+;item
+	dc.w	$06b0,$04d1+norv+sflag
+	dc.b	item_act,$05
+;item
+	dc.w	$06ce,$04d1+norv+sflag
+	dc.b	item_act,$04
+;------------------------------------------------------------------------------
+;color change point
+	dc.w	$075c,$0190+lrrv+nflag
+	dc.b	clselect_act,$02
+;color change point
+	dc.w	$075c,$0310+lrrv+nflag
+	dc.b	clselect_act,$03
+;fan
+	dc.w	$07c0,$05e4+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;fan
+	dc.w	$07c0,$05f4+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;scoli
+	dc.w	$07f8,$05e0+norv+nflag
+	dc.b	scoli_act,$03
+;------------------------------------------------------------------------------
+;ita0  ( TEIKITEKI NI PATAPATA )
+	dc.w	$0820,$0467+norv+nflag
+	dc.b	y_ita_act,$50
+;fan
+	dc.w	$0840,$0624+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;fan
+	dc.w	$0840,$0634+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;ita0  ( TEIKITEKI NI PATAPATA )
+	dc.w	$0860,$04c8+norv+nflag
+	dc.b	y_ita_act,$10
+;scoli
+	dc.w	$0878,$0620+norv+nflag
+	dc.b	scoli_act,$03
+;ita0  ( TEIKITEKI NI PATAPATA )
+	dc.w	$0890,$0458+norv+nflag
+	dc.b	y_ita_act,$30
+;ita0  ( TEIKITEKI NI PATAPATA )
+	dc.w	$08c3,$049c+norv+nflag
+	dc.b	y_ita_act,$00
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;coock
+	dc.w	$0a10,$0620+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$0a10,$0638+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;catapalt
+	dc.w	$0a58,$064f+lrrv+sflag
+	dc.b	y_catapalt_act,$18		;Run length $18 Block
+;------------------------------------------------------------------------------
+;save
+	dc.w	$0a79,$0368+norv+sflag
+	dc.b	save_act,$01
+;item
+	dc.w	$0b10,$05b1+norv+sflag
+	dc.b	item_act,$06
+;fan
+	dc.w	$0b40,$0524+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;fan
+	dc.w	$0b40,$0534+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;scoli
+	dc.w	$0b78,$0520+norv+nflag
+	dc.b	scoli_act,$03
+;coock
+	dc.w	$0b98,$0520+lrrv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$0b98,$0538+lrrv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;coock
+	dc.w	$0bd0,$0520+lrrv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$0bd0,$0538+lrrv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;------------------------------------------------------------------------------
+;propera
+	dc.w	$0c58,$0340+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;coock
+	dc.w	$0c74,$03e0+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$0c74,$03f8+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;fan
+	dc.w	$0cc0,$0564+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;fan
+	dc.w	$0cc0,$0574+norv+nflag
+	dc.b	y_fan_act,fan0_ia
+;------------------------------------------------------------------------------
+;cannon
+	dc.w	$0d28,$04db+norv+nflag
+	dc.b	y_cannon_act,cannon_ia
+;fixpole
+	dc.w	$0d40,$06b2+norv+nflag
+	dc.b	fixpole_act,$00
+;dai
+	dc.w	$0de0,$0700+norv+nflag
+	dc.b	dai_act,$30			
+;------------------------------------------------------------------------------
+;fixpole
+	dc.w	$0e40,$06b2+norv+nflag
+	dc.b	fixpole_act,$00
+;coock
+	dc.w	$0eb6,$0520+lrrv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$0eb6,$0538+lrrv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;dai
+	dc.w	$0ee0,$0700+norv+nflag
+	dc.b	dai_act,$30			
+;color change point
+	dc.w	$0ee7,$02c4+norv+nflag
+	dc.b	clselect_act,$03
+;------------------------------------------------------------------------------
+;fixpole
+	dc.w	$0f40,$06b2+norv+nflag
+	dc.b	fixpole_act,$00
+;dai
+	dc.w	$0fd0,$0720+norv+nflag
+	dc.b	dai_act,$38
+;dai
+	dc.w	$0fd0,$0720+norv+nflag
+	dc.b	dai_act,$39
+;dai
+	dc.w	$0fd0,$0720+norv+nflag
+	dc.b	dai_act,$3a
+;dai
+	dc.w	$0fd0,$0720+norv+nflag
+	dc.b	dai_act,$3b
+;propera
+	dc.w	$0fd8,$02c0+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;propera
+	dc.w	$0fd8,$0340+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;------------------------------------------------------------------------------
+;elevator ( UE NI UGOKU )
+	dc.w	$1058,$0365+norv+nflag
+	dc.b	y_elevator_act,elevatoru_ia
+;dai
+	dc.w	$1070,$06f0+norv+nflag
+	dc.b	dai_act,$32			
+;------------------------------------------------------------------------------
+;coock
+	dc.w	$1100,$02a0+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$1100,$02b8+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;dai
+	dc.w	$1190,$05b0+norv+nflag
+	dc.b	dai_act,$38			
+;dai
+	dc.w	$1190,$05b0+norv+nflag
+	dc.b	dai_act,$39			
+;dai
+	dc.w	$1190,$05b0+norv+nflag
+	dc.b	dai_act,$3a			
+;dai
+	dc.w	$1190,$05b0+norv+nflag
+	dc.b	dai_act,$3b			
+;proper
+	dc.w	$11d8,$0240+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;------------------------------------------------------------------------------
+;color change point
+	dc.w	$1208,$0500+norv+nflag
+	dc.b	clselect_act,$03
+;propera
+	dc.w	$1258,$04c0+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;propera
+	dc.w	$1258,$0540+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;cannon
+	dc.w	$1293,$0261+norv+nflag
+	dc.b	y_cannon_act,cannon_ia
+;cannon
+	dc.w	$12c0,$032a+norv+nflag
+	dc.b	y_cannon_act,cannon_ia
+;propera
+	dc.w	$12d8,$05c0+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;cannon
+	dc.w	$12de,$02f4+norv+nflag
+	dc.b	y_cannon_act,cannon_ia
+;elevator ( SHITA NI UGOKU )
+	dc.w	$12e8,$049c+norv+nflag
+	dc.b	y_elevator_act,elevatord_ia
+;cannon
+	dc.w	$12f8,$032a+norv+nflag
+	dc.b	y_cannon_act,cannon_ia
+;------------------------------------------------------------------------------
+;item
+	dc.w	$1337,$0371+norv+sflag
+	dc.b	item_act,$04
+;coock
+	dc.w	$1351,$02a0+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$1351,$02b8+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;item
+	dc.w	$1353,$0371+norv+sflag
+	dc.b	item_act,$04
+;propera
+	dc.w	$1358,$0640+norv+nflag
+	dc.b	y_propera_act,propera_ia
+;elevator ( SHITA NI UGOKU )
+	dc.w	$1368,$051c+norv+nflag
+	dc.b	y_elevator_act,elevatord_ia
+;item
+	dc.w	$1371,$0371+norv+sflag
+	dc.b	item_act,$07
+;catapalt
+	dc.w	$13b2,$02cf+lrrv+sflag
+	dc.b	y_catapalt_act,$20		;Run length $20 Block
+;color change point
+	dc.w	$13d0,$0420+lrrv+nflag
+	dc.b	clselect_act,$00
+;color change point
+	dc.w	$13d0,$0480+lrrv+nflag
+	dc.b	clselect_act,$01
+;elevator ( SHITA NI UGOKU )
+	dc.w	$13e8,$059c+norv+nflag
+	dc.b	y_elevator_act,elevatord_ia
+;------------------------------------------------------------------------------
+;itacan
+	dc.w	$1464,$0657+norv+nflag
+	dc.b	y_itacan_act,$00
+;door07
+	dc.w	$14e0,$04a0+lrrv+nflag
+	dc.b	door07_act,$00			
+;itacan
+	dc.w	$14e3,$0627+norv+nflag
+	dc.b	y_itacan_act,$30
+;------------------------------------------------------------------------------
+;itacan
+	dc.w	$1563,$0657+norv+nflag
+	dc.b	y_itacan_act,$60
+;itacan
+	dc.w	$15e5,$0655+norv+nflag
+	dc.b	y_itacan_act,$90
+;------------------------------------------------------------------------------
+;hagare
+	dc.w	$1600,$04a0+norv+nflag
+	dc.b	y_hagare_act,$02
+;itacan
+	dc.w	$1665,$0630+norv+nflag
+	dc.b	y_itacan_act,$c0
+;hagare
+	dc.w	$16c0,$04e0+norv+nflag
+	dc.b	y_hagare_act,$02
+;itacan
+	dc.w	$16e3,$0630+norv+nflag
+	dc.b	y_itacan_act,$f0
+;------------------------------------------------------------------------------
+;color change point
+	dc.w	$1720,$0670+lrrv+nflag
+	dc.b	clselect_act,$03
+;itacan
+	dc.w	$1764,$0650+norv+nflag
+	dc.b	y_itacan_act,$20
+;hagare
+	dc.w	$17c0,$04a0+norv+nflag
+	dc.b	y_hagare_act,$02
+;save
+	dc.w	$17f1,$062c+norv+sflag
+	dc.b	save_act,$02
+;------------------------------------------------------------------------------
+;item
+	dc.w	$1820,$02f1+norv+sflag
+	dc.b	item_act,$04
+;hagare
+	dc.w	$1880,$04a1+norv+nflag
+	dc.b	y_hagare_act,$02
+;catapalt
+	dc.w	$1882,$064f+lrrv+sflag
+	dc.b	y_catapalt_act,$10		;Run length $10 Block
+;------------------------------------------------------------------------------
+;item
+	dc.w	$1a8e,$0240+norv+sflag
+	dc.b	item_act,$04
+;item
+	dc.w	$1aac,$0240+norv+sflag
+	dc.b	item_act,$04
+;item
+	dc.w	$1aca,$0240+norv+sflag
+	dc.b	item_act,$04
+;coock
+	dc.w	$1af0,$0360+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$1af0,$0378+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;chain
+	dc.w	$1b82,$0241+norv+nflag
+	dc.b	tuta_act,$00
+;color change point
+	dc.w	$1ba0,$0600+norv+nflag
+	dc.b	clselect_act,$01
+;catapalt
+	dc.w	$1bd4,$050f+lrrv+sflag
+	dc.b	y_catapalt_act,$04		;Run length $20 Block
+;chain
+	dc.w	$1bd9,$02d0+norv+nflag
+	dc.b	tuta_act,$00
+;------------------------------------------------------------------------------
+;catapalt
+	dc.w	$1c20,$064f+norv+sflag
+	dc.b	y_catapalt_act,$10		;Run length $10 Block
+;coock
+	dc.w	$1c26,$0420+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$1c26,$0438+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;item
+	dc.w	$1c98,$0371+norv+sflag
+	dc.b	item_act,$06
+;item
+	dc.w	$1ce0,$03b1+norv+sflag
+	dc.b	item_act,$07
+;------------------------------------------------------------------------------
+;roll
+	dc.w	$1d8a,$064c+norv+nflag
+	dc.b	y_roll_act,roll_ia
+;item
+	dc.w	$1d90,$0271+norv+sflag
+	dc.b	item_act,$04
+;item
+	dc.w	$1da2,$0471+norv+sflag
+	dc.b	item_act,$04
+;chain
+	dc.w	$1dd0,$0460+norv+nflag
+	dc.b	tuta_act,$10
+;belt
+	dc.w	$1dfa,$0620+norv+nflag
+	dc.b	belt_act,$90
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;chain
+	dc.w	$1e3e,$0241+norv+nflag
+	dc.b	tuta_act,$10
+;chain
+	dc.w	$1e50,$03c0+norv+nflag
+	dc.b	tuta_act,$10
+;roll
+	dc.w	$1e75,$0614+norv+nflag
+	dc.b	y_roll_act,roll_ia
+;coock
+	dc.w	$1e88,$02e0+norv+sflag
+	dc.b	y_coock_act,coock_ia
+;coockdai
+	dc.w	$1e88,$02f8+norv+sflag
+	dc.b	y_coockdai_act,coockdai_ia
+;chain
+	dc.w	$1ebe,$02c1+norv+nflag
+	dc.b	tuta_act,$10
+;------------------------------------------------------------------------------
+;catapalt
+	dc.w	$1f54,$044f+lrrv+sflag
+	dc.b	y_catapalt_act,$20		;Run length $10 Block
+;chain
+	dc.w	$1f78,$040e+norv+nflag
+	dc.b	tuta_act,$11			;$00 down move $10 up move
+;dai
+	dc.w	$1f90,$0590+norv+nflag
+	dc.b	dai_act,$3c			
+;dai
+	dc.w	$1f90,$0590+norv+nflag
+	dc.b	dai_act,$3d			
+;dai
+	dc.w	$1f90,$0590+norv+nflag
+	dc.b	dai_act,$3e			
+;dai
+	dc.w	$1f90,$0590+norv+nflag
+	dc.b	dai_act,$3f			
+;------------------------------------------------------------------------------
+;scoli
+	dc.w	$2080,$0640+norv+nflag
+	dc.b	scoli_act,$07
+;item
+	dc.w	$20a1,$0531+norv+sflag
+	dc.b	item_act,$04
+;dai
+	dc.w	$20d0,$068b+norv+nflag
+	dc.b	dai_act,$32			
+;------------------------------------------------------------------------------
+;chain
+	dc.w	$2135,$0310+norv+nflag
+	dc.b	tuta_act,$11
+;chain
+	dc.w	$214c,$04a0+norv+nflag
+	dc.b	tuta_act,$10
+;chain
+	dc.w	$22a8,$048c+norv+nflag
+	dc.b	tuta_act,$00
+;catapalt
+	dc.w	$22ce,$04cf+lrrv+sflag
+	dc.b	y_catapalt_act,$18		;Run length $20 Block
+;------------------------------------------------------------------------------
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$2372,$05ac+norv+sflag
+	dc.b	item_act,$01
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;color change point
+	dc.w	$2723,$0340+lrrv+nflag
+	dc.b	clselect_act,$03
+;------------------------------------------------------------------------------
+;save
+	dc.w	$282e,$0428+norv+sflag
+	dc.b	save_act,$03
+;------------------------------------------------------------------------------
+;propera
+;;:	dc.w	$2958,$03c0+udrv+nflag
+;;	dc.b	y_propera_act,propera_ia
+;futa
+	dc.w	$2958,$0438+norv+nflag
+	dc.b	y_block_act,block_ia
+;scoli
+	dc.w	$2990,$03c0+norv+nflag
+	dc.b	scoli_act,$18
+;------------------------------------------------------------------------------
+;b_fire
+	dc.w	$2b71,$05b0+norv+sflag
+	dc.b	y_b_fire_act,b_fire_ia
+;b_fire
+	dc.w	$2b71,$0630+norv+sflag
+	dc.b	y_b_fire_act,b_fire_ia
+;boss10
+	dc.w	$2b80,$0450+norv+sflag
+	dc.b	y_boss10_act,boss10_ia
+;airplan
+	dc.w	$2c60,$05ec+norv+sflag
+	dc.b	y_airplan_act,airplan2_ia
+
+;item
+	dc.w	$2d65,$04cf+norv+sflag
+	dc.b	item_act,$01
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+;	zone 061 action set table
+
+asettbl061:
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------

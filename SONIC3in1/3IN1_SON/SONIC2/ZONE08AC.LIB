@@ -1,0 +1,178 @@
+;------------------------------------------------------------------------------
+
+;	zone 080 action set table
+
+
+asettbl080:
+*	dcblw	redz_act,redzpat,$0500,0,$00		;20: will change
+*	dcblw	bfish_act,bfishpat,$2530,0,$00		;21       
+*	dcblw	seahorse_act,horsepat,$2570,0,$00	;22       
+*	dcblw	skyhorse_act,horsepat,$2570,0,$00	;23       
+*	dcblw	stego_act,stegopat,$23c4,0,$00		;24       
+*	dcblw	wasp_act,wasppat,$032c,0,$00		;25       
+*	dcblw	gator_act,gatorpat,$2300,0,$00		;26       
+*	dcblw	bbat_act,bbatpat,$2350,0,$00		;27       
+*	dcblw	oct_act,octpat,$238a,0,$00		;28       
+
+
+;frntlite
+	dc.w	$0348,$0180+norv+nflag
+	dc.b	bgsprp_act,$11
+;frntlite
+	dc.w	$0460,$0190+norv+nflag
+	dc.b	bgsprp_act,$11
+;rollc
+	dc.w	$0500,$0570+lrrv+nflag
+	dc.b	rollc_act,$00
+;redz
+	dc.w	$0560,$0190+norv+nflag
+	dc.b	redz_act,$00
+;frintlite
+	dc.w	$05d8,$0140+norv+nflag
+	dc.b	bgsprp_act,$11
+;frntlite
+	dc.w	$0660,$0590+norv+nflag
+	dc.b	bgsprp_act,$11
+;rollc
+	dc.w	$06c0,$0180+norv+nflag
+	dc.b	rollc_act,$04
+;item
+	dc.w	$06f0,$0170+norv+sflag
+	dc.b	item_act,$06
+;frntlite
+	dc.w	$0728,$0320+norv+nflag
+	dc.b	bgsprp_act,$11
+;frntlite
+	dc.w	$0728,$03e0+norv+nflag
+	dc.b	bgsprp_act,$11
+;frntlite
+	dc.w	$0748,$0530+norv+nflag
+	dc.b	bgsprp_act,$11
+;frntlite
+	dc.w	$0748,$0580+norv+nflag
+	dc.b	bgsprp_act,$11
+;water fall
+	dc.w	$0810,$04d0+norv+nflag
+	dc.b	wfall_act,$16
+;water fall
+	dc.w	$0850,$04f0+norv+nflag
+	dc.b	wfall_act,$14
+;frntlite
+	dc.w	$0858,$0340+norv+nflag
+	dc.b	bgsprp_act,$11
+;water fall
+	dc.w	$08c0,$02b0+norv+nflag
+	dc.b	wfall_act,$14
+;bbat
+	dc.w	$0900,$03d0+norv+nflag
+	dc.b	bbat_act,$00
+;water fall
+	dc.w	$0940,$0670+norv+nflag
+	dc.b	wfall_act,$0c
+;redz
+	dc.w	$0960,$0590+norv+nflag
+	dc.b	redz_act,$00
+;hashi pole
+	dc.w	$097c,$0374+norv+nflag
+	dc.b	bgsprp_act,$00
+;water fall
+	dc.w	$0980,$0650+norv+nflag
+	dc.b	wfall_act,$0e
+;frntlite
+	dc.w	$09c8,$0680+norv+nflag
+	dc.b	bgsprp_act,$11
+;hashi
+	dc.w	$0a08,$0388+norv+nflag
+	dc.b	hashi_act,$10
+;pltfrm
+	dc.w	$0a10,$0490+norv+nflag
+	dc.b	break_act,$00
+;hashi pole
+	dc.w	$0a84,$0374+norv+nflag
+	dc.b	bgsprp_act,$00
+;pltfrm
+	dc.w	$0a90,$04b0+norv+nflag
+	dc.b	break_act,$00
+;frntlite
+	dc.w	$0ad8,$0560+norv+nflag
+	dc.b	bgsprp_act,$11
+;item
+	dc.w	$0b70,$04b0+norv+sflag
+	dc.b	item_act,$02
+;frntlite
+	dc.w	$0bd8,$0360+norv+nflag
+	dc.b	bgsprp_act,$11
+;hashi pole
+	dc.w	$0c7c,$02f4+norv+nflag
+	dc.b	bgsprp_act,$00
+;hashi
+	dc.w	$0d08,$0308+norv+nflag
+	dc.b	hashi_act,$10
+;hashi pole
+	dc.w	$0d84,$02f4+norv+nflag
+	dc.b	bgsprp_act,$00
+;bbat
+	dc.w	$0f20,$0308+norv+nflag
+	dc.b	bbat_act,$00
+;frntlite
+	dc.w	$0f38,$0540+norv+nflag
+	dc.b	bgsprp_act,$11
+;water fall
+	dc.w	$0f40,$0430+norv+nflag
+	dc.b	wfall_act,$0c
+;water fall
+	dc.w	$1010,$0510+norv+nflag
+	dc.b	wfall_act,$0a
+;redz
+	dc.w	$1030,$0530+norv+nflag
+	dc.b	redz_act,$00
+;water fall
+	dc.w	$1050,$04f0+norv+nflag
+	dc.b	wfall_act,$0a
+
+;redz
+	dc.w	$1060,$0510+norv+nflag
+	dc.b	redz_act,$00
+;frntlite
+	dc.w	$1158,$04c0+norv+nflag
+	dc.b	bgsprp_act,$11
+;frntlite
+	dc.w	$11d8,$04e0+norv+nflag
+	dc.b	bgsprp_act,$11
+;gem
+	dc.w	$15c0,$04f0+norv+nflag
+	dc.b	gem_act,$00
+;bbat
+	dc.w	$1610,$0390+norv+nflag
+	dc.b	bbat_act,$00
+;redz
+	dc.w	$1650,$04b0+norv+nflag
+	dc.b	redz_act,$00
+;redz
+	dc.w	$16c0,$0430+norv+nflag
+	dc.b	redz_act,$00
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------
+
+;	zone 081 action set table
+
+asettbl081:
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+;	zone 082 action set table
+
+asettbl082:
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------

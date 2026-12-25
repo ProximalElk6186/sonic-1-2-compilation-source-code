@@ -1,0 +1,186 @@
+zone.asm:
+*	move.b	stageno,d0
+	move.b	stageno,d0
+	cmpi.w	#$103,stageno
+	cmpi.w	#$502,stageno
+	add.b	stageno+1,d0
+	cmpi.b	#3,stageno+1
+	move.b	stageno,d0
+	add.b	stageno+1,d0
+	cmpi.w	#$501,stageno
+	move.b	stageno,d0
+	move.b	stageno+1,d1
+	move.w	d0,stageno
+*	clr.w	stageno
+efect.asm:
+	move.b	stageno,d0
+	cmpi.b	#2,stageno
+	move.b	stageno,d0
+edit.asm:
+*	move.b	#7-1,stageno
+	move.b	stageno,d0
+	move.b	stageno,d0
+color.asm:
+	move.b	stageno,d0
+	cmpi.b	#2,stageno+1
+	cmpi.b	#3,stageno+1
+	tst.b	stageno+1
+	tst.b	stageno+1
+spgame.asm:
+*	move.b	stageno,d0
+	cmpi.w	#$503,stageno
+	clr.w	stageno
+player2.asm:
+	move.b	stageno,d0
+	cmpi.w	#$103,stageno
+	cmpi.b	#2-1,stageno
+	cmpi.w	#$501,stageno
+	move.w	#$103,stageno
+sprscr.asm:
+	move.b	spstageno,d0
+	addq.b	#1,spstageno
+	cmpi.b	#6,spstageno
+	move.b	#0,spstageno
+game.asm:
+	move.b	stageno,d0
+	cmpi.b	#5-1,stageno
+	move.b	stageno+1,d0
+	cmpi.b	#3,stageno+1
+	move.b	stageno,d0
+	cmpi.w	#$103,stageno
+	cmpi.w	#$502,stageno
+	move.b	stageno,d0
+	cmpi.b	#3,stageno+1
+	move.b	stageno,d0
+	move.b	stageno+1,d0
+	move.b	stageno+1,d0
+	tst.b	stageno+1
+	cmpi.b	#1,stageno+1
+	move.b	stageno,d0
+	move.b	stageno,d0
+	cmpi.b	#2,stageno+1
+buranko.asm:
+	cmpi.b	#4-1,stageno
+*	cmpi.b	#6-1,stageno
+	cmpi.b	#3-1,stageno
+	cmpi.b	#6-1,stageno
+player.asm:
+	move.b	stageno,d0
+	cmpi.w	#$103,stageno
+	cmpi.w	#$501,stageno
+	move.w	#$103,stageno
+	cmpi.b	#4-1,stageno
+	tst.b	stageno
+	cmpi.b	#2-1,stageno
+	tst.b	stageno
+fcol.asm:
+	tst.b	stageno
+	tst.b	stageno
+box.asm:
+	cmpi.b	#2-1,stageno
+	cmpi.w	#$200,stageno
+	cmpi.w	#$201,stageno
+	cmpi.w	#$202,stageno
+adva.asm:
+	move.w	#0,stageno
+	move.w	#$600,stageno
+	clr.w	stageno
+	move.w	d0,stageno
+	move.b	d0,spstageno
+	move.w	d0,stageno
+	clr.w	stageno
+	clr.b	spstageno
+break.asm:
+	cmpi.b	#5-1,stageno
+	cmpi.b	#4-1,stageno
+	cmpi.b	#6-1,stageno
+	cmpi.b	#5-1,stageno
+ringctr.asm:
+	move.w	stageno,d0
+playsub.asm:
+	cmpi.w	#$103,stageno
+scrchk.asm:
+	move.b	stageno,d0
+	move.b	stageno+1,d0
+	move.b	stageno+1,d0
+	move.w	#$502,stageno
+	move.b	stageno+1,d0
+	move.b	stageno+1,d0
+	move.b	stageno+1,d0
+		move.b	stageno+1,d0
+kassya.asm:
+	cmpi.b	#2,stageno+1
+friend.asm:
+	move.b	stageno,d1		;‚y‚n‚m‚d‚Ì”Ô†‚ğ“¾‚éB
+enddemo.asm:
+	move.b	stageno,d0
+	move.w	d0,stageno
+ending.asm:
+	move.w	#$600,stageno
+	move.w	#$601,stageno
+fire.asm:
+	cmpi.b	#4-1,stageno		;‚y‚n‚m‚d‚S‚¾‚¯
+dai2.asm:
+	cmpi.b	#2-1,stageno
+	cmpi.b	#2-1,stageno
+	cmpi.w	#$100,stageno
+	cmpi.w	#$100,stageno
+*	cmpi.w	#$100,stageno
+uni.asm:
+	cmpi.b	#5,stageno
+	cmpi.b	#2-1,stageno
+hashi.asm:
+	cmpi.b	#5-1,stageno
+dai.asm:
+	cmpi.b	#2-1,stageno
+	cmpi.b	#6-1,stageno
+dai4.asm:
+	cmpi.b	#2-1,stageno
+	cmpi.b	#2-1,stageno
+	cmpi.w	#$100,stageno
+	cmpi.w	#$100,stageno
+*	cmpi.w	#$100,stageno
+actset.asm:
+	move.w	stageno,d0
+save.asm:
+	cmpi.b	#2-1,stageno
+beltc.asm:
+	cmpi.b	#2,stageno+1
+switch2.asm:
+	cmpi.b	#3-1,stageno
+imo.asm:
+	cmpi.b	#6-1,stageno
+tekyu.asm:
+	cmpi.b	#2-1,stageno
+	cmpi.b	#2-1,stageno
+	cmpi.b	#2-1,stageno
+scroll.asm:
+	move.w	stageno,d0
+	move.w	stageno,d0
+	move.b	stageno,d2
+	move.b	stageno,d0
+	tst.b	stageno+1
+	cmpi.b	#6-1,stageno
+	cmpi.b	#3-1,stageno
+*	tst.b	stageno
+	tst.b	stageno
+*	cmpi.b	#3-1,stageno
+*	cmpi.w	#$500,stageno
+*	cmpi.b	#7-1,stageno
+	move.b	stageno,d0
+	tst.b	stageno
+	cmpi.b	#2,stageno
+	cmpi.b	#3,stageno
+	cmpi.b	#4,stageno
+*	tst.b	stageno+1
+	cmpi.w	#$103,stageno
+	cmpi.w	#$501,stageno
+	cmpi.w	#$502,stageno
+*	tst.b	stageno+1
+	tst.b	stageno
+	move.w	stageno,d0
+	move.w	stageno,d0
+shima.asm:
+*	tst.b	stageno
+	cmpi.b	#5-1,stageno
+	cmpi.b	#4-1,stageno

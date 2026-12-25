@@ -1,0 +1,27 @@
+
+asettbl0e0:
+;door07
+	dc.w	$01f8,$0120+norv+nflag
+	dc.b	door07_act,$00
+;door07
+	dc.w	$0388,$0160+norv+nflag
+	dc.b	door07_act,$00
+;eggman
+	dc.w	$0440,$0168+norv+nflag
+	dc.b	y_eggman_act,eggman_ia
+;door07
+	dc.w	$0678,$0160+norv+nflag
+	dc.b	door07_act,$00
+;lastboss
+	dc.w	$0840,$019c+norv+nflag
+	dc.b	y_lastboss_act,lastboss_ia
+;------------------------------------------------------------------------------
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+asettbl0e1:
+;------------------------------------------------------------------------------
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00

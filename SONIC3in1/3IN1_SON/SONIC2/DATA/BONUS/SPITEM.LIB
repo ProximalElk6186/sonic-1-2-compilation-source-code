@@ -1,0 +1,4632 @@
+	ADDSYM
+	DEBUG
+	EXEOBJ
+	OBJFILE	"spitem.exe"
+
+
+	ORG	$fe1000
+
+	XDEF	itemTable
+
+itemTable	
+	dc.w	path01-itemTable,path11-itemTable
+	dc.w	path21-itemTable,path31-itemTable
+	dc.w	path41-itemTable,path51-itemTable
+	dc.w	path61-itemTable
+;
+; -1 means end of list
+; -2 means checkpoint
+; -3 means chaos emerald
+;
+;
+;	dc.b	TYPE + frame number, angle
+;	dc.b	-1 ends list
+;
+
+RINGTYPE	equ	$00	
+BOMBTYPE	equ	$40	; used to be $80
+
+	IFNE 0
+**************************************************************************************
+ROUND SELECT   mb fffe16 #
+
+rctable:
+ ; 1pl mode
+	dc.b	40,80,140,120			; stage 0
+	dc.b	60,110,150,150			; stage 1
+	dc.b	60,110,160,170			; stage 2
+	dc.b	40,105,160,160			; stage 3
+	dc.b	60,100,170,170			; stage 4
+	dc.b	50,90,140,140			; stage 5
+	dc.b	100,150,190,190			; stage 6
+ ; 2pl vs mode
+	dc.b	40,80,140,200			; stage 7
+	dc.b	40,80,140,200			; stage 8
+	dc.b	40,80,140,200			; stage 9
+**************************************************************************************
+	ENDC
+;The 1st satge
+;1st	40/56	40/56
+;2nd	90/64	80/120
+;Goal	40/64	120/184
+path01:
+	dc.b	-1
+p0_02:
+	dc.b	-1
+p0_03:
+	dc.b	-1
+p0_04:
+	dc.b	-1
+p0_05:
+	dc.b	-1
+
+p0_06:
+;STRAITSET		;06
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	-1
+p0_07:
+;STRAITSET		;07
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$01+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$05+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$07+RINGTYPE,$18
+	dc.b	-1
+p0_08:
+;STRAITSET		;08
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$07+RINGTYPE,$68
+	dc.b	-1
+p0_09:
+;STRAITSET		;09
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$01+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$05+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$07+RINGTYPE,$18
+	dc.b	-1
+p0_10:
+;STRAITSET		;10
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$48
+	dc.b	$07+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$38
+	dc.b	-4
+p0_11:
+;OUTSET			;11
+	dc.b	-1
+p0_12:
+;INSET			;12
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$68
+	dc.b	-1
+p0_13:
+;STRAITSET		;13
+	dc.b	-2	; 1st CP
+p0_14_1
+;STRAITSET		;14
+	dc.b	-1
+p0_14_2
+;STRAITSET		;14
+	dc.b	-1
+p0_15:
+;FLIPSTRAITSET		;15
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	-1
+p0_16:
+;OUTSET			;16
+	dc.b	-1
+p0_17:
+;BUMPSET		;17
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$68
+	dc.b	-1
+p0_18:
+;INSET			;18
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$68
+	dc.b	-1
+p0_19:
+;STRAITSET		;19
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$48
+	dc.b	$07+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$38
+	dc.b	$07+RINGTYPE,$38
+	dc.b	-1
+p0_20:
+;STRAITSET		;20
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$08
+	dc.b	$01+BOMBTYPE,$18
+	dc.b	$02+BOMBTYPE,$10
+
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$01+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$78
+	dc.b	$02+BOMBTYPE,$70
+	dc.b	-1
+p0_21:
+;OUTSET			;21
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$40
+	dc.b	-1
+p0_22:
+;FLIPDROPSET		;22
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$50
+
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$50
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$58
+	dc.b	$0a+RINGTYPE,$60
+
+	dc.b	$10+RINGTYPE,$60
+	dc.b	$10+RINGTYPE,$50
+	dc.b	$10+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$58
+	dc.b	$11+RINGTYPE,$48
+	dc.b	$12+RINGTYPE,$50
+
+	dc.b	-1
+p0_23:
+;INSET			;23
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$00+RINGTYPE,$20
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$30
+
+
+	dc.b	$08+RINGTYPE,$30
+	dc.b	$08+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$20
+
+	dc.b	-4
+p0_24:
+;STRAITSET		;24
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$40
+	dc.b	-1
+p0_25:
+;STRAITSET		;25
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$40
+	dc.b	-1
+p0_26:
+;OUTSET			;26
+	dc.b	-2	; 2nd CP 	40/80 rings to go (20/45)
+p0_27:
+;INSET			;27
+	dc.b	-1
+p0_28:
+;STRAITSET		;28
+	dc.b	-1
+p0_29:
+;OUTSET			;29
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$58
+	dc.b	$0a+RINGTYPE,$58
+	dc.b	-1
+p0_30:
+;INSET			;30
+	dc.b	-1
+p0_31:
+;FLIPSTRAITSET		;31
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$58
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$58
+
+	dc.b	$04+BOMBTYPE,$00
+	dc.b	$05+BOMBTYPE,$f8
+	dc.b	$05+BOMBTYPE,$08
+	dc.b	$06+BOMBTYPE,$00
+
+	dc.b	$04+BOMBTYPE,$80
+	dc.b	$05+BOMBTYPE,$78
+	dc.b	$05+BOMBTYPE,$88
+	dc.b	$06+BOMBTYPE,$80
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+
+	dc.b	-1
+p0_32:
+;OUTSET			;32
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0b+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$28
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$28
+	dc.b	-1
+p0_33:
+;INSET			;33
+	dc.b	-1
+p0_34:
+;STRAITSET		;34
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$05+BOMBTYPE,$48
+	dc.b	$05+BOMBTYPE,$38
+	dc.b	$06+BOMBTYPE,$40
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+
+	dc.b	-1
+p0_35:
+;OUTSET			;35
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$78
+	dc.b	$09+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$78
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	-1
+p0_36:
+;INSET			;36
+	dc.b	-1
+p0_37:
+;FLIPSTRAITSET		;37
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$78
+	dc.b	$02+RINGTYPE,$78
+	dc.b	$03+RINGTYPE,$78
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$03+RINGTYPE,$68
+
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$05+BOMBTYPE,$48
+	dc.b	$05+BOMBTYPE,$38
+	dc.b	$06+BOMBTYPE,$40
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+
+	dc.b	-1
+p0_38:
+;OUTSET			;38
+	dc.b	-4
+p0_39:
+;INSET			;39
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	-1
+p0_40:
+;STRAITSET		;40
+	dc.b	-1
+p0_41:
+;STRAITSET		;41
+	dc.b	-3	; 3rd CP 	70/140 rings to go (30/56)
+p0_42:
+;STRAITSET		;42
+	dc.b	-1
+p0_43:
+;STRAITSET		;43
+	dc.b	-1
+p0_44:
+	dc.b	-1
+*************************************************************************************
+;The 2nd statge
+;1st	30/56	30/56
+;2nd	50/88	80/144
+;Goal	30/60	70/143
+
+path11:
+	dc.b	-1
+p1_02:
+	dc.b	-1
+p1_03:
+	dc.b	-1
+p1_04:
+	dc.b	-1
+p1_05:
+	dc.b	-1
+p1_06:
+;STRAITSET		;06
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$38
+	dc.b	$07+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$48
+	dc.b	$07+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$40
+
+	dc.b	-1
+p1_07:
+;OUTSET			;07
+	dc.b	$03+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$48
+	dc.b	$04+BOMBTYPE,$38
+	dc.b	$05+BOMBTYPE,$40
+
+	dc.b	-1
+p1_08:
+;BUMPSET			;08
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$48
+
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$58
+	dc.b	$0a+RINGTYPE,$58
+	dc.b	$0b+RINGTYPE,$58
+	dc.b	$0c+RINGTYPE,$58
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$0c+RINGTYPE,$68
+
+	dc.b	-1
+p1_09:
+;FLIPBUMPSET		;09
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$58
+	dc.b	$0a+RINGTYPE,$58
+	dc.b	$0b+RINGTYPE,$58
+	dc.b	$0c+RINGTYPE,$58
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$0c+RINGTYPE,$68
+
+	dc.b	-1
+p1_10:
+;BUMPSET			;10
+
+	dc.b	$08+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$08
+	dc.b	$0a+RINGTYPE,$08
+	dc.b	$0b+RINGTYPE,$08
+	dc.b	$0c+RINGTYPE,$08
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0b+RINGTYPE,$18
+	dc.b	$0c+RINGTYPE,$18
+
+	dc.b	-1
+p1_11:
+;BUMPSET			;11
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$78
+	dc.b	$0b+RINGTYPE,$78
+	dc.b	$0c+RINGTYPE,$78
+
+	dc.b	-4
+p1_12:
+;INSET			;12
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$78
+	dc.b	$0b+RINGTYPE,$78
+	dc.b	$0c+RINGTYPE,$78
+
+	dc.b	-1
+p1_13:
+;FLIPSTRAITSET		;13
+	dc.b	-1
+p1_14:
+;FLIPSTRAITSET		;14
+	dc.b	-2
+p1_15:
+;FLIPSTRAITSET		;15
+	dc.b	-1
+p1_15_1:
+;FLIPSTRAITSET		;15_1
+	dc.b	-1
+p1_21:
+;STRAITSET		;21
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$08
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$10
+
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$a0
+	dc.b	$0d+RINGTYPE,$98
+	dc.b	$0d+RINGTYPE,$a8
+	dc.b	$0e+RINGTYPE,$a0
+
+	dc.b	$0c+RINGTYPE,$e0
+	dc.b	$0d+RINGTYPE,$d8
+	dc.b	$0d+RINGTYPE,$e8
+	dc.b	$0e+RINGTYPE,$e0
+
+	dc.b	-1
+p1_22:
+;STRAITSET		;22
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$08
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$10
+
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$a0
+	dc.b	$0d+RINGTYPE,$98
+	dc.b	$0d+RINGTYPE,$a8
+	dc.b	$0e+RINGTYPE,$a0
+
+	dc.b	$0c+RINGTYPE,$e0
+	dc.b	$0d+RINGTYPE,$d8
+	dc.b	$0d+RINGTYPE,$e8
+	dc.b	$0e+RINGTYPE,$e0
+
+	dc.b	-1
+p1_23:
+;STRAITSET		;23
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$08
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$10
+
+	dc.b	$08+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$a0
+	dc.b	$0d+RINGTYPE,$98
+	dc.b	$0d+RINGTYPE,$a8
+	dc.b	$0e+RINGTYPE,$a0
+
+	dc.b	$0c+RINGTYPE,$e0
+	dc.b	$0d+RINGTYPE,$d8
+	dc.b	$0d+RINGTYPE,$e8
+	dc.b	$0e+RINGTYPE,$e0
+
+	dc.b	-1
+p1_24:
+;STRAITSET		;24
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$10
+	dc.b	$09+BOMBTYPE,$08
+	dc.b	$09+BOMBTYPE,$18
+	dc.b	$0a+BOMBTYPE,$10
+
+	dc.b	$08+BOMBTYPE,$70
+	dc.b	$09+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$78
+	dc.b	$0a+BOMBTYPE,$70
+
+	dc.b	-1
+p1_17:
+;OUTSET			;17
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	-1
+p1_18:
+;FLIPDROPSET		;18
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$78
+	dc.b	$02+RINGTYPE,$70
+
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$05+RINGTYPE,$78
+	dc.b	$06+RINGTYPE,$70
+
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$60
+
+	dc.b	$0c+RINGTYPE,$50
+	dc.b	$0d+RINGTYPE,$48
+	dc.b	$0d+RINGTYPE,$58
+	dc.b	$0e+RINGTYPE,$50
+
+	dc.b	$10+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$38
+	dc.b	$11+RINGTYPE,$48
+	dc.b	$12+RINGTYPE,$40
+
+	dc.b	$14+RINGTYPE,$30
+	dc.b	$15+RINGTYPE,$28
+	dc.b	$15+RINGTYPE,$38
+	dc.b	$16+RINGTYPE,$30
+
+	dc.b	-1
+
+p1_19:
+;INSET			;19
+	dc.b	$00+RINGTYPE,$20
+	dc.b	$01+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$20
+
+	dc.b	$04+RINGTYPE,$30
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$30
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$38
+	dc.b	$09+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$40
+
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$02+BOMBTYPE,$50
+
+	dc.b	$0a+BOMBTYPE,$10
+	dc.b	$0b+BOMBTYPE,$08
+	dc.b	$0b+BOMBTYPE,$18
+	dc.b	$0c+BOMBTYPE,$10
+
+	dc.b	$0a+BOMBTYPE,$70
+	dc.b	$0b+BOMBTYPE,$68
+	dc.b	$0b+BOMBTYPE,$78
+	dc.b	$0c+BOMBTYPE,$70
+	dc.b	-1
+p1_25:
+;STRAITSET		;25
+	dc.b	$08+BOMBTYPE,$10
+	dc.b	$09+BOMBTYPE,$08
+	dc.b	$09+BOMBTYPE,$18
+	dc.b	$0a+BOMBTYPE,$10
+
+	dc.b	$08+BOMBTYPE,$70
+	dc.b	$09+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$78
+	dc.b	$0a+BOMBTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$78
+	dc.b	$0e+RINGTYPE,$70
+
+	dc.b	-4
+p1_16:
+;FLIPSTRAITSET		;16
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$10
+	dc.b	$09+BOMBTYPE,$08
+	dc.b	$09+BOMBTYPE,$18
+	dc.b	$0a+BOMBTYPE,$10
+
+	dc.b	$08+BOMBTYPE,$70
+	dc.b	$09+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$78
+	dc.b	$0a+BOMBTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$08
+	dc.b	$0d+RINGTYPE,$18
+	dc.b	$0e+RINGTYPE,$10
+
+	dc.b	-1
+
+p1_20:
+;STRAITSET		;20
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+	dc.b	-1
+p1_26:
+;FLIPSTRAITSET
+	dc.b	-2
+p1_26_1:
+;FLIPSTRAITSET
+	dc.b	-1
+p1_28:
+;OUTSET			;28
+	dc.b	-1
+p1_30:
+;INSET			;30
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$40
+
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$38
+	dc.b	$09+RINGTYPE,$40
+
+	dc.b	-1
+p1_31:
+;STRAITSET		;31
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$40
+
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$38
+	dc.b	$09+RINGTYPE,$40
+
+	dc.b	$02+BOMBTYPE,$10
+	dc.b	$03+BOMBTYPE,$08
+	dc.b	$03+BOMBTYPE,$18
+	dc.b	$04+BOMBTYPE,$10
+
+	dc.b	$02+BOMBTYPE,$70
+	dc.b	$03+BOMBTYPE,$68
+	dc.b	$03+BOMBTYPE,$78
+	dc.b	$04+BOMBTYPE,$70
+	dc.b	-1
+p1_32:
+;OUTSET			;32
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	-1
+p1_33:
+;DROPSET			;33
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$40
+
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$50
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$60
+
+	dc.b	$0c+RINGTYPE,$78
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$10+RINGTYPE,$58
+	dc.b	$11+RINGTYPE,$68
+
+	dc.b	$14+RINGTYPE,$58
+	dc.b	$14+RINGTYPE,$48
+	dc.b	$15+RINGTYPE,$50
+
+	dc.b	-1
+p1_34:
+;BUMPSET			;34
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$40
+	dc.b	$02+BOMBTYPE,$40
+	dc.b	$03+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$05+BOMBTYPE,$40
+	dc.b	$06+BOMBTYPE,$40
+	dc.b	$07+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$09+BOMBTYPE,$40
+	dc.b	$0a+BOMBTYPE,$40
+	dc.b	$0b+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$0d+BOMBTYPE,$40
+	dc.b	$0e+BOMBTYPE,$40
+	dc.b	$0f+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$11+BOMBTYPE,$40
+	dc.b	$12+BOMBTYPE,$40
+	dc.b	$13+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	$15+BOMBTYPE,$40
+	dc.b	$16+BOMBTYPE,$40
+	dc.b	$17+BOMBTYPE,$40
+
+	dc.b	-1
+p1_35:
+;FLIPBUMPSET		;35
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$40
+	dc.b	$02+BOMBTYPE,$40
+	dc.b	$03+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$05+BOMBTYPE,$40
+	dc.b	$06+BOMBTYPE,$40
+	dc.b	$07+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$12+BOMBTYPE,$40
+	dc.b	$13+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	$15+BOMBTYPE,$40
+	dc.b	$16+BOMBTYPE,$40
+	dc.b	$17+BOMBTYPE,$40
+
+	dc.b	$0c+RINGTYPE,$88
+	dc.b	$0c+RINGTYPE,$78
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0c+RINGTYPE,$58
+	dc.b	$0d+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$0e+RINGTYPE,$78
+	dc.b	$0e+RINGTYPE,$68
+	dc.b	$0f+RINGTYPE,$70
+
+	dc.b	-1
+p1_36:
+;FLIPDROPSET		;36
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$40
+	dc.b	$02+BOMBTYPE,$40
+	dc.b	$03+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$05+BOMBTYPE,$40
+	dc.b	$06+BOMBTYPE,$40
+	dc.b	$07+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$12+BOMBTYPE,$40
+	dc.b	$13+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	$15+BOMBTYPE,$40
+	dc.b	$16+BOMBTYPE,$40
+
+	dc.b	$0c+RINGTYPE,$08
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0c+RINGTYPE,$28
+	dc.b	$0c+RINGTYPE,$38
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	$0d+RINGTYPE,$30
+	dc.b	$0e+RINGTYPE,$18
+	dc.b	$0e+RINGTYPE,$28
+	dc.b	$0f+RINGTYPE,$20
+
+
+	dc.b	-4
+p1_37:
+;INSET			;37
+	dc.b	-1
+p1_38:
+;FLIPSTRAITSET		;38
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$40
+	dc.b	-1
+p1_39:
+;FLIPSTRAITSET		;39
+	dc.b	-1
+p1_40:
+;FLIPSTRAITSET		;40
+	dc.b	-3
+p1_41:
+;FLIPSTRAITSET		;41
+	dc.b	-1
+p1_42:
+;FLIPSTRAITSET		;42
+	dc.b	-1
+p1_43:
+;FLIPSTRAITSET		;43
+	dc.b	-1
+**************************************************************************************
+**************************************************************************************
+path21:				;   W O I T A s  GOOFY WORLD
+	dc.b	-1
+p2_02:
+	dc.b	-1
+p2_03:
+	dc.b	-1
+p2_04:
+	dc.b	-1
+p2_05:
+;STRAITSET		;05
+	dc.b	$00+RINGTYPE,$40	;diamond
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$40	;diamond
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$40
+
+	dc.b	-1
+p2_05_1:
+;STRAITSET		;05_1
+	dc.b	$00+RINGTYPE,$40	;diamond
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$30	;bottom hurt
+	dc.b	$08+BOMBTYPE,$50
+	dc.b	$08+BOMBTYPE,$40
+
+	dc.b	-1
+
+p2_06:
+;STRAITSET		;06
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$30	;bottom hurt
+	dc.b	$08+BOMBTYPE,$50
+	dc.b	$08+BOMBTYPE,$40
+
+	dc.b	-1
+p2_06_1:
+;STRAITSET		;06_1
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$30	;bottom hurt
+	dc.b	$08+BOMBTYPE,$50
+	dc.b	$08+BOMBTYPE,$40
+
+	dc.b	-1
+p2_06_2:
+;STRAITSET		;06_2
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	-1
+
+
+p2_07:
+;STRAITSET		;07
+	dc.b	$00+RINGTYPE,$20
+	dc.b	$01+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$28
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$30
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$03+RINGTYPE,$28
+	dc.b	$04+RINGTYPE,$20
+
+	dc.b	$08+BOMBTYPE,$10	;right side hurt
+	dc.b	$08+BOMBTYPE,$20
+	dc.b	$08+BOMBTYPE,$30
+
+	dc.b	-1
+
+p2_08:
+;STRAITSET		;08
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$60
+
+	dc.b	$08+BOMBTYPE,$70	;left side hurt
+	dc.b	$08+BOMBTYPE,$60
+	dc.b	$08+BOMBTYPE,$50
+
+	dc.b	-1
+
+p2_09:
+;STRAITSET			;09
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$01+BOMBTYPE,$58
+
+
+	dc.b	$04+RINGTYPE,$54
+	dc.b	$05+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$5c
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$64
+	dc.b	$09+RINGTYPE,$68
+	dc.b	-1
+p2_10:
+;OUTSET
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$28
+
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+
+	dc.b	-1
+p2_11:
+;FLIPDROPSET			;11
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$01+BOMBTYPE,$58
+
+
+	dc.b	$05+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$5c
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$64
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$6c
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0c+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$6c
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$64
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$5c
+	dc.b	$14+RINGTYPE,$58
+	dc.b	-1
+p2_12:
+;FLIPBUMPSET		;12
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$01+BOMBTYPE,$38
+
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$14
+	dc.b	$10+RINGTYPE,$18
+	dc.b	$11+RINGTYPE,$1c
+	dc.b	$12+RINGTYPE,$20
+	dc.b	$13+RINGTYPE,$24
+	dc.b	$14+RINGTYPE,$28
+	dc.b	-4
+p2_13:
+;FLIPDROPSET		;13
+	dc.b	-1
+p2_14:
+;INSET		;14
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$01+BOMBTYPE,$d0
+	dc.b	$02+BOMBTYPE,$e0
+	dc.b	$03+BOMBTYPE,$f0
+	dc.b	$04+BOMBTYPE,$00
+	dc.b	$05+BOMBTYPE,$10
+	dc.b	$06+BOMBTYPE,$20
+	dc.b	$07+BOMBTYPE,$30
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$09+BOMBTYPE,$50
+	dc.b	$0a+BOMBTYPE,$60
+	dc.b	$0b+BOMBTYPE,$70
+	dc.b	$0c+BOMBTYPE,$80
+	dc.b	$0d+BOMBTYPE,$90
+	dc.b	$0e+BOMBTYPE,$a0
+	dc.b	$0f+BOMBTYPE,$b0
+
+	dc.b	-1
+p2_15:
+;STRAITSET		;15	
+	dc.b	-1
+p2_16:
+;STRAITSET		;16	
+	dc.b	-2
+p2_17:
+;STRAITSET		;17
+	dc.b	-1
+p2_18:
+;OUTSET			;18
+	dc.b	-1
+p2_19:
+;FLIPBUMPSET		;19
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$40
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$80
+	dc.b	$09+BOMBTYPE,$78
+	dc.b	$0a+BOMBTYPE,$70
+	dc.b	$0b+BOMBTYPE,$68
+	dc.b	$0c+BOMBTYPE,$60
+	dc.b	$0d+BOMBTYPE,$58
+	dc.b	$0e+BOMBTYPE,$50
+	dc.b	$0f+BOMBTYPE,$48
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$11+BOMBTYPE,$38
+	dc.b	$12+BOMBTYPE,$30
+	dc.b	$13+BOMBTYPE,$28
+	dc.b	$14+BOMBTYPE,$20
+	dc.b	$15+BOMBTYPE,$18
+	dc.b	$16+BOMBTYPE,$10
+	dc.b	$17+BOMBTYPE,$08
+	dc.b	-1
+p2_20:
+;BUMPSET
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0d+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$40
+	dc.b	$0f+RINGTYPE,$40
+	dc.b	$10+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$40
+	dc.b	$12+RINGTYPE,$40
+	dc.b	$13+RINGTYPE,$40
+	dc.b	$14+RINGTYPE,$40	
+
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$01+BOMBTYPE,$f8
+	dc.b	$02+BOMBTYPE,$f0
+	dc.b	$03+BOMBTYPE,$e8
+	dc.b	$04+BOMBTYPE,$e0
+	dc.b	$05+BOMBTYPE,$d8
+	dc.b	$06+BOMBTYPE,$d0
+	dc.b	$07+BOMBTYPE,$c8
+	dc.b	$08+BOMBTYPE,$c0
+	dc.b	$09+BOMBTYPE,$b8
+	dc.b	$0a+BOMBTYPE,$b0
+	dc.b	$0b+BOMBTYPE,$a8
+	dc.b	$0c+BOMBTYPE,$a0
+	dc.b	$0d+BOMBTYPE,$98
+	dc.b	$0e+BOMBTYPE,$90
+	dc.b	$0f+BOMBTYPE,$88
+	dc.b	$10+BOMBTYPE,$80
+	dc.b	$11+BOMBTYPE,$78
+	dc.b	$12+BOMBTYPE,$70
+	dc.b	$13+BOMBTYPE,$68
+	dc.b	$14+BOMBTYPE,$60	
+	dc.b	$15+BOMBTYPE,$58
+	dc.b	$16+BOMBTYPE,$50
+	dc.b	$17+BOMBTYPE,$48
+					;****** end of wild1 *******  
+	dc.b	-1
+p2_21:
+;DROPSET			;21
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$02+BOMBTYPE,$30
+	dc.b	$03+BOMBTYPE,$28
+	dc.b	$04+BOMBTYPE,$20
+	dc.b	$05+BOMBTYPE,$18
+	dc.b	$06+BOMBTYPE,$10
+	dc.b	$07+BOMBTYPE,$08
+	dc.b	$08+BOMBTYPE,$00
+	dc.b	$09+BOMBTYPE,$f8
+	dc.b	$0a+BOMBTYPE,$f0
+	dc.b	$0b+BOMBTYPE,$e8
+	dc.b	$0c+BOMBTYPE,$e0
+	dc.b	$0d+BOMBTYPE,$d8
+	dc.b	$0e+BOMBTYPE,$d0
+	dc.b	$0f+BOMBTYPE,$c8
+	dc.b	$10+BOMBTYPE,$c0
+	dc.b	$11+BOMBTYPE,$b8
+	dc.b	$12+BOMBTYPE,$b0
+	dc.b	$13+BOMBTYPE,$a8
+	dc.b	$14+BOMBTYPE,$a0
+	dc.b	$15+BOMBTYPE,$98
+	dc.b	$16+BOMBTYPE,$90
+	dc.b	$17+BOMBTYPE,$88
+
+	dc.b	$15+RINGTYPE,$40
+	dc.b	$16+RINGTYPE,$40
+	dc.b	$17+RINGTYPE,$40
+	dc.b	-1
+
+p2_22:
+;FLIPBUMPSET		;22
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$03+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+
+	dc.b	$01+BOMBTYPE,$88
+	dc.b	$02+BOMBTYPE,$80
+	dc.b	$03+BOMBTYPE,$78
+	dc.b	$04+BOMBTYPE,$70
+	dc.b	$05+BOMBTYPE,$68
+	dc.b	$06+BOMBTYPE,$60	
+	dc.b	$07+BOMBTYPE,$58	
+	dc.b	$08+BOMBTYPE,$50	
+	dc.b	$09+BOMBTYPE,$48	
+	dc.b	$0a+BOMBTYPE,$40
+	dc.b	$0b+BOMBTYPE,$38
+	dc.b	$0c+BOMBTYPE,$30
+	dc.b	$0d+BOMBTYPE,$28
+	dc.b	$0e+BOMBTYPE,$20
+	dc.b	$0f+BOMBTYPE,$18
+	dc.b	$10+BOMBTYPE,$10
+	dc.b	$11+BOMBTYPE,$08
+	dc.b	$12+BOMBTYPE,$00
+	dc.b	$13+BOMBTYPE,$f8
+	dc.b	$14+BOMBTYPE,$f0
+	dc.b	$15+BOMBTYPE,$e8
+	dc.b	$16+BOMBTYPE,$e0
+	dc.b	$17+BOMBTYPE,$d8
+
+	dc.b	-1
+p2_23:
+;BUMPSET			;23
+	dc.b	-1
+p2_24:
+;FLIPDROPSET		;24
+	dc.b	$03+BOMBTYPE,$20
+	dc.b	$04+BOMBTYPE,$20
+	dc.b	$05+BOMBTYPE,$20
+	dc.b	$06+BOMBTYPE,$20
+	dc.b	$07+BOMBTYPE,$20
+	dc.b	$08+BOMBTYPE,$20
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$20
+	dc.b	$0b+BOMBTYPE,$20
+	dc.b	$0c+BOMBTYPE,$20
+	dc.b	$0d+BOMBTYPE,$20
+	dc.b	$0e+BOMBTYPE,$20
+	dc.b	$0f+BOMBTYPE,$20
+	dc.b	$10+BOMBTYPE,$20
+	dc.b	$11+BOMBTYPE,$20
+	dc.b	$12+BOMBTYPE,$20
+	dc.b	$13+BOMBTYPE,$20
+	dc.b	$14+BOMBTYPE,$20
+
+	dc.b	$03+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$07+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$40
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0d+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$40
+	dc.b	$0f+RINGTYPE,$40
+	dc.b	$10+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$40
+	dc.b	$12+RINGTYPE,$40
+	dc.b	$13+RINGTYPE,$40
+	dc.b	$14+RINGTYPE,$40	
+
+
+	dc.b	$03+BOMBTYPE,$60
+	dc.b	$04+BOMBTYPE,$60
+	dc.b	$05+BOMBTYPE,$60
+	dc.b	$06+BOMBTYPE,$60
+	dc.b	$07+BOMBTYPE,$60
+	dc.b	$08+BOMBTYPE,$60
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$0a+BOMBTYPE,$60
+	dc.b	$0b+BOMBTYPE,$60
+	dc.b	$0c+BOMBTYPE,$60
+	dc.b	$0d+BOMBTYPE,$60
+	dc.b	$0e+BOMBTYPE,$60
+	dc.b	$0f+BOMBTYPE,$60
+	dc.b	$10+BOMBTYPE,$60
+	dc.b	$11+BOMBTYPE,$60
+	dc.b	$12+BOMBTYPE,$60
+	dc.b	$13+BOMBTYPE,$60
+	dc.b	$14+BOMBTYPE,$60
+
+	dc.b	-1
+p2_25:
+;INSET			;25
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	-4
+p2_26:
+;FLIPSTRAITSET		;26
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$05+BOMBTYPE,$38
+	dc.b	$05+BOMBTYPE,$48
+	dc.b	$06+BOMBTYPE,$40
+
+	dc.b	$0c+RINGTYPE,$40	;a boat of rings
+	dc.b	$0d+RINGTYPE,$38
+	dc.b	$0d+RINGTYPE,$48
+	dc.b	$0e+RINGTYPE,$38
+	dc.b	$0e+RINGTYPE,$48
+	dc.b	$0f+RINGTYPE,$38
+	dc.b	$0f+RINGTYPE,$48
+	dc.b	$10+RINGTYPE,$40
+
+	dc.b	-1
+
+p2_27:
+;FLIPSTRAITSET		;27	
+	dc.b	-1
+p2_28:
+;FLIPSTRAITSET		;28
+	dc.b	-2
+p2_29:
+;FLIPSTRAITSET		;29
+	dc.b	-1
+p2_30:
+;OUTSET			;30
+	dc.b	$04+RINGTYPE,$28	;***** wild1 ****
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$05+RINGTYPE,$30
+	dc.b	$05+RINGTYPE,$40
+	dc.b	$05+RINGTYPE,$50
+	dc.b	$06+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$48
+	dc.b	$07+RINGTYPE,$40
+	dc.b	-1
+p2_31:
+;BUMPSET			;31
+
+	dc.b	$10+BOMBTYPE,$00
+	dc.b	$10+BOMBTYPE,$10
+	dc.b	$10+BOMBTYPE,$20
+	dc.b	$10+BOMBTYPE,$30
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$50
+	dc.b	$10+BOMBTYPE,$60
+	dc.b	$10+BOMBTYPE,$70
+	dc.b	$10+BOMBTYPE,$80
+	dc.b	$10+BOMBTYPE,$90
+	dc.b	$10+BOMBTYPE,$a0
+	dc.b	$10+BOMBTYPE,$b0
+	dc.b	$10+BOMBTYPE,$c0
+	dc.b	$10+BOMBTYPE,$d0
+	dc.b	$10+BOMBTYPE,$e0
+	dc.b	$10+BOMBTYPE,$f0
+	dc.b	-1
+
+p2_32:
+;FLIPDROPSET		;32
+	dc.b	$00+RINGTYPE,$3c
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$34
+	dc.b	$03+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+
+
+	dc.b	$16+BOMBTYPE,$00
+	dc.b	$16+BOMBTYPE,$10
+	dc.b	$16+BOMBTYPE,$20
+	dc.b	$16+BOMBTYPE,$30
+	dc.b	$16+BOMBTYPE,$40
+	dc.b	$16+BOMBTYPE,$50
+	dc.b	$16+BOMBTYPE,$60
+	dc.b	$16+BOMBTYPE,$70
+	dc.b	$16+BOMBTYPE,$80
+	dc.b	$16+BOMBTYPE,$90
+	dc.b	$16+BOMBTYPE,$a0
+	dc.b	$16+BOMBTYPE,$b0
+	dc.b	$16+BOMBTYPE,$c0
+	dc.b	$16+BOMBTYPE,$d0
+	dc.b	$16+BOMBTYPE,$e0
+	dc.b	$16+BOMBTYPE,$f0
+	dc.b	-1
+p2_33:
+;DROPSET			;33
+	dc.b	$03+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$14
+
+
+	dc.b	$16+BOMBTYPE,$00
+	dc.b	$16+BOMBTYPE,$10
+	dc.b	$16+BOMBTYPE,$20
+	dc.b	$16+BOMBTYPE,$30
+	dc.b	$16+BOMBTYPE,$40
+	dc.b	$16+BOMBTYPE,$50
+	dc.b	$16+BOMBTYPE,$60
+	dc.b	$16+BOMBTYPE,$70
+	dc.b	$16+BOMBTYPE,$80
+	dc.b	$16+BOMBTYPE,$90
+	dc.b	$16+BOMBTYPE,$a0
+	dc.b	$16+BOMBTYPE,$b0
+	dc.b	$16+BOMBTYPE,$c0
+	dc.b	$16+BOMBTYPE,$d0
+	dc.b	$16+BOMBTYPE,$e0
+	dc.b	$16+BOMBTYPE,$f0
+	dc.b	-1
+p2_34:
+;FLIPBUMPSET		;34
+	dc.b	$03+RINGTYPE,$50
+	dc.b	$04+RINGTYPE,$54
+	dc.b	$05+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$5c
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$64
+	dc.b	$09+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$6c
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0c+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$6c
+
+
+	dc.b	$10+BOMBTYPE,$00
+	dc.b	$10+BOMBTYPE,$10
+	dc.b	$10+BOMBTYPE,$20
+	dc.b	$10+BOMBTYPE,$30
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$50
+	dc.b	$10+BOMBTYPE,$60
+	dc.b	$10+BOMBTYPE,$70
+	dc.b	$10+BOMBTYPE,$80
+	dc.b	$10+BOMBTYPE,$90
+	dc.b	$10+BOMBTYPE,$a0
+	dc.b	$10+BOMBTYPE,$b0
+	dc.b	$10+BOMBTYPE,$c0
+	dc.b	$10+BOMBTYPE,$d0
+	dc.b	$10+BOMBTYPE,$e0
+	dc.b	$10+BOMBTYPE,$f0
+	dc.b	-1
+p2_35:
+;BUMPSET			;35
+	dc.b	$03+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$2c
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$06+RINGTYPE,$24
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$1c
+	dc.b	$09+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$14
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$14
+
+
+	dc.b	$10+BOMBTYPE,$00
+	dc.b	$10+BOMBTYPE,$10
+	dc.b	$10+BOMBTYPE,$20
+	dc.b	$10+BOMBTYPE,$30
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$50
+	dc.b	$10+BOMBTYPE,$60
+	dc.b	$10+BOMBTYPE,$70
+	dc.b	$10+BOMBTYPE,$80
+	dc.b	$10+BOMBTYPE,$90
+	dc.b	$10+BOMBTYPE,$a0
+	dc.b	$10+BOMBTYPE,$b0
+	dc.b	$10+BOMBTYPE,$c0
+	dc.b	$10+BOMBTYPE,$d0
+	dc.b	$10+BOMBTYPE,$e0
+	dc.b	$10+BOMBTYPE,$f0
+	dc.b	-1
+p2_37:
+;FLIPDROPSET		;37
+	dc.b	-4
+p2_38:
+;INSET			;38
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$10+4
+	dc.b	$02+BOMBTYPE,$10+8
+	dc.b	$03+BOMBTYPE,$10+12
+	dc.b	$04+BOMBTYPE,$10+16
+	dc.b	$05+BOMBTYPE,$10+20
+	dc.b	$06+BOMBTYPE,$10+24
+	dc.b	$07+BOMBTYPE,$10+28
+	dc.b	$08+BOMBTYPE,$10+32
+	dc.b	$09+BOMBTYPE,$10+36
+
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$01+BOMBTYPE,$70-4
+	dc.b	$02+BOMBTYPE,$70-8
+	dc.b	$03+BOMBTYPE,$70-12
+	dc.b	$04+BOMBTYPE,$70-16
+	dc.b	$05+BOMBTYPE,$70-20
+	dc.b	$06+BOMBTYPE,$70-24
+	dc.b	$07+BOMBTYPE,$70-28
+	dc.b	$08+BOMBTYPE,$70-32
+	dc.b	$09+BOMBTYPE,$70-36
+	dc.b	-1
+p2_39:
+;FLIPSTRAITSET		;39
+	dc.b	-1
+p2_40:
+;FLIPSTRAITSET		;40	
+	dc.b	-3
+p2_41:
+;FLIPSTRAITSET		;41
+	dc.b	-1
+p2_42:
+;FLIPSTRAITSET		;42  
+	dc.b	-1
+p2_43:
+	dc.b	-1
+p2_44:
+	dc.b	-1
+**************************************************************************************
+
+**************************************************************************************
+path31:
+	dc.b	-1
+p3_02:
+	dc.b	-1
+p3_03:
+	dc.b	-1
+p3_04:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$40
+
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$48
+	dc.b	$0c+RINGTYPE,$38
+	dc.b	-1
+p3_05:
+;OUTSET			;05
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$58
+	dc.b	$0b+RINGTYPE,$60
+	dc.b	-1
+p3_06:
+;FLIPBUMPSET		;06
+	dc.b	$08+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$38
+	dc.b	$08+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$30
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$50
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	-1
+p3_07:
+;INSET			;07
+	dc.b	$06+RINGTYPE,$08
+	dc.b	$06+RINGTYPE,$18
+	dc.b	$07+RINGTYPE,$10
+	dc.b	$08+RINGTYPE,$08
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0a+RINGTYPE,$08
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	-1
+p3_08:
+;STRAITSET		;08
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$28
+	dc.b	$08+BOMBTYPE,$58
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-1
+p3_09:
+;OUTSET			;09
+	dc.b	$03+RINGTYPE,$28
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$58
+	dc.b	$04+RINGTYPE,$30
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$50
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$48
+	dc.b	$06+RINGTYPE,$40
+
+	dc.b	-1
+p3_10:
+;DROPSET			;10
+	dc.b	$06+RINGTYPE,$78
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$78
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	-1
+p3_11:
+;INSET			;11
+	dc.b	$04+BOMBTYPE,$00
+	dc.b	$04+BOMBTYPE,$10
+	dc.b	$04+BOMBTYPE,$20
+	dc.b	$04+BOMBTYPE,$30
+	dc.b	$04+BOMBTYPE,$70
+	dc.b	$04+BOMBTYPE,$80
+	dc.b	$04+BOMBTYPE,$90
+	dc.b	$04+BOMBTYPE,$a0
+	dc.b	$04+BOMBTYPE,$b0
+	dc.b	$04+BOMBTYPE,$c0
+	dc.b	$04+BOMBTYPE,$d0
+	dc.b	$04+BOMBTYPE,$e0
+	dc.b	$04+BOMBTYPE,$f0
+	dc.b	-1
+p3_12:
+;FLIPSTRAITSET		;12
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$28
+	dc.b	$08+BOMBTYPE,$58
+	dc.b	$0c+BOMBTYPE,$40
+
+	dc.b	-4
+p3_13:
+;OUTSET			;13
+	dc.b	-1
+p3_14:
+;INSET			;14
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$78
+	dc.b	$06+RINGTYPE,$88
+	dc.b	$07+RINGTYPE,$50
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+
+	dc.b	-1
+p3_15:
+;STRAITSET		;15
+	dc.b	-1
+p3_16:
+;STRAITSET		;16
+	dc.b	-2
+p3_17:
+;STRAITSET		;17
+	dc.b	-1
+p3_17_1:
+;STRAITSET		;17_1
+	dc.b	-1
+p3_18:
+;STRAITSET		;18
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	$06+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$07+RINGTYPE,$20
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$08+RINGTYPE,$28
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$28
+	dc.b	$0b+RINGTYPE,$20
+	dc.b	-1
+p3_19:
+;OUTSET			;19
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	-1
+p3_20:
+;DROPSET			;20
+	dc.b	$06+RINGTYPE,$78
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$70
+	dc.b	$08+RINGTYPE,$78
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	-1
+p3_21:
+;INSET			;21
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	-1
+p3_22:
+;FLIPSTRAITSET		;22
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$05+RINGTYPE,$60
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$07+RINGTYPE,$60
+	dc.b	-1
+p3_23:
+;OUTSET			;23
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p3_24:
+;INSET			;24
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$03+RINGTYPE,$20
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$07+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+
+
+	dc.b	-1
+p3_25:
+;STRAITSET		;25
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$05+RINGTYPE,$60
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$07+RINGTYPE,$60
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-1
+p3_26:
+;OUTSET			;26
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p3_27:
+;INSET			;27
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$03+RINGTYPE,$20
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$07+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	-1
+p3_28:
+;FLIPSTRAITSET		;28
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$58
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$05+RINGTYPE,$60
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$07+RINGTYPE,$60
+
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-1
+p3_29:
+;OUTSET			;29
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$00
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p3_30:
+;DROPSET			;30
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$03+RINGTYPE,$20
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$07+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	-4
+p3_31:
+;INSET			;31
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$58
+	dc.b	$05+RINGTYPE,$60
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$06+RINGTYPE,$58
+	dc.b	$07+RINGTYPE,$60
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	$0a+RINGTYPE,$58
+	dc.b	$0b+RINGTYPE,$60
+
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	-1
+p3_32:
+;FLIPSTRAITSET		;32
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$28
+	dc.b	$03+RINGTYPE,$20
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$18
+	dc.b	$06+RINGTYPE,$28
+	dc.b	$07+RINGTYPE,$20
+
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	-1
+p3_33:
+;FLIPSTRAITSET		;33
+	dc.b	-1
+p3_34:
+;FLIPSTRAITSET		;34
+	dc.b	-2
+p3_34_1:
+;FLIPSTRAITSET		;34_1
+	dc.b	-1
+p3_35:
+;OUTSET			;35
+	dc.b	-1
+p3_36:
+;INSET			;36
+	dc.b	-1
+p3_37:
+;FLIPSTRAITSET		;37
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$02+BOMBTYPE,$40
+	dc.b	-1
+p3_38:
+;OUTSET			;38
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$40
+	dc.b	-1
+p3_39:
+;FLIPBUMPSET		;39
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$28
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$20
+	dc.b	$0b+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0c+RINGTYPE,$28
+	dc.b	$0d+RINGTYPE,$20
+
+	dc.b	-1
+p3_40:
+;INSET			;40
+	dc.b	-1
+p3_41:
+;FLIPSTRAITSET		;41
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$28
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$20
+	dc.b	$0b+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0c+RINGTYPE,$28
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	-1
+p3_42:
+;OUTSET			;42
+	dc.b	-1
+p3_43:
+;DROPSET			;43
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$28
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$20
+	dc.b	$0b+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0c+RINGTYPE,$28
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	-1
+p3_44:
+;INSET			;44
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+	dc.b	-1
+p3_45:
+;FLIPSTRAITSET		;45
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	$09+RINGTYPE,$50
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0a+RINGTYPE,$58
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	$0b+RINGTYPE,$50
+	dc.b	$0b+RINGTYPE,$60
+	dc.b	$0c+RINGTYPE,$48
+	dc.b	$0c+RINGTYPE,$58
+	dc.b	$0d+RINGTYPE,$50
+	dc.b	-1
+p3_46:
+;OUTSET			;46
+	dc.b	-4
+p3_47:
+;INSET			;47
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	-1
+p3_48:
+;FLIPSTRAITSET		;48
+	dc.b	$00+RINGTYPE,$20
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$00+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$28
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$01+RINGTYPE,$58
+	dc.b	$02+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$02+RINGTYPE,$50
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$40
+	dc.b	-1
+p3_49:
+;FLIPSTRAITSET		;49
+	dc.b	-1
+p3_50:
+	dc.b	-3
+p3_51:
+;FLIPSTRAITSET		;51
+	dc.b	-1
+p3_52:
+;FLIPSTRAITSET		;52
+	dc.b	-1
+p3_53:
+;FLIPSTRAITSET		;53
+	dc.b	-1
+**************************************************************************************
+;1st	55/56	30/56
+;2nd	50/88	80/144
+;Goal	30/60	70/143
+path41:
+	dc.b	-1
+p4_02:
+	dc.b	-1
+p4_03:
+	dc.b	-1
+p4_04:
+	dc.b	-1
+p4_05_0:
+;STRAITSET
+	dc.b	$08+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$38
+	dc.b	$08+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$30
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$50
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$40
+
+
+	dc.b	-1
+
+p4_05_1:
+;STRAITSET
+	dc.b	$08+RINGTYPE,$e8
+	dc.b	$08+RINGTYPE,$f8
+	dc.b	$08+RINGTYPE,$08
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$f0
+	dc.b	$09+RINGTYPE,$00
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0a+RINGTYPE,$f8
+	dc.b	$0a+RINGTYPE,$08
+	dc.b	$0b+RINGTYPE,$00
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$78
+	dc.b	$08+RINGTYPE,$88
+	dc.b	$08+RINGTYPE,$98
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$09+RINGTYPE,$80
+	dc.b	$09+RINGTYPE,$90
+	dc.b	$0a+RINGTYPE,$78
+	dc.b	$0a+RINGTYPE,$88
+	dc.b	$0b+RINGTYPE,$80
+
+	dc.b	-1
+p4_06:
+;STRAITSET
+	dc.b	$08+RINGTYPE,$a8
+	dc.b	$08+RINGTYPE,$b8
+	dc.b	$08+RINGTYPE,$c8
+	dc.b	$08+RINGTYPE,$d8
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$09+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$b8
+	dc.b	$0a+RINGTYPE,$c8
+	dc.b	$0b+RINGTYPE,$c0
+
+	dc.b	-1
+p4_07:
+;STRAITSET
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$40
+
+	dc.b	$04+BOMBTYPE,$10
+	dc.b	$05+BOMBTYPE,$08
+	dc.b	$05+BOMBTYPE,$18
+	dc.b	$06+BOMBTYPE,$10
+
+	dc.b	$04+BOMBTYPE,$70
+	dc.b	$05+BOMBTYPE,$68
+	dc.b	$05+BOMBTYPE,$78
+	dc.b	$06+BOMBTYPE,$70
+
+	dc.b	$0c+BOMBTYPE,$10
+	dc.b	$0d+BOMBTYPE,$08
+	dc.b	$0d+BOMBTYPE,$18
+	dc.b	$0e+BOMBTYPE,$10
+
+	dc.b	$0c+BOMBTYPE,$70
+	dc.b	$0d+BOMBTYPE,$68
+	dc.b	$0d+BOMBTYPE,$78
+	dc.b	$0e+BOMBTYPE,$70
+
+	dc.b	-1
+p4_08:
+;STRAITSET
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$09+BOMBTYPE,$38
+	dc.b	$09+BOMBTYPE,$48
+	dc.b	$0a+BOMBTYPE,$40
+
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$08
+	dc.b	$0d+RINGTYPE,$18
+	dc.b	$0e+RINGTYPE,$10
+
+	dc.b	$0c+RINGTYPE,$70
+	dc.b	$0d+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$78
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	-1
+p4_09:
+;OUTSET
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+
+	dc.b	-1
+p4_10:
+;DROPSET
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$00+RINGTYPE,$78
+	dc.b	$00+RINGTYPE,$88
+	dc.b	$00+RINGTYPE,$98
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$80
+	dc.b	$01+RINGTYPE,$90
+	dc.b	$02+RINGTYPE,$78
+	dc.b	$02+RINGTYPE,$88
+	dc.b	$03+RINGTYPE,$80
+
+	dc.b	$08+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$38
+	dc.b	$08+RINGTYPE,$48
+	dc.b	$08+RINGTYPE,$58
+	dc.b	$09+RINGTYPE,$30
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$50
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$40
+
+	dc.b	-1
+p4_11:
+;FLIPBUMPSET
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$40
+
+	dc.b	$0d+BOMBTYPE,$40
+	dc.b	$0e+BOMBTYPE,$38
+	dc.b	$0e+BOMBTYPE,$48
+	dc.b	$0f+BOMBTYPE,$40
+
+	dc.b	-1
+p4_12:
+;FLIPDROPSET
+	dc.b	$05+RINGTYPE,$08
+	dc.b	$05+RINGTYPE,$18
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$30
+	dc.b	$07+RINGTYPE,$18
+	dc.b	$07+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$20
+
+	dc.b	$0b+RINGTYPE,$28
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$58
+	dc.b	$0c+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$50
+	dc.b	$0d+RINGTYPE,$38
+	dc.b	$0d+RINGTYPE,$48
+	dc.b	$0e+RINGTYPE,$40
+
+	dc.b	-4
+p4_13:
+;INSET
+	dc.b	$05+RINGTYPE,$08
+	dc.b	$05+RINGTYPE,$18
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$30
+	dc.b	$07+RINGTYPE,$18
+	dc.b	$07+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$20
+
+	dc.b	-1
+p4_14:
+;FLIPSTRAITSET
+	dc.b	-1
+p4_15:
+;FLIPSTRAITSET
+	dc.b	-2
+p4_16:
+;FLIPSTRAITSET
+	dc.b	-1
+p4_16_1:
+;FLIPSTRAITSET
+	dc.b	-1
+p4_17:
+;FLIPSTRAITSET
+	dc.b	$00+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$38
+	dc.b	$00+RINGTYPE,$48
+	dc.b	$00+RINGTYPE,$58
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$09+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$40
+	dc.b	$0b+RINGTYPE,$40
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0d+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$40
+	dc.b	$0f+RINGTYPE,$40
+	dc.b	-1
+p4_18:
+;FLIPSTRAITSET
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$80
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$50
+	dc.b	$08+RINGTYPE,$40
+
+	dc.b	$00+RINGTYPE,$30
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$00
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$07+RINGTYPE,$30
+
+	dc.b	$09+RINGTYPE,$50
+	dc.b	$0a+RINGTYPE,$60
+	dc.b	$0b+RINGTYPE,$70
+	dc.b	$0c+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$a0
+	dc.b	$0f+RINGTYPE,$b0
+
+	dc.b	$09+RINGTYPE,$30
+	dc.b	$0a+RINGTYPE,$20
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$00
+	dc.b	$0d+RINGTYPE,$f0
+	dc.b	$0e+RINGTYPE,$e0
+	dc.b	$0f+RINGTYPE,$d0
+
+	dc.b	-1
+p4_19:
+;FLIPSTRAITSET
+	dc.b	$00+RINGTYPE,$c0
+	dc.b	$01+RINGTYPE,$d0
+	dc.b	$02+RINGTYPE,$e0
+	dc.b	$03+RINGTYPE,$f0
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$07+RINGTYPE,$30
+	dc.b	$08+RINGTYPE,$40
+
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$a0
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$50
+
+	dc.b	$0d+BOMBTYPE,$40
+	dc.b	$0e+BOMBTYPE,$38
+	dc.b	$0e+BOMBTYPE,$48
+	dc.b	$0f+BOMBTYPE,$40
+	dc.b	-1
+p4_20:
+;OUTSET
+	dc.b	-1
+p4_21:
+;FLIPBUMPSET
+	dc.b	$05+RINGTYPE,$88
+	dc.b	$05+RINGTYPE,$78
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$05+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$78
+	dc.b	$07+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$70
+
+	dc.b	$0d+BOMBTYPE,$40
+	dc.b	$0e+BOMBTYPE,$38
+	dc.b	$0e+BOMBTYPE,$48
+	dc.b	$0f+BOMBTYPE,$40
+	dc.b	-1
+p4_22:
+;DROPSET
+	dc.b	$05+RINGTYPE,$08
+	dc.b	$05+RINGTYPE,$18
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$30
+	dc.b	$07+RINGTYPE,$18
+	dc.b	$07+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$20
+
+	dc.b	$0d+BOMBTYPE,$40
+	dc.b	$0e+BOMBTYPE,$38
+	dc.b	$0e+BOMBTYPE,$48
+	dc.b	$0f+BOMBTYPE,$40
+	dc.b	-4
+p4_23:
+	dc.b	$05+RINGTYPE,$88
+	dc.b	$05+RINGTYPE,$78
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$05+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$78
+	dc.b	$07+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$70
+
+	dc.b	-1
+p4_27:
+;FLIPSTRAITSET		;27
+	dc.b	-2
+p4_28:
+;FLIPSTRAITSET		;28
+	dc.b	-1
+p4_28_1:
+;FLIPSTRAITSET		;28
+	dc.b	-1
+p4_29:
+;FLIPSTRAITSET		;29
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$09+BOMBTYPE,$38
+	dc.b	$09+BOMBTYPE,$48
+	dc.b	$0a+BOMBTYPE,$40
+
+	dc.b	-1
+p4_30:
+;OUTSET			;30
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	-1
+p4_31:
+;BUMPSET		;31
+	dc.b	$05+RINGTYPE,$08
+	dc.b	$05+RINGTYPE,$18
+	dc.b	$05+RINGTYPE,$28
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$10
+	dc.b	$06+RINGTYPE,$20
+	dc.b	$06+RINGTYPE,$30
+	dc.b	$07+RINGTYPE,$18
+	dc.b	$07+RINGTYPE,$28
+	dc.b	$08+RINGTYPE,$20
+
+	dc.b	$10+RINGTYPE,$28
+	dc.b	$10+RINGTYPE,$38
+	dc.b	$10+RINGTYPE,$48
+	dc.b	$10+RINGTYPE,$58
+	dc.b	$11+RINGTYPE,$30
+	dc.b	$11+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$50
+	dc.b	$12+RINGTYPE,$38
+	dc.b	$12+RINGTYPE,$48
+	dc.b	$13+RINGTYPE,$40
+
+	dc.b	-1
+p4_32:
+;FLIPDROPSET		;32
+	dc.b	$05+RINGTYPE,$88
+	dc.b	$05+RINGTYPE,$78
+	dc.b	$05+RINGTYPE,$68
+	dc.b	$05+RINGTYPE,$58
+	dc.b	$06+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$70
+	dc.b	$06+RINGTYPE,$60
+	dc.b	$07+RINGTYPE,$78
+	dc.b	$07+RINGTYPE,$68
+	dc.b	$08+RINGTYPE,$70
+
+	dc.b	$10+RINGTYPE,$28
+	dc.b	$10+RINGTYPE,$38
+	dc.b	$10+RINGTYPE,$48
+	dc.b	$10+RINGTYPE,$58
+	dc.b	$11+RINGTYPE,$30
+	dc.b	$11+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$50
+	dc.b	$12+RINGTYPE,$38
+	dc.b	$12+RINGTYPE,$48
+	dc.b	$13+RINGTYPE,$40
+
+	dc.b	-1
+p4_33:
+;DROPSET		;33
+	dc.b	$05+RINGTYPE,$d8
+	dc.b	$05+RINGTYPE,$e8
+	dc.b	$05+RINGTYPE,$f8
+	dc.b	$05+RINGTYPE,$08
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$06+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$00
+	dc.b	$07+RINGTYPE,$e8
+	dc.b	$07+RINGTYPE,$f8
+	dc.b	$08+RINGTYPE,$f0
+
+	dc.b	$10+RINGTYPE,$28
+	dc.b	$10+RINGTYPE,$38
+	dc.b	$10+RINGTYPE,$48
+	dc.b	$10+RINGTYPE,$58
+	dc.b	$11+RINGTYPE,$30
+	dc.b	$11+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$50
+	dc.b	$12+RINGTYPE,$38
+	dc.b	$12+RINGTYPE,$48
+	dc.b	$13+RINGTYPE,$40
+
+	dc.b	-1
+p4_34:
+;FLIPBUMPSET		;34
+	dc.b	$05+RINGTYPE,$78
+	dc.b	$05+RINGTYPE,$88
+	dc.b	$05+RINGTYPE,$98
+	dc.b	$05+RINGTYPE,$a8
+	dc.b	$06+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$90
+	dc.b	$06+RINGTYPE,$a0
+	dc.b	$07+RINGTYPE,$88
+	dc.b	$07+RINGTYPE,$98
+	dc.b	$08+RINGTYPE,$90
+
+	dc.b	$10+RINGTYPE,$28
+	dc.b	$10+RINGTYPE,$38
+	dc.b	$10+RINGTYPE,$48
+	dc.b	$10+RINGTYPE,$58
+	dc.b	$11+RINGTYPE,$30
+	dc.b	$11+RINGTYPE,$40
+	dc.b	$11+RINGTYPE,$50
+	dc.b	$12+RINGTYPE,$38
+	dc.b	$12+RINGTYPE,$48
+	dc.b	$13+RINGTYPE,$40
+
+	dc.b	-1
+p4_35:
+;INSET			;35
+	dc.b	$05+RINGTYPE,$d8
+	dc.b	$05+RINGTYPE,$e8
+	dc.b	$05+RINGTYPE,$f8
+	dc.b	$05+RINGTYPE,$08
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$06+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$00
+	dc.b	$07+RINGTYPE,$e8
+	dc.b	$07+RINGTYPE,$f8
+	dc.b	$08+RINGTYPE,$f0
+
+	dc.b	-1
+p4_36:
+;STRAITSET		;36
+	dc.b	$08+RINGTYPE,$a8
+	dc.b	$08+RINGTYPE,$b8
+	dc.b	$08+RINGTYPE,$c8
+	dc.b	$08+RINGTYPE,$d8
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$09+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$b8
+	dc.b	$0a+RINGTYPE,$c8
+	dc.b	$0b+RINGTYPE,$c0
+
+	dc.b	-4
+p4_37:
+;STRAITPSET		;37
+	dc.b	$08+RINGTYPE,$a8
+	dc.b	$08+RINGTYPE,$b8
+	dc.b	$08+RINGTYPE,$c8
+	dc.b	$08+RINGTYPE,$d8
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$09+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$b8
+	dc.b	$0a+RINGTYPE,$c8
+	dc.b	$0b+RINGTYPE,$c0
+
+	dc.b	-1
+p4_38:
+;STRAITSET		;38
+	dc.b	$00+RINGTYPE,$40
+
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$90
+	dc.b	$06+RINGTYPE,$a0
+	dc.b	$07+RINGTYPE,$b0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$e0
+	dc.b	$0b+RINGTYPE,$f0
+	dc.b	$0c+RINGTYPE,$00
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$30
+
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$07+RINGTYPE,$d0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$0a+RINGTYPE,$a0
+	dc.b	$0b+RINGTYPE,$90
+	dc.b	$0c+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$50
+	dc.b	-1
+p4_39:
+;FLIPSTRAITSET		;39
+	dc.b	$00+RINGTYPE,$40
+
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$90
+	dc.b	$06+RINGTYPE,$a0
+	dc.b	$07+RINGTYPE,$b0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$e0
+	dc.b	$0b+RINGTYPE,$f0
+	dc.b	$0c+RINGTYPE,$00
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$30
+
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$07+RINGTYPE,$d0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$0a+RINGTYPE,$a0
+	dc.b	$0b+RINGTYPE,$90
+	dc.b	$0c+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$50
+	dc.b	-1
+p4_39_1:
+;FLIPSTRAITSET		;39
+	dc.b	-1
+p4_40:
+;FLIPSTRAITSET		;40
+	dc.b	-3
+p4_41:
+;FLIPSTRAITSET		;41
+	dc.b	-1
+p4_42:
+;FLIPSTRAITSET		;42
+	dc.b	-1
+p4_43:
+	dc.b	-1
+p4_44:
+	dc.b	-1
+
+
+**************************************************************************************
+path51:
+	dc.b	-1
+p5_02:
+	dc.b	-1
+p5_03:
+	dc.b	-1
+p5_04:
+	dc.b	-1
+p5_05:
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$48
+	dc.b	-1
+p5_06:
+;STRAITSET		;06
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$01+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$28
+	dc.b	$02+BOMBTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$01+BOMBTYPE,$58
+	dc.b	$01+BOMBTYPE,$68
+	dc.b	$02+BOMBTYPE,$60
+	dc.b	-1
+
+p5_07:
+;STRAITSET		;07
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$48
+	dc.b	-1
+p5_08:
+;STRAITSET		;08
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$68
+
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$68
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+
+	dc.b	-1
+p5_09:
+;OUTSET			;09
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$40
+	dc.b	-1
+p5_10:
+;FLIPDROPSET		;10
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$68
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	-1
+p5_11:
+;FLIPDROPSET		;11
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$68
+	dc.b	-1
+p5_12:
+;FLIPDROPSET		;12
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$68
+	dc.b	-1
+p5_13:
+;INSET			;13
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+	dc.b	-1
+p5_14:
+;STRAITSET		;14
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+	dc.b	-1
+p5_15:
+;STRAITSET		;15
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$68
+
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$30
+	dc.b	$06+RINGTYPE,$20
+
+	dc.b	$08+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$50
+
+	dc.b	-1
+p5_16:
+;STRAITSET		;16
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$68
+
+	dc.b	$00+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$04+RINGTYPE,$30
+	dc.b	$06+RINGTYPE,$20
+
+	dc.b	$08+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$30
+	dc.b	$0c+RINGTYPE,$40
+	dc.b	$0e+RINGTYPE,$50
+	dc.b	-4
+p5_17:
+;OUTSET			;17
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$30
+	dc.b	$02+BOMBTYPE,$50
+	dc.b	$03+BOMBTYPE,$38
+	dc.b	$03+BOMBTYPE,$48
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p5_18:
+;INSET			;18
+	dc.b	-1
+p5_19:
+;FLIPSTRAITSET		;19
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$48
+	dc.b	-1
+p5_20:
+;FLIPSTRAITSET		;20
+	dc.b	-2
+p5_21:
+;STRAITSET		;21
+	dc.b	-1
+p5_21_1:
+;FLIPSTRAITSET		;21
+	dc.b	-1
+p5_22:
+;OUTSET			;22
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$30
+	dc.b	$02+BOMBTYPE,$50
+	dc.b	$03+BOMBTYPE,$38
+	dc.b	$03+BOMBTYPE,$48
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p5_23:
+;BUMPSET			;23
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$20
+
+	dc.b	$0a+BOMBTYPE,$40
+	dc.b	$0b+BOMBTYPE,$38
+	dc.b	$0b+BOMBTYPE,$48
+	dc.b	$0c+BOMBTYPE,$30
+	dc.b	$0c+BOMBTYPE,$50
+	dc.b	$0d+BOMBTYPE,$38
+	dc.b	$0d+BOMBTYPE,$48
+	dc.b	$0e+BOMBTYPE,$40
+	dc.b	-1
+p5_24:
+;BUMPSET			;24
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+
+	dc.b	$0a+BOMBTYPE,$40
+	dc.b	$0b+BOMBTYPE,$38
+	dc.b	$0b+BOMBTYPE,$48
+	dc.b	$0c+BOMBTYPE,$30
+	dc.b	$0c+BOMBTYPE,$50
+	dc.b	$0d+BOMBTYPE,$38
+	dc.b	$0d+BOMBTYPE,$48
+	dc.b	$0e+BOMBTYPE,$40
+	dc.b	-1
+p5_25:
+;INSET			;25
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+
+	dc.b	-1
+p5_26:
+;STRAITSET		;26
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$90
+	dc.b	$06+RINGTYPE,$a0
+	dc.b	$07+RINGTYPE,$b0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$e0
+	dc.b	$0b+RINGTYPE,$f0
+	dc.b	$0c+RINGTYPE,$00
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$30
+
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$07+RINGTYPE,$d0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$0a+RINGTYPE,$a0
+	dc.b	$0b+RINGTYPE,$90
+	dc.b	$0c+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$50
+	dc.b	-1
+p5_27:
+;STRAITSET		;27
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$90
+	dc.b	$06+RINGTYPE,$a0
+	dc.b	$07+RINGTYPE,$b0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$e0
+	dc.b	$0b+RINGTYPE,$f0
+	dc.b	$0c+RINGTYPE,$00
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$30
+
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$07+RINGTYPE,$d0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$0a+RINGTYPE,$a0
+	dc.b	$0b+RINGTYPE,$90
+	dc.b	$0c+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$50
+	dc.b	-1
+p5_28:
+;STRAITSET		;28
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$50
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$80
+	dc.b	$05+RINGTYPE,$90
+	dc.b	$06+RINGTYPE,$a0
+	dc.b	$07+RINGTYPE,$b0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$d0
+	dc.b	$0a+RINGTYPE,$e0
+	dc.b	$0b+RINGTYPE,$f0
+	dc.b	$0c+RINGTYPE,$00
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$30
+
+	dc.b	$01+RINGTYPE,$30
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$00
+	dc.b	$05+RINGTYPE,$f0
+	dc.b	$06+RINGTYPE,$e0
+	dc.b	$07+RINGTYPE,$d0
+	dc.b	$08+RINGTYPE,$c0
+	dc.b	$09+RINGTYPE,$b0
+	dc.b	$0a+RINGTYPE,$a0
+	dc.b	$0b+RINGTYPE,$90
+	dc.b	$0c+RINGTYPE,$80
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$50
+	dc.b	-1
+p5_29:
+;STRAITSET		;29
+	dc.b	$04+BOMBTYPE,$00
+	dc.b	$04+BOMBTYPE,$10
+	dc.b	$04+BOMBTYPE,$20
+	dc.b	$04+BOMBTYPE,$30
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$50
+	dc.b	$04+BOMBTYPE,$60
+	dc.b	$04+BOMBTYPE,$70
+	dc.b	$04+BOMBTYPE,$80
+	dc.b	$04+BOMBTYPE,$90
+	dc.b	$04+BOMBTYPE,$a0
+	dc.b	$04+BOMBTYPE,$b0
+	dc.b	$04+BOMBTYPE,$c0
+	dc.b	$04+BOMBTYPE,$d0
+	dc.b	$04+BOMBTYPE,$e0
+	dc.b	$04+BOMBTYPE,$f0
+	dc.b	-1
+p5_30:
+;OUTSET			;30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$01+BOMBTYPE,$38
+	dc.b	$01+BOMBTYPE,$48
+	dc.b	$02+BOMBTYPE,$40
+	dc.b	-1
+p5_31:
+;BUMPSET			;31
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$78
+	dc.b	$02+RINGTYPE,$78
+	dc.b	$03+RINGTYPE,$78
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	-4
+p5_32:
+;FLIPDROPSET		;32
+	dc.b	$00+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$68
+	dc.b	$02+RINGTYPE,$68
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$04+RINGTYPE,$70
+	dc.b	$01+RINGTYPE,$78
+	dc.b	$02+RINGTYPE,$78
+	dc.b	$03+RINGTYPE,$78
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	-1
+p5_33:
+;INSET			;33
+	dc.b	$00+RINGTYPE,$10
+	dc.b	$01+RINGTYPE,$18
+	dc.b	$02+RINGTYPE,$18
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$04+RINGTYPE,$10
+	dc.b	$01+RINGTYPE,$08
+	dc.b	$02+RINGTYPE,$08
+	dc.b	$03+RINGTYPE,$08
+	dc.b	-1
+p5_34:
+;STRAITSET		;34
+	dc.b	-1
+p5_35:
+;STRAITSET		;35
+	dc.b	-2
+p5_35_1:
+;STRAITSET		;35_1
+	dc.b	-1
+p5_36:
+;OUTSET			;36
+	dc.b	-1
+p5_37:
+;INSET			;37
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$68
+
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$09+BOMBTYPE,$48
+	dc.b	$09+BOMBTYPE,$38
+	dc.b	$0a+BOMBTYPE,$40
+
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	-1
+p5_38:
+;STRAITSET		;38
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$68
+
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$18
+
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$09+BOMBTYPE,$48
+	dc.b	$09+BOMBTYPE,$38
+	dc.b	$0a+BOMBTYPE,$40
+
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$40
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$18
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$68
+	dc.b	-1
+p5_39:
+;OUTSET			;39
+	dc.b	-1
+p5_40:
+;INSET			;40
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	-1
+p5_41:
+;STRAITSET		;41
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+
+	dc.b	-1
+p5_42:
+;OUTSET			;42
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	-1
+p5_43:
+;INSET			;43
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+	dc.b	-1
+p5_44:
+;STRAITSET		;44
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	$02+RINGTYPE,$40
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$38
+	dc.b	$05+RINGTYPE,$38
+	dc.b	$06+RINGTYPE,$40
+	dc.b	$03+RINGTYPE,$48
+	dc.b	$04+RINGTYPE,$48
+	dc.b	$05+RINGTYPE,$48
+
+	dc.b	-1
+p5_45:
+;OUTSET			;45
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	-1
+p5_46:
+;INSET			;46
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+
+	dc.b	$08+BOMBTYPE,$00
+	dc.b	$08+BOMBTYPE,$10
+	dc.b	$08+BOMBTYPE,$20
+	dc.b	$08+BOMBTYPE,$30
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$50
+	dc.b	$08+BOMBTYPE,$60
+	dc.b	$08+BOMBTYPE,$70
+	dc.b	$08+BOMBTYPE,$80
+	dc.b	$08+BOMBTYPE,$90
+	dc.b	$08+BOMBTYPE,$a0
+	dc.b	$08+BOMBTYPE,$b0
+	dc.b	$08+BOMBTYPE,$c0
+	dc.b	$08+BOMBTYPE,$d0
+	dc.b	$08+BOMBTYPE,$e0
+	dc.b	$08+BOMBTYPE,$f0
+	dc.b	-1
+p5_47:
+;FLIPSTRAITSET		;47
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$10
+	dc.b	$0d+RINGTYPE,$18
+	dc.b	$0a+RINGTYPE,$20
+	dc.b	$0b+RINGTYPE,$20
+	dc.b	$0c+RINGTYPE,$20
+
+	dc.b	-1
+p5_48:
+;OUTSET			;48
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	-1
+p5_49:
+;INSET			;49
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+
+
+	dc.b	-1
+p5_50:
+;STRAITSET		;50
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$38
+	dc.b	$0d+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+	dc.b	$0c+RINGTYPE,$48
+	dc.b	-1
+p5_51:
+;OUTSET			;51
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	-1
+p5_52:
+;INSET			;52
+	dc.b	$00+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$38
+	dc.b	$02+RINGTYPE,$38
+	dc.b	$03+RINGTYPE,$38
+	dc.b	$04+RINGTYPE,$40
+	dc.b	$01+RINGTYPE,$48
+	dc.b	$02+RINGTYPE,$48
+	dc.b	$03+RINGTYPE,$48
+
+	dc.b	-4
+p5_53:
+;FLIPSTRAITSET		;53
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$38
+	dc.b	$0d+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+	dc.b	$0c+RINGTYPE,$48
+	dc.b	-1
+p5_54:
+;OUTSET			;54
+	dc.b	$00+BOMBTYPE,$00
+	dc.b	$00+BOMBTYPE,$10
+	dc.b	$00+BOMBTYPE,$20
+	dc.b	$00+BOMBTYPE,$30
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$00+BOMBTYPE,$50
+	dc.b	$00+BOMBTYPE,$60
+	dc.b	$00+BOMBTYPE,$70
+	dc.b	$00+BOMBTYPE,$80
+	dc.b	$00+BOMBTYPE,$90
+	dc.b	$00+BOMBTYPE,$a0
+	dc.b	$00+BOMBTYPE,$b0
+	dc.b	$00+BOMBTYPE,$c0
+	dc.b	$00+BOMBTYPE,$d0
+	dc.b	$00+BOMBTYPE,$e0
+	dc.b	$00+BOMBTYPE,$f0
+	dc.b	-1
+p5_55:
+;INSET			;55
+	dc.b	-1
+p5_56:
+;STRAITSET		;56
+	dc.b	-1
+p5_57:
+;STRAITSET		;57
+	dc.b	-3
+p5_58:
+;STRAITSET		;58
+	dc.b	-1
+p5_59:
+;STRAITSET		;59
+	dc.b	-1
+
+**************************************************************************************
+path61:
+	dc.b	-1
+p6_02:
+	dc.b	-1
+p6_03:
+	dc.b	-1
+p6_04:
+	dc.b	-1
+p6_05:
+	dc.b	$08+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$38
+	dc.b	$0b+RINGTYPE,$38
+	dc.b	$0c+RINGTYPE,$38
+	dc.b	$0d+RINGTYPE,$38
+	dc.b	$0e+RINGTYPE,$38
+	dc.b	$0f+RINGTYPE,$40
+	dc.b	$0a+RINGTYPE,$48
+	dc.b	$0b+RINGTYPE,$48
+	dc.b	$0c+RINGTYPE,$48
+	dc.b	$0d+RINGTYPE,$48
+	dc.b	$0e+RINGTYPE,$48
+	dc.b	-1
+p6_06:
+;FLIPSTRAITSET		;06
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0a+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$10
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$20
+	dc.b	$0b+RINGTYPE,$20
+
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-1
+p6_07:
+;STRAITSET		;07
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	$10+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-1
+p6_08:
+;OUTSET			;08
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p6_09:
+;FLIPDROPSET		;09
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	$10+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	-1
+p6_10:
+;BUMPSET		;10
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$60
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	-1
+p6_11:
+;FLIPBUMPSET
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$10
+	dc.b	$10+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	$0e+RINGTYPE,$20
+	dc.b	$0f+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	-1
+p6_12:
+;BUMPSET		;12
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$60
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	-1
+p6_13:
+;INSET			;13
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$60
+	dc.b	$04+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	$03+RINGTYPE,$70
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	-1
+p6_14:
+;FLIPSTRAITSET		;14
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$60
+	dc.b	$0b+RINGTYPE,$60
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-1
+p6_15:
+;FLIPSTRAITSET		;15
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$60
+	dc.b	$0b+RINGTYPE,$60
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	$0b+RINGTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	-4
+p6_16:
+;OUTSET			;16
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p6_17:
+;BUMPSET		;17
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$60
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	$0f+RINGTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$10
+	dc.b	$04+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	$03+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	$08+BOMBTYPE,$40
+	dc.b	$0c+BOMBTYPE,$40
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$14+BOMBTYPE,$40
+	dc.b	-1
+p6_18:
+;INSET			;18
+	dc.b	$00+BOMBTYPE,$40
+	dc.b	$04+BOMBTYPE,$40
+	dc.b	-1
+p6_19:
+;FLIPSTRAITSET		;19
+	dc.b	-1
+p6_20:
+;FLIPSTRAITSET		;20
+	dc.b	-2
+p6_21:
+;FLIPSTRAITSET		;21
+	dc.b	-1
+p6_22:
+;FLIPSTRAITSET		;22
+	dc.b	-1
+p6_23:
+;OUTSET			;23
+	dc.b	-1
+p6_24:
+;FLIPDROPSET		;24
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$02+BOMBTYPE,$10
+	dc.b	$03+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$20
+
+	dc.b	$0c+BOMBTYPE,$68
+	dc.b	$0d+BOMBTYPE,$60
+	dc.b	$0e+BOMBTYPE,$60
+	dc.b	$0f+BOMBTYPE,$68
+	dc.b	$0d+BOMBTYPE,$70
+	dc.b	$0e+BOMBTYPE,$70
+
+	dc.b	$0c+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$10
+	dc.b	$0e+RINGTYPE,$10
+	dc.b	$0f+RINGTYPE,$18
+	dc.b	$0d+RINGTYPE,$20
+	dc.b	$0e+RINGTYPE,$20
+
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	-1
+p6_25:
+;INSET			;25
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$02+BOMBTYPE,$10
+	dc.b	$03+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$20
+
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	-1
+p6_26:
+;STRAITSET		;26
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$60
+	dc.b	$03+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$10
+	dc.b	$0b+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$20
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$60
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	-1
+p6_27:
+;STRAITSET		;27
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$60
+	dc.b	$03+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$10
+	dc.b	$0b+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$20
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$60
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	-1
+p6_28:
+;STRAITSET		;28
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$60
+	dc.b	$03+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$10
+	dc.b	$0b+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+	dc.b	$0a+BOMBTYPE,$20
+
+	dc.b	$08+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$60
+	dc.b	$0a+RINGTYPE,$60
+	dc.b	$0b+RINGTYPE,$68
+	dc.b	$09+RINGTYPE,$70
+	dc.b	$0a+RINGTYPE,$70
+	dc.b	-1
+p6_29:
+;OUTSET			;29
+	dc.b	-1
+p6_30:
+;FLIPBUMPSET		;30
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$60
+	dc.b	$03+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+
+	dc.b	$0c+BOMBTYPE,$18
+	dc.b	$0d+BOMBTYPE,$10
+	dc.b	$0e+BOMBTYPE,$10
+	dc.b	$0f+BOMBTYPE,$18
+	dc.b	$0d+BOMBTYPE,$20
+	dc.b	$0e+BOMBTYPE,$20
+
+	dc.b	$0c+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$60
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$68
+	dc.b	$0d+RINGTYPE,$70
+	dc.b	$0e+RINGTYPE,$70
+	dc.b	-1
+p6_31:
+;INSET			;31
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$60
+	dc.b	$03+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+	dc.b	$02+BOMBTYPE,$70
+
+	dc.b	$00+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$10
+	dc.b	$02+RINGTYPE,$10
+	dc.b	$03+RINGTYPE,$18
+	dc.b	$01+RINGTYPE,$20
+	dc.b	$02+RINGTYPE,$20
+	dc.b	-4
+p6_32:
+;STRAITSET		;32
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$0a+BOMBTYPE,$60
+	dc.b	$0b+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$70
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0a+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$02+BOMBTYPE,$10
+	dc.b	$03+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$20
+
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	-1
+p6_33:
+;STRAITSET		;33
+	dc.b	$08+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$60
+	dc.b	$0a+BOMBTYPE,$60
+	dc.b	$0b+BOMBTYPE,$68
+	dc.b	$09+BOMBTYPE,$70
+	dc.b	$0a+BOMBTYPE,$70
+
+	dc.b	$08+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$10
+	dc.b	$0a+RINGTYPE,$10
+	dc.b	$0b+RINGTYPE,$18
+	dc.b	$09+RINGTYPE,$20
+	dc.b	$0a+RINGTYPE,$20
+
+	dc.b	$00+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$10
+	dc.b	$02+BOMBTYPE,$10
+	dc.b	$03+BOMBTYPE,$18
+	dc.b	$01+BOMBTYPE,$20
+	dc.b	$02+BOMBTYPE,$20
+
+	dc.b	$00+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$60
+	dc.b	$02+RINGTYPE,$60
+	dc.b	$03+RINGTYPE,$68
+	dc.b	$01+RINGTYPE,$70
+	dc.b	$02+RINGTYPE,$70
+	dc.b	-1
+p6_34:
+;STRAITSET		;34
+	dc.b	-1
+p6_35:
+;STRAITSET		;35
+	dc.b	-2
+p6_36:
+;STRAITSET		;36
+	dc.b	-1
+p6_37:
+;OUTSET			;37
+	dc.b	-1
+p6_38:
+;DROPSET		;38
+	dc.b	$00+RINGTYPE,$05
+	dc.b	$01+RINGTYPE,$63
+	dc.b	$02+RINGTYPE,$46
+	dc.b	$03+RINGTYPE,$d9
+	dc.b	$04+RINGTYPE,$7e
+	dc.b	$05+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$0d
+	dc.b	$07+RINGTYPE,$e5
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$56
+	dc.b	$0b+RINGTYPE,$b0
+	dc.b	$0c+RINGTYPE,$45
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$37
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$c0
+	dc.b	$12+RINGTYPE,$33
+	dc.b	$13+RINGTYPE,$a8
+
+	dc.b	$0a+RINGTYPE,$05
+	dc.b	$0b+RINGTYPE,$63
+	dc.b	$0c+RINGTYPE,$16
+	dc.b	$0d+RINGTYPE,$d9
+	dc.b	$0e+RINGTYPE,$7e
+	dc.b	$0f+RINGTYPE,$80
+	dc.b	$10+RINGTYPE,$0d
+	dc.b	$11+RINGTYPE,$e5
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$56
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$15
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$37
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$c0
+	dc.b	$08+RINGTYPE,$33
+	dc.b	$09+RINGTYPE,$a8
+	dc.b	-1
+p6_39:
+;DROPSET		;39
+	dc.b	$00+RINGTYPE,$05
+	dc.b	$01+RINGTYPE,$63
+	dc.b	$02+RINGTYPE,$46
+	dc.b	$03+RINGTYPE,$d9
+	dc.b	$04+RINGTYPE,$7e
+	dc.b	$05+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$0d
+	dc.b	$07+RINGTYPE,$e5
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$56
+	dc.b	$0b+RINGTYPE,$b0
+	dc.b	$0c+RINGTYPE,$45
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$37
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$c0
+	dc.b	$12+RINGTYPE,$33
+	dc.b	$13+RINGTYPE,$a8
+
+	dc.b	$0a+RINGTYPE,$05
+	dc.b	$0b+RINGTYPE,$63
+	dc.b	$0c+RINGTYPE,$16
+	dc.b	$0d+RINGTYPE,$d9
+	dc.b	$0e+RINGTYPE,$7e
+	dc.b	$0f+RINGTYPE,$80
+	dc.b	$10+RINGTYPE,$0d
+	dc.b	$11+RINGTYPE,$e5
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$56
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$15
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$37
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$c0
+	dc.b	$08+RINGTYPE,$33
+	dc.b	$09+RINGTYPE,$a8
+	dc.b	-1
+p6_40:
+;DROPSET		;40
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$11+BOMBTYPE,$38
+	dc.b	$12+BOMBTYPE,$48
+	dc.b	$11+BOMBTYPE,$40
+
+	dc.b	-1
+p6_41:
+;DROPSET		;41
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$11+BOMBTYPE,$38
+	dc.b	$12+BOMBTYPE,$48
+	dc.b	$11+BOMBTYPE,$40
+	dc.b	-1
+p6_42:
+;DROPSET		;42
+	dc.b	$00+RINGTYPE,$05
+	dc.b	$01+RINGTYPE,$63
+	dc.b	$02+RINGTYPE,$46
+	dc.b	$03+RINGTYPE,$d9
+	dc.b	$04+RINGTYPE,$7e
+	dc.b	$05+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$0d
+	dc.b	$07+RINGTYPE,$e5
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$56
+	dc.b	$0b+RINGTYPE,$b0
+	dc.b	$0c+RINGTYPE,$45
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$37
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$c0
+	dc.b	$12+RINGTYPE,$33
+	dc.b	$13+RINGTYPE,$a8
+
+	dc.b	$0a+RINGTYPE,$05
+	dc.b	$0b+RINGTYPE,$63
+	dc.b	$0c+RINGTYPE,$16
+	dc.b	$0d+RINGTYPE,$d9
+	dc.b	$0e+RINGTYPE,$7e
+	dc.b	$0f+RINGTYPE,$80
+	dc.b	$10+RINGTYPE,$0d
+	dc.b	$11+RINGTYPE,$e5
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$56
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$15
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$37
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$c0
+	dc.b	$08+RINGTYPE,$33
+	dc.b	$09+RINGTYPE,$a8
+	dc.b	-1
+p6_43:
+;DROPSET		;43
+	dc.b	$00+RINGTYPE,$05
+	dc.b	$01+RINGTYPE,$63
+	dc.b	$02+RINGTYPE,$46
+	dc.b	$03+RINGTYPE,$d9
+	dc.b	$04+RINGTYPE,$7e
+	dc.b	$05+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$0d
+	dc.b	$07+RINGTYPE,$e5
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$56
+	dc.b	$0b+RINGTYPE,$b0
+	dc.b	$0c+RINGTYPE,$45
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$37
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$c0
+	dc.b	$12+RINGTYPE,$33
+	dc.b	$13+RINGTYPE,$a8
+
+	dc.b	$0a+RINGTYPE,$05
+	dc.b	$0b+RINGTYPE,$63
+	dc.b	$0c+RINGTYPE,$16
+	dc.b	$0d+RINGTYPE,$d9
+	dc.b	$0e+RINGTYPE,$7e
+	dc.b	$0f+RINGTYPE,$80
+	dc.b	$10+RINGTYPE,$0d
+	dc.b	$11+RINGTYPE,$e5
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$56
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$15
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$37
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$c0
+	dc.b	$08+RINGTYPE,$33
+	dc.b	$09+RINGTYPE,$a8
+
+	dc.b	-1
+p6_44:
+;DROPSET		;44
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$11+BOMBTYPE,$38
+	dc.b	$11+BOMBTYPE,$48
+	dc.b	$12+BOMBTYPE,$40
+
+	dc.b	-1
+p6_45:
+;FLIPBUMPSET		;45
+	dc.b	$00+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$60
+	dc.b	$02+BOMBTYPE,$68
+	dc.b	$01+BOMBTYPE,$70
+
+	dc.b	$08+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$10
+	dc.b	$0a+BOMBTYPE,$18
+	dc.b	$09+BOMBTYPE,$20
+
+	dc.b	$10+BOMBTYPE,$40
+	dc.b	$11+BOMBTYPE,$38
+	dc.b	$11+BOMBTYPE,$48
+	dc.b	$12+BOMBTYPE,$40
+	dc.b	-1
+p6_46:
+;FLIPBUMPSET		;46
+	dc.b	$00+RINGTYPE,$05
+	dc.b	$01+RINGTYPE,$63
+	dc.b	$02+RINGTYPE,$46
+	dc.b	$03+RINGTYPE,$d9
+	dc.b	$04+RINGTYPE,$7e
+	dc.b	$05+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$0d
+	dc.b	$07+RINGTYPE,$e5
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$56
+	dc.b	$0b+RINGTYPE,$b0
+	dc.b	$0c+RINGTYPE,$45
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$37
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$c0
+	dc.b	$12+RINGTYPE,$33
+	dc.b	$13+RINGTYPE,$a8
+
+	dc.b	$0a+RINGTYPE,$05
+	dc.b	$0b+RINGTYPE,$63
+	dc.b	$0c+RINGTYPE,$16
+	dc.b	$0d+RINGTYPE,$d9
+	dc.b	$0e+RINGTYPE,$7e
+	dc.b	$0f+RINGTYPE,$80
+	dc.b	$10+RINGTYPE,$0d
+	dc.b	$11+RINGTYPE,$e5
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$56
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$15
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$37
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$c0
+	dc.b	$08+RINGTYPE,$33
+	dc.b	$09+RINGTYPE,$a8
+	dc.b	-4
+p6_47:
+;FLIPBUMPSET		;47
+	dc.b	$00+RINGTYPE,$05
+	dc.b	$01+RINGTYPE,$63
+	dc.b	$02+RINGTYPE,$46
+	dc.b	$03+RINGTYPE,$d9
+	dc.b	$04+RINGTYPE,$7e
+	dc.b	$05+RINGTYPE,$80
+	dc.b	$06+RINGTYPE,$0d
+	dc.b	$07+RINGTYPE,$e5
+	dc.b	$08+RINGTYPE,$60
+	dc.b	$09+RINGTYPE,$28
+	dc.b	$0a+RINGTYPE,$56
+	dc.b	$0b+RINGTYPE,$b0
+	dc.b	$0c+RINGTYPE,$45
+	dc.b	$0d+RINGTYPE,$90
+	dc.b	$0e+RINGTYPE,$60
+	dc.b	$0f+RINGTYPE,$37
+	dc.b	$10+RINGTYPE,$68
+	dc.b	$11+RINGTYPE,$c0
+	dc.b	$12+RINGTYPE,$33
+	dc.b	$13+RINGTYPE,$a8
+
+	dc.b	$0a+RINGTYPE,$05
+	dc.b	$0b+RINGTYPE,$63
+	dc.b	$0c+RINGTYPE,$16
+	dc.b	$0d+RINGTYPE,$d9
+	dc.b	$0e+RINGTYPE,$7e
+	dc.b	$0f+RINGTYPE,$80
+	dc.b	$10+RINGTYPE,$0d
+	dc.b	$11+RINGTYPE,$e5
+	dc.b	$12+RINGTYPE,$60
+	dc.b	$13+RINGTYPE,$28
+	dc.b	$00+RINGTYPE,$56
+	dc.b	$01+RINGTYPE,$b0
+	dc.b	$02+RINGTYPE,$15
+	dc.b	$03+RINGTYPE,$90
+	dc.b	$04+RINGTYPE,$60
+	dc.b	$05+RINGTYPE,$37
+	dc.b	$06+RINGTYPE,$68
+	dc.b	$07+RINGTYPE,$c0
+	dc.b	$08+RINGTYPE,$33
+	dc.b	$09+RINGTYPE,$a8
+	dc.b	-1
+p6_52:
+;INSET			;52
+	dc.b	-1
+p6_53:
+;FLIPSTRAITSET		;53
+	dc.b	-1
+p6_54:
+;FLIPSTRAITSET		;54
+	dc.b	-3
+p6_55:
+;FLIPSTRAITSET		;55
+	dc.b	-1
+p6_56:
+;FLIPSTRAITSET		;56
+	dc.b	-1
+p6_57:
+;FLIPSTRAITSET		;57
+	dc.b	-1
+p6_58:
+;FLIPSTRAITSET		;58
+	dc.b	-1
+
+**************************************************************************************
+**************************************************************************************
+**************************************************************************************
+**************************************************************************************
+**************************************************************************************
+**************************************************************************************

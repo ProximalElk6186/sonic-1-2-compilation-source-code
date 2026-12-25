@@ -1,0 +1,23 @@
+30101S2
+r sp3
+l zone3_b1.
+l zone3_b2.
+l zone3_b3.
+l zone3_b4.
+p
+6
+2
+3
+0
+bs zone3
+zone3blk
++c
+cc zone3
+zone3cg
+ps zone3
+l zone3_pc.
+bs zone3ppp
+zone3blk
++c
+q
+

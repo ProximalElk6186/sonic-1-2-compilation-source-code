@@ -1,0 +1,501 @@
+ACT.ASM:3:
+ACT.ASM:4:
+ACTION.ASM:3:
+ACTION.ASM:4:
+ACTSET.ASM:3:
+ACTSET.ASM:5:
+ACTSET.ASM:7:
+ACTSET.ASM:703:	include	"zone03act.lib"
+ACTTBL.ASM:8:	include	"actequ.lib"
+ACTTBL.ASM:10:
+ACTTBL.ASM:90:	include	"zone00act.lib"
+ACTTBL.ASM:91:*	include	"zone01act.lib"
+ACTTBL.ASM:92:*	include	"zone02act.lib"
+ACTTBL.ASM:93:*	include	"zone03act.lib"
+ACTTBL.ASM:94:	include	"zone04act.lib"
+ACTTBL.ASM:95:*	include	"zone05act.lib"
+ACTTBL.ASM:96:	include	"zone06act.lib"
+ACTTBL.ASM:97:	include	"zone07act.lib"
+ACTTBL.ASM:98:	include	"zone08act.lib"
+ACTTBL.ASM:99:*	include	"zone09act.lib"
+ACTTBL.ASM:100:	include	"zone0aact.lib"
+ACTTBL.ASM:101:	include	"zone0bact.lib"
+ACTTBL.ASM:102:	include	"zone0cact.lib"
+ACTTBL.ASM:103:	include	"zone0dact.lib"
+ACTTBL.ASM:104:	include	"zone0eact.lib"
+ACTTBL.ASM:105:	include	"zone0fact.lib"
+ACTTBL.ASM:106:	include	"zone10act.lib"
+ACTTBL.ASM:122:*	include	"ringact.lib"
+ADVA.ASM:3:
+ADVA.ASM:4:
+ADVA.ASM:1032:
+ADVA.ASM:1033:
+ADVASP.ASM:4:
+ADVASP.ASM:5:
+ADVASP.ASM:1370:
+ADVASP.ASM:1371:
+ARUMA.ASM:3:
+ARUMA.ASM:4:
+AWA.ASM:3:
+AWA.ASM:4:
+BALL.ASM:3:
+BALL.ASM:4:
+BAMPER.ASM:3:
+BAMPER.ASM:4:
+BAMPERCT.ASM:3:
+BAMPERCT.ASM:4:
+BANE.ASM:3:
+BANE.ASM:4:
+BAT.ASM:3:
+BAT.ASM:4:
+BBAT.ASM:3:
+BBAT.ASM:4:
+BELT.ASM:3:
+BELT.ASM:4:
+BGSPR.ASM:3:
+BGSPR.ASM:4:
+BILBOSS1.ASM:3:
+BILBOSS1.ASM:4:
+BILBOSS2.ASM:3:
+BILBOSS2.ASM:4:
+BILBOSS3.ASM:3:
+BILBOSS3.ASM:4:
+BILBOSS4.ASM:3:
+BILBOSS4.ASM:4:
+BILBOSS5.ASM:3:
+BILBOSS5.ASM:4:
+BILBOSS6.ASM:3:
+BILBOSS6.ASM:4:
+BILBOSS7.ASM:3:
+BILBOSS7.ASM:4:
+BILBOSS8.ASM:3:
+BILBOSS8.ASM:4:
+BILLFISH.ASM:3:
+BILLFISH.ASM:4:
+BJUMP.ASM:3:
+BJUMP.ASM:4:
+BLSPACT.ASM:3:
+BLSPACT.ASM:4:
+BLSPACT.ASM:5:	include	"spequ.lib"
+BLSPACT.ASM:1340:	include	"spwrt.lib"
+BLSPACT2.ASM:3:
+BLSPACT2.ASM:4:
+BLSPACT2.ASM:5:	include	"spequ.lib"
+BOBIN.ASM:3:
+BOBIN.ASM:4:
+BOSSBA.ASM:3:
+BOSSBA.ASM:4:
+BOSSCOMM.ASM:3:
+BOSSCOMM.ASM:4:
+BOSSDRIL.ASM:3:
+BOSSDRIL.ASM:4:
+BOX.ASM:3:
+BOX.ASM:4:
+BOX0C.ASM:3:
+BOX0C.ASM:4:
+BREAK.ASM:3:
+BREAK.ASM:4:
+BRKABE.ASM:3:
+BRKABE.ASM:4:
+BROBO.ASM:3:
+BROBO.ASM:4:
+BRYUKA.ASM:3:
+BRYUKA.ASM:4:
+BTEN.ASM:3:
+BTEN.ASM:4:
+BUBBLER.ASM:3:
+BUBBLER.ASM:4:
+BURANKO.ASM:3:
+BURANKO.ASM:4:
+BUTA.ASM:3:
+BUTA.ASM:4:
+BWALL.ASM:3:
+BWALL.ASM:4:
+CABLECAR.ASM:3:
+CABLECAR.ASM:4:
+COLI.ASM:3:
+COLI.ASM:4:
+COLICHG.ASM:3:
+COLICHG.ASM:4:
+COLOR.ASM:3:
+COLOR.ASM:4:
+CONT.ASM:3:
+CONT.ASM:4:
+CONT.ASM:5:	include	"ham_equ.lib"
+CORK.ASM:3:
+CORK.ASM:4:
+CRANK.ASM:3:
+CRANK.ASM:4:
+DAI.ASM:3:
+DAI.ASM:4:
+DAI.ASM:5:
+DAI2.ASM:3:
+DAI2.ASM:4:
+DAI3.ASM:3:
+DAI3.ASM:4:
+DAI4.ASM:3:
+DAI4.ASM:4:
+DASH.ASM:3:
+DASH.ASM:4:
+DATA.ASM:2:	include	"tbl.equ"
+DATA.ASM:3:	include	"tbl2.equ"
+DATA.ASM:4:	include	"acttbl.equ"
+DATA.ASM:5:	include	"ringact.equ"
+DATA.ASM:6:	include "data/data.equ"
+DATA.ASM:7:	include "sound.equ"
+DEVTBL.ASM:5:
+DIRCOL.ASM:3:
+DIRCOL.ASM:4:
+DOOR.ASM:3:
+DOOR.ASM:4:
+EDIT.ASM:3:
+EDIT.ASM:5:
+EDIT.ASM:7:
+EFECT.ASM:3:
+EFECT.ASM:4:
+ELE.ASM:3:
+ELE.ASM:4:
+ELE0C.ASM:3:
+ELE0C.ASM:4:
+ENDDEMO.ASM:3:
+ENDDEMO.ASM:4:
+ENDING.ASM:3:
+ENDING.ASM:4:
+ENDING.ASM:5:
+ENDING.ASM:2155:	include	"table.asm"
+ETC.ASM:3:
+ETC.ASM:4:
+ETCSPR.ASM:3:
+ETCSPR.ASM:4:
+FBLOCK.ASM:3:
+FBLOCK.ASM:4:
+FCOL.ASM:3:
+FCOL.ASM:4:
+FCOL.ASM:908:*	include	scdtbl.lib
+FETAMA.ASM:3:
+FETAMA.ASM:4:
+FIRE.ASM:3:
+FIRE.ASM:4:
+FISH.ASM:3:
+FISH.ASM:4:
+FIXPOLE.ASM:3:
+FIXPOLE.ASM:4:
+FJUMP.ASM:3:
+FJUMP.ASM:4:
+FLIPPER.ASM:3:
+FLIPPER.ASM:4:
+FRIEND.ASM:3:
+FRIEND.ASM:4:
+FUN.ASM:3:
+FUN.ASM:4:
+GAME.ASM:3:
+GAME.ASM:4:
+GATOR.ASM:3:
+GATOR.ASM:4:
+GEM.ASM:3:
+GEM.ASM:4:
+GOLE.ASM:3:
+GOLE.ASM:4:
+HACHI.ASM:3:
+HACHI.ASM:4:
+HAGURUMA.ASM:3:
+HAGURUMA.ASM:4:
+HAMMAR.ASM:3:
+HAMMAR.ASM:4:
+HASHI.ASM:3:
+HASHI.ASM:4:
+HASI0C.ASM:3:
+HASI0C.ASM:4:
+IMO.ASM:3:
+IMO.ASM:4:
+INT.ASM:3:
+INT.ASM:4:
+INT.ASM:5:	include	"spequ.lib"
+IO.ASM:3:
+IO.ASM:4:
+ITA0C.ASM:3:
+ITA0C.ASM:4:
+ITEM.ASM:3:
+ITEM.ASM:4:
+JYAMA.ASM:3:
+JYAMA.ASM:4:
+KAGEB.ASM:3:
+KAGEB.ASM:4:
+KAITEN.ASM:3:
+KAITEN.ASM:4:
+KAMERE.ASM:3:
+KAMERE.ASM:4:
+KANI.ASM:3:
+KANI.ASM:4:
+KASSYA.ASM:3:
+KASSYA.ASM:4:
+KAZARI.ASM:3:
+KAZARI.ASM:4:
+KDAI.ASM:3:
+KDAI.ASM:4:
+LDAI.ASM:3:
+LDAI.ASM:4:
+LEAF.ASM:3:
+LEAF.ASM:4:
+LOGO.ASM:4:
+LOGO.ASM:5:
+LOGO.ASM:6:
+LOGO.ASM:169:*	include	c:apa0.mc2
+LOGO.ASM:184:
+LOGO.ASM:185:
+LOGO.ASM:307:*	include	c:apa0.mc2
+MAIN.ASM:3:
+MAIN.ASM:4:
+MAIN.ASM:107:	include	"icd_blk4.prg"		; bill uncommented
+MAIN.ASM:194:*	include	"mdice.asm"
+MAMABUB.ASM:3:
+MAMABUB.ASM:4:
+MAPTBL2.LIB:49:	include	"maptblcmp/zone000c.tbl"
+MAPTBL2.LIB:51:	include	"maptblcmp/zone001c.tbl"
+MAPTBL2.LIB:53:	include	"maptblcmp/zone040c.tbl"
+MAPTBL2.LIB:55:	include	"maptblcmp/zone041c.tbl"
+MAPTBL2.LIB:58:	include	"maptblcmp/zone050c.tbl"
+MAPTBL2.LIB:61:	include	"maptblcmp/zone060c.tbl"
+MAPTBL2.LIB:63:	include	"maptblcmp/zone070c.tbl"
+MAPTBL2.LIB:65:	include	"maptblcmp/zone071c.tbl"
+MAPTBL2.LIB:68:*	include	"maptblcmp/zone080c.tbl"
+MAPTBL2.LIB:70:	include	"maptblcmp/zone0a0c.tbl"
+MAPTBL2.LIB:72:	include	"maptblcmp/zone0a1c.tbl"
+MAPTBL2.LIB:74:	include	"maptblcmp/zone0b0c.tbl"
+MAPTBL2.LIB:76:	include	"maptblcmp/zone0b1c.tbl"
+MAPTBL2.LIB:78:	include	"maptblcmp/zone0c0c.tbl"
+MAPTBL2.LIB:80:	include	"maptblcmp/zone0c1c.tbl"
+MAPTBL2.LIB:82:	include	"maptblcmp/zone0d0c.tbl"
+MAPTBL2.LIB:84:	include	"maptblcmp/zone0d1c.tbl"
+MAPTBL2.LIB:87:	include	"maptblcmp/zone0e0c.tbl"
+MAPTBL2.LIB:89:	include	"maptblcmp/zone0f0c.tbl"
+MAPTBL2.LIB:91:	include	"maptblcmp/zone0f1c.tbl"
+MAPTBL2.LIB:94:	include	"maptblcmp/zone100c.tbl"
+MASIN.ASM:3:
+MASIN.ASM:4:
+MAWARU.ASM:3:
+MAWARU.ASM:4:
+MDICE.ASM:2:*
+MDICE.ASM:3:*
+MEGA.ASM:3:
+MEGA.ASM:4:
+MIZU.ASM:3:
+MIZU.ASM:4:
+MOGURA.ASM:3:
+MOGURA.ASM:4:
+MOVEDAI.ASM:3:
+MOVEDAI.ASM:4:
+MOVESCR.ASM:3:
+MOVESCR.ASM:4:
+MUSI.ASM:3:
+MUSI.ASM:4:
+NOKO.ASM:3:
+NOKO.ASM:4:
+NUT.ASM:3:
+NUT.ASM:4:
+OCHI.ASM:3:
+OCHI.ASM:4:
+OCT.ASM:3:
+OCT.ASM:4:
+OILFALL.ASM:3:
+OILFALL.ASM:4:
+OILG.ASM:3:
+OILG.ASM:4:
+PADJET.ASM:3:
+PADJET.ASM:4:
+PATA.ASM:3:
+PATA.ASM:4:
+PATA.ASM:173:
+PATA.ASM:174:
+PIVOT.ASM:3:
+PIVOT.ASM:4:
+PLAYER.ASM:3:
+PLAYER.ASM:4:
+PLAYER2.ASM:3:
+PLAYER2.ASM:4:
+PLAYSUB.ASM:3:
+PLAYSUB.ASM:4:
+PRODAI.ASM:3:
+PRODAI.ASM:4:
+RDAI.ASM:3:
+RDAI.ASM:4:
+REDZ.ASM:3:
+REDZ.ASM:4:
+RESULT.ASM:3:
+RESULT.ASM:4:
+RHOMBUS.ASM:3:
+RHOMBUS.ASM:4:
+RIDECHK.ASM:3:
+RIDECHK.ASM:4:
+RING.ASM:3:
+RING.ASM:4:
+RINGACT.ASM:8:	include	"ringact.lib"
+RINGACT.LIB:2837:	include	"ringact.libs"
+RINGCTR.ASM:3:
+RINGCTR.ASM:4:
+SANDCRAB.ASM:3:
+SANDCRAB.ASM:4:
+SAVE.ASM:3:
+SAVE.ASM:4:
+SAVE.ASM:321:	include	"star.lib"
+SCORE.ASM:3:
+SCORE.ASM:4:
+SCRCHK.ASM:3:
+SCRCHK.ASM:4:
+SCRCHK.ASM:5:
+SCROLL.ASM:3:
+SCROLL.ASM:4:
+SDOOR.ASM:3:
+SDOOR.ASM:4:
+SEAHORSE.ASM:3:
+SEAHORSE.ASM:4:
+SELECT.ASM:3:
+SELECT.ASM:4:
+SHIMA.ASM:3:
+SHIMA.ASM:4:
+SHOOTER.ASM:3:
+SHOOTER.ASM:4:
+SIGNAL.ASM:3:
+SIGNAL.ASM:4:
+SIKAKEYA.ASM:3:
+SIKAKEYA.ASM:4:
+SISOO.ASM:3:
+SISOO.ASM:4:
+SJUMP.ASM:3:
+SJUMP.ASM:4:
+SLOOP.ASM:3:
+SLOOP.ASM:4:
+SLOT.LIB:7:*	include	lib\AS.LIB
+SLOT.LIB:8:*	include lib\macro.lib
+SNAIL.ASM:3:
+SNAIL.ASM:4:
+SPACT.ASM:3:
+SPACT.ASM:4:
+SPCOMP.LIB:1418:	include	"bump.dat"
+SPCOMP.LIB:1419:	include	"drop.dat"
+SPCOMP.LIB:1420:	include	"intro.dat"
+SPCOMP.LIB:1421:	include	"cycle.dat"
+SPGAME.ASM:3:
+SPGAME.ASM:4:
+SPGAME2.ASM:3:
+SPGAME2.ASM:4:
+SPGAME2.ASM:5:	include	"spequ.lib"
+SPGAME2.ASM:6:*	include	"bonusdata.equ"
+SPGAME2.ASM:7:	include	"ham_equ.lib"
+SPGAME2.ASM:665:	include	"spcomp.lib"			; the uncompact code
+SPGAME2.ASM:1946:;;	include	"pathdata.lib"
+SPIKEBLK.ASM:3:
+SPIKEBLK.ASM:4:
+SPIKRING.ASM:3:
+SPIKRING.ASM:4:
+SPINT.ASM:3:
+SPINT.ASM:4:
+SPITEMS.ASM:3:
+SPITEMS.ASM:4:
+SPITEMS.ASM:5:	include	"spequ.lib"
+SPITEMS.ASM:2319:;;	include	"spitem.lib"
+SPRING.ASM:3:
+SPRING.ASM:4:
+SPRSCR.ASM:3:
+SPRSCR.ASM:4:
+STAFF.ASM:3:
+STAFF.ASM:4:
+STAR.LIB:8:;
+STAR.LIB:9:;
+STEAM.ASM:3:
+STEAM.ASM:4:
+STEGO.ASM:3:
+STEGO.ASM:4:
+STEP.ASM:3:
+STEP.ASM:4:
+SWITCH.ASM:3:
+SWITCH.ASM:4:
+TBL.ASM:8:	include	"scdtbl.lib"
+TBL.ASM:9:*	include	"zonescd.lib"
+TBL.ASM:10:	include	"zonescd2.lib"
+TBL.ASM:11:*	include	"maptbl.lib"
+TBL.ASM:12:	include	"maptbl2.lib"
+TBL.ASM:13:	include	"efectcg.lib"
+TBL2.ASM:8:*	include	"zonescd.lib"
+TBL2.ASM:9:*	include	"zonescd2.lib"
+TBL2.ASM:10:*	include	"data/friendcg.asm"
+TBL2.ASM:12:	include	"data/spr00cg.asm"
+TBL2.ASM:13:	include	"data/spr04cg.asm"
+TBL2.ASM:14:*	include	"data/spr06cg.asm"
+TBL2.ASM:15:*	include	"data/spr08cg.asm"
+TBL2.ASM:16:*	include	"data/spr0acg.asm"
+TBL2.ASM:17:	include	"data/spr0bcg.asm"
+TBL2.ASM:18:*	include	"data/spr0ccg.asm"
+TBL2.ASM:19:*	include	"data/spr0dcg.asm"
+TBL2.ASM:20:*	include	"data/spr0fcg.asm"
+TEKYU.ASM:3:
+TEKYU.ASM:4:
+TUBO0C.ASM:3:
+TUBO0C.ASM:4:
+TUBO0C.ASM:305:	include	"slot.lib"
+TURI.ASM:3:
+Y_ENEMYS.ASM:6:
+Y_ENEMYS.ASM:589:	include	"y_fly.prg"
+Y_ENEMYS.ASM:590:	include	"y_mole.prg"
+Y_ENEMYS.ASM:591:	include	"y_pirania.prg"
+Y_ENEMYS.ASM:592:	include	"y_yado.prg"
+Y_ENEMYS.ASM:593:	include	"y_fball.prg"
+Y_ENEMYS.ASM:594:	include	"y_prosio.prg"
+Y_ENEMYS.ASM:595:	include	"y_shot.prg"
+Y_ENEMYS.ASM:596:	include	"y_cup.prg"
+Y_ENEMYS.ASM:597:	include	"y_gamera.prg"
+Y_ENEMYS.ASM:598:	include	"y_saru.prg"
+Y_ENEMYS.ASM:599:	include	"y_mukade.prg"
+Y_ENEMYS.ASM:600:	include	"y_kani.prg"
+Y_ENEMYS.ASM:601:	include	"y_kamakiri.prg"
+Y_ENEMYS.ASM:602:	include	"y_hotal.prg"
+Y_ENEMYS.ASM:603:	include	"y_hitode.prg"
+Y_ENEMYS.ASM:604:	include	"y_tubo.prg"
+Y_ENEMYS.ASM:605:	include	"y_kumo.prg"
+Y_ENEMYS.ASM:606:	include	"y_valkrie.prg"
+Y_ENEMYS.ASM:607:	include	"y_coock.prg"
+Y_ENEMYS.ASM:608:	include	"y_msonic.prg"
+Y_ENEMYS.ASM:609:	include	"y_logosonic.prg"
+Y_ENEMYS.ASM:610:	include	"y_airplan.prg"
+Y_ENEMYS.ASM:611:	include	"y_sorakumo.prg"
+Y_ENEMYS.ASM:612:	include	"y_propera.prg"
+Y_ENEMYS.ASM:613:	include	"y_fan.prg"
+Y_ENEMYS.ASM:614:	include	"y_ita.prg"
+Y_ENEMYS.ASM:615:	include	"y_fire.prg"
+Y_ENEMYS.ASM:616:	include	"y_cannon.prg"
+Y_ENEMYS.ASM:617:	include	"y_beem.prg"
+Y_ENEMYS.ASM:618:	include	"y_roll.prg"
+Y_ENEMYS.ASM:619:	include	"y_chean.prg"
+Y_ENEMYS.ASM:620:	include	"y_b_fire.prg"
+Y_ENEMYS.ASM:621:	include	"y_elevator.prg"
+Y_ENEMYS.ASM:622:	include	"y_itacan.prg"
+Y_ENEMYS.ASM:623:	include	"y_haner.prg"
+Y_ENEMYS.ASM:624:	include	"y_catapalt.prg"
+Y_ENEMYS.ASM:625:	include	"y_hagare.prg"
+Y_ENEMYS.ASM:626:	include	"y_block.prg"
+Y_ENEMYS.ASM:627:	include	"y_dai.prg"
+Y_ENEMYS.ASM:628:	include	"y_kemuri.prg"
+Y_ENEMYS.ASM:629:	include	"y_boss10.prg"
+Y_ENEMYS.ASM:630:	include	"y_eggman.prg"
+Y_ENEMYS.ASM:631:	include	"y_sandcrab.prg"
+Y_ENEMYS.ASM:632:	include	"y_lastboss.prg"
+Y_ENEMYS.ASM:633:	include	"y_sp2bai.prg"
+ZONE.ASM:3:
+ZONE.ASM:4:
+ZONE.ASM:1628:	include	"ham_equ.lib"
+ZONE.ASM:1629:	include	"ham_prog0.lib"
+ZONESCD2.LIB:11:	include	"zonescd/zone00sc.tbl"
+ZONESCD2.LIB:14:	include	"zonescd/zone00sb.tbl"
+ZONESCD2.LIB:23:	include	"zonescd/zone04sc.tbl"
+ZONESCD2.LIB:27:*	include	"zonescd/zone08sc.tbl"
+ZONESCD2.LIB:31:	include	"zonescd/zone0asc.tbl"
+ZONESCD2.LIB:35:	include	"zonescd/zone0bsc.tbl"
+ZONESCD2.LIB:38:	include	"zonescd/zone0csc.tbl"
+ZONESCD2.LIB:40:	include	"zonescd/zone0csb.tbl"
+ZONESCD2.LIB:44:	include	"zonescd/zone0dsc.tbl"
+ZONESCD2.LIB:47:	include	"zonescd/zone0dsb.tbl"
+ZONESCD2.LIB:50:	include	"zonescd/zone0fsc.tbl"
+ZONESCD2.LIB:52:	include	"zonescd/zone0fsb.tbl"
+ZONESCD2.LIB:56:	include	"zonescd/zone10sc.tbl"
+ZONESCD2.LIB:59:	include	"zonescd/zone10sb.tbl"
+

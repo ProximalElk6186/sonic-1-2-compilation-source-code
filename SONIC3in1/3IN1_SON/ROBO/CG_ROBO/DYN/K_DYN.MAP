@@ -1,0 +1,46 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+k_dyn_00                         0EF00A        k_dyn_m.obj
+k_dyn_01                         0EF036        k_dyn_m.obj
+k_dyn_02                         0EF068        k_dyn_m.obj
+k_dyn_03                         0EF09E        k_dyn_m.obj
+k_dyn_04                         0EF0DA        k_dyn_m.obj
+k_dyn_05                         0EF116        k_dyn_m.obj
+k_dyn_06                         0EF152        k_dyn_m.obj
+k_dyn_07                         0EF190        k_dyn_m.obj
+k_dyn_08                         0EF1CC        k_dyn_m.obj
+k_dyn_09                         0EF210        k_dyn_m.obj
+k_dyn_10                         0EF252        k_dyn_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0EDD70    0EF267                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* k_dyn.obj                                                                  *
+*    CODE                           0EDD70             0EF009       00129A   *
+* k_dyn_m.obj                                                                *
+*    CODE                           0EF00A             0EF267       00025E   *
+******************************************************************************
+
+                  Linker Output Filename : k_dyn.s28
+                  Disk Listing  Filename : k_dyn.map
+                  Symbol Table  Filename : k_dyn.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

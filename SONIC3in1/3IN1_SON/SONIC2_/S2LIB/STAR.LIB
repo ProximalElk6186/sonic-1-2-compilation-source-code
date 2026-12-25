@@ -1,0 +1,173 @@
+*************************************************
+*
+*	Save point star program
+*					Y. O	*
+*************************************************
+;;	addsym
+;	nolist
+;	include	"equ.lib"
+;	include	"macro.lib"
+;	list
+
+	section	code
+
+;	-	-	-	-	-	-	-	-	*
+	xdef	o_starinit,o_star
+	xref	frameout,frameoutchk
+	xref	sinset,actwkchk2
+;	-	-	-	-	-	-	-	-	*
+;
+TIMER		equ	$200		lotaion timer (<$40)
+CGNo		equ	$000		start charctor # with color data
+;
+*	EVENT RAM 	-	-	-	-	-	-	*
+;
+orgxposi	equ	$30
+orgyposi	equ	$32
+phase		equ	$34
+r_timer		equ	$36
+
+;	-	-	-	-	-	-	-	-	*
+o_starinit:
+	moveq	#4-1,d1
+	moveq	#0,d2			; for phase
+.loop:
+	bsr.w	actwkchk2
+	bne.s	.worknai		;z=0:ok	z=1:no
+*
+	move.b	actno(a0),actno(a1)
+	move.l	#starpat,patbase(a1)
+*	move.w	#CGNo,sproffset(a1)
+	move.w	#$047c,sproffset(a1)
+	move.b	#af_scra,actflg(a1)
+	move.b	#$08,r_no0(a1)
+	move.w	xposi(a0),d0
+	move.w	d0,xposi(a1)
+	move.w	d0,orgxposi(a1)
+	move.w	yposi(a0),d0
+	subi.w	#$30,d0
+	move.w	d0,yposi(a1)
+	move.w	d0,orgyposi(a1)
+	move.b	sprpri(a0),sprpri(a1)
+	move.b	#$10/2,sprhsize(a1)
+	move.b	#1,patno(a1)
+	move.w	#-$400,xspeed(a1)
+	move.w	#$0000,yspeed(a1)
+	move.w	d2,phase(a1)
+	addi.w	#$40,d2
+	dbra	d1,.loop
+.worknai:
+	rts
+
+o_star:
+	move.b	colicnt(a0),d0
+	beq.w	.jump2
+	andi.b	#1,d0
+	beq.s	.jump
+	move.b	#1,specflag
+	move.b	#spgamemd,gmmode
+.jump:
+	clr.b	colicnt(a0)
+.jump2:
+*
+	addi.w		#$28/4,phase(a0)
+	move.w		phase(a0),d0
+	andi.w		#$FF,d0
+*
+	jsr		sinset		;Return d0:sin(y) d1:cos(y)
+*
+	asr.w		#5,d0		;y
+	asr.w		#3,d1		;x
+*
+	move.w		d1,d3		;keep x value
+	move.w		phase(a0),d2
+	andi.w		#$3E0,d2
+	lsr.w		#5,d2		;1/$20
+*
+	moveq		#3-1,d5
+	moveq		#0,d4
+
+	cmpi.w		#$10,d2
+	ble.s		*+4
+	neg.w		d1
+*
+	andi.w		#$F,d2
+	cmpi.w		#$8,d2
+	ble.s		ostar00
+	neg.w		d2
+	andi.w		#$7,d2
+*
+ostar00:
+	lsr.w		#1,d2
+	beq.s		ostar01
+	add.w		d1,d4
+ostar01:
+	asl.w		#1,d1
+	dbra		d5,ostar00
+	asr.w		#4,d4
+*
+	add.w		d4,d0
+*
+;*	now		d0 :YPOSI	d3:XPOSI
+*
+	addq.w		#1,r_timer(a0)
+	move.w		r_timer(a0),d1
+	cmpi.w		#$80,d1
+	beq.s		ostar03
+	bgt.s		ostar04
+ostar02:
+	muls		d1,d0
+	muls		d1,d3
+	asr.w		#7,d0			;1/$80
+	asr.w		#7,d3			;1/$80
+	bra.s		ostar06
+*
+ostar03:
+	move.b		#24+$c0,colino(a0)
+ostar04:
+	cmpi.w		#(TIMER-$80),d1
+	ble.s		ostar06
+	neg.w		d1
+	addi.w		#TIMER,d1
+	bmi		ostarend			;program finish
+	bra.s		ostar02
+*
+ostar06:
+	move.w		orgxposi(a0),d2
+	add.w		d3,d2
+	move.w		d2,xposi(a0)
+*
+	move.w		orgyposi(a0),d2
+	add.w		d0,d2
+	move.w		d2,yposi(a0)
+*
+	addq.b		#1,patcnt(a0)
+	move.b		patcnt(a0),d0
+	andi.w		#$3*2,d0
+	lsr.w		#$1,d0
+	cmpi.b		#3,d0
+	bne.s		ostar08
+	moveq		#1,d0
+ostar08:
+	move.b		d0,patno(a0)
+	jmp	frameoutchk		;
+
+ostarend:
+	jmp	frameout
+
+;**************************************************
+;starpat:
+;	dc.w	starsp0-starpat
+;	dc.w	starsp1-starpat
+;	dc.w	starsp2-starpat
+;starsp0:
+;; 10               Hsize 008 Vsize 008
+;	spno	$F8,$01,$0000,$F8
+;starsp1:
+;; 11               Hsize 008 Vsize 008
+;	spno	$FC,$00,$0004,$FC
+;starsp2:
+;; 11               Hsize 008 Vsize 008
+;	spno	$FC,$00,$0005,$FC
+
+

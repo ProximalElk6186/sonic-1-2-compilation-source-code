@@ -1,0 +1,211 @@
+CHARA.INC:1:chara_dra	equ	$035eb0+$62000
+CHARA.INC:2:chara_hap	equ	$03ff60+$62000
+CHARA.INC:3:chara_lul	equ	$03ec9a+$62000
+CHARA.INC:4:chara_min	equ	$03b60c+$62000
+CHARA.INC:5:chara_mumy	equ	$043802+$62000
+CHARA.INC:6:chara_nas	equ	$0434e2+$62000
+CHARA.INC:7:chara_pano	equ	$0455c8+$62000
+CHARA.INC:8:chara_pote	equ	$0447e0+$62000
+CHARA.INC:9:chara_sat	equ	$041d38+$62000
+CHARA.INC:10:chara_sco	equ	$03ca34+$62000
+CHARA.INC:11:chara_she	equ	$040960+$62000
+CHARA.INC:12:chara_ske	equ	$03a9b0+$62000
+CHARA.INC:13:chara_tara	equ	$0385c8+$62000
+CHARA.INC:14:chara_wit	equ	$03dd58+$62000
+CHARA.INC:15:chara_zoh	equ	$039914+$62000
+CHARA.INC:16:chara_zon	equ	$037238+$62000
+
+GRAPH.INC:5:program	equ	$00000	; ..$1dfff	プログラム、レイアウト、パレット
+GRAPH.INC:6:bg02	equ	$70000	; ..$71d11	枠Ａ($1e00)
+GRAPH.INC:7:bg06	equ	$71d12	; ..$729db	２人対戦用ＦＯＮＴ
+GRAPH.INC:8:bg10	equ	$729dc	; ..$7408b	ふきだし
+GRAPH.INC:9:bg04	equ	$7408c	; ..$74fcd	枠Ｃ($0c00)
+GRAPH.INC:10:bg00	equ	$74fce	; ..$77a75	システムＦＯＮＴ etc.
+GRAPH.INC:11:bg01	equ	$77a76	; ..$7cd07	ぷよ
+GRAPH.INC:12:bg0c	equ	$7cd08	; ..$7fbe7	ランキング
+GRAPH.INC:13:bg42 	equ	$7fbe8	; ..$8010f	ランキング画面のモードＦＯＮＴ
+GRAPH.INC:14:bg0b	equ	$80110	; ..$835fd	ゲームオーバー
+GRAPH.INC:16:bgrtn00	equ	$30000	; 		ロボトニック00
+GRAPH.INC:17:bgrtn01	equ	$30880	; 		ロボトニック01
+GRAPH.INC:18:bgrtn02	equ	$31140	; 		ロボトニック02
+GRAPH.INC:19:bgrtn03	equ	$31c00	; 		ロボトニック03
+GRAPH.INC:20:bgrtn04	equ	$32700	; 		ロボトニック04
+GRAPH.INC:21:bgrtn05	equ	$331c0	; 		ロボトニック05
+GRAPH.INC:22:bgrtn06	equ	$33c00	; 		ロボトニック06
+GRAPH.INC:23:bgrtn07	equ	$34600	; 		ロボトニック07
+GRAPH.INC:24:bgrtn08	equ	$34fc0	; 		ロボトニック08
+GRAPH.INC:25:bgrtn09	equ	$35980	; 		ロボトニック09
+GRAPH.INC:26:bgrtn10	equ	$363a0	; 		ロボトニック10
+GRAPH.INC:27:bgrtn11	equ	$36e00	; 		ロボトニック11
+GRAPH.INC:28:bgrtn12	equ	$37720	; 		ロボトニック12
+GRAPH.INC:29:bgrtn13	equ	$38080	; 		ロボトニック13
+GRAPH.INC:30:bgrtn14	equ	$38940	; 		ロボトニック14
+GRAPH.INC:31:bgrtn15	equ	$39200	; 		ロボトニック15
+GRAPH.INC:32:bgrtn16	equ	$39ac0	; 		ロボトニック16
+GRAPH.INC:33:bgrtn17	equ	$3a3e0	; 		ロボトニック17
+GRAPH.INC:34:bgrtn18	equ	$3a880	; 		ロボトニック18
+GRAPH.INC:35:bgrtn19	equ	$3ac40	; 		ロボトニック19
+GRAPH.INC:36:bgrtn20	equ	$3b080	; 		ロボトニック20
+GRAPH.INC:39:bgk_fra	equ	$3cd38	; 		フランクリーの顔+map
+GRAPH.INC:41:bgk_coc	equ	$3e08a	; 		ココナッツの顔+map
+GRAPH.INC:42:bgk_dyn	equ	$3f3e0	; 		ダイナマイトの顔+map
+GRAPH.INC:43:bgk_gro	equ	$4065e	; 		グラウンダーの顔+map
+GRAPH.INC:44:bgk_dav	equ	$41d84	; 		デビーの顔+map
+GRAPH.INC:45:bgk_spi	equ	$42d60	; 		スパイクの顔+map
+GRAPH.INC:46:bgk_dra	equ	$4457e	; 		ドラゴンの顔+map
+GRAPH.INC:47:bgk_hum	equ	$45e2a	; 		ハンプティの顔+map
+GRAPH.INC:48:bgk_rtn	equ	$470f0	; 		ロボトニックの顔+map
+GRAPH.INC:49:bgk_skw	equ	$487e2	; 		スクイールの顔+map
+GRAPH.INC:50:bgk_sir	equ	$49d74	; 		サーの顔+map
+GRAPH.INC:51:bgk_arm	equ	$4b370	; 		アームズの顔+map
+GRAPH.INC:53:bgiwa	equ	$4cbb8	; 		ラインナップの岩
+GRAPH.INC:54:bgpass	equ	$4d664	; 		パスワード
+GRAPH.INC:56:bgascii	equ	$4f9fc	; 		1*1 cell ascii
+GRAPH.INC:57:bgcoc	equ	$4fcee	; 		ココナッツのデモ
+GRAPH.INC:58:bgfra	equ	$50a74	; 		フランクリーのデモ
+GRAPH.INC:59:bgdav	equ	$51cdc	; 		デビーのデモ
+GRAPH.INC:60:bgdyn	equ	$52c98	; 		ダイナマイトのデモ
+GRAPH.INC:61:bgarm	equ	$53a66	; 		アームズのデモ
+GRAPH.INC:62:bgarm2	equ	$549f8	; 		アームズのデモ２
+GRAPH.INC:63:bgdra	equ	$54d74	;		ドラゴンのデモ
+GRAPH.INC:64:bgspi	equ	$559dc	;		スパイクのデモ
+GRAPH.INC:65:bgsir	equ	$565f4	;		サーのデモ
+GRAPH.INC:66:bghum	equ	$571ea	;		ハンプティのデモ
+GRAPH.INC:67:bggro	equ	$582be	;		グラウンダーのデモ
+GRAPH.INC:68:bgall	equ	$59046	;		オールクリア
+GRAPH.INC:69:bgskw	equ	$5a0ec	;		スクイールのデモ
+GRAPH.INC:70:bgscr	equ	$5af08	;		スクラッチのデモ
+GRAPH.INC:72:bgtitle	equ	$90000	;		タイトル
+GRAPH.INC:73:bgend2	equ	$947a2	;		エンディングのぷよ等
+GRAPH.INC:74:bgsega	equ	$95fc6	;		セガロゴ
+GRAPH.INC:75:bglevel	equ	$97560	;		レベル
+GRAPH.INC:77:bgrtn21	equ	$97da2	; 		ロボトニック21
+GRAPH.INC:78:bgrtn22	equ	$98702	; 		ロボトニック22
+GRAPH.INC:79:bgrtn23	equ	$99042	; 		ロボトニック23
+GRAPH.INC:80:bgspot	equ	$99982	;		スポットライト
+GRAPH.INC:82:bgfix_1	equ	$60000	; ..$ec56f	fix_1
+
+KAO.INC:4:k_arm_00	equ	$04C2D4
+KAO.INC:5:k_arm_01	equ	$04C2E4
+KAO.INC:6:k_arm_02	equ	$04C2FA
+KAO.INC:7:k_arm_03	equ	$04C310
+KAO.INC:8:k_arm_04	equ	$04C33A
+KAO.INC:9:k_arm_05	equ	$04C368
+KAO.INC:10:k_arm_06	equ	$04C394
+KAO.INC:11:k_arm_07	equ	$04C3B8
+KAO.INC:12:k_arm_08	equ	$04C3E0
+KAO.INC:13:k_arm_09	equ	$04C40E
+KAO.INC:14:k_coc_00	equ	$03F30C
+KAO.INC:15:k_coc_01	equ	$03F320
+KAO.INC:16:k_coc_02	equ	$03F33A
+KAO.INC:17:k_coc_03	equ	$03F34C
+KAO.INC:18:k_coc_04	equ	$03F364
+KAO.INC:19:k_coc_05	equ	$03F384
+KAO.INC:20:k_coc_06	equ	$03F3AC
+KAO.INC:21:k_coc_07	equ	$03F3CE
+KAO.INC:22:k_dav_00	equ	$042C96
+KAO.INC:23:k_dav_01	equ	$042CAA
+KAO.INC:24:k_dav_02	equ	$042CC8
+KAO.INC:25:k_dav_03	equ	$042CE4
+KAO.INC:26:k_dav_04	equ	$042D0E
+KAO.INC:27:k_dav_05	equ	$042D22
+KAO.INC:28:k_dav_06	equ	$042D4A
+KAO.INC:29:k_dra_00	equ	$045D24
+KAO.INC:30:k_dra_01	equ	$045D34
+KAO.INC:31:k_dra_02	equ	$045D52
+KAO.INC:32:k_dra_03	equ	$045D70
+KAO.INC:33:k_dra_04	equ	$045D92
+KAO.INC:34:k_dra_05	equ	$045DC2
+KAO.INC:35:k_dra_06	equ	$045DD2
+KAO.INC:36:k_dra_07	equ	$045DEC
+KAO.INC:37:k_dra_08	equ	$045E06
+KAO.INC:38:k_dyn_00	equ	$04055A
+KAO.INC:39:k_dyn_01	equ	$04056E
+KAO.INC:40:k_dyn_02	equ	$040586
+KAO.INC:41:k_dyn_03	equ	$04059A
+KAO.INC:42:k_dyn_04	equ	$0405B4
+KAO.INC:43:k_dyn_05	equ	$0405D0
+KAO.INC:44:k_dyn_06	equ	$0405EC
+KAO.INC:45:k_dyn_07	equ	$040608
+KAO.INC:46:k_dyn_08	equ	$04061C
+KAO.INC:47:k_dyn_09	equ	$040636
+KAO.INC:48:k_dyn_10	equ	$040650
+KAO.INC:49:k_fra_00	equ	$03DFCC
+KAO.INC:50:k_fra_01	equ	$03DFDC
+KAO.INC:51:k_fra_02	equ	$03DFF6
+KAO.INC:52:k_fra_03	equ	$03E006
+KAO.INC:53:k_fra_04	equ	$03E014
+KAO.INC:54:k_fra_05	equ	$03E02C
+KAO.INC:55:k_gro_00	equ	$041C9A
+KAO.INC:56:k_gro_01	equ	$041CAE
+KAO.INC:57:k_gro_02	equ	$041CD0
+KAO.INC:58:k_gro_03	equ	$041CF2
+KAO.INC:59:k_gro_04	equ	$041D06
+KAO.INC:60:k_gro_05	equ	$041D2E
+KAO.INC:61:k_gro_06	equ	$041D42
+KAO.INC:62:k_gro_07	equ	$041D72
+KAO.INC:63:k_hum_00	equ	$046FAA
+KAO.INC:64:k_hum_01	equ	$046FC0
+KAO.INC:65:k_hum_04	equ	$046FE0
+KAO.INC:66:k_hum_05	equ	$047002
+KAO.INC:67:k_hum_06	equ	$047028
+KAO.INC:68:k_hum_07	equ	$047052
+KAO.INC:69:k_hum_11	equ	$047076
+KAO.INC:70:k_hum_12	equ	$047096
+KAO.INC:71:k_hum_13	equ	$0470B2
+KAO.INC:72:k_hum_17	equ	$0470CC
+KAO.INC:73:k_rtn_00	equ	$048712
+KAO.INC:74:k_rtn_01	equ	$048720
+KAO.INC:75:k_rtn_02	equ	$048736
+KAO.INC:76:k_rtn_03	equ	$04874C
+KAO.INC:77:k_rtn_04	equ	$048768
+KAO.INC:78:k_rtn_05	equ	$048792
+KAO.INC:79:k_rtn_06	equ	$0487AE
+KAO.INC:80:k_rtn_07	equ	$0487CE
+KAO.INC:81:k_scr_00	equ	$03CC84
+KAO.INC:82:k_scr_01	equ	$03CC98
+KAO.INC:83:k_scr_02	equ	$03CCB4
+KAO.INC:84:k_scr_03	equ	$03CCC8
+KAO.INC:85:k_scr_04	equ	$03CCE8
+KAO.INC:86:k_scr_05	equ	$03CCFC
+KAO.INC:87:k_scr_06	equ	$03CD1E
+KAO.INC:88:k_sir_00	equ	$04B20A
+KAO.INC:89:k_sir_01	equ	$04B218
+KAO.INC:90:k_sir_02	equ	$04B232
+KAO.INC:91:k_sir_03	equ	$04B24E
+KAO.INC:92:k_sir_04	equ	$04B26C
+KAO.INC:93:k_sir_05	equ	$04B28E
+KAO.INC:94:k_sir_06	equ	$04B2B0
+KAO.INC:95:k_sir_07	equ	$04B2D0
+KAO.INC:96:k_sir_08	equ	$04B2F4
+KAO.INC:97:k_sir_12	equ	$04B314
+KAO.INC:98:k_sir_13	equ	$04B330
+KAO.INC:99:k_sir_14	equ	$04B350
+KAO.INC:100:k_skw_00	equ	$049C22
+KAO.INC:101:k_skw_01	equ	$049C36
+KAO.INC:102:k_skw_02	equ	$049C4E
+KAO.INC:103:k_skw_03	equ	$049C6A
+KAO.INC:104:k_skw_04	equ	$049C7C
+KAO.INC:105:k_skw_05	equ	$049C90
+KAO.INC:106:k_skw_06	equ	$049CA4
+KAO.INC:107:k_skw_07	equ	$049CB8
+KAO.INC:108:k_skw_08	equ	$049CDA
+KAO.INC:109:k_skw_09	equ	$049CFC
+KAO.INC:110:k_skw_10	equ	$049D20
+KAO.INC:111:k_skw_11	equ	$049D40
+KAO.INC:112:k_skw_12	equ	$049D60
+KAO.INC:113:k_spi_00	equ	$0444A6
+KAO.INC:114:k_spi_01	equ	$0444B8
+KAO.INC:115:k_spi_02	equ	$0444D8
+KAO.INC:116:k_spi_03	equ	$0444FA
+KAO.INC:117:k_spi_04	equ	$04451E
+KAO.INC:118:k_spi_05	equ	$044544
+KAO.INC:119:k_spi_06	equ	$044552
+KAO.INC:120:k_spi_07	equ	$04456E
+
+UTYMD.INC:1:bg12	equ	$07599E
+UTYMD.INC:2:bg13	equ	$07599E
+UTYMD.INC:3:bg14	equ	$075C56
+UTYMD.INC:4:bg15	equ	$076D04
+UTYMD.INC:5:bg16	equ	$077076
+

@@ -1,0 +1,22 @@
+30101S2
+r sp1enkei
+l zone1_b1.
+l zone1_b2.
+l zone1_b3.
+l zone1_b4.
+p
+2
+6
+3
+4
+0
+bs zone1
+zone1blk
++c
+cc zone1
+zone1cg
+s zone1
+zone1cg
+ps zone1
+q
+

@@ -1,0 +1,2 @@
+		xdef	ASETTBL
+ASETTBL		equ	$000E6800

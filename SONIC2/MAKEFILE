@@ -1,0 +1,29 @@
+EXE=	kernel.exe
+
+INC=	dh1:sonic/
+
+SRC=	kernel.s
+
+.s.exe:
+	@rx assemble $*.s
+	@dload $*
+
+all:	reset $(EXE)
+
+$(EXE):	$(INC)universe.pre
+
+$(INC)universe.pre:	$(INC)universe.i
+	@rx assemble $(INC)universe.i to $(INC)universe.pre preasm
+
+reset:
+	@re
+
+go:
+	@go
+
+loadall:
+	@re
+	@dload kernel
+	@re
+	@go
+

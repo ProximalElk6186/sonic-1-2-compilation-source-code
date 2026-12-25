@@ -1,0 +1,170 @@
+MACRO ldr
+echo off
+exec ldr %1
+
+MACRO mr
+echo kill
+stop
+r res
+g
+echo off
+cput "Mega Drive Reset\n"
+
+MACRO intdi
+echo off
+let @1=REG(SR)
+let @1=@1 & 00ffh
+let @1=@1 | 2700h
+r sr=@1
+cput "Interrupt Disable\n"
+
+MACRO bf
+echo kill
+b %1=off
+
+MACRO em
+echo kill
+stop
+ma 0a13000,0a13fff=us
+e/n 0a130f0=1
+echo off
+e %1
+e/n 0a130f0=3
+ma 0a13000,0a13fff=no
+g
+
+MACRO am
+echo kill
+stop
+ma 0a13000,0a13fff=us
+e/n 0a130f0=1
+echo off
+a %1
+e/n 0a130f0=3
+ma 0a13000,0a13fff=no
+g
+
+MACRO ee
+echo kill
+ma 0a13000,0a13fff=us
+e/n 0a130f0=1
+echo off
+e %1
+e/n 0a130f0=3
+ma 0a13000,0a13fff=no
+
+MACRO aa
+echo kill
+ma 0a13000,0a13fff=us
+e/n 0a130f0=1
+echo off
+a %1
+e/n 0a130f0=3
+ma 0a13000,0a13fff=no
+
+MACRO we
+echo kill
+ma 0a13000,0a13fff=us
+e/n 0a130f0=1
+ma 0a13000,0a13fff=no
+
+MACRO wd
+echo kill
+ma 0a13000,0a13fff=us
+e/n 0a130f0=3
+ma 0a13000,0a13fff=no
+
+MACRO zon
+echo kill
+e/n 0a11100=0
+
+MACRO zoff
+echo kill
+e/n 0a11100=100
+
+MACRO sd
+echo kill
+stop
+e/n 0a11100=100
+e/b 0a01c04=%1
+e/n 0a11100=0
+g
+
+MACRO mi
+echo off
+exec mini %1
+
+macro ld
+echo kill
+let @1=mb(0a1000d)
+let @2=ml(0ff0000)
+if @2<>41f900a1
+l a:\zaxbin\ld.s28
+endi
+r res
+r ssp=0fffe00
+b *.*=off
+g 0ff0000
+exec icd_ldr %1.s28
+stop
+e/b/n 0a1000d=@1
+
+macro cset %1
+echo off
+:start
+cput "Address (0-3f) = "
+cget !1
+if !1==""
+goto end
+endi
+let !1=!1+"h"
+let !1="0"+!1
+let @1=!1
+let @1=@1&03fh
+let @1=@1*2
+let @1=0c000+@1
+e/n 0c00004=@1
+e/n 0c00004=00000
+cput "data (000-eee) = "
+cget !1
+let !1=!1+"h"
+let !1="0"+!1
+let @1=!1
+let @1=@1&0eeeh
+e/n 0c00000=@1
+goto start
+:end
+
+MACRO copy
+echo off
+exec copy %1 %2 %3
+
+MACRO ren
+echo off
+exec ren %1 %2
+
+MACRO md
+echo off
+exec md %1
+
+MACRO rd
+echo off
+exec rd %1
+
+MACRO cd
+echo off
+exec cd %1
+
+MACRO del
+echo off
+exec del %1
+
+MACRO type
+echo off
+exec type %1
+
+MACRO dir
+echo off
+exec dir %1
+
+

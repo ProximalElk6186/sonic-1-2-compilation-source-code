@@ -1,0 +1,1209 @@
+
+			修正箇所の最終チェック
+
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+		発見された修正ミス
+
+HASI0C.ASM:85:	jmp	atariridesub	;@@@	bsr.w	atariridesub
+HAGURUMA.ASM:117:	jmp	atariridesub	;@@@	bsr.w	atariridesub
+DIA3.ASM:82:	jsr	frameoutchkx	;@@@	bra.w	frameoutchkx
+STEAM.ASM:185:	jmp	frameout	;@@@
+
+
+		ソースのバグ
+
+FRIEND.ASM:135:endifg_tbl:	;@@@	endcg_tbl:
+
+EFECT.ASM:1031:	dc.w	$6000+0,$6000+c,$6000+0,$6002+c	; $000c	@@@	dc.w	$600000,$6000+c,$600000,$6002+c	; $000c
+EFECT.ASM:1033:	dc.w	$6005+c,$6000+0,$6007+c,$6000+0	; $000e	@@@	dc.w	$6005+c,$600000,$6007+c,$600000	; $000e
+EFECT.ASM:1035:	dc.w	$6000+0,$6008+c,$6000+0,$600a+c	; $000f	@@@	dc.w	$600000,$6008+c,$600000,$600a+c	; $000f
+EFECT.ASM:1037:	dc.w	$600d+c,$6000+0,$600f+c,$6000+0	; $000e	@@@	dc.w	$600d+c,$600000,$600f+c,$600000	; $000e
+EFECT.ASM:1039:	dc.w	$6000+0,$6010+c,$6000+0,$6012+c	; $0012	@@@	dc.w	$600000,$6010+c,$600000,$6012+c	; $0012
+EFECT.ASM:1041:	dc.w	$6015+c,$6000+0,$6017+c,$6000+0	; $0014	@@@	dc.w	$6015+c,$600000,$6017+c,$600000	; $0014
+EFECT.ASM:1044:	dc.w	$4000+0,$4000+c,$4000+0,$4002+c	; $0015	@@@	dc.w	$400000,$4000+c,$400000,$4002+c	; $0015
+EFECT.ASM:1046:	dc.w	$4005+c,$4000+0,$4007+c,$4000+0	; $0017	@@@	dc.w	$4005+c,$400000,$4007+c,$400000	; $0017
+EFECT.ASM:1048:	dc.w	$4000+0,$4008+c,$4000+0,$400a+c	; $0018	@@@	dc.w	$400000,$4008+c,$400000,$400a+c	; $0018
+EFECT.ASM:1050:	dc.w	$400d+c,$4000+0,$400f+c,$4000+0	; $001a	@@@	dc.w	$400d+c,$400000,$400f+c,$400000	; $001a
+EFECT.ASM:1052:	dc.w	$4000+0,$4010+c,$4000+0,$4012+c	; $001b	@@@	dc.w	$400000,$4010+c,$400000,$4012+c	; $001b
+EFECT.ASM:1054:	dc.w	$4015+c,$4000+0,$4017+c,$4000+0	; $001d	@@@	dc.w	$4015+c,$400000,$4017+c,$400000	; $001d
+EFECT.ASM:1078:	dc.w	$4000+0,$6008+c,$4000+0,$600a+c	; $000a	@@@	dc.w	$400000,$6008+c,$400000,$600a+c	; $000a
+EFECT.ASM:1079:	dc.w	$6009+c,$4000+0,$600b+c,$4000+0	; $000b	@@@	dc.w	$6009+c,$400000,$600b+c,$400000	; $000b
+
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+	ｃｍｐ
+
+ZONE.ASM:302:	cmpa.w	#actwk02.and.$ffff,a0	;@@@	cmpa.w	#actwk02,a0
+SCORE.ASM:469:	cmpa.w	#playerwk.and.$ffff,a3	;@@@	cmpa.w	#playerwk,a3
+SAVE.ASM:157:	cmpa.w	#playerwk.and.$ffff,a3	;@@@	cmpa.w	#playerwk,a3
+RINGCTR.ASM:223:	cmpa.w	#playerwk.and.$ffff,a0	;@@@	cmpa.w	#playerwk,a0
+RINGCTR.ASM:153:	cmpa.w	#playerwk.and.$ffff,a0	;@@@	cmpa.w	#playerwk,a0
+PLAYSUB.ASM:840:	cmpa.w	#actwk84.and.$ffff,a0	;@@@	cmpa.w	#actwk84,a0
+PLAYSUB.ASM:379:	cmpi.w	#playerwk.and.$ffff,a1	;@@@	cmpi.w	#playerwk,a1
+PLAYSUB.ASM:285:	cmpa.w	#playerwk.and.$ffff,a2	;@@@	cmpa.w	#playerwk,a2
+PLAYER2.ASM:128:	cmpa.w	#playerwk.and.$ffff,a0	;@@@	cmpa.w	#playerwk,a0
+PIVOT.ASM:102:	cmpa.w	#playerwk2.and.$ffff,a1	;@@@	cmpa.w	#playerwk2,a1
+ITEM.ASM:343:	cmpi.w	#playerwk.and.$ffff,a1	;@@@	cmpi.w	#playerwk,a1
+ITEM.ASM:335:	cmpi.w	#playerwk.and.$ffff,a1	;@@@	cmpi.w	#playerwk,a1
+ITEM.ASM:301:	cmpi.w	#playerwk.and.$ffff,a1	;@@@	cmpi.w	#playerwk,a1
+ITEM.ASM:250:	cmpi.w	#playerwk.and.$ffff,a1	;@@@	cmpi.w	#playerwk,a1
+IO.ASM:485:	cmpa.w	#(ramd0+$cfc).and.$ffff,a1	;@@@	cmpa.w	#ramd0+$cfc,a1
+IO.ASM:463:	cmpa.w	#(ramd0+$cfc).and.$ffff,a1	;@@@	cmpa.w	#ramd0+$cfc,a1
+IO.ASM:435:	cmpa.w	#(ramd0+$cfc).and.$ffff,a1	;@@@	cmpa.w	#ramd0+$cfc,a1
+CORK.ASM:181:	cmpa.w	#playerwk2.and.$ffff,a1	;@@@	cmpa.w	#playerwk2,a1
+COLI.ASM:368:	cmpa.w	#playerwk.and.$ffff,a0	;@@@	cmpa.w	#playerwk,a0
+COLI.ASM:267:	cmpa.w	#playerwk.and.$ffff,a0	;@@@	cmpa.w	#playerwk,a0
+BAMPERCT.ASM:143:	cmpa.w	#playerwk.and.$ffff,a0	;@@@	cmpa.w	#playerwk,a0
+
+
+		ｂｔｓｔ
+
+SELECT.ASM:396:	btst	#0,d0	;@@@	btst.b	#0,d0		;up lever check
+SELECT.ASM:402:	btst	#1,d0	;@@@	btst.b	#1,d0		;down lever check
+SELECT.ASM:414:	btst	#2,d0	;@@@	btst.b	#2,d0		;left lever check
+SELECT.ASM:420:	btst	#3,d0	;@@@	btst.b	#3,d0		;right lever check
+SELECT.ASM:427:	btst	#6,d0	;@@@	btst.b	#6,d0		;right lever check
+SJUMP.ASM:130:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:137:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:225:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:232:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:360:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:367:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:452:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:459:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:528:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:535:	btst	#1,d0	;@@@	btst.b	#1,d0
+PLAYER2.ASM:1472:	btst	#1,d0	;@@@	btst.b	#1,d0
+PLAYER.ASM:1317:	btst	#1,d0	;@@@	btst.b	#1,d0
+SPRING.ASM:109:	btst	#0,d0	;@@@	btst.b	#0,d0
+SPRING.ASM:116:	btst	#1,d0	;@@@	btst.b	#1,d0
+SPRING.ASM:309:	btst	#0,d0	;@@@	btst.b	#0,d0
+SPRING.ASM:316:	btst	#1,d0	;@@@	btst.b	#1,d0
+STEAM.ASM:138:	btst	#0,d0	;@@@	btst.b	#0,d0
+STEAM.ASM:145:	btst	#1,d0	;@@@	btst.b	#1,d0
+FJUMP.ASM:142:	btst	#1,d0	;@@@	btst.b	#1,d0
+FJUMP.ASM:135:	btst	#0,d0	;@@@	btst.b	#0,d0
+BWALL.ASM:137:	btst	#1,d0	;@@@	btst.b	#1,d0
+BWALL.ASM:130:	btst	#0,d0	;@@@	btst.b	#0,d0
+BJUMP.ASM:148:	btst	#1,d0	;@@@	btst.b	#1,d0
+BJUMP.ASM:141:	btst	#0,d0	;@@@	btst.b	#0,d0
+ADVASP.ASM:957:	btst	#1,d0	;@@@	btst.b	#1,d0		;down lever check
+ADVASP.ASM:951:	btst	#0,d0	;@@@	btst.b	#0,d0		;up lever check
+SELECT.ASM:396:	btst	#0,d0	;@@@	btst.b	#0,d0		;up lever check
+SELECT.ASM:402:	btst	#1,d0	;@@@	btst.b	#1,d0		;down lever check
+SELECT.ASM:414:	btst	#2,d0	;@@@	btst.b	#2,d0		;left lever check
+SELECT.ASM:420:	btst	#3,d0	;@@@	btst.b	#3,d0		;right lever check
+SELECT.ASM:427:	btst	#6,d0	;@@@	btst.b	#6,d0		;right lever check
+SJUMP.ASM:130:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:137:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:225:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:232:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:360:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:367:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:452:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:459:	btst	#1,d0	;@@@	btst.b	#1,d0
+SJUMP.ASM:528:	btst	#0,d0	;@@@	btst.b	#0,d0
+SJUMP.ASM:535:	btst	#1,d0	;@@@	btst.b	#1,d0
+PLAYER2.ASM:1472:	btst	#1,d0	;@@@	btst.b	#1,d0
+PLAYER.ASM:1317:	btst	#1,d0	;@@@	btst.b	#1,d0
+
+
+		ｊｓｒ
+
+BRYUKA.ASM:230:	jsr	atariridesub	;@@@	bsr.w	atariridesub
+BRYUKA.ASM:217:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BRYUKA.ASM:172:	jsr	speedset2	;@@@	bsr.w	speedset2
+BRYUKA.ASM:169:	jsr	breakgosub	;@@@	bsr.w	breakgosub
+BRYUKA.ASM:64:	jsr	atariridesub	;@@@	bsr.w	atariridesub
+BRYUKA.ASM:39:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BREAK.ASM:177:	jsr	ridechksub	;@@@	bsr.w	ridechksub
+BREAK.ASM:79:	jsr	ridechksub_t	;@@@	bsr.w	ridechksub_t
+BOX0C.ASM:59:	jsr	atariridesub	;@@@	bsr.w	atariridesub
+BOX0C.ASM:54:	jsr	speedset2	;@@@	bsr.w	speedset2
+BOX0C.ASM:26:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BOSSCOMM.ASM:160:	jsr	divdevset	;@@@	bsr	divdevset		; unpack cage charactor
+BOSSCOMM.ASM:156:	jsr	scoreup	;@@@	bsr.w	scoreup
+BOSSCOMM.ASM:41:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BOBIN.ASM:93:	jsr	patchg	;@@@	bsr.w	patchg
+BOBIN.ASM:28:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BLSPACT2.ASM:251:	jsr	actionsub	;@@@	bsr	actionsub
+BLSPACT2.ASM:231:	jsr	patchg	;@@@	bsr	patchg
+BLSPACT2.ASM:166:	jsr	actionsub	;@@@	bsr	actionsub
+BLSPACT.ASM:184:	jsr	actionsub	;@@@	bsr	actionsub
+BLSPACT.ASM:156:	jsr	spitemactwkchk	;@@@	bsr	spitemactwkchk
+BJUMP.ASM:71:	jsr	atariridesub_t2	;@@@	bsr.w	atariridesub_t2
+BJUMP.ASM:63:	jsr	atariridesub_t2	;@@@	bsr.w	atariridesub_t2
+BJUMP.ASM:50:	jsr	patchg	;@@@	bsr.w	patchg
+BJUMP.ASM:39:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BILBOSS8.ASM:661:	jsr	patchg	;@@@	bsr.w	patchg
+BILBOSS8.ASM:657:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS8.ASM:640:	jsr	actwkchk2	;@@@	bsr.w	actwkchk2
+BILBOSS8.ASM:628:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS8.ASM:619:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BILBOSS8.ASM:606:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS8.ASM:574:	jsr	speedset2	;@@@	bsr	speedset2
+BILBOSS8.ASM:508:	jsr	sinset	;@@@	bsr	sinset
+BILBOSS8.ASM:429:	jsr	sinset	;@@@	bsr	sinset
+BILBOSS8.ASM:355:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS8.ASM:349:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS8.ASM:314:	jsr	random	;@@@	bsr	random
+BILBOSS8.ASM:222:	jsr	animalcgset	;@@@	bsr	animalcgset
+BILBOSS8.ASM:221:	jsr	bgmrestart	;@@@	bsr	bgmrestart
+BILBOSS7.ASM:1024:	jsr	speedset2	;@@@	bsr	speedset2
+BILBOSS7.ASM:1022:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS7.ASM:983:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS7.ASM:909:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS7.ASM:893:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS7.ASM:661:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS7.ASM:615:	jsr	divdevset	;@@@	bsr	divdevset		; unpack cage charactor
+BILBOSS7.ASM:611:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS7.ASM:558:	jsr	animalcgset	;@@@	bsr	animalcgset
+BILBOSS7.ASM:533:	jsr	bgmrestart	;@@@	bsr	bgmrestart
+BILBOSS7.ASM:454:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS7.ASM:132:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS7.ASM:117:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS6.ASM:635:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS6.ASM:620:	jsr	actwkchk2	;@@@	bsr.w	actwkchk2
+BILBOSS6.ASM:611:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS6.ASM:434:		jsr	animalcgset	;@@@		bsr	animalcgset
+BILBOSS6.ASM:433:		jsr	bgmrestart	;@@@		bsr	bgmrestart
+BILBOSS6.ASM:377:	jsr	divdevset	;@@@	bsr	divdevset		; unpack cage charactor
+BILBOSS6.ASM:373:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS6.ASM:266:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS6.ASM:125:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS5.ASM:550:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS5.ASM:512:		jsr	animalcgset	;@@@		bsr	animalcgset
+BILBOSS5.ASM:511:		jsr	bgmrestart	;@@@		bsr	bgmrestart
+BILBOSS5.ASM:450:	jsr	divdevset	;@@@	bsr	divdevset		; unpack cage charactor
+BILBOSS5.ASM:446:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS5.ASM:379:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS5.ASM:373:	jsr	random	;@@@	bsr	random
+BILBOSS4.ASM:883:	jsr	ridechksub	;@@@	bsr	ridechksub
+BILBOSS4.ASM:861:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS4.ASM:847:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS4.ASM:771:	jsr	atariridesub	;@@@	bsr	atariridesub
+BILBOSS4.ASM:728:	jsr	actwkchk			; the arrow	;@@@	bsr	actwkchk			; the arrow
+BILBOSS4.ASM:722:	jsr	random	;@@@	bsr	random
+BILBOSS4.ASM:701:	jsr	actwkchk			; the eye	;@@@	bsr	actwkchk			; the eye
+BILBOSS4.ASM:628:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS4.ASM:561:		jsr	animalcgset	;@@@		bsr	animalcgset
+BILBOSS4.ASM:560:		jsr	bgmrestart	;@@@		bsr	bgmrestart
+BILBOSS4.ASM:375:	jsr	divdevset	;@@@	bsr	divdevset		; unpack cage charactor
+BILBOSS4.ASM:368:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS4.ASM:276:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS4.ASM:172:	jsr	actwkchk2	;@@@	bsr.w	actwkchk2
+BILBOSS4.ASM:156:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS3.ASM:486:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS3.ASM:458:		jsr	animalcgset	;@@@		bsr	animalcgset
+BILBOSS3.ASM:457:		jsr	bgmrestart	;@@@		bsr	bgmrestart
+BILBOSS3.ASM:426:	jsr	divdevset	;@@@	bsr	divdevset		; unpack cage charactor
+BILBOSS3.ASM:422:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS3.ASM:373:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS3.ASM:369:		jsr	soundset		; fire sound	;@@@		bsr	soundset		; fire sound
+BILBOSS3.ASM:364:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BILBOSS3.ASM:352:	jsr	emycol_d	;@@@	bsr	emycol_d
+BILBOSS3.ASM:311:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS3.ASM:287:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS3.ASM:205:	jsr	soundset			;fire ball sound	;@@@	bsr	soundset			;fire ball sound
+BILBOSS3.ASM:198:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS3.ASM:139:	jsr	actwkchk	;@@@	bsr	actwkchk
+BILBOSS2.ASM:755:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:744:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:694:	jsr	emycol_d	;@@@	bsr	emycol_d
+BILBOSS2.ASM:693:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS2.ASM:676:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:662:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS2.ASM:632:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:621:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS2.ASM:540:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:527:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:519:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS2.ASM:512:	jsr	soundset	;@@@	bsr	soundset
+BILBOSS2.ASM:488:	jsr	patchg	;@@@	bsr	patchg
+BILBOSS2.ASM:465:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS2.ASM:421:	jsr	frameout2	;@@@	bsr	frameout2
+BILBOSS2.ASM:399:	jsr	animalcgset	;@@@	bsr	animalcgset
+BILBOSS2.ASM:389:	jsr	bgmrestart	;@@@	bsr	bgmrestart
+BILBOSS2.ASM:374:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:368:	jsr	actwkchk2	;@@@	bsr	actwkchk2
+BILBOSS2.ASM:334:	jsr	emycol_d	;@@@	bsr	emycol_d
+BILBOSS2.ASM:333:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS2.ASM:235:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:211:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:187:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:163:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:144:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:122:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS2.ASM:96:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BILBOSS1.ASM:1543:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BILBOSS1.ASM:1461:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS1.ASM:1374:	jsr	speedset2	;@@@	bsr	speedset2
+BILBOSS1.ASM:1351:	jsr	soundset	;@@@	bsr	soundset			; water sound
+BILBOSS1.ASM:1330:	jsr	speedset	;@@@	bsr	speedset
+BILBOSS1.ASM:379:	jsr	scoreup	;@@@	bsr.w	scoreup
+BILBOSS1.ASM:302:		jsr	animalcgset	;@@@		bsr	animalcgset
+BILBOSS1.ASM:301:		jsr	bgmrestart	;@@@		bsr	bgmrestart
+BILBOSS1.ASM:160:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS1.ASM:148:	jsr	dualmodesub2	;@@@	bsr.w	dualmodesub2
+BILBOSS1.ASM:129:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BANE.ASM:307:	jsr	atariridesub3	;@@@	bsr.w	atariridesub3
+BANE.ASM:165:	jsr	atariridesub3	;@@@	bsr.w	atariridesub3
+BANE.ASM:67:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+BAMPER.ASM:110:	jsr	patchg	;@@@	bsr.w	patchg
+BAMPER.ASM:31:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+AWA.ASM:91:	jsr	speedset2	;@@@	bsr.w	speedset2
+AWA.ASM:43:	jsr	dualmodesub	;@@@	bsr.w	dualmodesub
+ADVASP.ASM:970:	jsr	soundset	;@@@	bsr	soundset
+ADVASP.ASM:916:		jsr	bgmset	;@@@		bsr	bgmset
+ADVA.ASM:1208:	jsr	advascroll	;@@@	bsr.w	advascroll
+ADVA.ASM:205:	jsr	advascroll	;@@@	bsr.w	advascroll
+ACTION.ASM:1274:	jsr	scorepatsetd2	;@@@	bsr.w	scorepatsetd2
+ACTION.ASM:1153:	jsr	scorepatsetd	;@@@	bsr.w	scorepatsetd
+ACTION.ASM:727:	jsr	scorepatset	;@@@	bsr.w	scorepatset
+
+
+		新設ラベル
+
+TERMINAL.ASM:31:frameoutchkn_:			;@@@
+TOGE0C.ASM:73:actionsub_:			;@@@
+WFALL.ASM:492:frameout_:			;@@@
+Y_ENEMYS.ASM:584:frameout_:			;@@@
+STEAM.ASM:184:frameout_:			;@@@
+SPRING.ASM:977:frameout_:			;@@@
+SPITEMS.ASM:2322:actionsub_:			;@@@
+SPGAME2.ASM:2859:frameout_:			;@@@
+SPGAME2.ASM:2775:actionsub_:			;@@@
+SHOOTER.ASM:408:frameoutchkn_:			;@@@
+SEAHORSE.ASM:1013:frameout_:			;@@@
+PLAYER2.ASM:2668:playdieset_:			;@@@
+PLAYER.ASM:2559:playdieset_:			;@@@
+PIVOT.ASM:37:frameoutchk_:			;@@@
+OCT.ASM:42:frameout_:			;@@@
+OCHI.ASM:561:frameout_:			;@@@
+MOVESCR.ASM:232:frameoutchkn_:			;@@@
+MASIN.ASM:163:frameout_:			;@@@
+LEAF.ASM:208:frameout_:			;@@@
+ITA0C.ASM:227:frameout_:			;@@@
+GEM.ASM:56:frameout_:			;@@@
+FJUMP.ASM:36:frameout_:			;@@@
+ETCSPR.ASM:1372:frameout_:			;@@@
+ENDING.ASM:1426:frameout_:				;@@@
+DAI.ASM:363:frameout_:			;@@@
+CORK.ASM:323:frameoutchk_:			;@@@
+CORK.ASM:321:frameout_:			;@@@
+CORK.ASM:319:frameoutchkn_:			;@@@
+BWALL.ASM:103:frameout_:			;@@@
+BRYUKA.ASM:446:frameout_:			;@@@
+BOSSCOMM.ASM:61:frameout_:			;@@@
+BAMPER.ASM:160:frameoutchk_:			;@@@
+AWA.ASM:194:actionsub_:			;@@@
+AWA.ASM:106:frameout_:			;@@@
+
+		新設ｊｍｐ
+AWA.ASM:195:	jmp	actionsub	;@@@
+BAMPER.ASM:161:	jmp	frameoutchk	;@@@
+BILBOSS1.ASM:327:frameout_:	jmp	frameout	;@@@
+BILBOSS5.ASM:543:frameout_:	jmp	frameout	;@@@
+BILBOSS6.ASM:465:frameout_:	jmp	frameout	;@@@
+BOSSCOMM.ASM:62:	jmp	frameout	;@@@
+BRYUKA.ASM:447:	jmp	frameout	;@@@
+BWALL.ASM:104:	jmp	frameout	;@@@
+CORK.ASM:320:	jmp	frameoutchkn	;@@@
+CORK.ASM:322:	jmp	frameout	;@@@
+CORK.ASM:324:	jmp	frameoutchk	;@@@
+DAI.ASM:364:	jmp	frameout	;@@@
+ETCSPR.ASM:1373:	jmp	frameout	;@@@
+FJUMP.ASM:37:	jmp	frameout	;@@@
+GEM.ASM:57:	jmp	frameout	;@@@
+ITA0C.ASM:228:	jmp	frameout	;@@@
+LEAF.ASM:209:	jmp	frameout	;@@@
+MASIN.ASM:164:	jmp	frameout	;@@@
+MOVESCR.ASM:233:	jmp	frameoutchkn	;@@@
+OCHI.ASM:562:	jmp	frameout	;@@@
+OCT.ASM:43:	jmp	frameout	;@@@
+PIVOT.ASM:38:	jmp	frameoutchk	;@@@
+PLAYER.ASM:2560:	jmp	playdieset	;@@@
+PLAYER2.ASM:2669:	jmp	playdieset	;@@@
+SEAHORSE.ASM:1014:	jmp	frameout	;@@@
+SHOOTER.ASM:409:	jmp	frameoutchkn	;@@@
+SPGAME2.ASM:2860:	jmp	frameout	;@@@
+SPITEMS.ASM:2323:	jmp	actionsub	;@@@
+TERMINAL.ASM:32:	jmp	frameoutchkn	;@@@
+TOGE0C.ASM:74:	jmp	actionsub	;@@@
+WFALL.ASM:493:	jmp	frameout	;@@@
+
+
+		ｊｍｐ
+
+Y_SANDCR.PRG:80:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_SANDCR.PRG:76:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ROLL.PRG:36:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:301:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:287:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:257:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:245:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:230:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:218:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:106:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:97:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_PROSIO.PRG:89:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROSIO.PRG:64:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PROPER.PRG:51:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PIRANI.PRG:119:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PIRANI.PRG:76:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_PIRANI.PRG:70:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:189:		jmp	actionsub3	;@@@		bra.w	actionsub3
+Y_MUKADE.PRG:130:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:123:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:113:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:109:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:98:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:93:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:83:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MUKADE.PRG:64:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MSONIC.PRG:734:		jmp	frameout2	;@@@		bra	frameout2
+Y_MSONIC.PRG:687:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MSONIC.PRG:677:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:673:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:649:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:639:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:636:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:562:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:525:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:383:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:357:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:315:		jmp	soundset	;@@@		bra	soundset
+Y_MSONIC.PRG:255:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:229:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:218:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:185:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:161:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:155:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:145:		jmp	actionsub	;@@@		bra	actionsub
+Y_MSONIC.PRG:133:		jmp	actionsub	;@@@		bra	actionsub
+Y_MOLE.PRG:256:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:234:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:193:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:187:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:144:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:138:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:128:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:124:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:105:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:89:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:79:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_MOLE.PRG:73:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_LOGOSO.PRG:305:		jmp	actionsub	;@@@		bra	actionsub
+Y_LOGOSO.PRG:231:		jmp	actionsub	;@@@		bra	actionsub
+Y_LOGOSO.PRG:178:		jmp	actionsub	;@@@		bra	actionsub
+Y_LOGOSO.PRG:172:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1287:		jmp	actionsub	;@@@		bra.w	actionsub
+Y_LASTBO.PRG:1275:		jmp	actionsub	;@@@		bra.w	actionsub
+Y_LASTBO.PRG:1262:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1252:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1244:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1239:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1227:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1199:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1188:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1160:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1146:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1134:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1096:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1050:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:1012:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:985:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:966:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:931:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:927:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:922:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:917:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:887:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:859:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:833:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:813:		jmp	speedset2	;@@@		bra	speedset2
+Y_LASTBO.PRG:799:		jmp	speedset2	;@@@		bra	speedset2
+Y_LASTBO.PRG:791:		jmp	soundset	;@@@		bra	soundset
+Y_LASTBO.PRG:761:		jmp	speedset2	;@@@		bra	speedset2
+Y_LASTBO.PRG:732:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:703:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:673:		jmp	actionsub	;@@@		bra	actionsub
+Y_LASTBO.PRG:584:		jmp	frameout2	;@@@		bra	frameout2
+Y_LASTBO.PRG:548:		jmp	bossbomb	;@@@		bra	bossbomb
+Y_LASTBO.PRG:411:		jmp	soundset	;@@@		bra	soundset
+Y_LASTBO.PRG:173:		jmp	bgmset	;@@@		bra	bgmset
+Y_LASTBO.PRG:158:		jmp	soundset	;@@@		bra	soundset
+Y_LASTBO.PRG:108:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:529:		jmp	actionsub	;@@@		bra.w	actionsub
+Y_KUMO.PRG:522:		jmp	actionsub	;@@@		bra.w	actionsub
+Y_KUMO.PRG:434:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KUMO.PRG:402:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:357:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:318:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:307:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:300:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:277:		jmp	actionsub	;@@@		bra	actionsub
+Y_KUMO.PRG:156:		jmp	patchg	;@@@		bra	patchg
+Y_KEMURI.PRG:53:		jmp	actionsub	;@@@		bra.w	actionsub
+Y_KANI.PRG:336:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:254:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:245:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:221:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:137:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:125:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:121:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:98:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:92:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KANI.PRG:84:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:241:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:203:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:173:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:138:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:129:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:124:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:114:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:108:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:98:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:92:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_KAMAKI.PRG:87:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITACAN.PRG:112:		jmp	ridechksub	;@@@		bra	ridechksub
+Y_ITACAN.PRG:92:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITACAN.PRG:82:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITACAN.PRG:77:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITACAN.PRG:66:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITACAN.PRG:56:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITACAN.PRG:51:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITA.PRG:275:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_ITA.PRG:266:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_ITA.PRG:207:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITA.PRG:190:		jmp	patchg	;@@@		bra	patchg
+Y_ITA.PRG:150:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITA.PRG:133:		jmp	patchg	;@@@		bra	patchg
+Y_ITA.PRG:126:		jmp	soundset	;@@@		bra	soundset
+Y_ITA.PRG:103:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ITA.PRG:85:		jmp	patchg	;@@@		bra	patchg
+Y_ITA.PRG:54:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HOTAL.PRG:179:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:166:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:156:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:151:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:139:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HOTAL.PRG:134:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:107:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:101:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:60:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HOTAL.PRG:52:		jmp	frameoutchkd	;@@@		bra	frameoutchkd
+Y_HITODE.PRG:113:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HITODE.PRG:108:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HITODE.PRG:89:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HITODE.PRG:55:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HITODE.PRG:52:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HANER.PRG:38:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_HAGARE.PRG:123:		jmp	actionsub	;@@@		bra.w	actionsub
+Y_HAGARE.PRG:105:		jmp	frameoutchk	;@@@		bra.w	frameoutchk
+Y_GAMERA.PRG:74:		jmp	ridechksub	;@@@		bra	ridechksub
+Y_FIRE.PRG:44:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_FBALL.PRG:393:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_FBALL.PRG:338:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_FBALL.PRG:193:	jmp	actionsub	;@@@	bra.w	actionsub
+Y_FBALL.PRG:186:	jmp	actionsub	;@@@	bra.w	actionsub
+Y_FBALL.PRG:174:	jmp	actionsub	;@@@	bra.w	actionsub
+Y_FBALL.PRG:128:	jmp	actionsub	;@@@	bra.w	actionsub
+Y_FBALL.PRG:119:		jmp	frameoutchk	;@@@	bra	frameoutchk
+Y_FBALL.PRG:112:		jmp	frameoutchk	;@@@	bra	frameoutchk
+Y_FAN.PRG:96:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_FAN.PRG:57:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ELEVAT.PRG:125:		jmp	ridechksub	;@@@		bra	ridechksub
+Y_ELEVAT.PRG:102:		jmp	patchg	;@@@		bra	patchg
+Y_ELEVAT.PRG:89:		jmp	patchg	;@@@		bra	patchg
+Y_ELEVAT.PRG:59:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_ELEVAT.PRG:47:		jmp	frameoutchkn	;@@@		bra	frameoutchkn
+Y_EGGMAN.PRG:212:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_EGGMAN.PRG:200:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_EGGMAN.PRG:185:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:179:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:176:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:142:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:135:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:122:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:101:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:95:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:90:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:85:		jmp	actionsub	;@@@		bra	actionsub
+Y_EGGMAN.PRG:78:		jmp	actionsub	;@@@		bra	actionsub
+Y_DAI.PRG:43:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:205:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:195:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:185:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:177:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:166:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:156:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:149:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:136:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:133:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:75:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:66:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_COOCK.PRG:59:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_COOCK.PRG:46:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_CHEAN.PRG:36:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_CATAPA.PRG:60:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_CANNON.PRG:75:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_CANNON.PRG:52:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_CANNON.PRG:48:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_B_FIRE.PRG:48:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:888:		jmp	ridechksub	;@@@		bra	ridechksub
+Y_BOSS10.PRG:859:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:842:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:836:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:829:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:818:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:714:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:696:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:691:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:685:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:600:		jmp	ridechksub	;@@@		bra	ridechksub
+Y_BOSS10.PRG:547:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:530:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:523:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:518:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:491:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:486:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:480:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:475:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:469:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:444:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:424:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:418:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:410:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:400:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_BOSS10.PRG:370:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:360:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:354:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:350:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:342:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:332:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:312:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:301:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:294:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:289:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:283:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:276:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:268:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:260:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:254:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:250:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:230:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:216:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:212:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:205:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:198:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:192:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:169:		jmp	actionsub	;@@@		bra	actionsub
+Y_BOSS10.PRG:161:		jmp	actionsub	;@@@		bra	actionsub
+Y_BLOCK.PRG:66:		jmp	frameoutchk	;@@@		bra.w	frameoutchk
+Y_BLOCK.PRG:48:		jmp	frameoutchk	;@@@		bra.w	frameoutchk
+Y_BEEM.PRG:72:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:846:		jmp	foxwrtsub	;@@@		bra	foxwrtsub
+Y_AIRPLA.PRG:843:		jmp	playwrtsub	;@@@		bra	playwrtsub
+Y_AIRPLA.PRG:612:		jmp	atariridesub	;@@@		bra	atariridesub
+Y_AIRPLA.PRG:583:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:577:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:559:		jmp	frameoutchk	;@@@		bra	frameoutchk
+Y_AIRPLA.PRG:542:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:439:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:387:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:354:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:329:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:235:		jmp	patchg	;@@@		bra	patchg
+Y_AIRPLA.PRG:159:		jmp	frameoutchke	;@@@		bra	frameoutchke
+Y_AIRPLA.PRG:139:		jmp	actionsub	;@@@		bra	actionsub
+Y_AIRPLA.PRG:71:		jmp	actionsub	;@@@		bra	actionsub
+YTAMA.ASM:181:	jmp	frameout	;@@@	bra.w	frameout
+YTAMA.ASM:179:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+YTAMA.ASM:147:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+YTAMA.ASM:126:	jmp	frameout	;@@@	bra.w	frameout
+YTAMA.ASM:110:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+YTAMA.ASM:81:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+YTAMA.ASM:60:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+WFISH.ASM:19:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+WFALL.ASM:132:	jmp	actionsub	;@@@	bra.w	actionsub
+WFALL.ASM:112:	jmp	actionsub	;@@@	bra.w	actionsub
+WASP.ASM:103:	jmp	frameoutchkd	;@@@	bra	frameoutchkd
+WASP.ASM:51:	jmp	frameoutchkd	;@@@	bra	frameoutchkd
+WASP.ASM:34:	jmp	frameoutchkd	;@@@	bra	frameoutchkd
+TUTA.ASM:264:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+TUTA.ASM:130:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+TUBO0C.ASM:67:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+TSWITCH.ASM:40:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+TOGE0C.ASM:71:	jmp	frameout	;@@@	bra.w	frameout
+TOBIRA.ASM:360:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+TEKYU.ASM:198:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+TEKYU.ASM:188:	jmp	frameout	;@@@	bra.w	frameout
+TEKYU.ASM:184:	jmp	actionsub	;@@@	bra.w	actionsub
+TEKYU.ASM:177:	jmp	actionsub	;@@@	bra.w	actionsub
+TEKYU.ASM:26:	jmp	actionsub3	;@@@	jmp	actionsub3	;@@@	bra.w	actionsub3
+SWITCH.ASM:67:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+STEP.ASM:28:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+STEAM.ASM:182:	jmp	actionsub	;@@@	bra.w	actionsub
+STEAM.ASM:107:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+STAR.LIB:151:	jmp	frameoutchk	;@@@	bra	frameoutchk		;
+SPRING.ASM:990:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SPRING.ASM:978:	jmp	frameout	;@@@	bra.w	frameout
+SPRING.ASM:966:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SPRING.ASM:925:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SPRING.ASM:28:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SPITEMS.ASM:488:	jmp	frameout	;@@@	bra	frameout
+SPITEMS.ASM:295:frameout_:	jmp	frameout	;@@@	bra.w	frameout
+SPINT.ASM:167:	jmp	actionsub	;@@@	bra.w	actionsub
+SPINT.ASM:144:	jmp	actionsub	;@@@	bra.w	actionsub
+SPIKEBLK.ASM:224:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+SPIKEBLK.ASM:79:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+SPIKEBLK.ASM:70:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SPGAME2.ASM:3235:	jmp	actionsub	;@@@	bra	actionsub
+SPGAME2.ASM:3193:	jmp	actionsub	;@@@	bra	actionsub
+SPGAME2.ASM:3187:	jmp	actionsub	;@@@	bra.w	actionsub
+SPGAME2.ASM:3183:	jmp	actionsub	;@@@	bra.w	actionsub
+SPGAME2.ASM:3134:	jmp	actionsub	;@@@	bra	actionsub
+SPGAME2.ASM:2856:	jmp	frameout	;@@@	bra	frameout
+SPGAME2.ASM:2803:	jmp	actionsub	;@@@	bra	actionsub
+SPGAME2.ASM:2776:	jmp	actionsub	;@@@	bra	actionsub
+SISOO.ASM:29:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+SIKAKEYA.ASM:130:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SIKAKEYA.ASM:124:	jmp	frameout	;@@@	bra.w	frameout
+SIKAKEYA.ASM:121:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SIKAKEYA.ASM:96:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SIKAKEYA.ASM:63:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+SHOOTER.ASM:31:	jmp	actionsub	;@@@	bra.w	actionsub
+SELECT.ASM:525:	jmp	boxwrt	;@@@	bra.w	boxwrt
+SELECT.ASM:489:	jmp	boxwrt	;@@@	bra.w	boxwrt
+SELECT.ASM:282:	jmp	boxwrt	;@@@	bra.w	boxwrt
+SEAHORSE.ASM:861:	jmp	frameoutchk	;@@@	bra	frameoutchk
+SEAHORSE.ASM:848:	jmp	frameoutchk			; or equals -1, continue.	;@@@	bra	frameoutchk			; or equals -1, continue.
+SEAHORSE.ASM:633:	jmp	frameout	;@@@	bra	frameout
+SEAHORSE.ASM:555:	jmp	actionsub	;@@@	bra	actionsub
+SEAHORSE.ASM:511:	jmp	frameoutchk	;@@@	bra	frameoutchk
+SEAHORSE.ASM:250:	jmp	speedset2	;@@@	bra	speedset2
+SEAHORSE.ASM:228:		jmp	clr_speed	;@@@		bra	clr_speed
+SEAHORSE.ASM:220:		jmp	speedset2	;@@@		bra	speedset2
+SEAHORSE.ASM:135:	jmp	frameoutchk	;@@@	bra	frameoutchk
+SEAHORSE.ASM:126:	jmp	actionsub	;@@@	bra.w	actionsub
+SEAHORSE.ASM:105:	jmp	frameoutchk			; or equals -1, continue.	;@@@	bra	frameoutchk			; or equals -1, continue.
+SDOOR.ASM:164:	jmp	frameout	;@@@	bra.w	frameout
+SDOOR.ASM:160:	jmp	actionsub	;@@@	bra.w	actionsub
+SDOOR.ASM:153:	jmp	actionsub	;@@@	bra.w	actionsub
+SDOOR.ASM:28:	jmp	actionsub3	;@@@	bra.w	actionsub3
+SCROLL.ASM:4167:	jmp	unlze	;@@@	bra.w	unlze
+SCRCHK.ASM:1561:	jmp	bgmset	;@@@	bra	bgmset
+SCRCHK.ASM:1393:		jmp	divdevset	;@@@		bra.w	divdevset
+SCRCHK.ASM:1379:		jmp	divdevset	;@@@		bra.w	divdevset
+SCRCHK.ASM:1317:		jmp	divdevset	;@@@		bra.w	divdevset
+SCRCHK.ASM:921:		jmp	divdevset	;@@@		bra.w	divdevset		; unpack boss charactor
+RDAI.ASM:90:	jmp	actionsub	;@@@	bra.w	actionsub
+PRODAI.ASM:104:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+PLAYER2.ASM:1293:	jmp	playdieset	;@@@	bra.w	playdieset
+PLAYER.ASM:1070:	jmp	playdieset	;@@@	bra.w	playdieset
+PIVOT.ASM:36:	jmp	actionsub	;@@@	bra.w	actionsub
+PATA.ASM:283:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+PATA.ASM:265:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+PATA.ASM:74:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+PATA.ASM:56:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+PADJET.ASM:224:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+PADJET.ASM:76:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+OCT.ASM:133:	jmp	speedset2	;@@@	bra	speedset2
+OCT.ASM:114:	jmp	speedset2	;@@@	bra	speedset2
+OCT.ASM:109:	jmp	speedset2	;@@@	bra	speedset2
+OCT.ASM:79:	jmp	frameoutchk	;@@@	bra	frameoutchk
+OCT.ASM:40:	jmp	actionsub	;@@@	bra	actionsub
+OCT.ASM:34:	jmp	frameoutchk	;@@@	bra	frameoutchk
+OCHI.ASM:276:	jmp	actionsub	;@@@	bra.w	actionsub
+OCHI.ASM:198:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+OCHI.ASM:67:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+NUT.ASM:63:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+MOVESCR.ASM:153:	jmp	fcolridechk	;@@@	bra.w	fcolridechk
+MOVESCR.ASM:111:	jmp	fcolridechk	;@@@	bra.w	fcolridechk
+MOVESCR.ASM:57:	jmp	frameout	;@@@	bra.w	frameout
+MOVEDAI.ASM:165:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+MOVEDAI.ASM:143:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+MEGA.ASM:138:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+MEGA.ASM:113:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+MEGA.ASM:97:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+LEAF.ASM:207:	jmp	actionsub	;@@@	bra.w	actionsub
+LDAI.ASM:86:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+KDAI.ASM:225:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+KDAI.ASM:199:	jmp	frameout	;@@@	bra.w	frameout
+KDAI.ASM:195:	jmp	actionsub	;@@@	bra.w	actionsub
+KDAI.ASM:188:	jmp	actionsub	;@@@	bra.w	actionsub
+KDAI.ASM:30:	jmp	actionsub3	;@@@	bra.w	actionsub3
+KASSYA.ASM:149:	jmp	ridechksub	;@@@	bra.w	ridechksub
+KASSYA.ASM:51:	jmp	frameout	;@@@	bra.w	frameout
+KASSYA.ASM:39:	jmp	actionsub	;@@@	bra.w	actionsub
+KAITEN.ASM:97:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+KAITEN.ASM:82:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+ITA0C.ASM:226:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+ITA0C.ASM:72:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+HASI0C.ASM:87:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+HASI0C.ASM:49:	jmp	frameoutchkn	;@@@	bra.w	frameoutchkn
+HAM_PROG.LIB:221:	jmp	bitdevr	;@@@	bra.w	bitdevr					; ascii cg set to ram
+GEM.ASM:42:	jmp	actionsub	;@@@	bra.w	actionsub
+FUN.ASM:176:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+FUN.ASM:89:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+FLIPPER.ASM:214:	jmp	patchg	;@@@	bra.w	patchg
+FLIPPER.ASM:92:	jmp	patchg	;@@@	bra.w	patchg
+FLIPPER.ASM:32:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+FJUMP.ASM:121:	jmp	patchg	;@@@	bra.w	patchg
+FJUMP.ASM:35:	jmp	actionsub	;@@@	bra.w	actionsub
+FJUMP.ASM:28:	jmp	actionsub	;@@@	bra.w	actionsub
+FIXPOLE.ASM:37:	jmp	frameoutchkn	;@@@	bra.w	frameoutchkn
+ETCSPR.ASM:708:	jmp	actionsub	;@@@	bra.w	actionsub
+ETCSPR.ASM:611:	jmp	actionsub	;@@@	bra.w	actionsub
+ETCSPR.ASM:588:	jmp	actionsub	;@@@	bra.w	actionsub
+ETCSPR.ASM:291:	jmp	actionsub	;@@@	bra.w	actionsub
+ETCSPR.ASM:281:	jmp	actionsub	;@@@	bra.w	actionsub
+ETCSPR.ASM:121:	jmp	actionsub	;@@@	bra.w	actionsub
+ETCSPR.ASM:91:	jmp	actionsub	;@@@	bra.w	actionsub
+ENDING.ASM:1511:		jmp	bitdev	;@@@		bra.w	bitdev
+ENDING.ASM:1507:		jmp	bitdev	;@@@		bra.w	bitdev
+ENDING.ASM:1503:		jmp	bitdev	;@@@		bra.w	bitdev
+ENDING.ASM:1490:		jmp	bitdev	;@@@		bra.w	bitdev
+ENDING.ASM:1486:		jmp	bitdev	;@@@		bra.w	bitdev
+ENDING.ASM:1482:		jmp	bitdev	;@@@		bra.w	bitdev
+ENDING.ASM:1427:		jmp	frameout	;@@@		bra	frameout
+ENDING.ASM:1382:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:1314:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:1310:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:1175:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:1172:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:1144:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:1139:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:954:		jmp	set_actwk2	;@@@		bra	set_actwk2
+ENDING.ASM:713:		jmp	patchg	;@@@		bra	patchg
+ENDING.ASM:698:		jmp	actionsub	;@@@		bra	actionsub
+ENDING.ASM:686:		jmp	actionsub	;@@@		bra	actionsub
+ELE0C.ASM:54:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+DASH.ASM:86:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+DAI2.ASM:95:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+DAI.ASM:80:	jmp	actionsub	;@@@	bra.w	actionsub
+CORK.ASM:147:	jmp	actionsub	;@@@	bra.w	actionsub
+CORK.ASM:71:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+CABLECAR.ASM:52:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BRYUKA.ASM:300:	jmp	actionsub	;@@@	bra.w	actionsub
+BRYUKA.ASM:235:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BRYUKA.ASM:176:	jmp	actionsub	;@@@	bra.w	actionsub
+BRYUKA.ASM:69:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BOX0C.ASM:61:	jmp	frameoutchkx	;@@@	bra.w	frameoutchkx
+BOSSCOMM.ASM:60:	jmp	actionsub	;@@@	bra.w	actionsub
+BOBIN.ASM:94:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BLSPACT.ASM:839:	jmp	actionsub	;@@@	bra	actionsub
+BLSPACT.ASM:834:	jmp	actionsub	;@@@	bra	actionsub
+BJUMP.ASM:27:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BILBOSS8.ASM:662:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BILBOSS8.ASM:579:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS8.ASM:486:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS8.ASM:377:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS8.ASM:239:frameout_:	jmp	frameout	;@@@	bra.w	frameout
+BILBOSS8.ASM:237:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS8.ASM:217:	jmp	actionsub	;@@@	bra.w	actionsub
+BILBOSS8.ASM:214:	jmp	actionsub	;@@@	bra.w	actionsub
+BILBOSS8.ASM:187:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:1044:actionsub_:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:1029:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:986:frameout_:	jmp	frameout	;@@@	bra	frameout
+BILBOSS7.ASM:953:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:948:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:910:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:738:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:567:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:540:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:237:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS7.ASM:191:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS6.ASM:638:	jmp	frameout_	;@@@	bra.w	frameout
+BILBOSS6.ASM:583:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS6.ASM:574:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS6.ASM:463:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS6.ASM:442:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS6.ASM:408:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS6.ASM:280:actionsub_:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:555:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:541:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:520:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:477:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:301:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:248:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:205:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS5.ASM:186:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:874:frameout_:	jmp	frameout	;@@@	bra	frameout
+BILBOSS4.ASM:871:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:862:	jmp	actionsub	;@@@	bra.w	actionsub
+BILBOSS4.ASM:851:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:848:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:755:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:750:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:748:	jmp	frameout	;@@@	bra	frameout
+BILBOSS4.ASM:657:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:636:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:591:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:570:		jmp	actionsub	;@@@		bra	actionsub
+BILBOSS4.ASM:535:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:308:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:280:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:257:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS4.ASM:232:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:529:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:481:frameout_:	jmp	frameout	;@@@	bra	frameout
+BILBOSS3.ASM:478:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:474:	jmp	actionsub	;@@@	bra.w	actionsub
+BILBOSS3.ASM:445:	jmp	actionsub	;@@@	bra.w	actionsub
+BILBOSS3.ASM:442:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:374:	jmp	frameoutchk	;@@@	bra	frameoutchk
+BILBOSS3.ASM:370:	jmp	ytama	;@@@	bra	ytama
+BILBOSS3.ASM:288:	jmp	frameoutchk	;@@@	bra	frameoutchk
+BILBOSS3.ASM:243:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:178:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:154:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS3.ASM:130:actionsub_:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS2.ASM:700:	jmp	frameoutchk	;@@@	bra	frameoutchk
+BILBOSS2.ASM:475:	jmp	divdevset	;@@@	bra.w	divdevset		; unpack cage charactor
+BILBOSS2.ASM:422:	jmp	frameout	;@@@	bra	frameout
+BILBOSS1.ASM:1574:	jmp	actionsub	;@@@	bra.w	actionsub
+BILBOSS1.ASM:1474:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS1.ASM:1465:	jmp	frameoutchk	;@@@	bra	frameoutchk
+BILBOSS1.ASM:1459:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS1.ASM:1114:actionsub_:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS1.ASM:865:	jmp	actionsub	;@@@	bra	actionsub
+BILBOSS1.ASM:556:	jmp	frameoutchk	;@@@	bra.w	frameoutchk
+BILBOSS1.ASM:385:	jmp	divdevset	;@@@	bra.w	divdevset		; unpack cage charactor
+BELT.ASM:49:	jmp	frameoutchkn	;@@@	bra.w	frameoutchkn
+BANE.ASM:53:	jmp	frameout	;@@@	bra.w	frameout
+BANE.ASM:45:	jmp	actionsub3	;@@@	bra.w	actionsub3
+BANE.ASM:38:	jmp	actionsub3	;@@@	bra.w	actionsub3
+BAMPER.ASM:137:	jmp	actionsub	;@@@	bra.w	actionsub
+AWA.ASM:107:	jmp	frameout	;@@@	bra.w	frameout
+ADVASP.ASM:493:		jmp	soundset	;@@@		bra	soundset
+ADVASP.ASM:148:		jmp	bgmset	;@@@		bra	bgmset
+ADVASP.ASM:127:		jmp	soundset	;@@@		bra	soundset
+
+
+		インクルード関連
+
+GAME.ASM:1412:	include	.\bin\demo00tb.inc	;@@@	incbin	demo00tblf.bin
+GAME.ASM:1415:	include	.\bin\demo01tb.inc	;@@@	incbin	demo01tblf.bin
+GAME.ASM:1418:	include	.\bin\demo0ctb.inc	;@@@	incbin	demo0ctblf.bin
+GAME.ASM:1421:	include	.\bin\demo0dtb.inc	;@@@	incbin	demo0dtblf.bin
+GAME.ASM:1424:	include	.\bin\demo0ftb.inc	;@@@	incbin	demo0ftblf.bin
+SPGAME2.ASM:665:;;;@@@	include	spcomp.lib			; the uncompact code
+SPGAME2.ASM:2056:	include	data/bonus/newcells.inc	;@@@	incbin	data/bonus/newcells
+SPGAME2.ASM:2058:	include	data/bonus/RunTable.inc	;@@@	incbin	data/bonus/RunTable
+
+
+		データ関連
+
+BRYUKA.ASM:185:;;;	dc.w	-$200/2,-$200*4,$0200/2,-$200*4	@@@
+Y_LOGOSO.PRG:394:	dc.w	(colorwk+$10).and.$ffff	;@@@	dc.w	colorwk+$10
+Y_LOGOSO.PRG:414:	dc.w	(colorwk+$00).and.$ffff	;@@@	dc.w	colorwk+$00
+SELECT.ASM:450:	dc.l	($03*$1000000+playermodes).and.$ffffffff	;@@@	dc.l	$03*$1000000+playermodes
+SELECT.ASM:451:	dc.l	($02*$1000000+itemflag).and.$ffffffff		;@@@	dc.l	$02*$1000000+itemflag
+SELECT.ASM:452:	dc.l	($80*$1000000+soundcnt).and.$ffffffff		;@@@	dc.l	$80*$1000000+soundcnt
+MACRO.LIB:16:;;;@@@	dc.b	(spno1).and.$ff,(spno2).and.$ff	dc.b	spno1,spno2
+MACRO.LIB:17:;;;@@@	dc.w	(spno3).and.$ffff		dc.w	spno3
+MACRO.LIB:18:;;;@@@	dc.w	(spno4+$ff00).and.$ffff		dc.w	spno4+$ff00
+MACRO.LIB:19:;;;@@@	dc.w	(spno4).and.$ffff		dc.w	spno4
+HASHI.ASM:553:;;;@@@	dclwb	hashi00pat,$43b6,01,$08/2,1	;02: hashi00 pole
+HASHI.ASM:559:;;;@@@	dclwb	hashi08pat,$6300,03,$08/2,1	;00: hashi08 pole
+HASI0C.ASM:134:;;;	dc.b	$ffd8,$0018,$0010/2,$0010/2	@@@
+Y_KUMO.PRG:281:;;;@@@		dc.w	playerwk,playerwk2,playerwk
+Y_KUMO.PRG:284:;;;@@@		dc.w	swdata1,swdata2,swdata1
+CABLECAR.ASM:190:;;;@@@	dclwb	cablecarpat,$43e6,1,$40/2,1	;06: cablecar pole
+CABLECAR.ASM:196:;;;@@@	dclwb	cablecarpat,$43e6,3,$10/2,4	;04: cablecar pole
+CABLECAR.ASM:202:;;;@@@	dclwb	cablecarpat,$43e6,4,$10/2,4	;05: cablecar pole
+BGSPR.ASM:37:;;;@@@	dclwb	hashi00pat,$43b6,01,$08/2,1	;02: hashi00 pole
+BGSPR.ASM:45:;;;@@@	dclwb	cablecarpat,$43e6,3,$10/2,4	;04: cablecar pole
+BGSPR.ASM:51:;;;@@@	dclwb	cablecarpat,$43e6,4,$10/2,4	;05: cablecar pole
+BGSPR.ASM:57:;;;@@@	dclwb	cablecarpat,$43e6,1,$40/2,1	;06: cablecar pole
+BGSPR.ASM:123:;;;@@@	dclwb	hashi08pat,$6300,03,$08/2,1	;00: hashi08 pole
+LEAF.ASM:153:;;;	dc.w	-$100/2,-$100/2	@@@
+ITEM.ASM:551:;;;	dc.w	playerwk+xposi,playerwk2+xposi,$38/2-1	;1	@@@
+SPGAME2.ASM:2416:;;;r10:	dc.b	2,2,2,2,2	@@@
+SPGAME2.ASM:2664:;;;s0:	dc.b	3,128,0,1,3	@@@
+
+
+		ｍｏｖｅｑ
+
+BILBOSS1.ASM:1524:	moveq	#0,d0	;@@@	moveq.b	#0,d0
+BILBOSS1.ASM:1178:	moveq	#-1,d0	;@@@	moveq.w	#-1,d0
+BILBOSS1.ASM:1175:	moveq	#1,d0	;@@@	moveq.w	#1,d0				; If retracting, we need to add 1
+
+
+		ｍｏｖｅ
+
+EFECT.ASM:843:	move.w	$80-7*2(a1),(a1)+	;@@@	move.w	($80-7*2)(a1),(a1)+
+EFECT.ASM:852:	move.w	$80-7*2(a1),(a1)+	;@@@	move.w	($80-7*2)(a1),(a1)+
+EFECT.ASM:861:	move.w	$80-7*2(a1),(a1)+	;@@@	move.w	($80-7*2)(a1),(a1)+
+PLAYSUB.ASM:838:	move.w	#playerwk.and.$ffff,actwkadr(a0)	;@@@	move.w	#playerwk,actwkadr(a0)
+PLAYSUB.ASM:846:	move.w	#playerwk2.and.$ffff,actwkadr(a0)	;@@@	move.w	#playerwk2,actwkadr(a0)
+
+
+		ａｄｄ
+
+SCROLL.ASM:3433:	adda.w	#$10,a0	;@@@	addi.w	#$10,a0
+SCROLL.ASM:3457:	adda.w	#$10,a0	;@@@	addi.w	#$10,a0
+SCROLL.ASM:4308:	adda.w	#$80,a1	;@@@	addi.w	#$80,a1
+SCROLL.ASM:4313:	adda.w	#$80,a3	;@@@	addi.w	#$80,a3
+SCROLL.ASM:4336:	adda.w	#$80,a1	;@@@	addi.w	#$80,a1
+SCROLL.ASM:4337:	adda.w	#$80,a2	;@@@	addi.w	#$80,a2
+
+
+		条件ジャンプ用新設ラベル
+
+Y_MSONIC.PRG:532:		bra	frameout_	;@@@		bra	frameout
+Y_LASTBO.PRG:1164:		bra	frameout_	;@@@		bra	frameout
+Y_LASTBO.PRG:650:		bra	frameout_	;@@@		bra	frameout
+Y_KUMO.PRG:549:		bra.w	frameout_	;@@@		bra.w	frameout
+Y_KUMO.PRG:304:		bra	frameout_	;@@@		bra	frameout
+Y_KANI.PRG:325:		bra	frameout_	;@@@		bra	frameout
+Y_FBALL.PRG:150:	bra.w	frameout_	;@@@	bra.w	frameout
+Y_ELEVAT.PRG:106:		bra	frameout_	;@@@		bra	frameout
+Y_EGGMAN.PRG:190:		bra	frameout_	;@@@		bra	frameout
+Y_BOSS10.PRG:846:		bra	frameout_	;@@@		bra	frameout
+SPITEMS.ASM:1757:	bra.w	actionsub_	;@@@	bra.w	actionsub
+SPITEMS.ASM:1608:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:1211:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:1192:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:1109:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:1106:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:1041:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:1031:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:1002:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:940:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:703:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:690:	bra	frameout_	;@@@	bra	frameout
+SPITEMS.ASM:616:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:485:	bra.w	actionsub_	;@@@	bra.w	actionsub
+SPITEMS.ASM:151:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:98:	bra	actionsub_	;@@@	bra	actionsub
+SPITEMS.ASM:60:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS8.ASM:666:	bra	frameout_	;@@@	bra	frameout
+BILBOSS2.ASM:756:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:745:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:719:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:715:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:688:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:677:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:648:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:633:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:574:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:560:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:556:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:541:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:537:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:528:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:489:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:360:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:353:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:346:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:339:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:325:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:309:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:300:	bra.w	actionsub_	;@@@	bra.w	actionsub
+BILBOSS2.ASM:295:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:280:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS2.ASM:276:	bra	actionsub_	;@@@	bra	actionsub
+BILBOSS1.ASM:1467:	bra	frameout_	;@@@	bra	frameout
+BILBOSS1.ASM:1359:	bra.w	frameout_	;@@@	bra.w	frameout
+BILBOSS1.ASM:852:	bra	frameout_	;@@@	bra	frameout
+BILBOSS1.ASM:789:	bra	frameout_	;@@@	bra	frameout
+
+
+Y_YADO.PRG:162:		bpl.w	frameout_	;@@@		bpl.w	frameout
+Y_SHOT.PRG:36:		bpl.w	frameout_	;@@@		bpl.w	frameout
+Y_MOLE.PRG:254:		bpl.w	frameout_	;@@@		bpl.w	frameout
+Y_KAMAKI.PRG:182:		bpl.w	frameout_	;@@@		bpl.w	frameout
+Y_HAGARE.PRG:122:		bpl.w	frameout_	;@@@		bpl.w	frameout
+Y_FBALL.PRG:190:	bpl.w	frameout_	;@@@	bpl.w	frameout
+SPITEMS.ASM:1728:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+SPITEMS.ASM:943:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+OCHI.ASM:275:	bpl.w	frameout_	;@@@	bpl.w	frameout
+MASIN.ASM:159:	bpl.w	frameout_	;@@@	bpl.w	frameout
+LEAF.ASM:206:	bpl.w	frameout_	;@@@	bpl.w	frameout
+CORK.ASM:146:	bpl.w	frameout_	;@@@	bpl.w	frameout
+BRYUKA.ASM:299:	bpl.w	frameout_	;@@@	bpl.w	frameout
+BRYUKA.ASM:175:	bpl.w	frameout_	;@@@	bpl.w	frameout
+BILBOSS6.ASM:580:	bpl	actionsub_	;@@@	bpl	actionsub
+BILBOSS2.ASM:692:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+BILBOSS2.ASM:681:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+BILBOSS2.ASM:485:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+BILBOSS2.ASM:350:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+BILBOSS2.ASM:336:	bpl.w	actionsub_	;@@@	bpl.s	actionsub
+BILBOSS2.ASM:304:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+BILBOSS1.ASM:542:	bpl.w	actionsub_	;@@@	bpl.w	actionsub
+
+
+Y_PROSIO.PRG:299:		bcs.w	frameout_	;@@@		bcs.w	frameout
+SPITEMS.ASM:895:	bcs	actionsub_	;@@@	bcs	actionsub
+PLAYER2.ASM:1299:	bcs.w	playdieset_	;@@@	bcs.w	playdieset
+PLAYER.ASM:1076:	bcs.w	playdieset_	;@@@	bcs.w	playdieset
+ITA0C.ASM:225:	bcs.w	frameout_	;@@@	bcs.w	frameout
+BILBOSS8.ASM:576:	bcs.w	frameout_	;@@@	bcs.w	frameout
+BILBOSS7.ASM:1026:	bcs.w	frameout_	;@@@	bcs.w	frameout
+BILBOSS6.ASM:637:	bcs.w	actionsub_	;@@@	bcs.w	actionsub
+BILBOSS2.ASM:710:	bcs	actionsub_	;@@@	bcs	actionsub
+BILBOSS2.ASM:593:	bcs	actionsub_	;@@@	bcs	actionsub
+BILBOSS2.ASM:551:	bcs	actionsub_	;@@@	bcs	actionsub
+AWA.ASM:192:	bcs.w	actionsub_	;@@@	bcs.w	actionsub
+
+
+Y_MUKADE.PRG:145:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_KUMO.PRG:394:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_KUMO.PRG:356:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_KUMO.PRG:317:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_KUMO.PRG:242:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_GAMERA.PRG:240:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_FBALL.PRG:158:	bne.w	frameout_	;@@@	bne.w	frameout
+Y_BOSS10.PRG:707:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_BOSS10.PRG:671:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_BOSS10.PRG:655:		bne.w	frameout_	;@@@		bne.w	frameout
+Y_BOSS10.PRG:528:		bne.w	frameout_	;@@@		bne.w	frameout
+TOGE0C.ASM:43:	bne.w	actionsub_	;@@@	bne.w	actionsub
+SPRING.ASM:870:	bne.w	frameout_	;@@@	bne.w	frameout
+SPITEMS.ASM:1179:	bne.w	actionsub_	;@@@	bne.w	actionsub
+SPITEMS.ASM:1089:	bne	frameout_	;@@@	bne	frameout
+SPITEMS.ASM:1077:	bne.w	actionsub_	;@@@	bne.w	actionsub
+SPITEMS.ASM:964:	bne	frameout_	;@@@	bne	frameout
+SPITEMS.ASM:697:	bne	frameout_	;@@@	bne	frameout
+SPGAME2.ASM:2808:	bne	actionsub_	;@@@	bne	actionsub
+SPGAME2.ASM:2602:	bne.w	actionsub_	;@@@	bne.w	actionsub
+SEAHORSE.ASM:123:	bne.w	frameout_	;@@@	bne.w	frameout
+SEAHORSE.ASM:121:	bne.w	frameout_	;@@@	bne.w	frameout
+PLAYER2.ASM:1297:	bne.w	playdieset_	;@@@	bne.w	playdieset
+PLAYER.ASM:1074:	bne.w	playdieset_	;@@@	bne.w	playdieset
+BILBOSS7.ASM:1037:	bne	frameout_	;@@@	bne	frameout
+BILBOSS6.ASM:570:	bne	actionsub_	;@@@	bne	actionsub
+BILBOSS3.ASM:440:	bne.w	actionsub_	;@@@	bne.w	actionsub
+BILBOSS2.ASM:725:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS2.ASM:653:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS2.ASM:638:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS2.ASM:567:	bne.w	actionsub_	;@@@	bne.w	actionsub
+BILBOSS2.ASM:505:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS1.ASM:1530:	bne	actionsub_	;@@@	bne	actionsub
+BILBOSS1.ASM:1292:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS1.ASM:1271:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS1.ASM:1240:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS1.ASM:1082:	bne.w	frameout_	;@@@	bne.w	frameout				;z=0:ok	z=1:no
+BILBOSS1.ASM:873:	bne	frameout_	;@@@	bne	frameout
+BILBOSS1.ASM:738:	bne.w	frameout_	;@@@	bne.w	frameout
+BILBOSS1.ASM:595:	bne.w	frameout_	;@@@	bne.w	frameout				;z=0:ok	z=1:no
+
+
+Y_LASTBO.PRG:1285:		bmi.w	frameout_	;@@@		bmi.w	frameout
+Y_KANI.PRG:335:		bmi.w	frameout_	;@@@		bmi.w	frameout
+Y_KAMAKI.PRG:236:		bmi.w	frameout_	;@@@		bmi.w	frameout
+Y_HOTAL.PRG:71:		bmi.w	frameout_	;@@@		bmi.w	frameout
+Y_EGGMAN.PRG:209:		bmi.w	frameout_	;@@@		bmi.w	frameout
+Y_EGGMAN.PRG:139:		bmi.w	frameout_	;@@@		bmi.w	frameout
+SPITEMS.ASM:609:	bmi.w	frameout_	;@@@	bmi.w	frameout
+SPITEMS.ASM:572:		bmi.w	frameout_	;@@@		bmi.s	frameout
+SPITEMS.ASM:140:	bmi	actionsub_	;@@@	bmi	actionsub
+PLAYER2.ASM:788:	bmi.w	playdieset_	;@@@	bmi.w	playdieset
+PLAYER2.ASM:744:	bmi.w	playdieset_	;@@@	bmi.w	playdieset
+PLAYER.ASM:415:	bmi.w	playdieset_	;@@@	bmi.w	playdieset
+PLAYER.ASM:371:	bmi.w	playdieset_	;@@@	bmi.w	playdieset
+ENDING.ASM:1313:		bmi.w	frameout_	;@@@		bmi.w	frameout
+BILBOSS2.ASM:572:	bmi.w	actionsub_	;@@@	bmi.s	actionsub
+
+
+Y_LASTBO.PRG:1273:		beq.w	frameout_	;@@@		beq.w	frameout
+Y_LASTBO.PRG:1193:		beq.w	frameout_	;@@@		beq.w	frameout
+Y_KEMURI.PRG:51:		beq.w	frameout_	;@@@		beq.w	frameout
+Y_FIRE.PRG:41:		beq.w	frameout_	;@@@		beq.w	frameout
+WASP.ASM:39:	beq.w	frameout_	;@@@	beq.w	frameout
+TERMINAL.ASM:29:	beq.w	frameoutchkn_	;@@@	beq.w	frameoutchkn
+STEAM.ASM:180:	beq.w	frameout_	;@@@	beq.w	frameout
+SPITEMS.ASM:1091:	beq	frameout_	;@@@	beq	frameout
+SPITEMS.ASM:292:	beq	frameout_	;@@@	beq	frameout
+SHOOTER.ASM:28:	beq.w	frameoutchkn_	;@@@	beq.w	frameoutchkn
+SEAHORSE.ASM:540:	beq	frameout_	;@@@	beq	frameout
+SEAHORSE.ASM:524:	beq	frameout_	;@@@	beq	frameout
+SEAHORSE.ASM:119:	beq.w	frameout_	;@@@	beq.w	frameout
+PIVOT.ASM:35:	beq.w	frameoutchk_	;@@@	beq.w	frameoutchk
+OCT.ASM:39:	beq	frameout_	;@@@	beq	frameout
+MOVESCR.ASM:69:	beq.w	frameoutchkn_	;@@@	beq.w	frameoutchkn	;@@@	beq.b	frameoutchkn
+ETCSPR.ASM:706:	beq.w	frameout_	;@@@	beq.w	frameout
+CORK.ASM:157:	beq.w	frameoutchkn_	;@@@	beq.w	frameoutchkn
+BOSSCOMM.ASM:58:	beq.w	frameout_	;@@@	beq.w	frameout
+BILBOSS7.ASM:1042:	beq.w	actionsub_	;@@@	beq.w	actionsub
+BILBOSS7.ASM:941:	beq	actionsub_	;@@@	beq	actionsub
+BILBOSS4.ASM:754:	beq	frameout_	;@@@	beq	frameout
+BILBOSS3.ASM:513:	beq.w	frameout_	;@@@	beq.w	frameout
+BILBOSS2.ASM:730:	beq.w	actionsub_	;@@@	beq.w	actionsub
+BILBOSS2.ASM:686:	beq.w	actionsub_	;@@@	beq.w	actionsub
+BILBOSS2.ASM:640:	beq.w	actionsub_	;@@@	beq.w	actionsub
+BILBOSS2.ASM:565:	beq.w	actionsub_	;@@@	beq.w	actionsub
+BILBOSS1.ASM:1567:	beq.w	frameout_	;@@@	beq.w	frameout
+BILBOSS1.ASM:1294:	beq.w	frameout_	;@@@	beq.w	frameout
+BILBOSS1.ASM:1243:	beq	frameout_	;@@@	beq	frameout			; if 0, the cup is dead
+BAMPER.ASM:113:	beq.w	frameoutchk_	;@@@	beq.w	frameoutchk
+
+
+Y_B_FIRE.PRG:43:		bcc.w	frameout_	;@@@		bcc.w	frameout
+Y_BOSS10.PRG:439:		bcc.w	frameout_	;@@@		bcc.w	frameout
+SPITEMS.ASM:611:	bcc.w	frameout_	;@@@	bcc.w	frameout
+BILBOSS8.ASM:578:	bcc.w	frameout_	;@@@	bcc.w	frameout
+BILBOSS7.ASM:1028:	bcc.w	frameout_	;@@@	bcc.w	frameout
+BILBOSS6.ASM:529:	bcc	frameout_	;@@@	bcc	frameout
+BILBOSS1.ASM:555:	bcc.w	frameout_	;@@@	bcc.w	frameout
+
+
+Y_BOSS10.PRG:378:		bsr	frameout_	;@@@		bsr	frameout
+
+
+Y_BEEM.PRG:71:		blt.w	frameout_	;@@@		blt.w	frameout
+SPITEMS.ASM:1210:	blt	frameout_	;@@@	blt	frameout
+SPITEMS.ASM:1206:	blt	frameout_	;@@@	blt	frameout
+SPGAME2.ASM:2798:	blt.w	actionsub_	;@@@	blt.w	actionsub
+SPGAME2.ASM:2774:	blt	frameout_	;@@@	blt	frameout
+SPGAME2.ASM:2770:	blt	frameout_	;@@@	blt	frameout
+PLAYER2.ASM:1947:	blt.w	playdieset_	;@@@	blt.w	playdieset
+PLAYER.ASM:1816:	blt.w	playdieset_	;@@@	blt.w	playdieset
+ENDING.ASM:1309:		blt.w	frameout_	;@@@		blt.w	frameout
+
+
+WFALL.ASM:131:	bhi.w	frameout_	;@@@	bhi.w	frameout
+WFALL.ASM:122:	bhi.w	frameout_	;@@@	bhi.w	frameout
+WFALL.ASM:111:	bhi.w	frameout_	;@@@	bhi.w	frameout
+LEAF.ASM:51:	bhi.w	frameout_	;@@@	bhi.w	frameout
+GEM.ASM:41:	bhi.w	frameout_	;@@@	bhi.w	frameout
+FJUMP.ASM:34:	bhi.w	frameout_	;@@@	bhi.w	frameout
+ETCSPR.ASM:1025:	bhi.w	frameout_	;@@@	bhi.w	frameout
+ETCSPR.ASM:512:	bhi.w	frameout_	;@@@	bhi.w	frameout
+ETCSPR.ASM:428:	bhi.w	frameout_	;@@@	bhi.w	frameout
+ETCSPR.ASM:264:	bhi.w	frameout_	;@@@	bhi.w	frameout
+DAI.ASM:287:	bhi.w	frameout_	;@@@	bhi.w	frameout
+DAI.ASM:79:	bhi.w	frameout_	;@@@	bhi.w	frameout
+BWALL.ASM:97:	bhi.w	frameout_	;@@@	bhi.w	frameout
+AWA.ASM:189:	bhi.w	frameout_	;@@@	bhi.w	frameout
+
+
+BILBOSS2.ASM:534:	ble.w	frameout_	;@@@	ble.w	frameout
+
+
+BILBOSS1.ASM:925:	bge	frameout_	;@@@	bge	frameout
+
+
+BILBOSS1.ASM:536:	bgt.w	actionsub_	;@@@	bgt.w	actionsub
+BILBOSS3.ASM:454:	bgt.w	actionsub_	;@@@	bgt.w	actionsub
+BILBOSS4.ASM:869:	bgt.w	frameout_	;@@@	bgt.w	frameout
+BILBOSS5.ASM:554:	bgt	frameout_	;@@@	bgt	frameout
+SPGAME2.ASM:2772:	bgt	frameout_	;@@@	bgt	frameout
+SPITEMS.ASM:613:	bgt.w	frameout_	;@@@	bgt.w	frameout
+SPITEMS.ASM:1181:	bgt.w	frameout_	;@@@	bgt.w	frameout
+SPITEMS.ASM:1208:	bgt	frameout_	;@@@	bgt	frameout
+WASP.ASM:119:	bgt	speedset2_	;@@@	bgt	speedset2
+

@@ -1,0 +1,35 @@
+hx68 -a vacume.asm -oobj/vacume.o
+hx68 -a wasp.asm -oobj/wasp.o
+hx68 -a wfish.asm -oobj/wfish.o
+hx68 -a billboss1.asm -oobj/billboss1.o
+hx68 -a billboss2.asm -oobj/billboss2.o
+hx68 -a billboss3.asm -oobj/billboss3.o
+hx68 -a billboss4.asm -oobj/billboss4.o
+hx68 -a billboss5.asm -oobj/billboss5.o
+hx68 -a billboss6.asm -oobj/billboss6.o
+hx68 -a billboss7.asm -oobj/billboss7.o
+
+hx68 -a y_enemys.asm -oobj/y_enemys.o
+
+hx68 -a staff.asm -oobj/staff.o
+hx68 -a masin.asm -oobj/masin.o
+hx68 -a coli.asm -oobj/coli.o
+hx68 -a sprscr.asm -oobj/sprscr.o
+hx68 -a spact.asm -oobj/spact.o
+hx68 -a efect.asm -oobj/efect.o
+hx68 -a score.asm -oobj/score.o
+hx68 -a edit.asm -oobj/edit.o
+hx68 -a devtbl.asm -oobj/devtbl.o
+hx68 -a data.asm -oobj/data.o
+hlink with sonic.l to sonic.exe sc map sonic.m
+re
+orgs
+smdload sonic.exe
+dload tbl
+dload acttbl
+dload ringact
+dload data
+ri ec000 100000 sound.bin
+re
+go
+sy sonic

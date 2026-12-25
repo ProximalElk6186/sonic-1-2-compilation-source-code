@@ -1,0 +1,43 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+k_spi_00                         0F2AF6        k_spi_m.obj
+k_spi_01                         0F2B12        k_spi_m.obj
+k_spi_02                         0F2B38        k_spi_m.obj
+k_spi_03                         0F2B62        k_spi_m.obj
+k_spi_04                         0F2B8E        k_spi_m.obj
+k_spi_05                         0F2BC2        k_spi_m.obj
+k_spi_06                         0F2BE0        k_spi_m.obj
+k_spi_07                         0F2C0A        k_spi_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0F1720    0F2B2B                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* k_spi.obj                                                                  *
+*    CODE                           0F1720             0F2AF5       0013D6   *
+* k_spi_m.obj                                                                *
+*    CODE                           0F2AF6             0F2C2B       000136   *
+******************************************************************************
+
+                  Linker Output Filename : k_spi.s28
+                  Disk Listing  Filename : k_spi.map
+                  Symbol Table  Filename : k_spi.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

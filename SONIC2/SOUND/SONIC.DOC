@@ -1,0 +1,16 @@
+$ffffe0より６８ｋ側のワークは始まります。
+	
+	+0   song open または song control用
+		$81 - $93 　	song number
+		$e0	    	song fade out
+		$e1		'SEEEEGAAAAA' voice
+		$e2		speed up
+		$e3		speed down
+		$e4		song cut
+		$fe		pause on
+		$ff		pause off
+	+1 - +3
+		$a0 - $d0	sound effect
+
+　音楽データや効果音データは、前と同じ番号です。
+

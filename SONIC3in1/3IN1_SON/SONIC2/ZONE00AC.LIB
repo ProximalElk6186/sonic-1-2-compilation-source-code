@@ -1,0 +1,1011 @@
+;--------------------------------------------------------------------
+
+;	zone 000 action set table
+
+asettbl000:
+	ifnz	0
+	dcblw	sisoo_act,sisoopat,$03ce,0,$00		;9:
+
+	dcblw	sjump_act,banepat,$045c,0,$80		;3: banev
+	dcblw	sjump_act,banepat,$0470,3,$90		;3: baneh
+	dcblw	sjump_act,banepat,$045c,6,$a0		;3: banevr
+	dcblw	sjump_act,banepat,$043c,7,$30		;3: bane45
+	dcblw	sjump_act,banepat,$043c,10,$40		;3: bane45r
+
+	dcblw	wasp_act,wasppat,$03e6,0,$00		;25       
+	dcblw	snail_act,snailpat,$0402,0,$00		;25       
+	dcblw	wfish2_act,wfish2pat,$0418,0,$00	;21       
+
+;saru
+	dc.w	$0000,$0000+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+	endif
+
+;saru
+	dc.w	$0227,$0228+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;shima
+	dc.w	$0320,$0247+norv+nflag
+	dc.b	shima_act,$01
+;wasp
+	dc.w	$0330,$01f8+norv+sflag+dual
+	dc.b	wasp_act,$00
+;item
+	dc.w	$03c0,$0236+norv+sflag
+	dc.b	item_act,$06
+
+;saru
+	dc.w	$0427,$01d8+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;hashi pole
+	dc.w	$0538,$027c+norv+nflag
+	dc.b	bgspr_act,$02
+;sdush
+*	dc.w	$0548,$0330+norv+nflag
+*	dc.b	sjump_act,$10
+;wfish2
+	dc.w	$0578,$02d0+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi
+	dc.w	$05a8,$0288+norv+nflag
+	dc.b	hashi_act,$0c
+;wfish2
+	dc.w	$05c8,$02d0+norv+sflag
+	dc.b	wfish2_act,$00
+
+;hashi pole
+	dc.w	$0608,$027c+norv+nflag
+	dc.b	bgspr_act,$02
+;colichg
+	dc.w	$06a8,$02c8+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+
+;saru
+	dc.w	$0727,$01e0+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;sjump
+	dc.w	$0788,$02f0+norv+nflag
+	dc.b	sjump_act,$10
+;shima
+	dc.w	$07c0,$02a0+norv+nflag
+	dc.b	shima_act,$02
+
+;toge
+	dc.w	$0810,$02d0+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$0830,$02d0+udrv+nflag
+	dc.b	toge_act,$00
+;sjump
+	dc.w	$08ac,$0238+norv+nflag
+	dc.b	sjump_act,$02+rollj
+;wasp
+	dc.w	$08b0,$01e0+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;shima
+	dc.w	$0900,$0278+norv+nflag
+	dc.b	shima_act,$02
+
+;toge
+	dc.w	$0a40,$0340+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$0a70,$0350+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$0aa0,$0370+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$0ac0,$03bc+norv+nflag
+	dc.b	toge_act,$01
+
+;sjump
+	dc.w	$0b50,$0270+norv+nflag
+	dc.b	sjump_act,$32
+;wfish2
+	dc.w	$0b60,$0318+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$0b60,$0380+norv+nflag
+	dc.b	taki_act,$00
+;taki
+	dc.w	$0b60,$03a0+norv+nflag
+	dc.b	taki_act,$02
+;item
+	dc.w	$0ba0,$0293+norv+sflag
+	dc.b	item_act,$04
+;wfish2
+	dc.w	$0be0,$0318+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$0be0,$0380+norv+nflag
+	dc.b	taki_act,$00
+;taki
+	dc.w	$0be0,$03a0+norv+nflag
+	dc.b	taki_act,$02
+
+;toge
+	dc.w	$0c58,$01f4+norv+nflag
+	dc.b	toge_act,$10
+;wfish2
+	dc.w	$0c60,$0318+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$0c60,$0380+norv+nflag
+	dc.b	taki_act,$00
+;taki
+	dc.w	$0c60,$03a0+norv+nflag
+	dc.b	taki_act,$02
+;saru
+	dc.w	$0ca7,$0160+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;item
+	dc.w	$0cc0,$01f5+norv+sflag
+	dc.b	item_act,$05
+;wfish2
+	dc.w	$0ce0,$0318+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$0ce0,$0360+norv+nflag
+	dc.b	taki_act,$04
+;taki
+	dc.w	$0ce0,$0380+norv+nflag
+	dc.b	taki_act,$00
+
+;toge
+	dc.w	$0d50,$0370+udrv+nflag
+	dc.b	toge_act,$00
+;item
+	dc.w	$0d68,$02d0+norv+sflag
+	dc.b	item_act,$04
+;save
+	dc.w	$0df0,$00aa+norv+sflag
+	dc.b	save_act,$01
+
+;item
+	dc.w	$0e40,$0374+norv+sflag
+	dc.b	item_act,$04
+;sjump
+	dc.w	$0ef4,$01b8+norv+nflag
+	dc.b	sjump_act,$02+rollj
+
+;wasp
+	dc.w	$0f10,$0300+norv+sflag+dual
+	dc.b	wasp_act,$00
+;shima
+	dc.w	$0fa8,$0194+norv+nflag
+	dc.b	shima_act,$02
+
+;wasp
+	dc.w	$1040,$0318+norv+sflag+dual
+	dc.b	wasp_act,$00
+;colichg
+	dc.w	$1080,$01d0+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;item
+	dc.w	$10c0,$0175+norv+sflag
+	dc.b	item_act,$07
+
+;colichg
+	dc.w	$1110,$0240+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+
+;hashi pole
+	dc.w	$1238,$037c+norv+nflag
+	dc.b	bgspr_act,$02
+;wfish2
+	dc.w	$1278,$03d0+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi
+	dc.w	$12a8,$0388+norv+nflag
+	dc.b	hashi_act,$0c
+;sloop
+	dc.w	$12c0,$0280+norv+nflag
+	dc.b	sloop_act,$00
+;wfish2
+	dc.w	$12c8,$03d0+norv+sflag
+	dc.b	wfish2_act,$00
+
+
+;hashi pole
+	dc.w	$1308,$037c+norv+nflag
+	dc.b	bgspr_act,$02
+;item
+	dc.w	$1344,$0375+norv+sflag
+	dc.b	item_act,$06
+;colichg
+	dc.w	$1388,$0338+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;colichg
+	dc.w	$1390,$0238+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+
+;toge
+	dc.w	$1420,$0350+udrv+nflag
+	dc.b	toge_act,$10
+;toge
+	dc.w	$14e0,$0360+udrv+nflag
+	dc.b	toge_act,$10
+
+;item
+	dc.w	$1510,$0278+norv+sflag
+	dc.b	item_act,$04
+;wfish2
+	dc.w	$1560,$02b0+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$1560,$0320+norv+nflag
+	dc.b	taki_act,$00
+;taki
+	dc.w	$1560,$03a0+norv+nflag
+	dc.b	taki_act,$02
+;colichg
+	dc.w	$1588,$00c0+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;colichg
+	dc.w	$1588,$01c0+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;saru
+	dc.w	$15a7,$01d8+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;sjump
+	dc.w	$1670,$01f0+lrrv+nflag
+	dc.b	sjump_act,$32
+;colichg
+	dc.w	$1678,$0370+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;sjump
+	dc.w	$16c8,$03b0+norv+nflag
+	dc.b	sjump_act,$12
+
+;hashi pole
+	dc.w	$1738,$02bc+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi
+	dc.w	$1798,$02c8+norv+nflag
+	dc.b	hashi_act,$0a
+;hashi pole
+	dc.w	$17e8,$02bc+norv+nflag
+	dc.b	bgspr_act,$02
+
+;item
+	dc.w	$1820,$0174+norv+sflag
+	dc.b	item_act,$07
+;saru
+	dc.w	$1827,$0258+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;item
+	dc.w	$1844,$0174+norv+sflag
+	dc.b	item_act,$04
+;item
+	dc.w	$1868,$0174+norv+sflag
+	dc.b	item_act,$04
+;wasp
+	dc.w	$1880,$0128+norv+sflag+dual
+	dc.b	wasp_act,$00
+;save
+	dc.w	$18c0,$02a8+norv+sflag
+	dc.b	save_act,$02
+
+;sjump
+	dc.w	$1948,$02d0+norv+nflag
+	dc.b	sjump_act,$12
+;colichg
+	dc.w	$19b8,$0258+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;wasp
+	dc.w	$19e8,$015c+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;colichg
+	dc.w	$1a80,$0250+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+
+;wasp
+	dc.w	$1b00,$01c0+norv+sflag+dual
+	dc.b	wasp_act,$00
+;colichg
+	dc.w	$1b08,$0280+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+
+;colichg
+	dc.w	$1c00,$02d0+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;colichg
+	dc.w	$1c78,$0210+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;colichg
+	dc.w	$1c88,$0340+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;sjump
+	dc.w	$1c90,$02a0+norv+nflag
+	dc.b	sjump_act,$32+bcoli
+
+;colichg
+	dc.w	$1d48,$0090+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;colichg
+	dc.w	$1d48,$0180+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;sjump
+	dc.w	$1d50,$0288+udrv+nflag
+	dc.b	sjump_act,$20
+;sjump
+	dc.w	$1d90,$0380+lrrv+nflag
+	dc.b	sjump_act,$32
+;sjump
+	dc.w	$1df0,$0200+norv+nflag
+	dc.b	sjump_act,$02
+
+;colichg
+	dc.w	$1e08,$0350+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;shima
+	dc.w	$1ef0,$01b0+norv+nflag
+	dc.b	shima_act,$01
+
+;item
+	dc.w	$1f60,$02c4+norv+sflag
+	dc.b	item_act,$01
+;hashi pole
+	dc.w	$1f78,$023c+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi pole
+	dc.w	$1fb8,$03bc+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi
+	dc.w	$1fe8,$0248+norv+nflag
+	dc.b	hashi_act,$0c
+;shima
+	dc.w	$1ff0,$01a0+norv+nflag
+	dc.b	shima_act,$05
+;wfish2
+	dc.w	$1ff8,$0410+norv+sflag
+	dc.b	wfish2_act,$00
+
+;hashi pole
+	dc.w	$2048,$023c+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi
+	dc.w	$2048,$03c8+norv+nflag
+	dc.b	hashi_act,$10
+;hashi pole
+	dc.w	$2078,$023c+norv+nflag
+	dc.b	bgspr_act,$02
+;wfish2
+	dc.w	$2088,$0410+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi
+	dc.w	$20c8,$0248+norv+nflag
+	dc.b	hashi_act,$08
+;hashi pole
+	dc.w	$20c8,$03bc+norv+nflag
+	dc.b	bgspr_act,$02
+
+;shima
+	dc.w	$2100,$0190+norv+nflag
+	dc.b	shima_act,$01
+;hashi pole
+	dc.w	$2108,$023c+norv+nflag
+	dc.b	bgspr_act,$02
+;wasp
+	dc.w	$2140,$01d0+norv+sflag+dual
+	dc.b	wasp_act,$00
+;toge
+	dc.w	$2150,$03b0+norv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$21c0,$03b0+norv+nflag
+	dc.b	toge_act,$00
+;saru
+	dc.w	$21d7,$0170+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;wasp
+	dc.w	$21f0,$01f0+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;save
+	dc.w	$2280,$016c+norv+sflag
+	dc.b	save_act,$03
+;colichg
+	dc.w	$2280,$01d0+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;item
+	dc.w	$22c0,$0375+norv+sflag
+	dc.b	item_act,$04
+
+;colichg
+	dc.w	$2308,$0240+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;sjump
+	dc.w	$2310,$01a0+norv+nflag
+	dc.b	sjump_act,$32
+;wasp
+	dc.w	$2390,$0338+norv+sflag+dual
+	dc.b	wasp_act,$00
+;wasp
+	dc.w	$23e0,$0320+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;sloop
+	dc.w	$24c0,$0280+norv+nflag
+	dc.b	sloop_act,$00
+;hashi pole
+	dc.w	$24f8,$0338+norv+nflag
+	dc.b	bgspr_act,$02
+
+;wfish2
+	dc.w	$2538,$0390+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi
+	dc.w	$2568,$0348+norv+nflag
+	dc.b	hashi_act,$0c
+;wfish2
+	dc.w	$2588,$0390+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi pole
+	dc.w	$25c8,$033c+norv+nflag
+	dc.b	bgspr_act,$02
+
+;saru
+	dc.w	$2627,$02d8+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;sloop
+	dc.w	$2640,$0280+norv+nflag
+	dc.b	sloop_act,$00
+;sjump
+	dc.w	$26c8,$034e+norv+nflag
+	dc.b	sjump_act,$12
+
+;sjump
+	dc.w	$27b0,$02a0+lrrv+nflag
+	dc.b	sjump_act,$32
+;gole
+	dc.w	$2a40,$02e3+norv+nflag
+	dc.b	gole_act,$00
+
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+
+
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+
+;	zone 001 action set table
+
+
+
+asettbl001:
+
+
+;sjump
+	dc.w	$0310,$02b0+norv+nflag
+	dc.b	sjump_act,$32
+;hashi pole
+	dc.w	$0338,$0300+norv+nflag
+	dc.b	bgspr_act,$02
+;wfish2
+	dc.w	$0378,$0350+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi
+	dc.w	$03a8,$0308+norv+nflag
+	dc.b	hashi_act,$0c
+;wfish2
+	dc.w	$03c8,$0350+norv+sflag
+	dc.b	wfish2_act,$00
+
+;hashi pole
+	dc.w	$0408,$0300+norv+nflag
+	dc.b	bgspr_act,$02
+;saru
+	dc.w	$0427,$0290+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;toge
+	dc.w	$0480,$02f4+norv+nflag
+	dc.b	toge_act,$00
+;saru
+	dc.w	$04d7,$0290+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;item
+	dc.w	$05c0,$02b6+norv+sflag
+	dc.b	item_act,$05
+
+;hashi pole
+	dc.w	$0678,$02bc+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi pole
+	dc.w	$06b8,$033c+norv+nflag
+	dc.b	bgspr_act,$02
+;wasp
+	dc.w	$06c8,$0270+norv+sflag+dual
+	dc.b	wasp_act,$00
+;hashi
+	dc.w	$06e8,$02c8+norv+nflag
+	dc.b	hashi_act,$0c
+;wfish2
+	dc.w	$06f8,$0390+norv+sflag
+	dc.b	wfish2_act,$00
+
+;hashi
+	dc.w	$0728,$0348+norv+nflag
+	dc.b	hashi_act,$0c
+;wasp
+	dc.w	$0748,$0250+norv+sflag+dual
+	dc.b	wasp_act,$00
+;hashi pole
+	dc.w	$0748,$02bc+norv+nflag
+	dc.b	bgspr_act,$02
+;wfish2
+	dc.w	$0748,$0390+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi pole
+	dc.w	$0788,$033c+norv+nflag
+	dc.b	bgspr_act,$02
+
+;saru
+	dc.w	$0827,$0258+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;colichg
+	dc.w	$0ab8,$0280+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;item
+	dc.w	$0ad0,$0331+norv+sflag
+	dc.b	item_act,$04
+	
+;shima
+	dc.w	$0b20,$0308+norv+nflag
+	dc.b	shima_act,$01
+;colichg
+	dc.w	$0b84,$0288+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;colichg
+	dc.w	$0bc0,$0274+norv+nflag
+	dc.b	colichg_act,nnabv+$01
+;toge
+	dc.w	$0bc0,$02f6+norv+nflag
+	dc.b	toge_act,$00
+;saru
+	dc.w	$0bd7,$0270+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;sjump
+	dc.w	$0c68,$0300+norv+nflag
+	dc.b	sjump_act,$02
+;colichg
+	dc.w	$0c88,$01a0+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+
+;wasp
+	dc.w	$0d30,$0330+norv+sflag+dual
+	dc.b	wasp_act,$00
+;toge
+	dc.w	$0d40,$03b8+norv+nflag
+	dc.b	toge_act,$00
+;hashi pole
+	dc.w	$0d78,$023c+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi pole
+	dc.w	$0db8,$03bc+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi
+	dc.w	$0de8,$024c+norv+nflag
+	dc.b	hashi_act,$0c
+;wfish2
+	dc.w	$0df8,$0410+norv+sflag
+	dc.b	wfish2_act,$00
+
+;hashi
+	dc.w	$0e28,$03c8+norv+nflag
+	dc.b	hashi_act,$0c
+;item
+	dc.w	$0e30,$02d1+norv+sflag
+	dc.b	item_act,$04
+;hashi pole
+	dc.w	$0e48,$0240+norv+nflag
+	dc.b	bgspr_act,$02
+;sjump
+	dc.w	$0e48,$02c0+lrrv+nflag
+	dc.b	sjump_act,$10
+;wfish2
+	dc.w	$0e48,$0410+norv+sflag
+	dc.b	wfish2_act,$00
+;hashi pole
+	dc.w	$0e88,$03bc+norv+nflag
+	dc.b	bgspr_act,$02
+
+;wasp
+	dc.w	$0f20,$0200+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;save
+	dc.w	$1080,$00c8+norv+sflag
+	dc.b	save_act,$01
+;sjump
+	dc.w	$1088,$0308+norv+nflag
+	dc.b	sjump_act,$02+rollj
+;wasp
+	dc.w	$10e0,$0250+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;colichg
+	dc.w	$1100,$0350+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;shima
+	dc.w	$1120,$0210+norv+nflag
+	dc.b	shima_act,$02
+;colichg
+	dc.w	$1188,$0390+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;shima
+	dc.w	$11c0,$0348+norv+nflag
+	dc.b	shima_act,$02
+;sjump
+	dc.w	$11d8,$01b8+norv+nflag
+	dc.b	sjump_act,$02+rollj
+
+;item
+	dc.w	$122c,$01b0+norv+sflag
+	dc.b	item_act,$04
+;save
+	dc.w	$1280,$036c+norv+sflag
+	dc.b	save_act,$02
+;colichg
+	dc.w	$1280,$03d0+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;colichg
+	dc.w	$12f8,$0000+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;colichg
+	dc.w	$12f8,$0100+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;colichg
+	dc.w	$12f8,$0200+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;colichg
+	dc.w	$12f8,$0300+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+
+;colichg
+	dc.w	$1308,$0418+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;sjump
+	dc.w	$1310,$03a0+norv+nflag
+	dc.b	sjump_act,$32
+;wasp
+	dc.w	$1350,$0318+norv+sflag+dual
+	dc.b	wasp_act,$00
+;colichg
+	dc.w	$13f8,$02c0+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+
+;colichg
+	dc.w	$1408,$0300+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;sjump
+	dc.w	$148b,$0210+norv+nflag
+	dc.b	sjump_act,$32
+;toge
+	dc.w	$14a8,$04c0+norv+nflag
+	dc.b	toge_act,$01
+;colichg
+	dc.w	$14b0,$0340+norv+nflag
+	dc.b	colichg_act,nnaav+$01
+;toge
+	dc.w	$14c0,$0440+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$14ec,$0450+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$14f0,$04c0+norv+nflag
+	dc.b	toge_act,$01
+
+;wasp
+	dc.w	$1548,$0230+norv+sflag+dual
+	dc.b	wasp_act,$00
+;shima
+	dc.w	$1560,$0290+norv+nflag
+	dc.b	shima_act,$03
+;colichg
+	dc.w	$1560,$0290+norv+nflag
+	dc.b	colichg_act,nnbah+$00
+;taki
+	dc.w	$1560,$0320+norv+nflag
+	dc.b	taki_act,$00
+;taki
+	dc.w	$1560,$03e0+norv+nflag
+	dc.b	taki_act,$04
+;taki
+	dc.w	$1560,$0460+norv+nflag
+	dc.b	taki_act,$04
+;item
+	dc.w	$1570,$0351+norv+sflag
+	dc.b	item_act,$01
+;toge
+	dc.w	$15b0,$0460+udrv+nflag
+	dc.b	toge_act,$01
+;toge
+	dc.w	$15b0,$04c0+norv+nflag
+	dc.b	toge_act,$01
+;toge
+	dc.w	$15e0,$046c+udrv+nflag
+	dc.b	toge_act,$10
+;sjump
+	dc.w	$15f5,$0231+lrrv+nflag
+	dc.b	sjump_act,$32
+
+;toge
+	dc.w	$1640,$0340+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$1640,$04c0+norv+nflag
+	dc.b	toge_act,$01
+;toge
+	dc.w	$1658,$0198+norv+nflag
+	dc.b	toge_act,$00
+;sjump
+	dc.w	$166c,$04c9+norv+nflag
+	dc.b	sjump_act,$00+bcoli+rollj
+;colichg
+	dc.w	$16c8,$0380+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;hashi pole
+	dc.w	$16f8,$01bc+norv+nflag
+	dc.b	bgspr_act,$02
+
+;hashi pole
+	dc.w	$1738,$03bc+norv+nflag
+	dc.b	bgspr_act,$02
+;hashi
+	dc.w	$1768,$01c8+norv+nflag
+	dc.b	hashi_act,$0c
+;hashi
+	dc.w	$17a8,$03c8+norv+nflag
+	dc.b	hashi_act,$0c
+;hashi pole
+	dc.w	$17c8,$01bc+norv+nflag
+	dc.b	bgspr_act,$02
+;shima
+	dc.w	$17e0,$0130+norv+nflag
+	dc.b	shima_act,$02
+;colichg
+	dc.w	$17f8,$0040+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;colichg
+	dc.w	$17f8,$0140+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+
+;hashi pole
+	dc.w	$1808,$03bc+norv+nflag
+	dc.b	bgspr_act,$02
+;colichg
+	dc.w	$1880,$0150+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+
+;colichg
+	dc.w	$1908,$0190+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;item
+	dc.w	$1960,$0445+norv+sflag
+	dc.b	item_act,$04
+;colichg
+	dc.w	$1998,$0440+norv+nflag
+	dc.b	colichg_act,nnbbv+$01
+;save
+	dc.w	$19ac,$038c+norv+sflag
+	dc.b	save_act,$03
+;shima
+	dc.w	$19e0,$0460+norv+nflag
+	dc.b	shima_act,$02
+;colichg
+	dc.w	$19f8,$0328+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+
+;colichg
+	dc.w	$1a00,$01d0+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;item
+	dc.w	$1a30,$0174+norv+sflag
+	dc.b	item_act,$04
+;toge
+	dc.w	$1a40,$03f8+norv+nflag
+	dc.b	toge_act,$00
+;saru
+	dc.w	$1a57,$03a0+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;colichg
+	dc.w	$1a80,$0210+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;colichg
+	dc.w	$1a88,$03d0+norv+nflag
+	dc.b	colichg_act,nnbbv+$01
+
+;shima
+	dc.w	$1b60,$040d+norv+nflag
+	dc.b	shima_act,$03
+;colichg
+	dc.w	$1b80,$0360+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;colichg
+	dc.w	$1b88,$0448+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;sjump
+	dc.w	$1b90,$0310+norv+nflag
+	dc.b	sjump_act,$30
+
+;wasp
+	dc.w	$1c10,$0440+norv+sflag+dual
+	dc.b	wasp_act,$00
+;sloop
+	dc.w	$1c40,$0280+norv+nflag
+	dc.b	sloop_act,$00
+;item
+	dc.w	$1c50,$04b0+norv+sflag
+	dc.b	item_act,$04
+;wasp
+	dc.w	$1c70,$0470+norv+sflag+dual
+	dc.b	wasp_act,$00
+;toge
+	dc.w	$1c98,$0470+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$1cc0,$0480+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$1cc0,$04c0+norv+nflag
+	dc.b	toge_act,$01
+;item
+	dc.w	$1cd0,$0350+norv+sflag
+	dc.b	item_act,$07
+
+;shima
+	dc.w	$1d60,$0388+norv+nflag
+	dc.b	shima_act,$03
+;taki
+	dc.w	$1d60,$0480+norv+nflag
+	dc.b	taki_act,$06
+;sloop
+	dc.w	$1dc0,$0280+norv+nflag
+	dc.b	sloop_act,$00
+;wfish2
+	dc.w	$1de0,$0400+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$1de0,$0480+norv+nflag
+	dc.b	taki_act,$06
+
+;wasp
+	dc.w	$1e40,$0340+norv+sflag+dual
+	dc.b	wasp_act,$00
+;shima
+	dc.w	$1e60,$03a8+norv+nflag
+	dc.b	shima_act,$03
+;taki
+	dc.w	$1e60,$0480+norv+nflag
+	dc.b	taki_act,$06
+;wfish2
+	dc.w	$1ee0,$03d0+norv+sflag
+	dc.b	wfish2_act,$00
+;taki
+	dc.w	$1ee0,$0420+norv+nflag
+	dc.b	taki_act,$00
+;taki
+	dc.w	$1ee0,$04a0+norv+nflag
+	dc.b	taki_act,$02
+
+;colichg
+	dc.w	$1f08,$0490+norv+nflag
+	dc.b	colichg_act,nnaav+$01
+;sloop
+	dc.w	$1f40,$0280+norv+nflag
+	dc.b	sloop_act,$00
+;toge
+	dc.w	$1f60,$0470+udrv+nflag
+	dc.b	toge_act,$00
+;toge
+	dc.w	$1f6c,$034d+norv+nflag
+	dc.b	toge_act,$00
+;wasp
+	dc.w	$1fb0,$02f8+norv+sflag+dual
+	dc.b	wasp_act,$00
+;toge
+	dc.w	$1fb0,$04c0+norv+nflag
+	dc.b	toge_act,$01
+;colichg
+	dc.w	$1fc0,$03f0+norv+nflag
+	dc.b	colichg_act,nnabh+$01
+;sjump
+	dc.w	$1fec,$04ca+norv+nflag
+	dc.b	sjump_act,$02+bcoli+rollj
+
+;shima
+	dc.w	$2040,$0364+norv+nflag
+	dc.b	shima_act,$03
+;shima
+	dc.w	$20a0,$0380+norv+nflag
+	dc.b	shima_act,$03
+
+;item
+	dc.w	$2180,$01f4+norv+sflag
+	dc.b	item_act,$06
+;colichg
+	dc.w	$2180,$0250+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;item
+	dc.w	$21e0,$0445+norv+sflag
+	dc.b	item_act,$06
+
+;colichg
+	dc.w	$2208,$0290+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;sjump
+	dc.w	$2210,$0220+norv+nflag
+	dc.b	sjump_act,$32
+;colichg
+	dc.w	$2210,$0458+norv+nflag
+	dc.b	colichg_act,nnbbv+$01
+
+;colichg
+	dc.w	$2348,$0470+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;saru
+	dc.w	$23a7,$01e0+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;saru
+	dc.w	$23d7,$0220+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;sloop
+	dc.w	$2440,$0380+norv+nflag
+	dc.b	sloop_act,$00
+;saru
+	dc.w	$24a7,$01e0+norv+sflag
+	dc.b	y_saru_act,saru_ia
+;item
+	dc.w	$24c0,$0254+norv+sflag
+	dc.b	item_act,$01
+;saru
+	dc.w	$24d7,$0220+norv+sflag
+	dc.b	y_saru_act,saru_ia
+
+;save
+	dc.w	$25c0,$02c5+norv+sflag
+	dc.b	save_act,$04
+
+;wasp
+	dc.w	$26f0,$0348+norv+sflag+dual
+	dc.b	wasp_act,$00
+
+;save
+	dc.w	$2770,$03e9+norv+sflag
+	dc.b	save_act,$05
+
+;gole
+	dc.w	$29c0,$0429+norv+nflag
+	dc.b	gole_act,$00
+
+
+;masin
+	dc.w	$2b50,$0422+norv+sflag
+	dc.b	masin_act,$00
+
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------

@@ -1,0 +1,17 @@
+propera_cg:
+	dc.w	$8004
+	dc.b	$80
+	dc.b	$24,$0d,$54,$0e,$65,$1e,$71,$00
+	dc.b	$82
+	dc.b	$04,$0b
+	dc.b	$89
+	dc.b	$03,$04
+	dc.b	$8a
+	dc.b	$04,$0a
+	dc.b	$8f
+	dc.b	$04,$0c
+	dc.b	$ff
+
+	dc.b	$d9,$5e,$bf,$e0,$4f,$c8,$57,$67,$bf,$02,$bd,$9b,$94,$00,$7a,$ff
+	dc.b	$01,$3a,$80,$03,$b3,$f0,$00
+	even

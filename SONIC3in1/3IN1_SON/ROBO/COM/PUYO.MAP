@@ -1,0 +1,421 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+action                           001035DC        .\OBJ\action.obj
+act_for                          001036F8        .\OBJ\action.obj
+act_init                         001035B2        .\OBJ\action.obj
+act_next                         00103702        .\OBJ\action.obj
+act_next_cancel                  0010371C        .\OBJ\action.obj
+add_score                        00109C54        .\OBJ\status.obj
+allclrpos                        00107E4E        .\OBJ\over.obj
+aoki                             001195FE        .\OBJ\chrtbl.obj
+areacheck                        001224F6        .\OBJ\test.obj
+ascii_tbl                        00111246        .\OBJ\print.obj
+beltctl                          0010F19C        .\OBJ\title.obj
+bgmout                           0010876A        .\OBJ\sound.obj
+bitdev                           001237B2        .\OBJ\pack.obj
+bitdevr                          001237DE        .\OBJ\pack.obj
+boxwrt                           00123AD0        .\OBJ\pack.obj
+brink                            001049C8        .\OBJ\act.obj
+brink_init                       001049B0        .\OBJ\act.obj
+cast_init                        001107EE        .\OBJ\demo.obj
+cast_init2                       00110BE6        .\OBJ\demo.obj
+cast_init3                       00110C78        .\OBJ\demo.obj
+cgstar                           00109FE6        .\OBJ\status.obj
+change_tomei                     00103BA6        .\OBJ\act.obj
+check_coll                       001052EA        .\OBJ\act.obj
+check_coll_land                  001052CC        .\OBJ\act.obj
+check_credit                     00100548        .\OBJ\puyo.obj
+check_fade                       001016E6        .\OBJ\drive.obj
+check_field                      00112B98        .\OBJ\think.obj
+check_puyo                       00105956        .\OBJ\act.obj
+check_think_giveup               00111E7E        .\OBJ\think.obj
+check_tomei                      001058BE        .\OBJ\act.obj
+chk_robostage                    0010275A        .\OBJ\table.obj
+chrmove                          00103806        .\OBJ\action.obj
+clearscreen                      0010F8E2        .\OBJ\title.obj
+clear_scroll                     00100D48        .\OBJ\bios.obj
+clrsd                            001087BA        .\OBJ\sound.obj
+clr_ALL                          00123B32        .\OBJ\pack.obj
+clr_scrA                         00123B7A        .\OBJ\pack.obj
+clr_scrB                         00123BA4        .\OBJ\pack.obj
+clr_window                       00123BCE        .\OBJ\pack.obj
+cmd_bgm_request                  0000000F        .\OBJ\drive.obj
+cmd_call_routine                 00000005        .\OBJ\drive.obj
+cmd_do_vdpcom                    0000000C        .\OBJ\drive.obj
+cmd_drive_end                    00000000        .\OBJ\drive.obj
+cmd_fade_in                      0000000E        .\OBJ\drive.obj
+cmd_fade_in2                     00000015        .\OBJ\drive.obj
+cmd_jmp_to                       00000006        .\OBJ\drive.obj
+cmd_jnz_to                       00000008        .\OBJ\drive.obj
+cmd_jz_to                        00000007        .\OBJ\drive.obj
+cmd_load_cmm                     00000014        .\OBJ\drive.obj
+cmd_load_data                    0000000B        .\OBJ\drive.obj
+cmd_load_data2                   00000016        .\OBJ\drive.obj
+cmd_memory_write                 00000004        .\OBJ\drive.obj
+cmd_on_goto                      00000009        .\OBJ\drive.obj
+cmd_sampling_go                  00000013        .\OBJ\drive.obj
+cmd_section_end                  00000001        .\OBJ\drive.obj
+cmd_set_palette                  0000000D        .\OBJ\drive.obj
+cmd_set_screen                   0000000A        .\OBJ\drive.obj
+cmd_sound_clear                  00000012        .\OBJ\drive.obj
+cmd_sound_out                    00000011        .\OBJ\drive.obj
+cmd_sound_request                00000010        .\OBJ\drive.obj
+cmd_wait_fade                    00000003        .\OBJ\drive.obj
+cmd_wait_int                     00000002        .\OBJ\drive.obj
+coin_init                        0012359E        .\OBJ\coin.obj
+cos                              001013EA        .\OBJ\bios.obj
+crcbuf                           00FF0106        .\OBJ\test.obj
+croud_init                       0010B15C        .\OBJ\field.obj
+demofont_init                    0010DDE2        .\OBJ\title.obj
+drive                            001015C6        .\OBJ\drive.obj
+drive_init                       001015AE        .\OBJ\drive.obj
+drvcmf                           00FF0A3A        .\OBJ\table.obj
+dscol                            001032AC        .\OBJ\paltbl.obj
+ending_init                      0010C97C        .\OBJ\title.obj
+end_ascii_init                   00110E4A        .\OBJ\demo.obj
+exercise_flg0                    00FF196B        .\OBJ\act.obj
+explain_init                     0011338A        .\OBJ\explain.obj
+face_col_set                     001061B6        .\OBJ\act.obj
+face_init                        00106066        .\OBJ\act.obj
+face_init0                       00106044        .\OBJ\act.obj
+face_init1                       00106066        .\OBJ\act.obj
+fade                             00100FEA        .\OBJ\bios.obj
+fade_in2                         00101810        .\OBJ\drive.obj
+fade_step                        00100FCC        .\OBJ\bios.obj
+fall_init                        00104DAE        .\OBJ\act.obj
+field0                           0010B0FE        .\OBJ\field.obj
+field00                          0010B10C        .\OBJ\field.obj
+field2                           0010B15C        .\OBJ\field.obj
+field20                          0010B15C        .\OBJ\field.obj
+fieldflg                         00FF1FF6        .\OBJ\think.obj
+fieldflg0                        00FF2360        .\OBJ\think.obj
+field_init                       0010B096        .\OBJ\field.obj
+field_init0                      0010B0E0        .\OBJ\field.obj
+final_kar_init1                  0010FD64        .\OBJ\title.obj
+flg1                             001108C2        .\OBJ\demo.obj
+gamecnt                          00FF05CA        .\OBJ\status.obj
+gameover                         001079F2        .\OBJ\over.obj
+gameover_init                    0010DA9A        .\OBJ\title.obj
+game_init                        00103BF6        .\OBJ\act.obj
+get_blockadr                     00105ACE        .\OBJ\act.obj
+get_blockloc                     00105B10        .\OBJ\act.obj
+get_fieldnum                     00105AB8        .\OBJ\act.obj
+get_keydat                       001056B6        .\OBJ\act.obj
+get_keydat0                      0010569E        .\OBJ\act.obj
+get_leveldat                     00109D02        .\OBJ\status.obj
+get_next0                        001043E0        .\OBJ\act.obj
+get_number                       0011B33E        .\OBJ\name.obj
+get_point                        00109A60        .\OBJ\status.obj
+get_puyoadr                      00105834        .\OBJ\act.obj
+get_rain_color                   0010BC8C        .\OBJ\title.obj
+get_ramcrc                       00123570        .\OBJ\test.obj
+get_score                        00109BC4        .\OBJ\status.obj
+get_thinkdat                     00112C78        .\OBJ\think.obj
+hintflg                          00FF19B6        .\OBJ\think.obj
+hint_font_init                   00111EE0        .\OBJ\think.obj
+h_int                            001007B4        .\OBJ\puyo.obj
+input1_init                      0010BFB0        .\OBJ\title.obj
+intcnt_h                         00FF05C8        .\OBJ\puyo.obj
+intcnt_v                         00FF05C6        .\OBJ\puyo.obj
+keyscn                           00101252        .\OBJ\bios.obj
+keyscn_init                      001011EA        .\OBJ\bios.obj
+kieru_init                       00104A1C        .\OBJ\act.obj
+kill_act                         001036CE        .\OBJ\action.obj
+kill_act0                        001036CE        .\OBJ\action.obj
+kill_act1                        001036D8        .\OBJ\action.obj
+kira_act                         0010F28C        .\OBJ\title.obj
+koe2                             00122886        .\OBJ\test.obj
+kuzusu                           00108336        .\OBJ\over.obj
+light_laster                     0010DB70        .\OBJ\title.obj
+lp_retry                         00103D3A        .\OBJ\act.obj
+make_act                         0010368C        .\OBJ\action.obj
+make_sact                        00103630        .\OBJ\action.obj
+mapdevr_box                      001239F4        .\OBJ\pack.obj
+mapdevr_box_pri                  001239C2        .\OBJ\pack.obj
+menu_init                        0010BA46        .\OBJ\title.obj
+mes_lanknum                      0010C798        .\OBJ\title.obj
+mirage_init                      0010150C        .\OBJ\bios.obj
+monster_init                     0010A922        .\OBJ\field.obj
+move_puyox                       00105056        .\OBJ\act.obj
+move_puyoy                       001050D0        .\OBJ\act.obj
+next_init0                       001044E4        .\OBJ\act.obj
+next_stage                       00103B58        .\OBJ\act.obj
+nt_puyo_over                     00104F30        .\OBJ\act.obj
+opendemo                         0010F062        .\OBJ\title.obj
+opendemo_init                    0010EFEC        .\OBJ\title.obj
+operate                          00112E5A        .\OBJ\think.obj
+option_init                      00122C7E        .\OBJ\test.obj
+over_color_test                  00102F0C        .\OBJ\paltbl.obj
+over_endless0                    00108134        .\OBJ\over.obj
+palbuf                           00FF0A56        .\OBJ\puyo.obj
+palcls                           0010115C        .\OBJ\bios.obj
+palcls_int                       0010116A        .\OBJ\bios.obj
+password_init                    0010CF54        .\OBJ\title.obj
+pass_check                       0010BE08        .\OBJ\title.obj
+pat_set                          0010374E        .\OBJ\action.obj
+pauoff                           001087E2        .\OBJ\sound.obj
+pauon                            001087D8        .\OBJ\sound.obj
+pause                            001090D0        .\OBJ\status.obj
+pointbuf                         00FF1D16        .\OBJ\think.obj
+print                            00110FCA        .\OBJ\print.obj
+print_init                       0010FF38        .\OBJ\demo.obj
+print_msg                        001225C6        .\OBJ\test.obj
+print_ret                        001110DE        .\OBJ\print.obj
+priority_max                     00000004        .\OBJ\chrtbl.obj
+ptbl_kar                         0010332A        .\OBJ\kartbl.obj
+ptbl_kar_init0                   0010330C        .\OBJ\kartbl.obj
+ptbl_kar_init1                   00103326        .\OBJ\kartbl.obj
+ptbl_monster                     0010AC52        .\OBJ\field.obj
+ptbl_puyo_big                    00108E9C        .\OBJ\act_sp.obj
+ptbl_puyo_kar0                   001089B8        .\OBJ\act_sp.obj
+ptbl_rtn                         0010AF4E        .\OBJ\field.obj
+putspt                           00111D26        .\OBJ\putspt.obj
+putspt_init                      00111D18        .\OBJ\putspt.obj
+put_battlecnt                    0010979E        .\OBJ\status.obj
+put_battle_star                  001093BE        .\OBJ\status.obj
+put_block_puyo                   00109380        .\OBJ\status.obj
+put_chr                          001111DC        .\OBJ\print.obj
+put_fall                         00104E0A        .\OBJ\act.obj
+put_hint_init                    00111F92        .\OBJ\think.obj
+put_lanking_init                 0010C556        .\OBJ\title.obj
+put_level_init                   0010950C        .\OBJ\status.obj
+put_mode2_init                   0010BACA        .\OBJ\title.obj
+put_mode_init                    0010BAB4        .\OBJ\title.obj
+put_monster_init                 0010D62A        .\OBJ\title.obj
+put_monster_name                 0010D612        .\OBJ\title.obj
+put_point                        00109A4A        .\OBJ\status.obj
+put_puyo                         00105778        .\OBJ\act.obj
+put_puyonum                      001094EA        .\OBJ\status.obj
+put_score                        00109C58        .\OBJ\status.obj
+put_stage                        00109676        .\OBJ\status.obj
+put_think                        00112632        .\OBJ\think.obj
+put_tomeireq                     00109854        .\OBJ\status.obj
+put_tomeireq0                    0010981E        .\OBJ\status.obj
+put_wait_init                    001095BA        .\OBJ\status.obj
+put_wait_init0                   001095DE        .\OBJ\status.obj
+put_waku_init                    0010D4DC        .\OBJ\title.obj
+put_warning                      0010909A        .\OBJ\status.obj
+puyopass                         0011A274        .\OBJ\name.obj
+puyoword                         0010700E        .\OBJ\over.obj
+puyo_big_init                    00108CCC        .\OBJ\act_sp.obj
+puyo_init                        00104E1A        .\OBJ\act.obj
+puyo_kar_init                    0010896A        .\OBJ\act_sp.obj
+ram_size                         00000090        .\OBJ\test.obj
+rank0_init                       0010DF7E        .\OBJ\title.obj
+restore                          001011C4        .\OBJ\bios.obj
+reverse                          001011AC        .\OBJ\bios.obj
+rnd                              001013A6        .\OBJ\bios.obj
+rnd_max                          001013D8        .\OBJ\bios.obj
+robokichi_init                   0010F8EA        .\OBJ\title.obj
+robokichi_init2                  0010F946        .\OBJ\title.obj
+robokichi_kemu2_init             0010F9E6        .\OBJ\title.obj
+robokichi_kemuri_init            0010F992        .\OBJ\title.obj
+robo_cg                          0010ABD2        .\OBJ\field.obj
+robo_win                         00107C0C        .\OBJ\over.obj
+romtest                          00123520        .\OBJ\test.obj
+rotate                           001015AC        .\OBJ\bios.obj
+rotate_init                      001015AA        .\OBJ\bios.obj
+screen                           00100ED4        .\OBJ\bios.obj
+scroll_init                      0010AF8E        .\OBJ\field.obj
+sdfout                           001087B0        .\OBJ\sound.obj
+sdtest_init                      001226C0        .\OBJ\test.obj
+sega_init                        0010B32E        .\OBJ\title.obj
+seoff                            001087EC        .\OBJ\sound.obj
+setloc_puyo                      00105432        .\OBJ\act.obj
+setpal                           00100862        .\OBJ\puyo.obj
+setptn                           00119F32        .\OBJ\name.obj
+setrd                            0011B3BC        .\OBJ\name.obj
+setwrt                           0011B39C        .\OBJ\name.obj
+set_amap_kikai                   0010F838        .\OBJ\title.obj
+set_amap_kikai2                  0010F82E        .\OBJ\title.obj
+set_amap_kikai3                  0010F820        .\OBJ\title.obj
+set_battle_credit                00109312        .\OBJ\status.obj
+set_bmap_kabe                    0010F87C        .\OBJ\title.obj
+set_bmap_kabe2                   0010F874        .\OBJ\title.obj
+set_bmap_kabe3                   0010F866        .\OBJ\title.obj
+set_bmap_yuka                    0010F8BA        .\OBJ\title.obj
+set_bmap_yuka2                   0010F8B2        .\OBJ\title.obj
+set_bmap_yuka3                   0010F8A4        .\OBJ\title.obj
+set_color_sequence               00103A5A        .\OBJ\act.obj
+set_color_sequence0              0011331E        .\OBJ\explain.obj
+set_field_bonus                  0010933C        .\OBJ\status.obj
+set_field_chr                    0010F58E        .\OBJ\title.obj
+set_field_mapa                   0010F5E4        .\OBJ\title.obj
+set_field_mapb0                  0010F62E        .\OBJ\title.obj
+set_field_mapb1                  0010F66E        .\OBJ\title.obj
+set_field_mapb2                  0010F6AE        .\OBJ\title.obj
+set_flame                        00102718        .\OBJ\table.obj
+set_gameover                     0010DA20        .\OBJ\title.obj
+set_game_bgm                     001026AC        .\OBJ\table.obj
+set_item                         001088B2        .\OBJ\act_sp.obj
+set_koware_chr                   0010F5CA        .\OBJ\title.obj
+set_lamp                         0010F128        .\OBJ\title.obj
+set_lanking                      0010C442        .\OBJ\title.obj
+set_lank_mapb                    0010F74A        .\OBJ\title.obj
+set_level                        00109CAC        .\OBJ\status.obj
+set_level_bonus                  00109BD8        .\OBJ\status.obj
+set_machin                       0010EC16        .\OBJ\title.obj
+set_menu_mapa                    0010F6D4        .\OBJ\title.obj
+set_menu_mapa2                   0010F6F0        .\OBJ\title.obj
+set_menu_mapb0                   0010F7DA        .\OBJ\title.obj
+set_menu_mapb1                   0010F7E4        .\OBJ\title.obj
+set_menu_mapb2                   0010F7EE        .\OBJ\title.obj
+set_menu_mapb3                   0010F7F8        .\OBJ\title.obj
+set_menu_mapb4                   0010F7BE        .\OBJ\title.obj
+set_notice                       00122516        .\OBJ\test.obj
+set_option                       00122C3A        .\OBJ\test.obj
+set_overact                      0010791C        .\OBJ\over.obj
+set_over_mapa                    0010F70C        .\OBJ\title.obj
+set_over_mapb                    0010F72E        .\OBJ\title.obj
+set_password                     0010CE44        .\OBJ\title.obj
+set_ramcrc                       00123540        .\OBJ\test.obj
+set_sdtest                       0012267C        .\OBJ\test.obj
+set_stgclr_bgm                   001026E2        .\OBJ\table.obj
+set_sum_error                    001226CC        .\OBJ\test.obj
+set_switch                       00102794        .\OBJ\switch.obj
+set_switch0                      001027B6        .\OBJ\switch.obj
+set_tomeireq                     00109994        .\OBJ\status.obj
+set_t_face                       0010EC3E        .\OBJ\title.obj
+shadow_off                       00100D80        .\OBJ\bios.obj
+shadow_on                        00100D6A        .\OBJ\bios.obj
+sin                              001013EE        .\OBJ\bios.obj
+sir01                            0010A850        .\OBJ\field.obj
+sound                            001085FA        .\OBJ\sound.obj
+soundout                         00108788        .\OBJ\sound.obj
+sound_init                       001084FA        .\OBJ\sound.obj
+sout                             00108770        .\OBJ\sound.obj
+spark_move                       0010688E        .\OBJ\act.obj
+stack                            00FFFC00        .\OBJ\puyo.obj
+staffbuf0                        00FF1446        .\OBJ\title.obj
+staffbuf1                        00FF14E8        .\OBJ\title.obj
+staffbuf2                        00FF158A        .\OBJ\title.obj
+staffbuf3                        00FF162C        .\OBJ\title.obj
+staffbuf4                        00FF16CE        .\OBJ\title.obj
+staffbuf5                        00FF1770        .\OBJ\title.obj
+staffbuf6                        00FF1812        .\OBJ\title.obj
+staffbuf7                        00FF18B4        .\OBJ\title.obj
+stafftest                        0010B5FC        .\OBJ\title.obj
+staff_init                       0010C862        .\OBJ\title.obj
+staff_kar                        001109AC        .\OBJ\demo.obj
+stage                            00FF0112        .\OBJ\table.obj
+stardust                         0010FC8E        .\OBJ\title.obj
+stardust_init                    0010FA9C        .\OBJ\title.obj
+start                            00100200        .\OBJ\puyo.obj
+sun                              0010C88C        .\OBJ\title.obj
+switch                           00FF1958        .\OBJ\table.obj
+tbl_color_sequence               00103B2C        .\OBJ\act.obj
+tbl_drive                        001018AA        .\OBJ\table.obj
+tbl_face_col                     001061FC        .\OBJ\act.obj
+tbl_field                        0010B0C6        .\OBJ\field.obj
+tbl_monster_command              0010A168        .\OBJ\field.obj
+tbl_monster_init                 0010AA30        .\OBJ\field.obj
+tbl_monster_loc                  0010A9EC        .\OBJ\field.obj
+tbl_monster_sequence             0010F118        .\OBJ\title.obj
+tbl_palette                      001027CC        .\OBJ\paltbl.obj
+tbl_sptchr                       0011392E        .\OBJ\chrtbl.obj
+tbl_vdpcom                       0011C94A        .\OBJ\ptntbl.obj
+think                            001127A8        .\OBJ\think.obj
+thinkbuf                         00FF1D1E        .\OBJ\think.obj
+thinkdat                         00FF200C        .\OBJ\think.obj
+thinkdat0                        00FF2376        .\OBJ\think.obj
+thinkdatf                        00FF206C        .\OBJ\think.obj
+thinkdatf0                       00FF23D6        .\OBJ\think.obj
+thinkflg                         00FF2000        .\OBJ\think.obj
+thinkflg0                        00FF236A        .\OBJ\think.obj
+think_giveup                     00111EBC        .\OBJ\think.obj
+think_init                       00112328        .\OBJ\think.obj
+think_sp                         00112F9C        .\OBJ\think_sp.obj
+timing                           0010032E        .\OBJ\puyo.obj
+title_back                       0011FDDA        .\OBJ\ptntbl.obj
+title_init                       0010DE46        .\OBJ\title.obj
+tomeireq_cnt0                    00FF19B0        .\OBJ\status.obj
+tomei_init                       0010468E        .\OBJ\act.obj
+value_init                       001055D2        .\OBJ\act.obj
+vdpcom                           00100D96        .\OBJ\bios.obj
+vdpcoms                          00100DF0        .\OBJ\bios.obj
+vdp_init                         00100EC8        .\OBJ\bios.obj
+voiceout                         00108770        .\OBJ\sound.obj
+voiceout0                        001087F6        .\OBJ\sound.obj
+vopen                            00100E26        .\OBJ\bios.obj
+v_int                            0010054E        .\OBJ\puyo.obj
+wait_credit                      0010DD88        .\OBJ\title.obj
+wait_credit0                     0010DD6E        .\OBJ\title.obj
+wait_key                         00110468        .\OBJ\demo.obj
+waku_main                        001104D0        .\OBJ\demo.obj
+warning_init                     0010981C        .\OBJ\status.obj
+work_end                         00FF2436        .\OBJ\puyo.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* .\OBJ\puyo.obj                                                             *
+*    CODE                           100000             100D47       000D48   *
+* .\OBJ\bios.obj                                                             *
+*    CODE                           100D48             1015AD       000866   *
+* .\OBJ\drive.obj                                                            *
+*    CODE                           1015AE             1018A9       0002FC   *
+* .\OBJ\table.obj                                                            *
+*    CODE                           1018AA             102793       000EEA   *
+* .\OBJ\switch.obj                                                           *
+*    CODE                           102794             1027CB       000038   *
+* .\OBJ\paltbl.obj                                                           *
+*    CODE                           1027CC             10330B       000B40   *
+* .\OBJ\kartbl.obj                                                           *
+*    CODE                           10330C             1035B1       0002A6   *
+* .\OBJ\action.obj                                                           *
+*    CODE                           1035B2             10390F       00035E   *
+* .\OBJ\act.obj                                                              *
+*    CODE                           103910             10700D       0036FE   *
+* .\OBJ\over.obj                                                             *
+*    CODE                           10700E             1084F9       0014EC   *
+* .\OBJ\sound.obj                                                            *
+*    CODE                           1084FA             1088B1       0003B8   *
+* .\OBJ\act_sp.obj                                                           *
+*    CODE                           1088B2             109099       0007E8   *
+* .\OBJ\status.obj                                                           *
+*    CODE                           10909A             10A167       0010CE   *
+* .\OBJ\field.obj                                                            *
+*    CODE                           10A168             10B32D       0011C6   *
+* .\OBJ\title.obj                                                            *
+*    CODE                           10B32E             10FF37       004C0A   *
+* .\OBJ\demo.obj                                                             *
+*    CODE                           10FF38             110FC9       001092   *
+* .\OBJ\print.obj                                                            *
+*    CODE                           110FCA             111D17       000D4E   *
+* .\OBJ\putspt.obj                                                           *
+*    CODE                           111D18             111E7D       000166   *
+* .\OBJ\think.obj                                                            *
+*    CODE                           111E7E             112F9B       00111E   *
+* .\OBJ\think_sp.obj                                                         *
+*    CODE                           112F9C             113249       0002AE   *
+* .\OBJ\explain.obj                                                          *
+*    CODE                           11324A             11392B       0006E2   *
+* .\OBJ\logo.obj                                                             *
+*    CODE                           11392C             11392D       000002   *
+* .\OBJ\chrtbl.obj                                                           *
+*    CODE                           11392E             119CC7       00639A   *
+* .\OBJ\name.obj                                                             *
+*    CODE                           119CC8             11C949       002C82   *
+* .\OBJ\ptntbl.obj                                                           *
+*    CODE                           11C94A             122405       005ABC   *
+* .\OBJ\test.obj                                                             *
+*    CODE                           122406             12358D       001188   *
+* .\OBJ\coin.obj                                                             *
+*    CODE                           12358E             1237B1       000224   *
+* .\OBJ\pack.obj                                                             *
+*    CODE                           1237B2             123C23       000472   *
+******************************************************************************
+
+                  Linker Output Filename : .\COM\puyo.s28
+                  Disk Listing  Filename : .\COM\puyo.map
+                  Symbol Table  Filename : .\COM\puyo.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

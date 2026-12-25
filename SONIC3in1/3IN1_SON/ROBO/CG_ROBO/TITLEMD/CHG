@@ -1,0 +1,6 @@
+stou bg41.asm
+crdel bg41.asm
+stou bg41.lnk
+crdel bg41.lnk
+stou bg41.src
+crdel bg41.src

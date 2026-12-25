@@ -1,0 +1,24 @@
+
+	dc.b	'SEGA MEGA DRIVE '	;100
+	dc.b	'(C)SEGA 1993.SEP'	;110　会社名、リリース年月
+	dc.b	"Dr. Robotnik's M"	;120　国内ゲームタイトル
+	dc.b	'ean Bean Machine'	;130
+	dc.b	'                '	;140
+	dc.b	"Dr. Robotnik's M"	;150　海外ゲームタイトル
+	dc.b	'ean Bean Machine'	;160　
+	dc.b	'                '	;170
+	dc.b	'GM MK-1706 -40'	;180 good number
+	dc.w	$0348 			;18e check sum
+	dc.b	'J               '	;190 controller（ジョイスティック使用）
+	dc.l	$00000000,$000fffff	;1a0 ROM の start/end address (8Mbit)
+	dc.l	$00ff0000,$00ffffff	;1a8 RAM の start/end address
+	blkb	$40,' '			;1b0 - 1ef memo
+	dc.b	'J               '	;1f0　対応国データ（日本．アジア）
+	
+
+notice_msg:
+ dc.b	'      DEVELOPED FOR USE ONLY WITH       ' 
+ dc.b	'       NTSC MEGA DRIVE SYSTEMS.         '
+;-------------------------------------------------------------------- ;	
+
+

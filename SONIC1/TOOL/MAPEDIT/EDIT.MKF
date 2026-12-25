@@ -1,0 +1,17 @@
+
+.asm.obj:
+	m68 -q $*
+
+all : main.obj action.obj disp.obj io.obj option.obj
+
+main.obj : main.asm
+
+action.obj : action.asm
+
+disp.obj : disp.asm
+
+io.obj : io.asm
+
+option.obj : option.asm
+
+

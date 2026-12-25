@@ -1,0 +1,4 @@
+hlink with sonic.l to sonic.exe sc
+re
+smdload sonic.exe
+go

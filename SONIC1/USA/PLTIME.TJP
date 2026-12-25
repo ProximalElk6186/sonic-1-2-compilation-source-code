@@ -1,0 +1,37 @@
+
+ADVA.ASM        290:    move.l  d0,pltime	;not care
+ADVA.ASM        301:    move.l  d0,pltime	;not care
+ADVA.ASM        381:    move.l  d0,pltime	;not care
+BTEN.ASM        40:*    tst.b   pltime_f	;not care
+CONT.ASM        92:     move.l  d0,pltime	;not care
+ENDDEMO.ASM     96:     move.l  d0,pltime	;not care
+ENDING.ASM      92:     move.l  d0,pltime	;not care
+ENDING.ASM      105:    move.b  #0,pltime_f	;not care
+GAME.ASM        186:    move.l  d0,pltime	;
+GAME.ASM        189:    move.b  d0,pltimeover_f	;
+GAME.ASM        203:    move.b  #1,pltime_f	;
+GAME.ASM        954:    tst.b   pltime_f	;
+GAME.ASM        1433:   clr.b   pltime_f	;
+GAME.ASM        1439:   move.b  pltime+1,d0	;
+GAME.ASM        1442:   move.b  pltime+2,d1	;
+GOLE.ASM        55:     clr.b   pltime_f	;
+GOLE.ASM        127:    clr.b   pltime_f	;
+GOLE.ASM        133:    move.b  pltime+1,d0	;
+GOLE.ASM        136:    move.b  pltime+2,d1	;
+MASIN.ASM       101:    clr.b   pltime_f	;
+PLAYER.ASM      1627:   clr.b   pltime_f	;
+PLAYER.ASM      1635:   clr.b   pltimeover_f	;
+PLAYER.ASM      1643:   tst.b   pltimeover_f	;
+SAVE.ASM        157:    move.l  pltime,pltime_s	;
+SAVE.ASM        180:    move.l  pltime_s,pltime	;
+SAVE.ASM        181:    move.b  #59,pltime+3	;
+SAVE.ASM        182:    subq.b  #1,pltime+2	;
+SCORE.ASM       36:     cmpi.b  #$09,pltime+1	;
+SCORE.ASM       170:    tst.b   pltime_f	;
+SCORE.ASM       174:    lea     pltime,a1	;
+SCORE.ASM       192:    move.b  pltime+1,d1	;
+SCORE.ASM       196:    move.b  pltime+2,d1	;
+SCORE.ASM       217:    clr.b   pltime_f	;
+SCORE.ASM       221:    move.b  #1,pltimeover_f	;
+ZONE.ASM        209:    tst.b   pltimeover_f	;
+

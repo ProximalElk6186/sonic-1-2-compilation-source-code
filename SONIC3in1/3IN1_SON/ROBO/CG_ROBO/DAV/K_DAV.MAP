@@ -1,0 +1,42 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+k_dav_00                         0F1592        k_dav_m.obj
+k_dav_01                         0F15BA        k_dav_m.obj
+k_dav_02                         0F15EE        k_dav_m.obj
+k_dav_03                         0F1624        k_dav_m.obj
+k_dav_04                         0F1662        k_dav_m.obj
+k_dav_05                         0F169C        k_dav_m.obj
+k_dav_06                         0F16E0        k_dav_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0F0680    0F1611                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* K_DAV.obj                                                                  *
+*    CODE                           0F0680             0F1591       000F12   *
+* k_dav_m.obj                                                                *
+*    CODE                           0F1592             0F1711       000180   *
+******************************************************************************
+
+                  Linker Output Filename : k_dav.s28
+                  Disk Listing  Filename : k_dav.map
+                  Symbol Table  Filename : k_dav.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

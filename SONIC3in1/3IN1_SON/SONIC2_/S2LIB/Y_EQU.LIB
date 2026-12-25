@@ -1,0 +1,184 @@
+
+;zone 00
+saru_vram	equ	$03ee	;$26
+
+;zone 04
+kani_vram	equ	$031c	;$24
+hitode_vram	equ	$8368	;$0f
+kamakiri_vram	equ	$243c	;$22
+
+;zone 07
+prosio_vram	equ	$637e	;$13
+yado_vram	equ	$0520	;$14
+ball_vram	equ	$03de
+fball_vram	equ	$839e
+
+;zone 0b
+hotal_vram	equ	$83a8	;$18
+mukade_vram	equ	$23c0	;$0a
+
+;zone 0c
+sandcrab_vram	equ	$8340	;$28
+
+;zone 0d
+kumo_vram	equ	$a500	;$2d
+tubo_vram	equ	$252d	;$20
+
+;zone 0f
+fly_vram	equ	$a500	;$09
+mole_vram	equ	$a509	;$32
+pirania_vram	equ	$253b	;$18
+renga_vram	equ	$0000
+
+;zone 10
+airplan_vram	equ	$8500	;$4f
+sorakumo_vram	equ	$454f	;$12
+propera_vram	equ	$a561	;$04
+valkrie_vram	equ	$0565	;$19
+buster_vram	equ	$0561	;$1a
+
+hagare_vram	equ	$e48c	;$0e	$565 $18
+
+cup_vram	equ	$a36e	;$1c
+gamera_vram	equ	$038a	;$39
+
+coock_vram	equ	$0379	;$1a
+ita_vram	equ	$a393	;$0c
+fire_vram	equ	$c39f	;$0c
+cannon_vram	equ	$03ab	;$18
+beem_vram	equ	$c3c3	;$0a
+fan_vram	equ	$a3cd	;$1d
+roll_vram	equ	$c3ea	;$10
+*chean_vram	equ	$a3fa	;$14
+chain_vram	equ	$23fa	;$14	Y.Naka 9/6
+elevator_vram	equ	$e40e	;$0c
+itacan_vram	equ	$e41a	;$36
+haner_vram	equ	$e450	;$0c
+catapalt_vram	equ	$245c	;$05
+block_vram	equ	$a461	;$04
+
+b_fire_vram	equ	$4465	;$08
+dai_vram	equ	$a46d	;$0c
+kemuri_vram	equ	$05a4	;$??
+
+boss10_vram	equ	$0379	;$4d
+
+eggwdow_vram	equ	$0378	;$08
+msonic_vram	equ	$2380	;$d9
+egghead_vram	equ	$0500	;$18
+eggrun_vram	equ	$0518	;$4c
+eggstnd_vram	equ	$0564	;$1c
+;next $0580
+
+lastboss_vram	equ	$0330	;$147
+
+; LOGO
+line_vram	equ	$0080	;$08
+logosonic_vram	equ	$0088
+
+
+
+
+fly_ia		equ	$00
+mole_ia		equ	$02
+renga_ia	equ	$04
+rock_ia		equ	$06
+pirania_ia	equ	$08
+yado_ia		equ	$0a
+fball_ia	equ	$0c
+prosio_ia	equ	$0e
+proshot_ia	equ	$10
+cup_ia		equ	$12
+cupshot_ia	equ	$14
+gamera_ia	equ	$16
+kogame_ia	equ	$18
+jet_ia		equ	$1a
+gameshot_ia	equ	$1c
+saru_ia		equ	$1e
+sarushot_ia	equ	$20
+mukade_ia	equ	$22
+kani_ia		equ	$24
+kanitume_ia	equ	$26
+kamakiri_ia	equ	$28
+kamashot_ia	equ	$2a
+hotal_ia	equ	$2c
+hitode_ia	equ	$2e
+hitoge_ia	equ	$30
+tubo_ia		equ	$32
+tuboshot_ia	equ	$34
+kumobody_ia	equ	$36
+kumofoot_ia	equ	$38
+kumotire_ia	equ	$3a
+kumoito_ia	equ	$3c
+kumoshot_ia	equ	$3e
+valkrie_ia	equ	$40
+coockdai_ia	equ	$42
+coock_ia	equ	$44
+eggshot_ia	equ	$46
+msonic_ia	equ	$48
+msshot_ia	equ	$4a
+logosonic_ia	equ	$4c
+tm_ia		equ	$4e
+airplan0_ia	equ	$50
+airplan1_ia	equ	$52
+airplan2_ia	equ	$54
+epcat_ia	equ	$56
+epjet0_ia	equ	$58
+epkumo_ia	equ	$5a
+airjet_ia	equ	$5c
+sorakumo1_ia	equ	$5e
+sorakumo2_ia	equ	$60
+sorakumo3_ia	equ	$62
+propera_ia	equ	$64
+fan0_ia		equ	$66
+fan1_ia		equ	$68
+ita0_ia		equ	$6a	; TEIKITEKI NI PATAPATA
+ita1_ia		equ	$6c	; JET DE KAITEN
+ita2_ia		equ	$6e	; NORUTO KAITEN
+ita3_ia		equ	$70	; YOKO NO PATAPATA
+fire_ia		equ	$72
+cannon_ia	equ	$74
+beem_ia		equ	$76
+roll_ia		equ	$78
+chean_ia	equ	$7a
+b_fire_ia	equ	$7c
+elevatoru_ia	equ	$7e
+elevatord_ia	equ	$80
+itacan_ia	equ	$82
+haner_ia	equ	$84
+catapalt_ia	equ	$86
+hagare_ia	equ	$88
+block_ia	equ	$8a
+dai_ia		equ	$8c
+canshot_ia	equ	$8e
+kemuri_ia	equ	$90
+boss10_ia	equ	$92
+bs10bar_ia	equ	$94
+bs10door_ia	equ	$96
+bs10toge_ia	equ	$98
+bs10coll_ia	equ	$9a
+bs10core_ia	equ	$9c
+bs10laser_ia	equ	$9e
+bs10egg_ia	equ	$a0
+bs10dai_ia	equ	$a2
+eggwdow_ia	equ	$a4
+eggman_ia	equ	$a6
+door0e_ia	equ	$a8
+ase_ia		equ	$aa
+sandcrab_ia	equ	$ac
+
+lastboss_ia	equ	$02
+lbskata_ia	equ	$04
+lbsasi2_ia	equ	$06
+lbshand2_ia	equ	$08
+lbshand1_ia	equ	$0a
+lbsasi1_ia	equ	$0c
+lbshead_ia	equ	$0e
+lbsfire_ia	equ	$10
+lbsasi2b_ia	equ	$12
+lbshand2b_ia	equ	$14
+lbsasi1b_ia	equ	$16
+lbslock_ia	equ	$18
+lbstget_ia	equ	$1a
+lbsmegg_ia	equ	$1c
+

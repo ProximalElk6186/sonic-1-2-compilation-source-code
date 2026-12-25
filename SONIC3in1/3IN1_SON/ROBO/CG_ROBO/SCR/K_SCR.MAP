@@ -1,0 +1,42 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+k_scr_00                         0EB524        k_scr_m.obj
+k_scr_01                         0EB54C        k_scr_m.obj
+k_scr_02                         0EB580        k_scr_m.obj
+k_scr_03                         0EB5B4        k_scr_m.obj
+k_scr_04                         0EB5EE        k_scr_m.obj
+k_scr_05                         0EB622        k_scr_m.obj
+k_scr_06                         0EB660        k_scr_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0EA2D0    0EB68D                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* k_scr.obj                                                                  *
+*    CODE                           0EA2D0             0EB523       001254   *
+* k_scr_m.obj                                                                *
+*    CODE                           0EB524             0EB68D       00016A   *
+******************************************************************************
+
+                  Linker Output Filename : k_scr.s28
+                  Disk Listing  Filename : k_scr.map
+                  Symbol Table  Filename : k_scr.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

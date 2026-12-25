@@ -1,0 +1,412 @@
+	ADDSYM
+	DEBUG
+	EXEOBJ
+	OBJFILE	"pathdata.exe"
+
+
+BUMPSET		equ	$00
+DROPSET		equ	$01
+INSET		equ	$02
+STRAITSET	equ	$03
+OUTSET		equ	$04
+;
+FLIPBUMPSET	equ	$80
+FLIPDROPSET	equ	$81
+FLIPINSET	equ	$82	DON'T USE
+FLIPSTRAITSET	equ	$83
+FLIPOUTSET	equ	$84	DON'T USE
+
+pathTable:
+	dc.w	Zone0-pathTable,Zone1-pathTable
+	dc.w	Zone2-pathTable,Zone3-pathTable		
+	dc.w	Zone4-pathTable,Zone5-pathTable
+	dc.w	Zone6-pathTable
+
+;BUMPSET	equ	$00	24
+;DROPSET	equ	$01	24
+;INSET		equ	$02	12
+;STRAITSET	equ	$03	16
+;OUTSET		equ	$04	07
+;
+;FLIPBUMPSET	equ	$80
+;FLIPDROPSET	equ	$81
+;FLIPINSET	equ	$82	DON'T USE
+;FLIPSTRAITSET	equ	$83
+;FLIPOUTSET	equ	$84	DON'T USE
+
+;ROUND SELECT   mb fffe16 #
+
+Zone0:
+	dc.b	STRAITSET,STRAITSET,STRAITSET	;00, 01, 02
+	dc.b	OUTSET			;03
+	dc.b	INSET			;04
+	dc.b	STRAITSET		;05
+
+	dc.b	STRAITSET		;06
+	dc.b	STRAITSET		;07
+	dc.b	STRAITSET		;08
+	dc.b	STRAITSET		;09
+	dc.b	STRAITSET		;10
+	dc.b	OUTSET			;11
+	dc.b	INSET			;12
+	dc.b	STRAITSET		;13	1st CP
+	dc.b	STRAITSET		;14_1
+	dc.b	STRAITSET		;14_2
+	dc.b	STRAITSET		;15
+	dc.b	OUTSET			;16
+	dc.b	BUMPSET			;17
+	dc.b	INSET			;18
+	dc.b	STRAITSET		;19
+	dc.b	STRAITSET		;20
+	dc.b	OUTSET			;21
+	dc.b	FLIPDROPSET		;22
+	dc.b	INSET			;23
+	dc.b	STRAITSET		;24
+	dc.b	STRAITSET		;25
+	dc.b	OUTSET			;26	2nd CP
+	dc.b	INSET			;27
+	dc.b	STRAITSET		;28
+	dc.b	OUTSET			;29
+	dc.b	INSET			;30
+	dc.b	STRAITSET		;31
+	dc.b	FLIPOUTSET			;32
+	dc.b	INSET			;33
+	dc.b	STRAITSET		;34
+	dc.b	OUTSET			;35
+	dc.b	INSET			;36
+	dc.b	FLIPSTRAITSET		;37
+	dc.b	FLIPOUTSET			;38
+	dc.b	INSET			;39
+	dc.b	STRAITSET		;40
+	dc.b	STRAITSET		;41
+	dc.b	STRAITSET		;42
+	dc.b	STRAITSET		;43
+
+	even
+
+Zone1:
+	dc.b	STRAITSET		;00
+	dc.b	STRAITSET,STRAITSET	;01, 02
+	dc.b	OUTSET			;03
+	dc.b	INSET			;04
+	dc.b	STRAITSET		;05
+
+	dc.b	STRAITSET		;06
+	dc.b	OUTSET			;07
+	dc.b	BUMPSET			;08
+	dc.b	FLIPBUMPSET		;09
+	dc.b	BUMPSET			;10
+	dc.b	BUMPSET			;11
+	dc.b	INSET			;12
+	dc.b	STRAITSET		;13
+	dc.b	STRAITSET		;14	;1st CP
+	dc.b	STRAITSET		;15
+	dc.b	STRAITSET		;15_1
+	dc.b	STRAITSET		;21
+	dc.b	STRAITSET		;22
+	dc.b	STRAITSET		;23
+	dc.b	STRAITSET		;24
+	dc.b	OUTSET		;17
+	dc.b	DROPSET			;18
+	dc.b	INSET			;19
+	dc.b	STRAITSET		;25
+	dc.b	FLIPSTRAITSET		;16
+	dc.b	STRAITSET		;20
+	dc.b	STRAITSET		;26	;2nd CP
+	dc.b	STRAITSET		;26_1
+	dc.b	OUTSET			;28
+	dc.b	INSET			;30
+	dc.b	STRAITSET		;31
+	dc.b	OUTSET			;32
+	dc.b	DROPSET			;33
+	dc.b	BUMPSET			;34
+	dc.b	FLIPBUMPSET		;35
+	dc.b	FLIPDROPSET		;36
+	dc.b	INSET			;37
+	dc.b	STRAITSET		;38
+	dc.b	STRAITSET		;39
+	dc.b	STRAITSET		;40
+	dc.b	STRAITSET		;41
+	dc.b	STRAITSET		;42
+	dc.b	STRAITSET		;43
+
+	even
+Zone2:
+	dc.b	STRAITSET		;00
+	dc.b	FLIPSTRAITSET,FLIPSTRAITSET	;01, 02
+	dc.b	FLIPOUTSET			;03
+	dc.b	INSET			;04
+	dc.b	STRAITSET		;05
+
+	dc.b	STRAITSET		;05_1
+	dc.b	STRAITSET		;06
+	dc.b	STRAITSET		;06_1
+	dc.b	STRAITSET		;06_2
+	dc.b	STRAITSET		;07
+	dc.b	STRAITSET		;08
+	dc.b	STRAITSET		;09
+	dc.b	OUTSET			;10
+	dc.b	FLIPDROPSET		;11
+	dc.b	FLIPBUMPSET		;12
+	dc.b	FLIPDROPSET		;13
+	dc.b	INSET			;14
+	dc.b	STRAITSET		;15	;1st CP
+	dc.b	STRAITSET		;16
+	dc.b	STRAITSET		;17
+	dc.b	OUTSET			;18
+	dc.b	FLIPBUMPSET		;19
+	dc.b	BUMPSET			;20
+	dc.b	DROPSET			;21
+	dc.b	FLIPBUMPSET		;22
+	dc.b	BUMPSET			;23
+	dc.b	FLIPDROPSET		;24
+	dc.b	INSET			;25
+	dc.b	STRAITSET		;26
+	dc.b	STRAITSET		;27	;2nd CP
+	dc.b	STRAITSET		;28
+	dc.b	FLIPSTRAITSET		;29
+	dc.b	FLIPOUTSET			;30
+	dc.b	FLIPBUMPSET			;31
+	dc.b	FLIPDROPSET		;32
+	dc.b	DROPSET			;33
+	dc.b	FLIPBUMPSET		;34
+	dc.b	BUMPSET			;35
+	dc.b	INSET			;38
+	dc.b	STRAITSET		;39
+	dc.b	STRAITSET		;40	;3rd CP
+	dc.b	STRAITSET		;41
+	dc.b	STRAITSET		;42  
+	even
+
+
+
+Zone3:
+	dc.b	STRAITSET		;00
+	dc.b	STRAITSET,STRAITSET	;01, 02
+	dc.b	STRAITSET		;03
+	dc.b	STRAITSET		;04
+
+	dc.b	OUTSET			;05
+	dc.b	FLIPBUMPSET		;06
+	dc.b	INSET			;07
+	dc.b	STRAITSET		;08
+	dc.b	OUTSET			;09
+	dc.b	DROPSET			;10
+	dc.b	INSET			;11
+	dc.b	STRAITSET		;12
+	dc.b	OUTSET			;13
+	dc.b	INSET			;14
+	dc.b	STRAITSET		;15
+	dc.b	STRAITSET		;16	;1st CP
+	dc.b	STRAITSET		;17
+	dc.b	STRAITSET		;17_1
+	dc.b	STRAITSET		;18
+	dc.b	OUTSET			;19
+	dc.b	DROPSET			;20
+	dc.b	INSET			;21
+	dc.b	FLIPSTRAITSET		;22
+	dc.b	FLIPOUTSET			;23
+	dc.b	INSET			;24
+	dc.b	STRAITSET		;25
+	dc.b	OUTSET			;26
+	dc.b	INSET			;27
+	dc.b	FLIPSTRAITSET		;28
+	dc.b	FLIPOUTSET			;29
+	dc.b	DROPSET			;30
+	dc.b	INSET			;31
+	dc.b	STRAITSET		;32
+	dc.b	STRAITSET		;33	;2nd CP
+	dc.b	STRAITSET		;34
+	dc.b	STRAITSET		;34_1
+	dc.b	OUTSET			;35
+	dc.b	INSET			;36
+	dc.b	FLIPSTRAITSET		;37
+	dc.b	FLIPOUTSET			;38
+	dc.b	FLIPBUMPSET		;39
+	dc.b	INSET			;40
+	dc.b	FLIPSTRAITSET		;41
+	dc.b	FLIPOUTSET			;42
+	dc.b	DROPSET			;43
+	dc.b	INSET			;44
+	dc.b	FLIPSTRAITSET		;45
+	dc.b	FLIPOUTSET			;46
+	dc.b	INSET			;47
+	dc.b	STRAITSET		;48
+	dc.b	STRAITSET		;49	;3rd CP
+	dc.b	STRAITSET		;50
+	dc.b	STRAITSET		;51
+	dc.b	STRAITSET		;52
+	dc.b	STRAITSET		;53
+	even
+
+
+Zone4:
+	dc.b	STRAITSET		;00
+	dc.b	STRAITSET,FLIPSTRAITSET	;01, 02
+	dc.b	FLIPOUTSET			;03
+	dc.b	INSET			;04
+	dc.b	STRAITSET		;05
+
+	dc.b	STRAITSET		;05_1
+	dc.b	STRAITSET		;06
+	dc.b	STRAITSET		;07
+	dc.b	STRAITSET		;08
+	dc.b	OUTSET			;09
+	dc.b	DROPSET			;10
+	dc.b	FLIPBUMPSET		;11
+	dc.b	FLIPDROPSET		;12
+	dc.b	INSET			;13
+	dc.b	STRAITSET		;14
+	dc.b	STRAITSET		;15	;1st CP
+	dc.b	STRAITSET		;16
+	dc.b	STRAITSET		;16_1
+	dc.b	STRAITSET		;17
+	dc.b	STRAITSET		;18
+	dc.b	STRAITSET		;19
+	dc.b	OUTSET			;20
+	dc.b	FLIPBUMPSET			;21
+	dc.b	DROPSET			;22
+	dc.b	INSET			;23
+	dc.b	STRAITSET		;27	;2nd CP
+	dc.b	STRAITSET		;28
+	dc.b	STRAITSET		;28_1
+	dc.b	FLIPSTRAITSET		;29
+	dc.b	FLIPOUTSET			;30
+	dc.b	BUMPSET			;31
+	dc.b	FLIPDROPSET		;32
+	dc.b	DROPSET			;33
+	dc.b	FLIPBUMPSET		;34
+	dc.b	INSET			;35
+	dc.b	STRAITSET		;36
+	dc.b	STRAITSET		;37
+	dc.b	STRAITSET		;38
+	dc.b	STRAITSET		;39
+	dc.b	STRAITSET		;39
+	dc.b	STRAITSET		;40	;3rd CP
+	dc.b	STRAITSET		;41
+	dc.b	STRAITSET		;42
+	even
+
+
+Zone5:
+	dc.b	STRAITSET,STRAITSET,STRAITSET	;00, 01, 02
+	dc.b	OUTSET			;03
+	dc.b	INSET			;04
+	dc.b	STRAITSET		;05
+
+	dc.b	STRAITSET		;06
+	dc.b	STRAITSET		;07
+	dc.b	STRAITSET		;08
+	dc.b	OUTSET			;09
+	dc.b	FLIPDROPSET		;10
+	dc.b	FLIPDROPSET		;11
+	dc.b	FLIPDROPSET		;12
+	dc.b	INSET			;13
+	dc.b	STRAITSET		;14
+	dc.b	STRAITSET		;15
+	dc.b	STRAITSET		;16
+	dc.b	OUTSET			;17
+	dc.b	INSET			;18
+	dc.b	STRAITSET		;19	1st CP
+	dc.b	STRAITSET		;20
+	dc.b	STRAITSET		;21
+	dc.b	STRAITSET		;21_1
+	dc.b	FLIPOUTSET			;22
+	dc.b	BUMPSET			;23
+	dc.b	BUMPSET			;24
+	dc.b	INSET			;25
+	dc.b	STRAITSET		;26
+	dc.b	STRAITSET		;27
+	dc.b	STRAITSET		;28
+	dc.b	STRAITSET		;29
+	dc.b	OUTSET			;30
+	dc.b	BUMPSET			;31
+	dc.b	FLIPDROPSET		;32
+	dc.b	INSET			;33
+	dc.b	STRAITSET		;34	2nd CP
+	dc.b	STRAITSET		;35
+	dc.b	STRAITSET		;35_1
+	dc.b	OUTSET			;36
+	dc.b	INSET			;37
+	dc.b	STRAITSET		;38
+	dc.b	OUTSET			;39
+	dc.b	INSET			;40
+	dc.b	STRAITSET		;41
+	dc.b	OUTSET			;42
+	dc.b	INSET			;43
+	dc.b	STRAITSET		;44
+	dc.b	OUTSET			;45
+	dc.b	INSET			;46
+	dc.b	FLIPSTRAITSET		;47
+	dc.b	FLIPOUTSET			;48
+	dc.b	INSET			;49
+	dc.b	STRAITSET		;50
+	dc.b	OUTSET			;51
+	dc.b	INSET			;52
+	dc.b	FLIPSTRAITSET		;53
+	dc.b	FLIPOUTSET			;54
+	dc.b	INSET			;55
+	dc.b	STRAITSET		;56
+	dc.b	STRAITSET		;57
+	dc.b	STRAITSET		;58
+	dc.b	STRAITSET		;59
+	even
+
+
+Zone6:
+	dc.b	STRAITSET		;00
+	dc.b	STRAITSET,STRAITSET	;01, 02
+	dc.b	OUTSET			;03
+	dc.b	INSET			;04
+	dc.b	STRAITSET		;05
+
+	dc.b	STRAITSET		;06
+	dc.b	STRAITSET		;07
+	dc.b	OUTSET			;08
+	dc.b	FLIPDROPSET		;09
+	dc.b	BUMPSET			;10
+	dc.b	FLIPBUMPSET			;11
+	dc.b	BUMPSET			;12
+	dc.b	INSET			;13
+	dc.b	STRAITSET		;14
+	dc.b	FLIPSTRAITSET		;15
+	dc.b	FLIPOUTSET			;16
+	dc.b	BUMPSET			;17
+	dc.b	INSET			;18
+	dc.b	STRAITSET		;19
+	dc.b	STRAITSET		;20
+	dc.b	STRAITSET		;21	;1st CP
+	dc.b	FLIPSTRAITSET		;22
+	dc.b	FLIPOUTSET			;23
+	dc.b	FLIPDROPSET		;24
+	dc.b	INSET			;25
+	dc.b	STRAITSET		;26
+	dc.b	STRAITSET		;27
+	dc.b	STRAITSET		;28
+	dc.b	OUTSET			;29
+	dc.b	FLIPBUMPSET		;30
+	dc.b	INSET			;31
+	dc.b	STRAITSET		;32
+	dc.b	STRAITSET		;33
+	dc.b	STRAITSET		;34	;2nd CP
+	dc.b	STRAITSET		;35
+	dc.b	STRAITSET		;36
+	dc.b	OUTSET			;37
+	dc.b	DROPSET			;38
+	dc.b	DROPSET			;39
+	dc.b	DROPSET			;40
+	dc.b	DROPSET			;41
+	dc.b	DROPSET			;42
+	dc.b	DROPSET			;43
+	dc.b	DROPSET			;44
+	dc.b	FLIPBUMPSET		;45
+	dc.b	FLIPBUMPSET		;46
+	dc.b	FLIPBUMPSET		;47
+	dc.b	INSET			;52
+	dc.b	STRAITSET		;53
+	dc.b	STRAITSET		;54
+	dc.b	STRAITSET		;55
+	dc.b	STRAITSET		;56
+	dc.b	STRAITSET		;57
+	dc.b	STRAITSET		;58
+	even

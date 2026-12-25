@@ -1,0 +1,8 @@
+ MSCTOOLS.LZH  ----------  SONIC2 driverの作成の際、使用したツールのEXEファイル
+ 　　　　　　　　　　　　　およびソースファイルです。（全てMSC Ver.5.0を使用）
+ DRVSRC.LZH    ----------  MUSIC driverのソースファイル、リストファイルおよび
+ 　　　　　　　　　　　　　作成時に使用したBATファイル類です。
+ MSCDATA.LZH   ----------  MUSIC DATA群です。（作成時に使用したBATファイルも
+ 　　　　　　　　　　　　　入っています。）
+ SNDDATA.LZH   ----------  SOUND EFFECT DATA群です。
+ 

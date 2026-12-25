@@ -1,0 +1,113 @@
+;====================================================================
+;
+;	“ぷよぷよ”ＢＧＭのリクエスト
+;
+;		リクエスト番号はsymbol.asmを参照して下さい。
+;
+;					'93 6/30 K.Yoshinaka
+;
+;====================================================================
+	
+;(タイトル)
+		bgm_title
+	
+;(モード選択)
+		bgm_lanking
+	
+;(ゲームオーバー画面)
+		bgm_gameover
+	
+;(エンディング)
+		bgm_ending
+	
+;(敵キャラクタ紹介デモ)
+		bgm_cast
+	
+;(スタッフロール)
+		bgm_staff
+	
+;(ネームエントリ)
+		bgm_lanking
+	
+;(ふたりでぷよぷよ)
+		bgm_endless
+	
+;(とことんぷよぷよ)
+		bgm_battle
+	
+;(ルール説明デモ)
+		bgm_lanking
+	
+;(ランキング表示)
+		bgm_lanking
+	
+;----------------------------------------
+;	地上デモのＢＧＭリクエスト
+;----------------------------------------
+set_field_bgm:
+	clr.w	d1
+	move.b	stage,d1
+	move.b	tbl_field_bgm(pc,d1.w),d0
+	jsr	bgmout
+	
+	cmpi.b	#7,monster
+	beq	?nt
+	rts
+?nt:
+	move.b	#bgm_harpy,d0		; ハーピー専用リクエスト
+	jmp	sout
+	
+tbl_field_bgm:
+	dc.b	bgm_field0	; lesson#01
+	dc.b	bgm_field0	; lesson#02
+	dc.b	bgm_field0	; lesson#03
+	
+	dc.b	bgm_field0	; stage#01
+	dc.b	bgm_field0	; stage#02
+	dc.b	bgm_field0	; stage#03
+	dc.b	bgm_field0	; stage#04
+	dc.b	bgm_field0	; stage#05
+	dc.b	bgm_field0	; stage#06
+	dc.b	bgm_field0	; stage#07
+	dc.b	bgm_field0	; stage#08
+	dc.b	bgm_field1	; stage#09
+	dc.b	bgm_field1	; stage#10
+	dc.b	bgm_field1	; stage#11
+	dc.b	bgm_field1	; stage#12
+	dc.b	bgm_field2	; final stage
+	
+	dc.b	bgm_field1	; 練習ｽﾃｰｼﾞｴﾝﾃﾞｨﾝｸﾞ
+	
+;--------------------------------------
+;	ひとりでぷよぷよモード
+;--------------------------------------
+	
+;(通常時)
+	dc.b	bgm_battle	; スケルトン
+	dc.b	bgm_battle
+	dc.b	bgm_battle
+	
+	dc.b	bgm_scenario0	; ドラコケンタウロス
+	dc.b	bgm_scenario0
+	dc.b	bgm_scenario0
+	dc.b	bgm_scenario0
+	dc.b	bgm_scenario0
+	dc.b	bgm_scenario0
+	dc.b	bgm_scenario0
+	dc.b	bgm_scenario0
+	
+	dc.b	bgm_scenario1	; ぞう大魔王
+	dc.b	bgm_scenario1
+	dc.b	bgm_scenario1
+	dc.b	bgm_scenario1
+	
+	dc.b	bgm_scenario2	; サタン
+	
+;(危険な時)
+	bgm_warning		; サタン以外
+	bgm_scenario2		; サタン
+	
+		* 危険かどうかの判断は、act.asm を参照のこと
+	
+							end of file.
+

@@ -1,0 +1,13 @@
+;
+;	【マップ　テーブル】
+;
+
+; spot_5
+;	(Hsize  32 Vsize   8)
+
+	set
+
+label	equ	$
+	dc.b	$00,$00
+
+	spt	$00,$0C,$000D+_,$00

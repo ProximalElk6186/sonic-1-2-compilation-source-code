@@ -1,0 +1,94 @@
+	xdef	zonemaptbl
+
+zonemaptbl:
+	dc.w	zone00_0-zonemaptbl
+	dc.w	zone00_1-zonemaptbl
+	dc.w	zone01_0-zonemaptbl
+	dc.w	zone01_1-zonemaptbl
+	dc.w	zone02_0-zonemaptbl
+	dc.w	zone02_1-zonemaptbl
+	dc.w	zone03_0-zonemaptbl
+	dc.w	zone03_1-zonemaptbl
+	dc.w	zone04_0-zonemaptbl
+	dc.w	zone04_1-zonemaptbl
+	dc.w	zone05_0-zonemaptbl
+	dc.w	zone05_1-zonemaptbl
+	dc.w	zone06_0-zonemaptbl
+	dc.w	zone06_1-zonemaptbl
+	dc.w	zone07_0-zonemaptbl
+	dc.w	zone07_1-zonemaptbl
+	dc.w	zone08_0-zonemaptbl
+	dc.w	zone08_1-zonemaptbl
+	dc.w	zone09_0-zonemaptbl
+	dc.w	zone09_1-zonemaptbl
+	dc.w	zone0a_0-zonemaptbl
+	dc.w	zone0a_1-zonemaptbl
+	dc.w	zone0b_0-zonemaptbl
+	dc.w	zone0b_1-zonemaptbl
+	dc.w	zone0c_0-zonemaptbl
+	dc.w	zone0c_1-zonemaptbl
+	dc.w	zone0d_0-zonemaptbl
+	dc.w	zone0d_1-zonemaptbl
+	dc.w	zone0e_0-zonemaptbl
+	dc.w	zone0e_1-zonemaptbl
+	dc.w	zone0f_0-zonemaptbl
+	dc.w	zone0f_1-zonemaptbl
+	dc.w	zone10_0-zonemaptbl
+	dc.w	zone10_1-zonemaptbl
+
+zone01_0:
+zone01_1:
+zone02_0:
+zone02_1:
+zone03_0:
+zone03_1:
+zone09_0:
+zone09_1:
+
+zone00_0:
+	include	maptblcmp/zone000c.tbl
+zone00_1:
+	include	maptblcmp/zone001c.tbl
+zone04_0:
+	include	maptblcmp/zone040c.tbl
+zone04_1:
+	include	maptblcmp/zone041c.tbl
+zone05_0:
+zone05_1:
+	include	maptblcmp/zone050c.tbl
+zone06_0:
+zone06_1:
+	include	maptblcmp/zone060c.tbl
+zone07_0:
+	include	maptblcmp/zone070c.tbl
+zone07_1:
+	include	maptblcmp/zone071c.tbl
+zone08_0:
+zone08_1:
+*	include	maptblcmp/zone080c.tbl
+zone0a_0:
+	include	maptblcmp/zone0a0c.tbl
+zone0a_1:
+	include	maptblcmp/zone0a1c.tbl
+zone0b_0:
+	include	maptblcmp/zone0b0c.tbl
+zone0b_1:
+	include	maptblcmp/zone0b1c.tbl
+zone0c_0:
+	include	maptblcmp/zone0c0c.tbl
+zone0c_1:
+	include	maptblcmp/zone0c1c.tbl
+zone0d_0:
+	include	maptblcmp/zone0d0c.tbl
+zone0d_1:
+	include	maptblcmp/zone0d1c.tbl
+zone0e_0:
+zone0e_1:
+	include	maptblcmp/zone0e0c.tbl
+zone0f_0:
+	include	maptblcmp/zone0f0c.tbl
+zone0f_1:
+	include	maptblcmp/zone0f1c.tbl
+zone10_0:
+zone10_1:
+	include	maptblcmp/zone100c.tbl

@@ -1,0 +1,214 @@
+;======================================================
+;	ram assign ($ff0000 - $ffffff)
+;======================================================
+blockwork	equ	$ff0000		;$a600:(83screen) block number save work
+screenmap	equ	$ffa600		;$200: screen map
+colorsave	equ	$ffa800		;$40:  (palet0,1) color data work
+blockcol	equ	$ffa840		;$300: block colition
+savesnm		equ	$ffab40		;2: 
+scrxnmsave	equ	$ffab42		;2: 
+scrynmsave	equ	$ffab44		;2: 
+cgblock		equ	$ffab46		;$24ba:(9402 byte) cg load work
+blocktbl2	equ	$ffb800		;$1800:(768 block) block table work
+blocktbl	equ	$ffd000		;$1800:(768 block) block table work
+
+word_adr	.section	high32k
+
+;------------------------------------------------------------------------------
+;	$ffe800 - $ffefff ( boxcopy save buffer )
+blocksave	equ	$e800		;$800: (4screen) boxcopy save buffer
+
+;------------------------------------------------------------------------------
+;	$fff000 - $fff9ff ( screen buffer )
+scrbuf_b	equ	$f000		;$1000:(32x28cell) screen buffer
+
+;------------------------------------------------------------------------------
+;	$fffa00 (word)
+
+gmmode		equ	$fa00		;2: game mode number
+mptimer		equ	$fa02		;2: multi purpose timer (inc. timer)
+swdata1		equ	$fa04		;2: joy_stick 1 switch data (+1 edge)
+sbufadr		equ	$fa06		;4: now sprite buffer address save
+dmastack	equ	$fa0a		;4: from wram to vram dma data stack
+sprpage		equ	$fa0e		;2: sprite set number ( max.80 )
+x_base		equ	$fa10		;2: 
+y_base		equ	$fa12		;2: 
+blockmax	equ	$fa14		;2: block max number
+blocknm		equ	$fa16		;2: block number
+optionmode	equ	$fa18		;2: option exeno
+intmode		equ	$fa1a		;2: interrupt mode number
+optcnt1		equ	$fa1c		;2: option1 exeno
+optcnt7		equ	$fa1e		;2: option7 exeno
+optcnt9		equ	$fa20		;2: option9 exeno
+optcntsave	equ	$fa22		;2: option exeno save
+blockbase	equ	$fa24		;2: block show counter
+bstimer		equ	$fa26		;2: block show counter move timer
+blkrevers	equ	$fa28		;2: block revers flag
+nocolflag	equ	$fa2a		;2: no col flag
+
+curadr		equ	$fa40		;4: 
+cursx		equ	$fa44		;2: 
+cursy		equ	$fa46		;2: 
+curadrsave	equ	$fa48		;4: 
+cursxsave	equ	$fa4c		;2: 
+cursysave	equ	$fa4e		;2: 
+curadrsave1	equ	$fa50		;4: 
+cursxsave1	equ	$fa54		;2: 
+cursysave1	equ	$fa56		;2: 
+colorcnt	equ	$fa58		;2: 
+mapcnt		equ	$fa5a		;2: 
+maptimer	equ	$fa5c		;2: 
+
+int_flg		equ	$fa70		;1: interrupt syncro flag
+linkdata	equ	$fa71		;1: link_data save
+nullflg		equ	$fa72		;1: 
+;dummy		equ	$fa73		;1: 
+crossflg	equ	$fa74		;1: 
+
+colorwk		equ	$fa80		;$80: (palet0,1) color data work
+;------------------------------------------------------------------------------
+;	$fff400 ~ $fff7ff ( buffer )
+
+sprbuf		equ	$fb00		;$80: sprite data buffer
+bitdevwk	equ	$fb80		;$200: 'bitdev' scratch ram
+actwk0		equ	$fd80		;$40: action work 0
+actwk1		equ	$fdc0		;$40: action work 1
+;------------------------------------------------------------------------------
+;	$fffe00 ~ $ffffff ( stack & no clear ram )
+
+lflag		equ	$fe00		;1: 
+sflag		equ	$fe01		;1: 
+savenm		equ	$fe02		;2: 
+scrxnm		equ	$fe04		;2: 
+scrynm		equ	$fe06		;2: 
+x_size		equ	$fe08		;2: 
+y_size		equ	$fe0a		;2: 
+blockadr	equ	$fe0c		;4: block table address
+
+resetflg	equ	$fffc		;4:
+
+	.CODE
+
+;======================================================
+;	assign etc.
+;======================================================
+;-----------------------------------------
+;	actwk assign
+;-----------------------------------------
+
+actcnt		equ	2		;action work number
+actwide		equ	$40		;action work size
+
+actno		equ	$00		;2: action jump number
+actflg		equ	$02		;1: action status flag
+exeno		equ	$03		;1: free flag for user
+sprcolor	equ	$04		;2: color & pattern number set
+pattbl		equ	$06		;4: 
+pattblno	equ	$0a		;1: 
+patno		equ	$0b		;1: 
+pctime		equ	$0c		;1: 
+pctime_b	equ	$0d		;1: 
+
+xposi		equ	$10		;4: v_position
+yposi		equ	$14		;4: h_position
+xspeed		equ	$18		;4: v_speed
+yspeed		equ	$1c		;4: h_speed
+
+xcount		equ	$20		;2: cursol x_counter
+ycount		equ	$22		;2: cursol y_counter
+timer0		equ	$24		;2: cursol move timer 0
+timer1		equ	$26		;2: cursol move timer 1
+
+mvstop		equ	$30		;2: cursol move stop flag
+;------------------------------------------------------------------------------
+;-----------------------------------------
+;	i/o area assign
+;-----------------------------------------
+
+vdp_data	equ	$c00000		;data set
+vdp_cmd		equ	$c00004		;v_ram address set & register set etc.
+hv_read		equ	$c00008		;h,v_counter read
+
+port_a		equ	$a10003		;port_a
+port_b		equ	$a10005		;port_b
+port_c		equ	$a10007		;port_c
+cont_a		equ	$a10009		;cont_a
+cont_b		equ	$a1000b		;cont_b
+cont_c		equ	$a1000d		;cont_c
+
+z80sram		equ	$a00000		;z80 s_ram top address
+z80busreq	equ	$a11100		;z80 bus request
+z80reset	equ	$a11200		;z80 reset
+
+;-----------------------------------------
+;	switch assign
+;-----------------------------------------
+
+bit_s		equ	7
+bit_a		equ	6
+bit_c		equ	5
+bit_b		equ	4
+bit_r		equ	3
+bit_l		equ	2
+bit_d		equ	1
+bit_u		equ	0
+
+;-----------------------------------------
+;	color number
+;-----------------------------------------
+
+col0		equ	0000000000000000b
+col1		equ	0010000000000000b
+col2		equ	0100000000000000b
+col3		equ	0110000000000000b
+
+;-----------------------------------------
+;	assign
+;-----------------------------------------
+
+endmk		equ	-1
+
+bnumber		equ	770		;block number (exp.10,20,30....)
+screenxb	equ	16		;screen x_block number
+screenyb	equ	14		;screen y_block number
+
+s0		equ	$02
+s1		equ	$03
+s2		equ	$04
+s3		equ	$05
+s4		equ	$06
+s5		equ	$07
+s6		equ	$08
+s7		equ	$09
+s8		equ	$0a
+s9		equ	$0b
+
+aa		equ	$0c
+bb		equ	$0d
+cc		equ	$0e
+dd		equ	$0f
+ee		equ	$10
+ff		equ	$11
+gg		equ	$12
+hh		equ	$13
+ii		equ	$14
+jj		equ	$15
+kk		equ	$16
+ll		equ	$17
+mm		equ	$18
+nn		equ	$19
+oo		equ	$1a
+pp		equ	$1b
+qq		equ	$1c
+rr		equ	$1d
+ss		equ	$1e
+tt		equ	$1f
+uu		equ	$20
+vv		equ	$21
+ww		equ	$22
+xx		equ	$23
+yy		equ	$24
+zz		equ	$25
+sc		equ	$01
+
+

@@ -1,0 +1,306 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+FACE_00                          094738        TITLE_m.obj
+k_arm_00                         04C2D4        k_arm_m.obj
+k_arm_01                         04C2E4        k_arm_m.obj
+k_arm_02                         04C2FA        k_arm_m.obj
+k_arm_03                         04C310        k_arm_m.obj
+k_arm_04                         04C33A        k_arm_m.obj
+k_arm_05                         04C368        k_arm_m.obj
+k_arm_06                         04C394        k_arm_m.obj
+k_arm_07                         04C3B8        k_arm_m.obj
+k_arm_08                         04C3E0        k_arm_m.obj
+k_arm_09                         04C40E        k_arm_m.obj
+k_coc_00                         03F30C        k_coc_m.obj
+k_coc_01                         03F320        k_coc_m.obj
+k_coc_02                         03F33A        k_coc_m.obj
+k_coc_03                         03F34C        k_coc_m.obj
+k_coc_04                         03F364        k_coc_m.obj
+k_coc_05                         03F384        k_coc_m.obj
+k_coc_06                         03F3AC        k_coc_m.obj
+k_coc_07                         03F3CE        k_coc_m.obj
+k_dav_00                         042C96        k_dav_m.obj
+k_dav_01                         042CAA        k_dav_m.obj
+k_dav_02                         042CC8        k_dav_m.obj
+k_dav_03                         042CE4        k_dav_m.obj
+k_dav_04                         042D0E        k_dav_m.obj
+k_dav_05                         042D22        k_dav_m.obj
+k_dav_06                         042D4A        k_dav_m.obj
+k_dra_00                         045D24        k_dra_m.obj
+k_dra_01                         045D34        k_dra_m.obj
+k_dra_02                         045D52        k_dra_m.obj
+k_dra_03                         045D70        k_dra_m.obj
+k_dra_04                         045D92        k_dra_m.obj
+k_dra_05                         045DC2        k_dra_m.obj
+k_dra_06                         045DD2        k_dra_m.obj
+k_dra_07                         045DEC        k_dra_m.obj
+k_dra_08                         045E06        k_dra_m.obj
+k_dyn_00                         04055A        k_dyn_m.obj
+k_dyn_01                         04056E        k_dyn_m.obj
+k_dyn_02                         040586        k_dyn_m.obj
+k_dyn_03                         04059A        k_dyn_m.obj
+k_dyn_04                         0405B4        k_dyn_m.obj
+k_dyn_05                         0405D0        k_dyn_m.obj
+k_dyn_06                         0405EC        k_dyn_m.obj
+k_dyn_07                         040608        k_dyn_m.obj
+k_dyn_08                         04061C        k_dyn_m.obj
+k_dyn_09                         040636        k_dyn_m.obj
+k_dyn_10                         040650        k_dyn_m.obj
+k_fra_00                         03DFCC        k_fra_s.obj
+k_fra_01                         03DFDC        k_fra_s.obj
+k_fra_02                         03DFF6        k_fra_s.obj
+k_fra_03                         03E006        k_fra_s.obj
+k_fra_04                         03E014        k_fra_s.obj
+k_fra_05                         03E02C        k_fra_s.obj
+k_gro_00                         041C9A        k_gro_m.obj
+k_gro_01                         041CAE        k_gro_m.obj
+k_gro_02                         041CD0        k_gro_m.obj
+k_gro_03                         041CF2        k_gro_m.obj
+k_gro_04                         041D06        k_gro_m.obj
+k_gro_05                         041D2E        k_gro_m.obj
+k_gro_06                         041D42        k_gro_m.obj
+k_gro_07                         041D72        k_gro_m.obj
+k_hum_00                         046FAA        k_hum_m.obj
+k_hum_01                         046FC0        k_hum_m.obj
+k_hum_04                         046FE0        k_hum_m.obj
+k_hum_05                         047002        k_hum_m.obj
+k_hum_06                         047028        k_hum_m.obj
+k_hum_07                         047052        k_hum_m.obj
+k_hum_11                         047076        k_hum_m.obj
+k_hum_12                         047096        k_hum_m.obj
+k_hum_13                         0470B2        k_hum_m.obj
+k_hum_17                         0470CC        k_hum_m.obj
+k_rtn_00                         048712        k_rtn_m.obj
+k_rtn_01                         048720        k_rtn_m.obj
+k_rtn_02                         048736        k_rtn_m.obj
+k_rtn_03                         04874C        k_rtn_m.obj
+k_rtn_04                         048768        k_rtn_m.obj
+k_rtn_05                         048792        k_rtn_m.obj
+k_rtn_06                         0487AE        k_rtn_m.obj
+k_rtn_07                         0487CE        k_rtn_m.obj
+k_scr_00                         03CC84        k_scr_m.obj
+k_scr_01                         03CC98        k_scr_m.obj
+k_scr_02                         03CCB4        k_scr_m.obj
+k_scr_03                         03CCC8        k_scr_m.obj
+k_scr_04                         03CCE8        k_scr_m.obj
+k_scr_05                         03CCFC        k_scr_m.obj
+k_scr_06                         03CD1E        k_scr_m.obj
+k_sir_00                         04B20A        k_sir_m.obj
+k_sir_01                         04B218        k_sir_m.obj
+k_sir_02                         04B232        k_sir_m.obj
+k_sir_03                         04B24E        k_sir_m.obj
+k_sir_04                         04B26C        k_sir_m.obj
+k_sir_05                         04B28E        k_sir_m.obj
+k_sir_06                         04B2B0        k_sir_m.obj
+k_sir_07                         04B2D0        k_sir_m.obj
+k_sir_08                         04B2F4        k_sir_m.obj
+k_sir_12                         04B314        k_sir_m.obj
+k_sir_13                         04B330        k_sir_m.obj
+k_sir_14                         04B350        k_sir_m.obj
+k_skw_00                         049C22        k_skw_m.obj
+k_skw_01                         049C36        k_skw_m.obj
+k_skw_02                         049C4E        k_skw_m.obj
+k_skw_03                         049C6A        k_skw_m.obj
+k_skw_04                         049C7C        k_skw_m.obj
+k_skw_05                         049C90        k_skw_m.obj
+k_skw_06                         049CA4        k_skw_m.obj
+k_skw_07                         049CB8        k_skw_m.obj
+k_skw_08                         049CDA        k_skw_m.obj
+k_skw_09                         049CFC        k_skw_m.obj
+k_skw_10                         049D20        k_skw_m.obj
+k_skw_11                         049D40        k_skw_m.obj
+k_skw_12                         049D60        k_skw_m.obj
+k_spi_00                         0444A6        k_spi_m.obj
+k_spi_01                         0444B8        k_spi_m.obj
+k_spi_02                         0444D8        k_spi_m.obj
+k_spi_03                         0444FA        k_spi_m.obj
+k_spi_04                         04451E        k_spi_m.obj
+k_spi_05                         044544        k_spi_m.obj
+k_spi_06                         044552        k_spi_m.obj
+k_spi_07                         04456E        k_spi_m.obj
+LOG_00                           094716        TITLE_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             030000    099A7F                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* rtn_00.obj                                                                 *
+*    CODE                           030000             03087F       000880   *
+* rtn_01.obj                                                                 *
+*    CODE                           030880             03113F       0008C0   *
+* rtn_02.obj                                                                 *
+*    CODE                           031140             031BFF       000AC0   *
+* rtn_03.obj                                                                 *
+*    CODE                           031C00             0326FF       000B00   *
+* rtn_04.obj                                                                 *
+*    CODE                           032700             0331BF       000AC0   *
+* rtn_05.obj                                                                 *
+*    CODE                           0331C0             033BFF       000A40   *
+* rtn_06.obj                                                                 *
+*    CODE                           033C00             0345FF       000A00   *
+* rtn_07.obj                                                                 *
+*    CODE                           034600             034FBF       0009C0   *
+* rtn_08.obj                                                                 *
+*    CODE                           034FC0             03597F       0009C0   *
+* rtn_09.obj                                                                 *
+*    CODE                           035980             03639F       000A20   *
+* rtn_10.obj                                                                 *
+*    CODE                           0363A0             036DFF       000A60   *
+* rtn_11.obj                                                                 *
+*    CODE                           036E00             03771F       000920   *
+* rtn_12.obj                                                                 *
+*    CODE                           037720             03807F       000960   *
+* rtn_13.obj                                                                 *
+*    CODE                           038080             03893F       0008C0   *
+* rtn_14.obj                                                                 *
+*    CODE                           038940             0391FF       0008C0   *
+* rtn_15.obj                                                                 *
+*    CODE                           039200             039ABF       0008C0   *
+* rtn_16.obj                                                                 *
+*    CODE                           039AC0             03A3DF       000920   *
+* rtn_17.obj                                                                 *
+*    CODE                           03A3E0             03A87F       0004A0   *
+* rtn_18.obj                                                                 *
+*    CODE                           03A880             03AC3F       0003C0   *
+* rtn_19.obj                                                                 *
+*    CODE                           03AC40             03B07F       000440   *
+* rtn_20.obj                                                                 *
+*    CODE                           03B080             03B61F       0005A0   *
+* machine.obj                                                                *
+*    CODE                           03B620             03BA81       000462   *
+* k_scr.obj                                                                  *
+*    CODE                           03BA82             03CC83       001202   *
+* k_scr_m.obj                                                                *
+*    CODE                           03CC84             03CD37       0000B4   *
+* k_fra.obj                                                                  *
+*    CODE                           03CD38             03DFCB       001294   *
+* k_fra_s.obj                                                                *
+*    CODE                           03DFCC             03E037       00006C   *
+* K_FRA_S.obj                                                                *
+*    CODE                           03E038             03E089       000052   *
+* k_coc.obj                                                                  *
+*    CODE                           03E08A             03F30B       001282   *
+* k_coc_m.obj                                                                *
+*    CODE                           03F30C             03F3DF       0000D4   *
+* k_dyn.obj                                                                  *
+*    CODE                           03F3E0             040559       00117A   *
+* k_dyn_m.obj                                                                *
+*    CODE                           04055A             04065D       000104   *
+* k_gro.obj                                                                  *
+*    CODE                           04065E             041C99       00163C   *
+* k_gro_m.obj                                                                *
+*    CODE                           041C9A             041D83       0000EA   *
+* K_DAV.obj                                                                  *
+*    CODE                           041D84             042C95       000F12   *
+* k_dav_m.obj                                                                *
+*    CODE                           042C96             042D5F       0000CA   *
+* k_spi.obj                                                                  *
+*    CODE                           042D60             0444A5       001746   *
+* k_spi_m.obj                                                                *
+*    CODE                           0444A6             04457D       0000D8   *
+* k_dra.obj                                                                  *
+*    CODE                           04457E             045D23       0017A6   *
+* k_dra_m.obj                                                                *
+*    CODE                           045D24             045E29       000106   *
+* K_hum.obj                                                                  *
+*    CODE                           045E2A             046FA9       001180   *
+* k_hum_m.obj                                                                *
+*    CODE                           046FAA             0470EF       000146   *
+* K_rtn.obj                                                                  *
+*    CODE                           0470F0             048711       001622   *
+* k_rtn_m.obj                                                                *
+*    CODE                           048712             0487E1       0000D0   *
+* K_skw.obj                                                                  *
+*    CODE                           0487E2             049C21       001440   *
+* k_skw_m.obj                                                                *
+*    CODE                           049C22             049D73       000152   *
+* K_sir.obj                                                                  *
+*    CODE                           049D74             04B209       001496   *
+* k_sir_m.obj                                                                *
+*    CODE                           04B20A             04B36F       000166   *
+* K_arm.obj                                                                  *
+*    CODE                           04B370             04C2D3       000F64   *
+* k_arm_m.obj                                                                *
+*    CODE                           04C2D4             04C431       00015E   *
+* open_chr.obj                                                               *
+*    CODE                           04C432             04CBB7       000786   *
+* IWA.obj                                                                    *
+*    CODE                           04CBB8             04D663       000AAC   *
+* PASS.obj                                                                   *
+*    CODE                           04D664             04F9B9       002356   *
+* waku.obj                                                                   *
+*    CODE                           04F9BA             04F9FB       000042   *
+* ascii_00.obj                                                               *
+*    CODE                           04F9FC             04FCED       0002F2   *
+* COC_00.obj                                                                 *
+*    CODE                           04FCEE             050A73       000D86   *
+* FRA.obj                                                                    *
+*    CODE                           050A74             051CDB       001268   *
+* DAV.obj                                                                    *
+*    CODE                           051CDC             052C97       000FBC   *
+* DYN.obj                                                                    *
+*    CODE                           052C98             053A65       000DCE   *
+* ARM_00.obj                                                                 *
+*    CODE                           053A66             0549F7       000F92   *
+* ARM_05.obj                                                                 *
+*    CODE                           0549F8             054D73       00037C   *
+* DRA.obj                                                                    *
+*    CODE                           054D74             0559DB       000C68   *
+* SPI.obj                                                                    *
+*    CODE                           0559DC             0565F3       000C18   *
+* SIR.obj                                                                    *
+*    CODE                           0565F4             0571E9       000BF6   *
+* HUM.obj                                                                    *
+*    CODE                           0571EA             0582BD       0010D4   *
+* GRO.obj                                                                    *
+*    CODE                           0582BE             059045       000D88   *
+* ALL.obj                                                                    *
+*    CODE                           059046             05A0EB       0010A6   *
+* SKW.obj                                                                    *
+*    CODE                           05A0EC             05AF07       000E1C   *
+* SCR.obj                                                                    *
+*    CODE                           05AF08             05C1B7       0012B0   *
+* TITLE.obj                                                                  *
+*    CODE                           090000             094715       004716   *
+* TITLE_m.obj                                                                *
+*    CODE                           094716             0947A1       00008C   *
+* END2.obj                                                                   *
+*    CODE                           0947A2             095FC5       001824   *
+* SEGA.obj                                                                   *
+*    CODE                           095FC6             09755F       00159A   *
+* level.obj                                                                  *
+*    CODE                           097560             097B01       0005A2   *
+* level2.obj                                                                 *
+*    CODE                           097B02             097DA1       0002A0   *
+* rtn_21.obj                                                                 *
+*    CODE                           097DA2             098701       000960   *
+* rtn_22.obj                                                                 *
+*    CODE                           098702             099041       000940   *
+* rtn_23.obj                                                                 *
+*    CODE                           099042             099981       000940   *
+* SPOT.obj                                                                   *
+*    CODE                           099982             099B7F       0001FE   *
+******************************************************************************
+
+                  Linker Output Filename : robo.s28
+                  Disk Listing  Filename : robo.map
+                  Symbol Table  Filename : robo.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

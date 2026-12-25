@@ -1,0 +1,100 @@
+macro dir
+echo off
+exec dir %1
+
+macro type
+echo off
+exec type %1
+
+macro tp
+echo off
+exec tp %1
+
+macro mini
+echo off
+exec mini %1
+
+macro ed
+l a:\m5\ed11\ed11.s28
+
+macro symed
+l a:\m5\ed11\ed11.evt
+
+macro se
+l HEGSE.s28
+
+macro symse
+l HEGSE.evt
+
+macro sng
+l HEGSNG.s28
+
+macro symsng
+l HEGSNG.evt
+
+macro cnt
+l HEGCNT.s28
+
+macro symcnt
+l HEGCNT.evt
+
+macro bnk
+l HEGBNK.s28
+
+macro vdt
+l HEGVDT.s28
+
+macro symbnk
+l HEGBNK.evt
+
+macro setup
+ed
+cnt
+sng
+se
+
+macro all
+cnt
+sng
+se
+
+macro dr
+e/n 0a11100=100
+e/b 0a01fff=%1
+e/n 0a11100=000
+
+macro ky
+echo kill
+stop
+e/b 0ffd30a=0%1
+g
+
+macro ky1
+echo kill
+stop
+e/b 0ffd00a=0%1
+g
+
+macro i0
+e/n/b 0a82001=010
+
+macro i1
+e/n/b 0a82001=013
+
+macro i2
+e/n/b 0a82001=014
+
+macro i3
+e/n/b 0a82001=016
+
+macro wr
+e/n/b 0a87001=01f
+
+macro prg
+ma 70000,7ffff=ro
+f/b 70000,7ffff,0ff
+l hegbnk.s28
+l hegvdt.s28
+sa hegbnk,71990,7ffff
+
+

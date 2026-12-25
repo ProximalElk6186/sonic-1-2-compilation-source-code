@@ -1,0 +1,1848 @@
+;
+;	Map table
+;
+ply001:
+; S01              Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$05,$0000,$f8
+	spno	$f0,$03,$0004,$f0
+	spno	$f8,$09,$0008,$f8
+	spno	$08,$09,$000e,$f8
+
+ply002:
+; S02              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0b,$0000,$f0
+	spno	$08,$09,$000c,$f8
+
+ply003:
+; S03              Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$03,$0000,$f0
+	spno	$e8,$05,$0004,$f8
+	spno	$f8,$05,$0008,$f8
+	spno	$08,$09,$000c,$f8
+
+ply004:
+; S04              Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$03,$0000,$f0
+	spno	$e8,$05,$0004,$f8
+	spno	$f8,$05,$0008,$f8
+	spno	$08,$09,$000c,$f8
+
+ply005:
+; S05              Hsize 032 Vsize 048
+	dc.b	$00,$05
+
+	spno	$e8,$03,$0000,$f0
+	spno	$e8,$05,$0004,$f8
+	spno	$f8,$05,$0008,$f8
+	spno	$08,$01,$000c,$f8
+	spno	$08,$05,$000e,$00
+
+ply006:
+; S06              Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$03,$0000,$f0
+	spno	$e8,$07,$0004,$f8
+	spno	$08,$09,$000c,$f8
+
+ply007:
+; S07              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f8,$0b,$0000,$f0
+	spno	$08,$01,$000c,$08
+
+ply008:
+; S08              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f8,$0b,$0000,$ec
+	spno	$08,$05,$000c,$04
+
+ply009:
+; S09              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f8,$0b,$0000,$ec
+	spno	$08,$05,$000c,$04
+
+ply010:
+; S10              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0b,$0000,$f0
+	spno	$08,$0d,$000c,$f0
+
+ply011:
+; S11              Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$05,$0000,$f8
+	spno	$f0,$03,$0004,$f0
+	spno	$f8,$09,$0008,$f8
+	spno	$08,$09,$000e,$f8
+
+ply012:
+; S12              Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$f0,$03,$0000,$f0
+	spno	$e8,$05,$0004,$f8
+	spno	$f8,$05,$0008,$f8
+	spno	$08,$09,$000c,$f8
+
+;
+;	Map table
+;
+ply013:
+; S01              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$00,$01,$0008,$ec
+	spno	$f8,$0f,$000a,$f4
+
+ply014:
+; S02              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$00,$01,$0008,$ec
+	spno	$f8,$0b,$000a,$f4
+	spno	$00,$01,$0016,$0c
+
+ply015:
+; S03              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$09,$0008,$f4
+	spno	$08,$05,$000e,$f4
+
+ply016:
+; S04              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+
+ply017:
+; S05              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+	spno	$f8,$01,$0016,$0c
+
+ply018:
+; S06              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$f4
+	spno	$00,$01,$0006,$ec
+	spno	$f8,$0b,$0008,$f4
+	spno	$00,$01,$0014,$0c
+
+ply019:
+; S07              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$09,$0008,$f4
+	spno	$08,$05,$000e,$f4
+
+ply020:
+; S08              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$0b,$0008,$f4
+
+;
+;	Map table
+;
+ply021:
+; S45R_1           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$e8
+	spno	$f8,$09,$0006,$e8
+	spno	$f0,$05,$000c,$00
+	spno	$08,$01,$0010,$f8
+
+ply022:
+; S45R_2           Hsize 048 Vsize 048
+	dc.b	$00,$05
+
+	spno	$e8,$09,$0000,$e8
+	spno	$e8,$01,$0006,$00
+	spno	$f8,$0d,$0008,$e8
+	spno	$f8,$05,$0010,$08
+	spno	$08,$01,$0014,$f8
+
+ply023:
+; S45R_3           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$07,$0000,$e8
+	spno	$e8,$03,$0008,$f8
+	spno	$f0,$01,$000c,$00
+	spno	$00,$05,$000e,$00
+
+ply024:
+; S45R_4           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$e8
+	spno	$e8,$01,$0006,$00
+	spno	$f8,$05,$0008,$e8
+	spno	$f8,$0b,$000c,$f8
+
+ply025:
+; S45R_5           Hsize 048 Vsize 048
+	dc.b	$00,$05
+
+	spno	$e8,$09,$0000,$e8
+	spno	$e8,$01,$0006,$00
+	spno	$f8,$0d,$0008,$e8
+	spno	$f0,$01,$0010,$08
+	spno	$08,$05,$0012,$f0
+
+ply026:
+; S45R_6           Hsize 048 Vsize 048
+	dc.b	$00,$05
+
+	spno	$e8,$09,$0000,$e8
+	spno	$e8,$01,$0006,$00
+	spno	$f8,$0d,$0008,$e8
+	spno	$f8,$05,$0010,$08
+	spno	$08,$01,$0014,$f8
+
+ply027:
+; S45R_7           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$07,$0000,$e8
+	spno	$e8,$03,$0008,$f8
+	spno	$f0,$01,$000c,$00
+	spno	$00,$05,$000e,$00
+
+ply028:
+; S45R_8           Hsize 048 Vsize 048
+	dc.b	$00,$05
+
+	spno	$e8,$09,$0000,$e8
+	spno	$f8,$09,$0006,$e8
+	spno	$f0,$01,$000c,$00
+	spno	$08,$01,$000e,$f8
+	spno	$00,$05,$0010,$00
+
+;
+;	Map table
+;
+ply029:
+; S90R_1           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$0b,$0008,$fc
+	spno	$08,$05,$0014,$04
+
+ply030:
+; S90R_2           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$0b,$0008,$fc
+	spno	$08,$05,$0014,$04
+
+ply031:
+; S90R_3           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$03,$0008,$fc
+	spno	$f8,$05,$000c,$04
+
+ply032:
+; S90R_4           Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$0b,$0008,$fc
+
+ply033:
+; S90R_5           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$05,$0008,$fc
+	spno	$f8,$0b,$000c,$fc
+
+ply034:
+; S90R_6           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$0b,$0008,$fc
+	spno	$08,$05,$0014,$04
+
+ply035:
+; S90R_7           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$03,$0008,$fc
+	spno	$f8,$05,$000c,$04
+
+ply036:
+; S90R_8           Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$0b,$0008,$fc
+
+;
+;	Map table
+;
+ply037:
+; S135R_1          Hsize 048 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$05,$0000,$f0
+	spno	$00,$07,$0004,$e8
+	spno	$00,$0d,$000c,$f8
+	spno	$10,$01,$0014,$f8
+
+ply038:
+; S135R_2          Hsize 048 Vsize 064
+	dc.b	$00,$05
+
+	spno	$e0,$05,$0000,$f8
+	spno	$f0,$09,$0004,$f0
+	spno	$00,$07,$000a,$e8
+	spno	$00,$0d,$0012,$f8
+	spno	$10,$01,$001a,$f8
+
+ply039:
+; S135R_3          Hsize 048 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f0
+	spno	$00,$07,$0008,$e8
+	spno	$00,$05,$0010,$f8
+	spno	$10,$01,$0014,$f8
+
+ply040:
+; S135R_4          Hsize 048 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f0
+	spno	$00,$07,$0008,$e8
+	spno	$00,$09,$0010,$f8
+	spno	$10,$01,$0016,$f8
+
+ply041:
+; S135R_5          Hsize 048 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$09,$0000,$f0
+	spno	$00,$07,$0006,$e8
+	spno	$00,$0d,$000e,$f8
+	spno	$10,$01,$0016,$f8
+
+ply042:
+; S135R_6          Hsize 048 Vsize 064
+	dc.b	$00,$05
+
+	spno	$e0,$05,$0000,$f8
+	spno	$f0,$09,$0004,$f0
+	spno	$00,$07,$000a,$e8
+	spno	$00,$0d,$0012,$f8
+	spno	$10,$01,$001a,$f8
+
+ply043:
+; S135R_7          Hsize 048 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f0
+	spno	$00,$07,$0008,$e8
+	spno	$00,$05,$0010,$f8
+	spno	$10,$01,$0014,$f8
+
+ply044:
+; S135R_8          Hsize 048 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f0
+	spno	$00,$07,$0008,$e8
+	spno	$00,$09,$0010,$f8
+	spno	$10,$01,$0016,$f8
+
+;
+;	Map table
+;
+ply045:
+; S01              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+
+ply046:
+; S02              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+
+ply047:
+; S03              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+
+ply048:
+; S04              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+
+;
+;	Map table
+;
+ply049:
+; S45R_1           Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$ec
+	spno	$e8,$01,$0006,$04
+	spno	$f8,$0d,$0008,$f4
+	spno	$08,$09,$0010,$fc
+
+ply050:
+; S45R_2           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$0d,$0008,$f4
+	spno	$08,$09,$0010,$f4
+
+ply051:
+; S45R_3           Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$ec
+	spno	$e8,$01,$0006,$04
+	spno	$f8,$0d,$0008,$f4
+	spno	$08,$09,$0010,$fc
+
+ply052:
+; S45R_4           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$0d,$0008,$f4
+	spno	$08,$09,$0010,$f4
+
+;
+;	Map table
+;
+ply053:
+; S90R_1           Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$0b,$0008,$fc
+
+ply054:
+; S90R_2           Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$0b,$0008,$fc
+
+ply055:
+; S90R_3           Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$0b,$0008,$fc
+
+ply056:
+; S90R_4           Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$f0,$0b,$0008,$fc
+
+;
+;	Map table
+;
+ply057:
+; S135R_1          Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$01,$0000,$f4
+	spno	$f8,$07,$0002,$ec
+	spno	$e8,$0b,$000a,$fc
+
+ply058:
+; S135R_2          Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$0b,$0008,$fc
+
+ply059:
+; S135R_3          Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$01,$0000,$f4
+	spno	$f8,$07,$0002,$ec
+	spno	$e8,$0b,$000a,$fc
+
+ply060:
+; S135R_4          Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$0b,$0008,$fc
+
+;
+;	Map table
+;
+ply061:
+; B01              Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply062:
+; B02              Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply063:
+; B03              Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply064:
+; B04              Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply065:
+; B05              Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+;
+;	Map table
+;
+ply066:
+; SPIN_0           Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply067:
+; SPIN_1           Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply068:
+; SPIN_2           Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply069:
+; SPIN_3           Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply070:
+; SPIN_4           Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply071:
+; SPIN_5           Hsize 032 Vsize 032
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+;
+;	Map table
+;
+ply072:
+; PUSH1            Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f8
+	spno	$f8,$09,$0006,$f8
+	spno	$08,$0d,$000c,$f0
+
+ply073:
+; PUSH2            Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f8
+	spno	$f8,$09,$0006,$f8
+	spno	$08,$09,$000c,$f8
+
+ply074:
+; PUSH3            Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f8
+	spno	$f8,$09,$0006,$f8
+	spno	$08,$0d,$000c,$f0
+
+ply075:
+; PUSH4            Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f8
+	spno	$f8,$09,$0006,$f8
+	spno	$08,$09,$000c,$f8
+
+;
+;	Map table
+;
+ply076:
+; SIT01            Hsize 032 Vsize 048
+	dc.b	$00,$01
+
+	spno	$f8,$0b,$0000,$f8
+
+ply077:
+; SIT02            Hsize 032 Vsize 048
+	dc.b	$00,$01
+
+	spno	$f8,$0f,$0000,$f0
+
+;
+;	Map table
+;
+ply078:
+; DAMEGI           Hsize 040 Vsize 032
+	dc.b	$00,$02
+
+	spno	$f8,$01,$0000,$ec
+	spno	$f0,$0f,$0002,$f4
+
+;
+;	Map table
+;
+ply079:
+; SUBERU.DS        Hsize 040 Vsize 032
+	dc.b	$00,$02
+
+	spno	$f0,$03,$0000,$ec
+	spno	$f0,$0f,$0004,$f4
+
+;
+;	Map table
+;
+ply080:
+; S_T1             Hsize 048 Vsize 032
+	dc.b	$00,$03
+
+	spno	$f0,$0f,$0000,$e8
+	spno	$f0,$01,$0010,$08
+	spno	$00,$05,$0012,$08
+
+ply081:
+; S_T2             Hsize 048 Vsize 032
+	dc.b	$00,$03
+
+	spno	$f0,$0f,$0000,$e8
+	spno	$f0,$01,$0010,$08
+	spno	$00,$05,$0012,$08
+
+ply082:
+; S_T3             Hsize 024 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0b,$0000,$f4
+	spno	$08,$09,$000c,$f4
+
+ply083:
+; S_T4             Hsize 024 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0b,$0000,$f4
+	spno	$08,$09,$000c,$f4
+
+;
+;	Map table
+;
+ply084:
+; S_D01            Hsize 056 Vsize 032
+	dc.b	$00,$03
+
+	spno	$f8,$05,$0000,$ec
+	spno	$f0,$0b,$0004,$fc
+	spno	$f0,$01,$0010,$14
+
+ply085:
+; S_D02            Hsize 048 Vsize 032
+	dc.b	$00,$04
+
+	spno	$f0,$01,$0000,$e8
+	spno	$f0,$07,$0002,$f0
+	spno	$f0,$07,$080a,$00
+	spno	$f0,$01,$0812,$10
+
+ply086:
+; S_DO3            Hsize 056 Vsize 032
+	dc.b	$00,$03
+
+	spno	$f0,$01,$0000,$e4
+	spno	$f0,$0b,$0002,$ec
+	spno	$f8,$01,$000e,$04
+
+ply087:
+; S2_DO1           Hsize 056 Vsize 032
+	dc.b	$00,$03
+
+	spno	$f8,$05,$0000,$ec
+	spno	$f0,$0b,$0004,$fc
+	spno	$f0,$01,$0010,$14
+
+;
+;	Map table
+;
+ply090:
+; SUU              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0f,$0006,$ec
+	spno	$08,$01,$0016,$0c
+
+;
+;	Map table
+;
+ply091:
+; EXIT1            Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0b,$0000,$f0
+	spno	$08,$05,$000c,$f8
+
+;
+;	Map table
+;
+ply092:
+; DAI1             Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$01,$0000,$ec
+	spno	$e8,$0b,$0002,$f4
+	spno	$e8,$01,$000e,$0c
+	spno	$08,$0d,$0010,$f4
+
+ply093:
+; DAI2             Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$01,$0000,$ec
+	spno	$e8,$0b,$0002,$f4
+	spno	$e8,$01,$000e,$0c
+	spno	$08,$0d,$0010,$f4
+
+ply094:
+; DAI3             Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$e8,$01,$0008,$0c
+	spno	$f8,$0b,$000a,$f4
+
+;
+;	Map table
+;
+ply095:
+; S_S1             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f0
+	spno	$f8,$0b,$0006,$f0
+	spno	$f8,$01,$0012,$08
+
+ply096:
+; S_S2             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0b,$0000,$f0
+	spno	$f8,$01,$000c,$08
+	spno	$08,$05,$000e,$f8
+
+ply097:
+; S_S3             Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$0b,$0000,$f0
+	spno	$00,$01,$000c,$08
+
+ply098:
+; S_S4             Hsize 032 Vsize 048
+	dc.b	$00,$01
+
+	spno	$f0,$0f,$0000,$f0
+
+ply099:
+; S_S5             Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f8,$0b,$0000,$f0
+	spno	$00,$01,$000c,$08
+
+ply100:
+; S_S6             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$01,$0000,$00
+	spno	$f8,$0b,$0002,$f0
+	spno	$f8,$01,$000e,$08
+
+ply101:
+; S_S7             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$09,$0000,$f0
+	spno	$f8,$0b,$0006,$f0
+	spno	$f0,$03,$0012,$08
+
+ply102:
+; S_S8             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$05,$0000,$f8
+	spno	$f8,$0b,$0004,$f0
+	spno	$f8,$01,$0010,$08
+
+ply103:
+; S_S9             Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$0b,$0000,$f0
+	spno	$f8,$01,$000c,$08
+
+ply104:
+; S_S10            Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f8,$01,$0000,$f0
+	spno	$f8,$0b,$0002,$f8
+
+ply105:
+; S_S11            Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$05,$0000,$f0
+	spno	$f8,$0b,$0004,$f0
+	spno	$f8,$01,$0010,$08
+
+ply106:
+; S_S12            Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$05,$0000,$f0
+	spno	$f8,$0f,$0004,$f0
+
+;
+;	Map table
+;
+ply107:
+; HANG_1           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$03,$0008,$fc
+	spno	$08,$09,$000c,$fc
+
+ply108:
+; HANG_2           Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$07,$0000,$ec
+	spno	$e8,$03,$0008,$fc
+	spno	$08,$09,$000c,$fc
+
+;
+;	Map table
+;
+ply109:
+; S01              Hsize 032 Vsize 048
+	dc.b	$00,$01
+
+	spno	$08,$0b,$0000,$00
+
+ply110:
+; S02              Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$00,$0b,$0000,$00
+	spno	$08,$01,$000c,$18
+	spno	$20,$09,$000e,$00
+
+ply111:
+; S03              Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$00,$0a,$0000,$00
+	spno	$18,$00,$0009,$18
+	spno	$18,$0a,$000a,$00
+
+ply112:
+; S04              Hsize 032 Vsize 048
+	dc.b	$00,$05
+
+	spno	$00,$08,$0000,$00
+	spno	$08,$01,$0003,$00
+	spno	$08,$05,$0005,$08
+	spno	$18,$0a,$0009,$00
+	spno	$18,$00,$0012,$18
+
+ply113:
+; S05              Hsize 032 Vsize 048
+	dc.b	$00,$05
+
+	spno	$00,$08,$0000,$00
+	spno	$08,$01,$0003,$00
+	spno	$08,$05,$0005,$08
+	spno	$18,$0a,$0009,$00
+	spno	$18,$00,$0012,$18
+
+;
+;	Map table
+;
+ply114:
+; S01              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$0a,$0009,$f0
+
+ply115:
+; S02              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$0a,$0009,$f0
+
+ply116:
+; S03              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$0a,$0009,$f0
+
+ply117:
+; S11              Hsize 032 Vsize 048
+
+ply118:
+; S12              Hsize 032 Vsize 048
+
+;
+;	Map table
+;
+ply117:
+; S01A             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$04,$01,$000c,$ec
+	spno	$fc,$0f,$000e,$f4
+
+ply118:
+; S02A             Hsize 040 Vsize 056
+	dc.b	$00,$04
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$04,$01,$000c,$ec
+	spno	$fc,$0b,$000e,$f4
+	spno	$04,$01,$001a,$0c
+
+ply119:
+; S03A             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$fc,$09,$000c,$f4
+	spno	$0c,$05,$0012,$f4
+
+ply120:
+; S04A             Hsize 040 Vsize 056
+	dc.b	$00,$02
+
+	spno	$e4,$0a,$0000,$f4
+	spno	$fc,$0f,$0009,$ec
+
+ply121:
+; S05A             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0a,$0000,$f4
+	spno	$fc,$0f,$0009,$ec
+	spno	$fc,$01,$0019,$0c
+
+ply122:
+; S06A             Hsize 040 Vsize 056
+	dc.b	$00,$04
+
+	spno	$e4,$0a,$0000,$f4
+	spno	$04,$01,$0009,$ec
+	spno	$fc,$0b,$000b,$f4
+	spno	$04,$01,$0017,$0c
+
+ply123:
+; S07A             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$fc,$09,$000c,$f4
+	spno	$0c,$05,$0012,$f4
+
+ply124:
+; S08A             Hsize 040 Vsize 056
+	dc.b	$00,$02
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$fc,$0b,$000c,$f4
+
+ply125:
+; S45R_1A          Hsize 056 Vsize 056
+	dc.b	$00,$04
+
+	spno	$ec,$0d,$0000,$e4
+	spno	$f4,$05,$0008,$04
+	spno	$fc,$09,$000c,$ec
+	spno	$0c,$01,$0012,$fc
+
+ply126:
+; S45R_2A          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$ec,$0d,$0000,$e4
+	spno	$ec,$01,$0008,$04
+	spno	$fc,$0d,$000a,$ec
+	spno	$fc,$05,$0012,$0c
+	spno	$0c,$01,$0016,$fc
+
+ply127:
+; S45R_3A          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$ec,$0a,$0000,$e4
+	spno	$ec,$03,$0009,$fc
+	spno	$04,$00,$000d,$f4
+	spno	$f4,$01,$000e,$04
+	spno	$04,$05,$0010,$04
+
+ply128:
+; S45R_4A          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$e4,$00,$0000,$f4
+	spno	$ec,$0d,$0001,$e4
+	spno	$ec,$01,$0009,$04
+	spno	$fc,$05,$000b,$ec
+	spno	$fc,$0b,$000f,$fc
+
+ply129:
+; S45R_5A          Hsize 056 Vsize 056
+	dc.b	$00,$06
+
+	spno	$e4,$00,$0000,$f4
+	spno	$ec,$0d,$0001,$e4
+	spno	$ec,$01,$0009,$04
+	spno	$f4,$01,$000b,$0c
+	spno	$fc,$0d,$000d,$ec
+	spno	$0c,$05,$0015,$f4
+
+ply130:
+; S45R_6A          Hsize 056 Vsize 056
+	dc.b	$00,$06
+
+	spno	$e4,$00,$0000,$f4
+	spno	$ec,$0d,$0001,$e4
+	spno	$ec,$01,$0009,$04
+	spno	$fc,$0d,$000b,$ec
+	spno	$fc,$05,$0013,$0c
+	spno	$0c,$01,$0017,$fc
+
+ply131:
+; S45R_7A          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$ec,$0a,$0000,$e4
+	spno	$ec,$03,$0009,$fc
+	spno	$04,$00,$000d,$f4
+	spno	$f4,$01,$000e,$04
+	spno	$04,$05,$0010,$04
+
+ply132:
+; S45R_8A          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$ec,$0d,$0000,$e4
+	spno	$f4,$01,$0008,$04
+	spno	$fc,$09,$000a,$ec
+	spno	$0c,$00,$0010,$fc
+	spno	$04,$05,$0011,$04
+
+ply133:
+; S90R_1A          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$e8,$0b,$000c,$fc
+	spno	$08,$05,$0018,$04
+
+ply134:
+; S90R_2A          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$e8,$0b,$000c,$fc
+	spno	$08,$05,$0018,$04
+
+ply135:
+; S90R_3A          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$f0,$03,$000c,$fc
+	spno	$f8,$05,$0010,$04
+
+ply136:
+; S90R_4A          Hsize 056 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$0a,$0000,$e4
+	spno	$f0,$0b,$0009,$fc
+
+ply137:
+; S90R_5A          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0a,$0000,$e4
+	spno	$e8,$05,$0009,$fc
+	spno	$f8,$0b,$000d,$fc
+
+ply138:
+; S90R_6A          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0a,$0000,$e4
+	spno	$e8,$0b,$0009,$fc
+	spno	$08,$05,$0015,$04
+
+ply139:
+; S90R_7A          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$f0,$03,$000c,$fc
+	spno	$f8,$05,$0010,$04
+
+ply140:
+; S90R_8A          Hsize 056 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$f0,$0b,$000c,$fc
+
+ply141:
+; S135R_1A         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$05,$0000,$f4
+	spno	$00,$07,$0004,$ec
+	spno	$00,$0d,$000c,$fc
+	spno	$10,$00,$0014,$fc
+
+ply142:
+; S135R_2A         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$e0,$05,$0000,$fc
+	spno	$f0,$09,$0004,$f4
+	spno	$00,$07,$000a,$ec
+	spno	$00,$0d,$0012,$fc
+	spno	$10,$00,$001a,$fc
+
+ply143:
+; S135R_3A         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$00,$07,$0008,$ec
+	spno	$00,$05,$0010,$fc
+	spno	$10,$01,$0014,$fc
+
+ply144:
+; S135R_4A         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$00,$0b,$0008,$e4
+	spno	$00,$09,$0014,$fc
+	spno	$10,$00,$001a,$fc
+
+ply145:
+; S135R_5A         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$09,$0000,$f4
+	spno	$00,$0b,$0006,$e4
+	spno	$00,$0d,$0012,$fc
+	spno	$10,$00,$001a,$fc
+
+ply146:
+; S135R_6A         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$e0,$05,$0000,$fc
+	spno	$f0,$09,$0004,$f4
+	spno	$00,$0b,$000a,$e4
+	spno	$00,$0d,$0016,$fc
+	spno	$10,$00,$001e,$fc
+
+ply147:
+; S135R_7A         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$00,$07,$0008,$ec
+	spno	$00,$05,$0010,$fc
+	spno	$10,$01,$0014,$fc
+
+ply148:
+; S135R_8A         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$00,$07,$0008,$ec
+	spno	$00,$09,$0010,$fc
+	spno	$10,$00,$0016,$fc
+
+;
+;	Map table
+;
+ply149:
+; S01B             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$04,$01,$000c,$ec
+	spno	$fc,$0f,$000e,$f4
+
+ply150:
+; S02B             Hsize 040 Vsize 056
+	dc.b	$00,$04
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$04,$01,$000c,$ec
+	spno	$fc,$0b,$000e,$f4
+	spno	$04,$01,$001a,$0c
+
+ply151:
+; S03B             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$fc,$09,$000c,$f4
+	spno	$0c,$05,$0012,$f4
+
+ply152:
+; S04B             Hsize 040 Vsize 056
+	dc.b	$00,$02
+
+	spno	$e4,$0a,$0000,$f4
+	spno	$fc,$0f,$0009,$ec
+
+ply153:
+; S05B             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0a,$0000,$f4
+	spno	$fc,$0f,$0009,$ec
+	spno	$fc,$01,$0019,$0c
+
+ply154:
+; S06B             Hsize 040 Vsize 056
+	dc.b	$00,$04
+
+	spno	$e4,$0a,$0000,$f4
+	spno	$04,$01,$0009,$ec
+	spno	$fc,$0b,$000b,$f4
+	spno	$04,$01,$0017,$0c
+
+ply155:
+; S07B             Hsize 040 Vsize 056
+	dc.b	$00,$03
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$fc,$09,$000c,$f4
+	spno	$0c,$05,$0012,$f4
+
+ply156:
+; S08B             Hsize 040 Vsize 056
+	dc.b	$00,$02
+
+	spno	$e4,$0e,$0000,$ec
+	spno	$fc,$0b,$000c,$f4
+
+ply157:
+; S45R_1B          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$e4,$04,$0000,$ec
+	spno	$ec,$0d,$0002,$e4
+	spno	$fc,$09,$000a,$ec
+	spno	$f4,$05,$0010,$04
+	spno	$0c,$01,$0014,$fc
+
+ply158:
+; S45R_2B          Hsize 056 Vsize 056
+	dc.b	$00,$06
+
+	spno	$e4,$04,$0000,$ec
+	spno	$ec,$0d,$0002,$e4
+	spno	$ec,$01,$000a,$04
+	spno	$fc,$0d,$000c,$ec
+	spno	$fc,$05,$0014,$0c
+	spno	$0c,$01,$0018,$fc
+
+ply159:
+; S45R_3B          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$ec,$09,$0000,$e4
+	spno	$fc,$05,$0006,$ec
+	spno	$ec,$03,$000a,$fc
+	spno	$f4,$01,$000e,$04
+	spno	$04,$05,$0010,$04
+
+ply160:
+; S45R_4B          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$e4,$04,$0000,$ec
+	spno	$ec,$0d,$0002,$e4
+	spno	$ec,$01,$000a,$04
+	spno	$fc,$05,$000c,$ec
+	spno	$fc,$0b,$0010,$fc
+
+ply161:
+; S45R_5B          Hsize 056 Vsize 056
+	dc.b	$00,$06
+
+	spno	$e4,$04,$0000,$ec
+	spno	$ec,$0d,$0002,$e4
+	spno	$ec,$01,$000a,$04
+	spno	$f4,$01,$000c,$0c
+	spno	$fc,$0d,$000e,$ec
+	spno	$0c,$05,$0016,$f4
+
+ply162:
+; S45R_6B          Hsize 056 Vsize 056
+	dc.b	$00,$06
+
+	spno	$e4,$04,$0000,$ec
+	spno	$ec,$0d,$0002,$e4
+	spno	$ec,$01,$000a,$04
+	spno	$fc,$0d,$000c,$ec
+	spno	$fc,$05,$0014,$0c
+	spno	$0c,$01,$0018,$fc
+
+ply163:
+; S45R_7B          Hsize 056 Vsize 056
+	dc.b	$00,$05
+
+	spno	$ec,$09,$0000,$e4
+	spno	$fc,$05,$0006,$ec
+	spno	$ec,$03,$000a,$fc
+	spno	$f4,$01,$000e,$04
+	spno	$04,$05,$0010,$04
+
+ply164:
+; S45R_8B          Hsize 056 Vsize 056
+	dc.b	$00,$06
+
+	spno	$e4,$04,$0000,$ec
+	spno	$ec,$0d,$0002,$e4
+	spno	$fc,$09,$000a,$ec
+	spno	$f4,$01,$0010,$04
+	spno	$04,$05,$0012,$04
+	spno	$0c,$01,$0016,$fc
+
+ply165:
+; S90R_1B          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$e8,$0b,$000c,$fc
+	spno	$08,$05,$0018,$04
+
+ply166:
+; S90R_2B          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$e8,$0b,$000c,$fc
+	spno	$08,$05,$0018,$04
+
+ply167:
+; S90R_3B          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$f0,$03,$000c,$fc
+	spno	$f8,$05,$0010,$04
+
+ply168:
+; S90R_4B          Hsize 056 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$0a,$0000,$e4
+	spno	$f0,$0b,$0009,$fc
+
+ply169:
+; S90R_5B          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0a,$0000,$e4
+	spno	$e8,$05,$0009,$fc
+	spno	$f8,$0b,$000d,$fc
+
+ply170:
+; S90R_6B          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0a,$0000,$e4
+	spno	$e8,$0b,$0009,$fc
+	spno	$08,$05,$0015,$04
+
+ply171:
+; S90R_7B          Hsize 056 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$f0,$03,$000c,$fc
+	spno	$f8,$05,$0010,$04
+
+ply172:
+; S90R_8B          Hsize 056 Vsize 048
+	dc.b	$00,$02
+
+	spno	$f0,$0b,$0000,$e4
+	spno	$f0,$0b,$000c,$fc
+
+ply173:
+; S135R_1B         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$05,$0000,$f4
+	spno	$00,$0b,$0004,$e4
+	spno	$00,$0d,$0010,$fc
+	spno	$10,$00,$0018,$fc
+
+ply174:
+; S135R_2B         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$e0,$05,$0000,$fc
+	spno	$f0,$09,$0004,$f4
+	spno	$00,$0b,$000a,$e4
+	spno	$00,$0d,$0016,$fc
+	spno	$10,$00,$001e,$fc
+
+ply175:
+; S135R_3B         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$08,$01,$0008,$e4
+	spno	$00,$07,$000a,$ec
+	spno	$00,$05,$0012,$fc
+	spno	$10,$00,$0016,$fc
+
+ply176:
+; S135R_4B         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$00,$0b,$0008,$e4
+	spno	$00,$09,$0014,$fc
+	spno	$10,$00,$001a,$fc
+
+ply177:
+; S135R_5B         Hsize 056 Vsize 064
+	dc.b	$00,$04
+
+	spno	$f0,$09,$0000,$f4
+	spno	$00,$0b,$0006,$e4
+	spno	$00,$0d,$0012,$fc
+	spno	$10,$00,$001a,$fc
+
+ply178:
+; S135R_6B         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$e0,$05,$0000,$fc
+	spno	$f0,$09,$0004,$f4
+	spno	$00,$0b,$000a,$e4
+	spno	$00,$0d,$0016,$fc
+	spno	$10,$00,$001e,$fc
+
+ply179:
+; S135R_7B         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$08,$01,$0008,$e4
+	spno	$00,$07,$000a,$ec
+	spno	$00,$05,$0012,$fc
+	spno	$10,$00,$0016,$fc
+
+ply180:
+; S135R_8B         Hsize 056 Vsize 064
+	dc.b	$00,$05
+
+	spno	$f0,$0d,$0000,$f4
+	spno	$08,$01,$0008,$e4
+	spno	$00,$07,$000a,$ec
+	spno	$00,$09,$0012,$fc
+	spno	$10,$00,$0018,$fc
+
+;
+;	Map table
+;
+ply181:
+; S01              Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$f0,$08,$0000,$f8
+	spno	$f8,$00,$0003,$f8
+	spno	$f8,$05,$0004,$00
+	spno	$00,$09,$0008,$e8
+
+ply182:
+; S45R_1           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$04,$0000,$f8
+	spno	$f0,$0b,$0002,$f0
+	spno	$f0,$02,$000e,$08
+	spno	$10,$04,$0011,$f8
+
+ply183:
+; S90R_1           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$f0,$02,$0000,$f0
+	spno	$f0,$05,$0003,$f8
+	spno	$00,$08,$0007,$f8
+	spno	$08,$05,$000a,$00
+
+ply184:
+; S135R_1          Hsize 048 Vsize 048
+	dc.b	$00,$05
+
+	spno	$f0,$08,$0000,$f0
+	spno	$f8,$0d,$0003,$e8
+	spno	$f8,$05,$000b,$08
+	spno	$08,$04,$000f,$f0
+	spno	$08,$00,$0011,$08
+
+;
+;	Map table
+;
+ply185:
+; S02              Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$f8
+	spno	$f8,$00,$0006,$f8
+	spno	$f8,$05,$0007,$00
+	spno	$00,$09,$000b,$e8
+
+ply186:
+; S45R_2           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$04,$0000,$f8
+	spno	$f0,$0b,$0002,$f0
+	spno	$f0,$02,$000e,$08
+	spno	$10,$00,$0011,$f8
+
+ply187:
+; S90R_2           Hsize 048 Vsize 048
+	dc.b	$00,$04
+
+	spno	$f0,$06,$0000,$e8
+	spno	$f0,$05,$0006,$f8
+	spno	$00,$00,$000a,$f8
+	spno	$00,$06,$000b,$00
+
+ply188:
+; S135R_2          Hsize 048 Vsize 048
+	dc.b	$00,$05
+
+	spno	$f0,$08,$0000,$f0
+	spno	$f8,$0d,$0003,$e8
+	spno	$f8,$05,$000b,$08
+	spno	$08,$04,$000f,$f0
+	spno	$08,$00,$0011,$08
+
+;
+;	Map table
+;
+ply189:
+; PUSH1            Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$f0
+	spno	$f8,$05,$0006,$f0
+	spno	$f8,$05,$000a,$00
+	spno	$08,$0d,$000e,$f0
+
+ply190:
+; PUSH2            Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$f0
+	spno	$f8,$05,$0006,$f0
+	spno	$f8,$05,$000a,$00
+	spno	$08,$0d,$000e,$f0
+
+ply191:
+; PUSH3            Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$f0
+	spno	$f8,$05,$0006,$f0
+	spno	$f8,$05,$000a,$00
+	spno	$08,$0d,$000e,$f0
+
+ply192:
+; PUSH4            Hsize 032 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$09,$0000,$f0
+	spno	$f8,$05,$0006,$f0
+	spno	$f8,$05,$000a,$00
+	spno	$08,$0d,$000e,$f0
+
+;
+;	Map table
+;
+ply193:
+; SIT              Hsize 032 Vsize 048
+	dc.b	$00,$02
+
+	spno	$00,$02,$0000,$f0
+	spno	$f8,$0b,$0003,$f8
+
+;
+;	Map table
+;
+ply194:
+; S01A             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$08,$0009,$f0
+	spno	$08,$05,$000c,$f0
+
+ply195:
+; S02A             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$08,$0009,$f0
+	spno	$08,$05,$000c,$f0
+
+ply196:
+; S03A             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$08,$0009,$f0
+	spno	$08,$05,$000c,$f0
+
+ply197:
+; S01B             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$08,$0009,$f0
+	spno	$08,$05,$000c,$f0
+
+ply198:
+; S02B             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$08,$0009,$f0
+	spno	$08,$05,$000c,$f0
+
+ply199:
+; S03B             Hsize 032 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0a,$0000,$f0
+	spno	$00,$08,$0009,$f0
+	spno	$08,$05,$000c,$f0
+
+;
+;	Map table
+;
+ply200:
+; BA1              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0b,$0000,$ec
+	spno	$e8,$03,$000c,$04
+	spno	$08,$05,$0010,$ec
+
+ply201:
+; BA2              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0b,$0000,$ec
+	spno	$e8,$03,$000c,$04
+	spno	$08,$05,$0010,$ec
+
+ply202:
+; BA3              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$e8,$0b,$0000,$ec
+	spno	$e8,$03,$000c,$04
+	spno	$08,$05,$0010,$ec
+
+ply203:
+; BA4              Hsize 040 Vsize 048
+	dc.b	$00,$05
+
+	spno	$e8,$0b,$0000,$ec
+	spno	$e8,$01,$000c,$04
+	spno	$e8,$01,$000e,$0c
+	spno	$f8,$01,$0010,$04
+	spno	$08,$05,$0012,$ec
+
+ply204:
+; BA5              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$07,$0000,$ec
+	spno	$e8,$09,$0008,$fc
+	spno	$f8,$05,$000e,$fc
+	spno	$08,$09,$0012,$ec
+
+ply205:
+; BA6              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$07,$0000,$ec
+	spno	$e8,$09,$0008,$fc
+	spno	$f8,$05,$000e,$fc
+	spno	$08,$09,$0012,$ec
+
+ply206:
+; BA7              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$07,$0000,$ec
+	spno	$e8,$09,$0008,$fc
+	spno	$f8,$09,$000e,$fc
+	spno	$08,$09,$0014,$ec
+
+ply207:
+; BA8              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$03,$0000,$ec
+	spno	$e8,$0b,$0004,$f4
+	spno	$08,$05,$0010,$f4
+
+ply208:
+; BA9              Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$03,$0000,$ec
+	spno	$e8,$0b,$0004,$f4
+	spno	$08,$05,$0010,$f4
+
+ply209:
+; BA10             Hsize 040 Vsize 048
+	dc.b	$00,$03
+
+	spno	$f0,$03,$0000,$ec
+	spno	$e8,$0b,$0004,$f4
+	spno	$08,$05,$0010,$f4
+
+;
+;	Map table
+;
+ply210:
+; S01              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$0d,$0008,$ec
+	spno	$f8,$01,$0010,$0c
+	spno	$08,$05,$0012,$04
+
+ply211:
+; S02              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$0d,$0008,$ec
+	spno	$f8,$01,$0010,$0c
+	spno	$08,$05,$0012,$04
+
+ply212:
+; S03              Hsize 040 Vsize 048
+	dc.b	$00,$04
+
+	spno	$e8,$0d,$0000,$ec
+	spno	$f8,$0d,$0008,$ec
+	spno	$f8,$01,$0010,$0c
+	spno	$08,$05,$0012,$04
+
+ply213:
+; S04              Hsize 040 Vsize 048
+	dc.b	$00,$02
+
+	spno	$e8,$09,$0000,$f4
+	spno	$f8,$0b,$0006,$f4
+
+

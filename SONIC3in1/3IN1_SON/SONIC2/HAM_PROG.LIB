@@ -1,0 +1,285 @@
+
+ham_disp_zone:
+	lea	vdp_data,a6
+
+	tst.w	actwk02+ham_flag
+	bne.w	ham_disp_zone2
+
+	moveq	#64-1,d5
+	move.l	#ham_blue*$10000+ham_blue,d6
+	tst.w	dualmode
+	beq.s	?jump0
+	moveq	#32-1,d5
+	move.l	#ham_blue_d*$10000+ham_blue_d,d6
+?jump0:
+	lea	actwk05+ham_adr0,a0
+	moveq	#2-1,d7
+?loop0:
+	move.w	(a0)+,d0
+	beq.s	?loop0e
+	clr.w	-2(a0)
+	jsr	ham_get_vdp_adr(pc)
+	move.l	d0,4(a6)
+	move.w	d5,d4
+?loop01:
+	move.l	d6,(a6)
+	dbra	d4,?loop01
+?loop0e:
+	dbra	d7,?loop0				; blue
+;-------------------------------------------------------
+	moveq	#_ham_cell,d1
+	sub.w	actwk06+ham_cnt,d1
+	lsr.w	#1,d1
+	subq.w	#1,d1
+
+	moveq	#8-1,d5
+	move.l	#ham_yellow*$10000+ham_yellow,d6
+	tst.w	dualmode
+	beq.s	?jump1
+	moveq	#4-1,d5
+	move.l	#ham_yellow_d*$10000+ham_yellow_d,d6
+?jump1:
+	lea	actwk06+ham_adr0,a0
+	moveq	#2-1,d7
+?loop1:
+	move.w	(a0)+,d0
+	beq.s	?loop1e
+	clr.w	-2(a0)
+	jsr	ham_get_vdp_adr(pc)
+	move.w	d5,d4
+?loop11:
+	move.l	d0,4(a6)
+	move.w	d1,d3
+?loop12:
+	move.l	d6,(a6)
+	dbra	d3,?loop12
+	addi.l	#$00800000,d0
+	dbra	d4,?loop11
+?loop1e:
+	dbra	d7,?loop1				; yellow
+;-------------------------------------------------------
+	move.w	actwk07+ham_cnt,d1
+	subq.w	#1,d1
+
+	moveq	#14-1,d5
+	move.l	#ham_red*$10000+ham_red,d6
+	tst.w	dualmode
+	beq.s	?jump2
+	moveq	#7-1,d5
+	move.l	#ham_red_d*$10000+ham_red_d,d6
+?jump2:
+	lea	actwk07+ham_adr0,a0
+	moveq	#2-1,d7
+	move.w	#$8f80,4(a6)				; VDP incliment data
+?loop2:
+	move.w	(a0)+,d0
+	beq.s	?loop2e
+	clr.w	-2(a0)
+	jsr	ham_get_vdp_adr(pc)
+	move.w	d1,d4
+?loop21:
+	move.l	d0,4(a6)
+	move.w	d5,d3
+?loop22:
+	move.l	d6,(a6)
+	dbra	d3,?loop22
+	addi.l	#$00020000,d0
+	dbra	d4,?loop21
+?loop2e:
+	dbra	d7,?loop2				; red
+	move.w	#$8f02,4(a6)				; VDP incliment data
+hdz_e:
+	rts
+;-------------------------------------------------------
+ham_disp_zone2:
+	moveq	#20/2-1,d3
+	moveq	#08/2-1,d4
+	move.l	#ham_blue*$10000+ham_blue,d5
+	move.l	#ham_yellow*$10000+ham_yellow,d6
+	tst.w	dualmode
+	beq.s	?jump0
+	moveq	#20/2/2-1,d3
+	moveq	#08/2/2-1,d4
+	move.l	#ham_blue_d*$10000+ham_blue_d,d5
+	move.l	#ham_yellow_d*$10000+ham_yellow_d,d6
+?jump0:
+	lea	actwk07+ham_adr0,a0
+	moveq	#2-1,d7
+	move.w	#$8f80,4(a6)				; VDP incliment data
+?loop0:
+	move.w	(a0)+,d0
+	beq.s	?loop0e
+	clr.w	-2(a0)
+	jsr	ham_get_vdp_adr(pc)
+	moveq	#4-1,d2
+?loop01:
+	move.l	d0,4(a6)
+	move.w	d3,d1
+?loop02:
+	move.l	d5,(a6)
+	dbra	d1,?loop02
+	move.w	d4,d1
+?loop03:
+	move.l	d6,(a6)
+	dbra	d1,?loop03
+	addi.l	#$00020000,d0
+	dbra	d2,?loop01
+?loop0e:
+	dbra	d7,?loop0				; red
+	move.w	#$8f02,4(a6)				; VDP incliment data
+;-------------------------------------------------------
+	moveq	#8-1,d5
+	move.l	#ham_blue*$10000+ham_blue,d6
+	tst.w	dualmode
+	beq.s	?jump1
+	moveq	#4-1,d5
+	move.l	#ham_blue_d*$10000+ham_blue_d,d6
+?jump1:
+	lea	actwk06+ham_adr0,a0
+	moveq	#2-1,d7
+?loop1:
+	move.w	(a0)+,d0
+	beq.s	?loop1e
+	clr.w	-2(a0)
+	jsr	ham_get_vdp_adr(pc)
+	move.w	d5,d4
+?loop11:
+	move.l	d0,4(a6)
+	move.l	d6,(a6)
+	move.l	d6,(a6)
+	addi.l	#$00800000,d0
+	dbra	d4,?loop11
+?loop1e:
+	dbra	d7,?loop1				; yellow
+;-------------------------------------------------------
+	move.w	actwk05+ham_adr0,d4
+	beq.s	hdz2_e
+
+	lea	4(a6),a5
+
+	tst.w	dualmode		; dual mode check
+	beq.b	?jump2
+
+	lea	sc2a_h_posit,a3
+	lea	mapwka,a4
+	move.w	#$6000,d2		; scroll d vram address set
+	moveq	#2-1,d6
+?loop20:
+	movem.l	d4-d6,-(sp)		;reg. push
+	moveq	#-$10,d5
+	move.w	d4,d1
+	bsr.w	vramadrset2
+	move.w	d1,d4
+	moveq	#-$10,d5
+	moveq	#32-1,d6		*22-1
+	bsr.w	hblockwrt2
+	movem.l	(sp)+,d4-d6		;reg. pop
+	addi.w	#$10,d4
+	dbra	d6,?loop20
+?jump2:
+	lea	scra_h_posit,a3
+	lea	mapwka,a4
+	move.w	#$4000,d2		; scroll a vram address set
+
+	move.w	actwk05+ham_adr0,d4
+	moveq	#2-1,d6
+?loop21:
+	movem.l	d4-d6,-(sp)		;reg. push
+	moveq	#-$10,d5
+	move.w	d4,d1
+	bsr.w	vramadrset
+	move.w	d1,d4
+	moveq	#-$10,d5
+	moveq	#32-1,d6		*22-1
+	bsr.w	hblockwrt2
+	movem.l	(sp)+,d4-d6		;reg. pop
+	addi.w	#$10,d4
+	dbra	d6,?loop21				; blue
+hdz2_e:
+	clr.w	actwk05+ham_adr0
+	rts
+;-------------------------------------------------------
+ham_get_vdp_adr:
+	andi.l	#$ffff,d0
+	lsl.l	#2,d0
+	lsr.w	#2,d0
+	ori.w	#$4000,d0
+	swap	d0
+	rts
+;-------------------------------------------------------
+ham_ram_cg:
+	movem.l	d0/a0,-(sp)
+	bsr.s	v_r
+	movem.l	(sp)+,d0/a0
+	bra.s	HSC
+v_r:
+	svram	ham_zone_chr*$20
+	lea	ham_cg_zone_figure,a0
+	jsr	bitdev	;@@@	bsr.w	bitdev					; ZONE 1,2,3
+	lea	ham_ram,a4
+	lea	ham_cg_zone_ascii,a0
+	jmp	bitdevr	;@@@	bra.w	bitdevr					; ascii cg set to ram
+ham_set_zone_cg:
+	bsr.s	v_r
+
+	moveq	#0,d0
+	move.b	stageno,d0
+	move.b	ham_zone_name_vek(pc,d0.w),d0
+	lea	ham_zone_0(pc),a0
+	lea	(a0,d0.w),a0
+	svreg	ham_zone_chr1*$20,d0
+HSC:
+	di
+	lea	ham_ram,a1
+	lea	vdp_data,a6
+	move.l	d0,4(a6)
+?loop0:
+	moveq	#0,d0
+	move.b	(a0)+,d0
+	bmi.s	ham_set_zone_cg_e
+	lsl.w	#5,d0
+	lea	(a1,d0.w),a2
+	moveq	#0,d1
+	move.b	(a0)+,d1
+	lsl.w	#3,d1
+	subq.w	#1,d1
+?loop1:
+	move.l	(a2)+,(a6)
+	dbra	d1,?loop1
+	bra.s	?loop0
+ham_set_zone_cg_e:
+	ei
+	rts
+
+ham_zone_name_vek:
+	dc.b	ham_zone_0-ham_zone_0			; 00   EMERALD HILL
+	dc.b	ham_zone_0-ham_zone_0			; 01 *
+	dc.b	ham_zone_0-ham_zone_0			; 02 *
+	dc.b	ham_zone_0-ham_zone_0			; 03 *
+	dc.b	ham_zone_1-ham_zone_0			; 04   METROPOLIS
+	dc.b	ham_zone_1-ham_zone_0			; 05   METROPOLIS
+	dc.b	ham_zone_a-ham_zone_0			; 06   WING FORTRESS
+	dc.b	ham_zone_2-ham_zone_0			; 07   HILL TOP
+	dc.b	ham_zone_3-ham_zone_0			; 08   HIDDEN PALACE
+	dc.b	ham_zone_0-ham_zone_0			; 09 *
+	dc.b	ham_zone_4-ham_zone_0			; 0a   OIL OCEAN
+	dc.b	ham_zone_5-ham_zone_0			; 0b   MYSTIC CAVE
+	dc.b	ham_zone_6-ham_zone_0			; 0c   CASINO NIGHT
+	dc.b	ham_zone_7-ham_zone_0			; 0d   CHEMICAL PLANT
+	dc.b	ham_zone_b-ham_zone_0			; 0e   DEATH EGG
+	dc.b	ham_zone_8-ham_zone_0			; 0f   AQUATIC RUIN
+	dc.b	ham_zone_9-ham_zone_0			; 10   SKY CHASE
+;;;	even
+ham_zone_0:	dc.w	_M,_R,_A,_L,_D,_H,_I,EOD	; EMERALD HILL
+ham_zone_1:	dc.w	_M,_T,_R,_P,_L,_I,_S,EOD	; METROPOLIS
+ham_zone_2:	dc.w	_H,_I,_L,_T,_P,EOD		; HILL TOP
+ham_zone_3:	dc.w	_H,_I,_D,_P,_A,_L,_C,EOD	; HIDDEN PALACE
+ham_zone_4:	dc.w	_I,_L,_C,_A,EOD			; OIL OCEAN
+ham_zone_5:	dc.w	_M,_Y,_S,_T,_I,_C,_A,_V,EOD	; MYSTIC CAVE
+ham_zone_6:	dc.w	_C,_A,_S,_I,_G,_H,_T,EOD	; CASINO NIGHT
+ham_zone_7:	dc.w	_C,_H,_M,_I,_A,_L,_P,_T,EOD	; CHEMICAL PLANT
+ham_zone_8:	dc.w	_A,_Q,_U,_T,_I,_C,_R,EOD	; AQUATIC RUIN
+ham_zone_9:	dc.w	_S,_K,_Y,_C,_H,_A,EOD		; SKY CHASE
+ham_zone_a:	dc.w	_W,_I,_G,_F,_R,_T,_S,EOD	; WING FORTRESS
+ham_zone_b:	dc.w	_D,_A,_T,_H,_G,EOD		; DEATH EGG
+

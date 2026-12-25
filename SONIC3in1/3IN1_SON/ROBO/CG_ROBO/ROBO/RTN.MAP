@@ -1,0 +1,59 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0E2000    0EA2CB                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* rtn_00.obj                                                                 *
+*    CODE                           0E2000             0E287F       000880   *
+* rtn_01.obj                                                                 *
+*    CODE                           0E2880             0E313F       0008C0   *
+* rtn_02.obj                                                                 *
+*    CODE                           0E3140             0E3BDF       000AA0   *
+* rtn_03.obj                                                                 *
+*    CODE                           0E3BE0             0E46DF       000B00   *
+* rtn_04.obj                                                                 *
+*    CODE                           0E46E0             0E519F       000AC0   *
+* rtn_05.obj                                                                 *
+*    CODE                           0E51A0             0E5BDF       000A40   *
+* rtn_06.obj                                                                 *
+*    CODE                           0E5BE0             0E65DF       000A00   *
+* rtn_07.obj                                                                 *
+*    CODE                           0E65E0             0E6F9F       0009C0   *
+* rtn_08.obj                                                                 *
+*    CODE                           0E6FA0             0E795F       0009C0   *
+* rtn_09.obj                                                                 *
+*    CODE                           0E7960             0E837F       000A20   *
+* rtn_10.obj                                                                 *
+*    CODE                           0E8380             0E8DBF       000A40   *
+* rtn_11.obj                                                                 *
+*    CODE                           0E8DC0             0E96BF       000900   *
+* rtn_12.obj                                                                 *
+*    CODE                           0E96C0             0EA01F       000960   *
+* ascii_00.obj                                                               *
+*    CODE                           0EA020             0EA2CB       0002AC   *
+******************************************************************************
+
+                  Linker Output Filename : rtn.s28
+                  Disk Listing  Filename : rtn.map
+                  Symbol Table  Filename : rtn.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

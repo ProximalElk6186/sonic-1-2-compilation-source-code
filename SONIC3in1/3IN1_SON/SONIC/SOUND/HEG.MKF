@@ -1,0 +1,98 @@
+
+
+song : HEGCNT.s28 HEGSNG.s28 HEGSE.s28
+bank : HEGVDT.s28 HEGBNK.s28
+voice : HEGVDT.s28
+
+songobjs1 = HEGSNG81.obj HEGSNG82.obj HEGSNG83.obj HEGSNG84.obj
+songobjs2 = HEGSNG85.obj HEGSNG86.obj HEGSNG87.obj HEGSNG88.obj
+songobjs3 = HEGSNG89.obj HEGSNG8A.obj HEGSNG8B.obj HEGSNG8C.obj
+songobjs4 = HEGSNG8D.obj HEGSNG8E.obj HEGSNG8F.obj HEGSNG90.obj
+songobjs5 = HEGSNG91.obj HEGSNG92.obj HEGSNG93.obj
+songobjs6 =
+
+seobjs = HEGSE1.obj HEGSE2.obj HEGSE3.obj HEGBSE.obj
+
+HEGCNT.s28 : HEGCNT.obj HEGPSG.obj HEGCMD.obj
+	@echo/
+	@echo ***************  Link Å® Control S28 File Making  **************
+	l68 -c HEGCNT HEGPSG HEGCMD -oHEGCNT -s
+	@echo ******************  Control Event File Making  *****************
+	cf -zb HEGCNT.sym HEGCNT.evt
+	del HEGCNT.sym
+
+HEGSNG.s28 : HEGTB.obj HEG.lnk
+HEGSNG.s28 : $(songobjs1) $(songobjs2) $(songobjs3) $(songobjs4) $(songobjs5) $(songobjs6)
+	@echo/
+	@echo ****************  Link Å® Song S28 File Making  ****************
+	l68 HEG
+	@echo *******************  Song Event File Making  *******************
+	cf -zb HEGSNG.sym HEGSNG.evt
+	del HEGSNG.sym
+
+HEGSE.s28 : HEGSETB.obj $(seobjs)
+	@echo/
+	@echo ****************  Link Å® S.E. S28 File Making  ****************
+	l68 -c HEGSETB HEGSE1 HEGSE2 HEGSE3 HEGBSE -oHEGSE -s
+	@echo *******************  S.E. Event File Making  *******************
+	cf -zb HEGSE.sym HEGSE.evt
+	del HEGSE.sym
+
+HEGBNK.s28 : HEGTB.obj HEGCNT.obj HEGPSG.obj HEGCMD.obj HEGSETB.obj
+HEGBNK.s28 : HEGPCM.obj
+HEGBNK.s28 : $(songobjs1) $(songobjs2) $(songobjs3) $(songobjs4) $(songobjs5) $(songobjs6)
+HEGBNK.s28 : $(seobjs)
+
+
+HEGCNT.obj : HEGCNT.asm HEGEQ.lib
+	@echo/
+	@echo ****************  Main Control Program Assemble  ***************
+	x68k -q HEGCNT
+
+HEGPSG.obj : HEGPSG.asm HEGEQ.lib
+	@echo/
+	@echo ****************  PSG Control Program Assemble  ****************
+	x68k -q HEGPSG
+
+HEGCMD.obj : HEGCMD.asm HEGEQ.lib
+	@echo/
+	@echo **************  Command Control Program Assemble  **************
+	x68k -q HEGCMD
+
+HEGSETB.obj : HEGSETB.asm HEGEQ.lib
+	@echo/
+	@echo *********************  S.E. Table Assemble  ********************
+	x68k -q HEGSETB
+
+HEGTB.obj : HEGTB.asm HEGEQ.lib HEGTB.lib
+	@echo/
+	@echo ************  Address Table & Data Table Assemble  *************
+	x68k -q HEGTB
+
+.s.obj :
+	@echo/
+	@echo/
+	@echo *****************  Song or S.E. Data Assemble  *****************
+	x68k -q $<
+
+
+HEGPCM.obj : HEGPCM.asm HEGEQ.LIB PCM\HEGDR.HHH
+	@echo/
+	@echo ****************  PCM Control Program Assemble  ****************
+	x68k -q HEGPCM
+
+HEGVDT.s28 : HEGVDT.obj
+	@echo/
+	@echo ***************  Link Å® Voice S28 File Making  ****************
+	l68 -c HEGVDT -oHEGVDT -s
+	@echo ******************  Voice Event File Making  *******************
+	cf -zb HEGVDT.sym HEGVDT.evt
+	sed -e s/" "// -e s/" "/\tequ\t/ HEGVDT.evt > HEGVDT.LIB
+	del HEGVDT.sym
+
+HEGVDT.obj : HEGVDT.asm HEGEQ.lib PCM\HEGVT.HHH
+	@echo/
+	@echo *********************  Voice Data Assemble  ********************
+	x68k -q HEGVDT
+
+

@@ -1,0 +1,23 @@
+30101S2
+r z4_s
+l zone4_b1.
+l zone4_b2.
+l zone4_b3.
+l zone4_b4.
+l zone4_b5.
+p
+2
+3
+6
+4
+0
+7
+1
+bs zone4
+zone4blk
++c
+cc zone4
+zone4cg
+ps zone4
+q
+

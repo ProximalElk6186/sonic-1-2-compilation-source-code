@@ -1,0 +1,52 @@
+;terminal
+	dc.w	$0780,$0380+norv
+	dc.b	terminal_act+sflag,$00*4+2
+;terminal
+	dc.w	$0a00,$0600+norv
+	dc.b	terminal_act+sflag,$01*4+1
+;fjump
+	dc.w	$0a10,$0600+norv
+	dc.b	fjump_act+nflag,$02
+;terminal
+	dc.w	$0f80,$0280+norv
+	dc.b	terminal_act+sflag,$02*4+2
+;terminal
+	dc.w	$0f80,$0600+norv
+	dc.b	terminal_act+sflag,$03*4+2
+;terminal
+	dc.w	$1400,$0500+norv
+	dc.b	terminal_act+sflag,$04*4+0
+;terminal
+	dc.w	$1a00,$0500+norv
+	dc.b	terminal_act+sflag,$05*4+1
+;terminal
+	dc.w	$1e00,$0300+norv
+	dc.b	terminal_act+sflag,$06*4+0
+;terminal
+	dc.w	$2400,$0300+norv
+	dc.b	terminal_act+sflag,$07*4+1
+;terminal
+	dc.w	$2480,$0500+norv
+	dc.b	terminal_act+sflag,$08*4+1
+;------------------------------------------------------------------------------
+;terminal
+	dc.w	$0300,$0300+norv
+	dc.b	terminal_act+sflag,$09*4+0
+;terminal
+	dc.w	$0400,$0680+norv
+	dc.b	terminal_act+sflag,$0a*4+1
+;terminal
+	dc.w	$0480,$0200+norv
+	dc.b	terminal_act+sflag,$0b*4+0
+;terminal
+	dc.w	$0880,$0680+norv
+	dc.b	terminal_act+sflag,$0c*4+0
+;terminal
+	dc.w	$0b00,$0300+norv
+	dc.b	terminal_act+sflag,$0d*4+1
+;terminal
+	dc.w	$0d80,$0280+norv
+	dc.b	terminal_act+sflag,$0e*4+0
+;terminal
+	dc.w	$1000,$0200+norv
+	dc.b	terminal_act+sflag,$0f*4+1

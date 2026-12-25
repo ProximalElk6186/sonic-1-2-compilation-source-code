@@ -1,0 +1,13 @@
+;
+;	【マップ　テーブル】
+;
+
+; spr_tiri
+;	(Hsize  16 Vsize   8)
+
+	set
+
+label	equ	$
+	dc.b	$00,$00
+
+	spt	$00,$04,$04B4+_,$00

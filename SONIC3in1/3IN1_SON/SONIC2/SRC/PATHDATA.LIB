@@ -1,0 +1,146 @@
+;BUMPSET		equ	$00
+;DROPSET		equ	$01
+;INSET		equ	$02
+;STRAITSET	equ	$03
+;OUTSET		equ	$04
+;
+;FLIPBUMPSET	equ	$80
+;FLIPDROPSET	equ	$81
+;FLIPINSET	equ	$82	DON'T USE
+;FLIPSTRAITSET	equ	$83
+;FLIPOUTSET	equ	$84	DON'T USE
+	dc.b	STRAITSET,STRAITSET,STRAITSET,STRAITSET
+
+	dc.b	STRAITSET
+	dc.b	OUTSET
+	dc.b	BUMPSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+
+	dc.b	FLIPDROPSET
+
+	dc.b	INSET
+	dc.b	FLIPSTRAITSET
+	dc.b	FLIPSTRAITSET
+	dc.b	OUTSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET	;1st check point will be here
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+
+	dc.b	BUMPSET
+	dc.b	FLIPBUMPSET
+	dc.b	BUMPSET
+	dc.b	FLIPDROPSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+	dc.b	INSET
+	dc.b	FLIPSTRAITSET
+	dc.b	STRAITSET
+
+
+
+	dc.b	-1
+
+;;	dc.b	FLIPSTRAIT
+
+
+
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET	;2nd check point will be here
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+
+
+
+
+	dc.b	OUTSET
+
+	dc.b	INSET
+	dc.b	FLIPSTRAITSET
+	dc.b	OUTSET
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+	dc.b	INSET
+	dc.b	FLIPSTRAITSET
+	dc.b	OUTSET
+
+	dc.b	DROPSET
+	dc.b	FLIPDROPSET
+	dc.b	DROPSET
+	dc.b	FLIPDROPSET
+	dc.b	DROPSET
+	dc.b	FLIPDROPSET
+	dc.b	DROPSET
+
+	dc.b	FLIPBUMPSET
+	dc.b	FLIPBUMPSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET	;3rd check point will be here
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+
+	dc.b	INSET
+	dc.b	FLIPSTRAITSET
+	dc.b	FLIPSTRAITSET
+	dc.b	FLIPSTRAITSET
+	dc.b	FLIPSTRAITSET
+	dc.b	OUTSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+
+	dc.b	FLIPBUMPSET
+	dc.b	BUMPSET
+
+	dc.b	INSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET	;The goal will be here
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	STRAITSET
+	dc.b	OUTSET
+	dc.b	INSET
+	dc.b	OUTSET
+	dc.b	INSET
+	dc.b	OUTSET
+	dc.b	INSET
+	dc.b	OUTSET
+	dc.b	INSET
+
+	dc.b	-1
+	even

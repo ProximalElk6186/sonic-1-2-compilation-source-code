@@ -1,0 +1,48 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+bigringcg                        0006A324        .\OBJ\TBL.obj
+bomcg                            00068156        .\OBJ\TBL.obj
+efirecg                          00067E56        .\OBJ\TBL.obj
+hanacg                           000670D6        .\OBJ\TBL.obj
+himawaricg                       00066CD6        .\OBJ\TBL.obj
+rotmaptbl0                       00065432        .\OBJ\TBL.obj
+rotmaptbl1                       000656AC        .\OBJ\TBL.obj
+rotmaptbl2                       00065ABE        .\OBJ\TBL.obj
+rotmaptbl3                       00065E1A        .\OBJ\TBL.obj
+rotmaptbl4                       000662F4        .\OBJ\TBL.obj
+rotmaptbl5                       000667C6        .\OBJ\TBL.obj
+scddirtbl                        00062900        .\OBJ\TBL.obj
+scdtbl                           00062A00        .\OBJ\TBL.obj
+scdtblwk                         00062A00        .\OBJ\TBL.obj
+scdtblwk2                        00063A00        .\OBJ\TBL.obj
+takicg                           00066AD6        .\OBJ\TBL.obj
+yogancg1                         00067556        .\OBJ\TBL.obj
+yogancg2                         00067856        .\OBJ\TBL.obj
+zone1scd                         00064A00        .\OBJ\TBL.obj
+zone2scd                         00064B9A        .\OBJ\TBL.obj
+zone3scd                         00064C62        .\OBJ\TBL.obj
+zone4scd                         00064DF2        .\OBJ\TBL.obj
+zone5scd                         00064FE6        .\OBJ\TBL.obj
+zone6scd                         000651DA        .\OBJ\TBL.obj
+zonemaptbl                       00068BD6        .\OBJ\TBL.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* .\OBJ\TBL.obj                                                              *
+*    CODE                           062900             06AF63       008664   *
+******************************************************************************
+
+                  Linker Output Filename : .\COM\TBL.s28
+                  Disk Listing  Filename : .\COM\TBL.map
+                  Symbol Table  Filename : .\COM\TBL.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

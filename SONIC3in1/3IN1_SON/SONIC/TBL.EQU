@@ -1,0 +1,26 @@
+bigringcg	equ	$06a324+$200000
+bomcg		equ	$068156+$200000
+efirecg		equ	$067e56+$200000
+hanacg		equ	$0670d6+$200000
+himawaricg	equ	$066cd6+$200000
+rotmaptbl0	equ	$065432+$200000
+rotmaptbl1	equ	$0656ac+$200000
+rotmaptbl2	equ	$065abe+$200000
+rotmaptbl3	equ	$065e1a+$200000
+rotmaptbl4	equ	$0662f4+$200000
+rotmaptbl5	equ	$0667c6+$200000
+scddirtbl	equ	$062900+$200000
+scdtbl		equ	$062a00+$200000
+scdtblwk	equ	$062a00+$200000
+scdtblwk2	equ	$063a00+$200000
+takicg		equ	$066ad6+$200000
+yogancg1	equ	$067556+$200000
+yogancg2	equ	$067856+$200000
+zone1scd	equ	$064a00+$200000
+zone2scd	equ	$064b9a+$200000
+zone3scd	equ	$064c62+$200000
+zone4scd	equ	$064df2+$200000
+zone5scd	equ	$064fe6+$200000
+zone6scd	equ	$0651da+$200000
+zonemaptbl	equ	$068bd6+$200000
+

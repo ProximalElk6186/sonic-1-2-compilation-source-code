@@ -1,0 +1,12 @@
+re
+orgs
+smdload sonic.exe
+dload tbl
+dload acttbl
+dload ringact
+dload data
+ri ec000 100000 sound.bin
+mw 151e 4e71 4e71 4e71
+re
+go
+sy sonic

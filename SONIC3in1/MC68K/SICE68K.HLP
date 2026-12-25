@@ -1,0 +1,517 @@
+＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊
+＊　６８０００／６８０１０ Ｈｅｌｐ　ファイル　Ｖｅｒ　１．０ 	＊
+＊　　　　　					          　　　＊
+＊　　　　　（ｃ）　１９８７　岩崎技研工業（株）          　　　＊
+＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊
+
+:A
+>A{saddr}
+
+６８０００／６８０１０のニーモニックをアセンブルしてメモリに直接展開します。
+
+:B
+>BP<n><,baddr~eaddr><,mode><,data~edata</N>><,ext1><,ext2><,/count>
+>BP<n>,INTA<,/count>
+>BPn,CAN
+>BC n<,n>...<,n>
+>BC *
+>BD n<,n>...<,n>
+>BD *
+>BE n<,n>...<,n>
+>BE *
+>BEL
+
+:BP
+>BP<n><,baddr~eaddr><,mode><,data~edata</N>><,ext1><,ext2><,/count>
+>BP<n>,INTA<,/count>
+>BPn,CAN
+
+ブレーク・ポイントの設定／表示／解除
+
+:BC
+>BC n<,n>...<,n>
+>BC *
+
+ブレーク・ポイントの解除
+
+:BD
+>BD n<,n>...<,n>
+>BD *
+
+ブレーク・ポイントの一時的な無効化
+
+:BE
+>BE n<,n>...<,n>
+>BE *
+
+ブレーク・ポイントの有効化
+
+:BEL
+>BEL
+
+ベルを鳴らす
+
+:CASE
+>CASE ON
+>CASE OFF
+>CASE
+
+シンボルのケース（大文字／小文字）の扱いを設定
+
+:CLS
+>CLS
+
+デバッグ画面のクリア
+
+:D
+>D  <saddr><,eaddr><,/count><,/H or /D or /O>
+>DB <saddr><,eaddr><,/count><,/H or /D or /O>
+>DW <saddr><,eaddr><,/count><,/H or /D or /O>
+>DD <saddr><,eaddr><,/count><,/H or /D or /O>
+>DS <saddr><,eaddr>
+>DL <saddr><,eaddr>
+>DT <saddr><,eaddr>
+>DTM
+>DY
+>DY {symbol name}
+
+:DB
+:DW
+:DD
+>D  <saddr><,eaddr><,/count><,/H or /D or /O>
+>DB <saddr><,eaddr><,/count><,/H or /D or /O>
+>DW <saddr><,eaddr><,/count><,/H or /D or /O>
+>DD <saddr><,eaddr><,/count><,/H or /D or /O>
+
+メモリ内容をダンプ表示
+
+:DS
+:DL
+:DT
+>DS <saddr><,eaddr>
+>DL <saddr><,eaddr>
+>DT <saddr><,eaddr>
+
+メモリ内容を浮動小数点でダンプ表示
+
+:DTM
+>DTM
+
+リアルタイム・カウントの表示
+
+:DY
+>DY
+>DY {symbol name}
+
+現在登録されているシンボルの表示
+
+:E
+>E  {saddr},{eaddr},{data}
+>EB {saddr},{eaddr},{data}
+>EW {saddr},{eaddr},{data}
+>ED {saddr},{eaddr},{data}
+>ER {rom}
+>EXIT return_code
+
+:EB
+:EW
+:ED
+>E  {saddr},{eaddr},{data}
+>EB {saddr},{eaddr},{data}
+>EW {saddr},{eaddr},{data}
+>ED {saddr},{eaddr},{data}
+
+メモリのパターン・サーチ
+
+:ER
+>ER {rom}
+
+ＰＲＯＭのイレーズ・チェック
+
+:EXIT
+>EXIT return_code
+
+ＰＲＯＩＣＥ／Σの終了
+
+:F
+:FB
+:FW
+:FD
+>F  {saddr},{eaddr},{data1}<,data2>
+>FB {saddr},{eaddr},{data1}<,data2>
+>FW {saddr},{eaddr},{data1}<,data2>
+>FD {saddr},{eaddr},{data1}<,data2>
+
+指定範囲のメモリを{data}の値で満たす
+
+:G
+>G<=sadr><,badr~beadr><,mode><,data~edata</N>><,EXT1><,EXT2><,/count>
+>G<=sadr>,INTA<,EXT1><,EXT2><,/count>
+>G<=sadr><,$ioadr><,mode><,data~edata</N>><,EXT1><,EXT2><,/count>
+>G@
+>GM 0
+>GM 1
+>GM 2
+
+ユーザ・プログラムの実行
+
+:GM
+>GM 0
+>GM 1
+>GM 2
+
+実行モードの設定／表示
+
+:H
+>H{data}
+>H{data1},{data2}
+
+数値の演算結果の表示
+
+:HOME
+>HOME
+
+デバッグ画面カーソルをホーム・ポジションへ移動
+
+:I
+>IF{filename}
+>IF{filename}.COM,addr
+>IF{filename}.S
+>IF{filename}.SYM
+>IF{filename}.ABS                 Microtec Research IEEE format
+>IR{rom},{rsadr},{readr},{saddr}<,/option>
+>IU{saddr},{eaddr}
+
+:IF
+>IF{filename}
+>IF{filename}.COM,addr
+>IF{filename}.S
+>IF{filename}.SYM
+>IF{filename}.ABS                 Microtec Research IEEE format
+
+オブジェクト・プログラム／シンボルのファイルからのロード
+
+:IR
+>IR{rom},{rsadr},{readr},{saddr}<,/option>
+
+オブジェクト・プログラムのＰ－ＲＯＭからのロード
+
+:IU
+>IU{saddr},{eaddr}
+
+オブジェクト・プログラムのターゲットＲＯＭからのロード
+
+:K
+>K
+
+スタック・フレームの内容表示
+
+:L
+>L <sadr><,eadr>
+>LPUSH <sadr><,eadr>
+>LPOP
+>LEND
+
+逆アセンブル表示
+
+:LALL
+>LALL
+
+マクロでの表示出力指定
+
+:LIST
+>LIST
+
+表示出力指定
+
+:LD
+>LD {local value}
+
+ローカル変数，引数の表示
+
+:LOCATE
+>LOCATE X,Y
+
+デバッグ画面カーソルを指定した位置へ移動
+
+:M
+>M sadr,eadr,aadr
+>M sadr,eadr,TE
+>M sadr,eadr,ET
+
+指定範囲のメモリのブロック移動
+
+:N
+>N {program name}
+
+ＤＯＳプログラムの実行
+
+:NLIST
+>NLIST
+
+表示出力抑制指定
+
+:O
+>OF{file name}.S,{saddr},{eaddr}
+>OF{file name}.COM,{saddr},{eaddr}
+>OF{file name}.SYM
+>OR{rom},{saddr},{eaddr},{rsadr}<,/option>                        ( PW802/PC  )
+>OR{rom},{saddr},{eaddr},{rsadr}<,/option1><,/option2><,/option3> ( PW1000/PC )
+
+:OF
+>OF{file name}.S,{saddr},{eaddr}
+>OF{file name}.COM,{saddr},{eaddr}
+>OF{file name}.SYM
+
+オブジェクト・プログラム／シンボルのファイルへのセーブ
+
+:OR
+>OR{rom},{saddr},{eaddr},{rsadr}<,/option>                        ( PW802/PC  )
+>OR{rom},{saddr},{eaddr},{rsadr}<,/option1><,/option2><,/option3> ( PW1000/PC )
+
+オブジェクト・プログラムのＰ－ＲＯＭへのロード
+
+:PF
+:PRINTF
+>PR <"format"><,para1>..<,paran>
+>PRINTF <"format"><,para1>..<,paran>
+
+フォーマット表示
+
+:P
+>PI<W><$sadr<,$eadr>>
+>PIB  <$sadr<,$eadr>>
+>PI{$adr}<,/C<,/S>>
+>PO<W><$adr<,dat>>
+>POB  <$adr<,dat>>
+>PO{$adr},{dat}<,/C<delay>>
+>PO{$adr},{dat1}<,dat2>...<,dat32>
+
+:PI
+:PIB
+:PIW
+>PI<W><$sadr<,$eadr>>
+>PIB  <$sadr<,$eadr>>
+>PI{$adr}<,/C<,/S>>
+
+Ｉ／Ｏポートからのデータ入力
+
+:PO
+:POB
+:POW
+>PO<W><$adr<,dat>>
+>POB  <$adr<,dat>>
+>PO{$adr},{dat}<,/C<delay>>
+>PO{$adr},{dat1}<,dat2>...<,dat32>
+
+Ｉ／Ｏポートへのデータ出力
+
+:PON
+>PON
+
+プリンタへのエコー出力の開始
+
+:POF
+>POF
+
+プリンタへのエコー出力の終了
+
+:Q
+>Q
+
+ＰＲＯＩＣＥ／Σの終了（マクロ）
+
+:R
+:RI
+>R
+>RI
+
+ターゲットＣＰＵ／ＩＣＥのリセット
+
+:S
+>S  addr<,data>
+>SB addr<,data>
+>SW addr<,data>
+>SD addr<,data>
+>SS addr<,data>
+>SL addr<,data>
+>ST addr<,data>
+>SM 0
+>SM 1
+>SM 2
+>STM 0
+>STM 1
+>STM 2
+>SALL
+
+:SB
+:SW
+:SD
+>S  addr<,data>
+>SB addr<,data>
+>SW addr<,data>
+>SD addr<,data>
+
+メモリ内容の変更
+
+:SS
+:SL
+:ST
+>SS addr<,data>
+>SL addr<,data>
+>ST addr<,data>
+
+メモリ内容を浮動小数点で変更
+
+:SM
+>SM 0
+>SM 1
+>SM 2
+
+ソース・モードの表示／設定
+
+:STM
+>STM 0
+>STM 1
+>STM 2
+
+トレース・モードの表示／設定
+
+:SALL
+>SALL
+
+マクロでの表示抑止指定
+
+:T
+>T <count><,saddr><,/delay>
+
+プログラムのステップ実行
+
+:TON
+:TOF
+:TM
+:TRG
+:TS
+:TG
+:TD
+:TDL
+>TM1<T><,dly><,/N>
+>TM2<T><,dly><,/N or /C><,TRG or TON>
+>TM3<T><,dly><,/N or /C><,TRG or TON>
+>TM4
+>TM
+>TON<,baddr><,mode><,data</N>><,ext1><,ext2>
+>TOF<,baddr><,mode><,data</N>><,ext1><,ext2>
+>TRG<,baddr><,mode><,data</N>><,ext1><,ext2>
+>TS
+>TG
+
+トレース・トリガの設定／変更／表示
+
+:TD
+:TDL
+>TD
+>TDL
+
+リアルタイム・トレース・メモリの内容の表示
+
+:TIME
+>TIME
+
+現在時刻の表示
+
+:V
+>V<M>{saddr},{eaddr},{daddr}
+>VF{fname}.ext,{saddr}
+>VR{rom},{saddr},{eaddr},{rsadr}<,/option>
+
+:VM
+>V<M>{saddr},{eaddr},{daddr}
+
+メモリの比較
+
+:VF
+>VF{fname}.ext,{saddr}
+
+メモリとファイルとの比較
+
+:VR
+>VR{rom},{saddr},{eaddr},{rsadr}<,/option>
+
+メモリとＰ－ＲＯＭとの比較
+
+:WAIT
+>WAIT count
+
+ウェイト
+
+:X
+>X
+>X{register name}
+>{register name}=data
+
+レジスタ値の表示／変更
+
+:Z
+>Z       mapping all display       	>ZC    clock change                
+>ZM<A>   memory map set or display 	>ZH    help display on or off      
+>ZI<A>   interrupt set or display  	>ZV    verify on or off chacnge    
+>ZWR     write protect mode change 	>ZR    display Reg on or off       
+>ZWT     user wait signal change   	>ZT    real time count mode change 
+
+ＰＲＯＩＣＥ／Σの制御と確認
+
+:!
+>! 
+>! {dos command}
+
+サブ・プロセスの実行
+
+>!!
+>! n
+
+ヒストリー表示／選択
+
+:.
+>.{symbol name}=<seg:>offset
+>.{symbol name}
+
+シンボルの登録／変更
+
+:*
+>* string
+
+コメント
+
+:HELP
+:?
+>HELP {ON or OFF}
+
+ヘルプ・メッセージの表示／ヘルプ機能のＯＮ／ＯＦＦ
+
+:COV
+>COV,M                                  set measurement area        
+>COV,INIT<number or symbol name>        clear covrage memory        
+>COV,CAN<number or symbol name>         cancel measurement area     
+>COV,P<number or symbol name>           display coverage data       
+>COV,P{+ or -}<number or symbol name>   dump hit or not hit address 
+>COV,L<0 or 1>                          display mode for coverage   
+>COV,RE                                 report coverage result      
+>COV                                    display measurement area    
+
+カバレッジ測定機能
+
+:PER
+２点間の時間測定
+>PER,D                           set measurement area     
+>PER,GD<same as G command>       start                    
+>PER,PD</L>                      display result           
+>PERD                            display measurement area 
+複数モジュールの実行頻度測定 
+>PER,A                           set measurement area     
+>PER,GA</A><same as G command>   start                    
+>PER,PA</O or /T or /L>          display result           
+>PER,S                           change sampling rate     
+>PERA                            display measurement area 
+
+パフォーマンス測定機能

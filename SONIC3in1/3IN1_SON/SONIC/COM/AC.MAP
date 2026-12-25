@@ -1,0 +1,1078 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+action                           0020D2F4        .\OBJ\action.obj
+actionsub                        0020D5C0        .\OBJ\action.obj
+actionsub2                       0020D5DE        .\OBJ\action.obj
+actsetchk                        0020D896        .\OBJ\actset.obj
+actwkchk                         0020DA48        .\OBJ\actset.obj
+actwkchk2                        0020DA5E        .\OBJ\actset.obj
+adva                             00202ED4        .\OBJ\adva.obj
+advasp0                          0020A5D8        .\OBJ\advasp.obj
+advasp1                          0020A658        .\OBJ\advasp.obj
+akuacg                           0022C3DE        .\OBJ\data.obj
+alldevset                        002016A8        .\OBJ\io.obj
+aruma                            0020DFB6        .\OBJ\aruma.obj
+arumacg                          0023705E        .\OBJ\data.obj
+arumapat                         0020E15E        .\OBJ\aruma.obj
+ascii                            002005A4        .\OBJ\main.obj
+asettbl                          0026B000        .\OBJ\data.obj
+atan                             00202C64        .\OBJ\etc.obj
+atarichksub                      00208A1E        .\OBJ\door.obj
+atariridechk                     0020FA84        .\OBJ\ridechk.obj
+atariridechk_t                   0020FA1E        .\OBJ\ridechk.obj
+atariridesub                     0020F992        .\OBJ\ridechk.obj
+atariridesub2                    0020F9D8        .\OBJ\ridechk.obj
+awa                              00212660        .\OBJ\awa.obj
+awacg                            00230A3E        .\OBJ\data.obj
+awapat                           00212988        .\OBJ\awa.obj
+awasintbl                        00213DD8        .\OBJ\playsub.obj
+azarcg                           0023B80A        .\OBJ\data.obj
+azarpat                          0020943A        .\OBJ\friend.obj
+b3fire                           00218660        .\OBJ\boss3.obj
+b4sball                          00218C8A        .\OBJ\boss4.obj
+b4sb_mini                        0021906C        .\OBJ\boss4.obj
+b5blk                            0021964E        .\OBJ\boss5.obj
+b6blk                            00219B1C        .\OBJ\boss6.obj
+b7legcg                          0025EFC8        .\OBJ\data.obj
+b7oyaji                          0021A282        .\OBJ\boss7.obj
+backto                           00214210        .\OBJ\playsub.obj
+backtocg                         0022C196        .\OBJ\data.obj
+bakuha                           00208CAE        .\OBJ\buta.obj
+bakuhacg                         0023629A        .\OBJ\data.obj
+ball                             00208164        .\OBJ\ball.obj
+ball00jump                       00212E42        .\OBJ\player.obj
+ball00walk                       00212E22        .\OBJ\player.obj
+ballchk                          00213340        .\OBJ\player.obj
+balllmove                        0021310C        .\OBJ\player.obj
+ballpat                          00208166        .\OBJ\ball.obj
+ballset                          00213368        .\OBJ\player.obj
+ballwalk_l                       002131BE        .\OBJ\player.obj
+ballwalk_r                       002131E2        .\OBJ\player.obj
+baria                            00214114        .\OBJ\playsub.obj
+bariacg                          0022BD5C        .\OBJ\data.obj
+bat                              00210064        .\OBJ\bat.obj
+batcg                            00238212        .\OBJ\data.obj
+batpat                           002101FA        .\OBJ\bat.obj
+bbomb                            00208BD8        .\OBJ\buta.obj
+belt                             0021564A        .\OBJ\belt.obj
+beltc                            00216226        .\OBJ\beltc.obj
+ben                              00211302        .\OBJ\etcspr.obj
+bencg                            002308D4        .\OBJ\data.obj
+benpat                           002113AE        .\OBJ\etcspr.obj
+bfirecg                          0025F548        .\OBJ\data.obj
+bgmset                           00201352        .\OBJ\io.obj
+bgscratbl                        00204A78        .\OBJ\spgame.obj
+bgspr                            00208786        .\OBJ\bgspr.obj
+bigring                          00209DC2        .\OBJ\ring.obj
+bigringcg                        0026A324        .\OBJ\data.obj
+bigringpat                       00209F8E        .\OBJ\ring.obj
+bitdev                           002013FC        .\OBJ\io.obj
+bitdevi                          0020161A        .\OBJ\io.obj
+bitdevi2                         002015FE        .\OBJ\io.obj
+bitdevr                          0020140E        .\OBJ\io.obj
+blkwrt_lr                        00206B0A        .\OBJ\scroll.obj
+blkwrt_nl                        00206AF2        .\OBJ\scroll.obj
+blkwrt_pr                        00206B6C        .\OBJ\scroll.obj
+blkwrt_ud                        00206B2A        .\OBJ\scroll.obj
+blkwrt_ul                        00206B4C        .\OBJ\scroll.obj
+blockcg                          002331C6        .\OBJ\data.obj
+blockwrt                         00206AEE        .\OBJ\scroll.obj
+bobin                            0020E98C        .\OBJ\bobin.obj
+bobincg                          00233E4E        .\OBJ\data.obj
+bobinpat                         0020EABC        .\OBJ\bobin.obj
+bomcg                            00268156        .\OBJ\data.obj
+boss1                            002176BC        .\OBJ\boss1.obj
+boss1cg                          0025CC62        .\OBJ\data.obj
+boss1chg                         00217C78        .\OBJ\boss1.obj
+boss1fire                        00217A32        .\OBJ\boss1.obj
+boss1oyaji                       002179E0        .\OBJ\boss1.obj
+boss1pat                         00217CC8        .\OBJ\boss1.obj
+boss1sp3                         00217D17        .\OBJ\boss1.obj
+boss1sp4                         00217D27        .\OBJ\boss1.obj
+boss2                            00217DF2        .\OBJ\boss2.obj
+boss2cg                          0025D4C6        .\OBJ\data.obj
+boss2pat                         00217D90        .\OBJ\boss1.obj
+boss3                            002181EC        .\OBJ\boss3.obj
+boss4                            00218874        .\OBJ\boss4.obj
+boss4fire                        00218BF0        .\OBJ\boss4.obj
+boss5                            002190AA        .\OBJ\boss5.obj
+boss6                            002197EE        .\OBJ\boss6.obj
+boss7                            00219D14        .\OBJ\boss7.obj
+boss7cg                          0025E034        .\OBJ\data.obj
+boss7chg                         002199BE        .\OBJ\boss6.obj
+boss7pat                         002199F0        .\OBJ\boss6.obj
+bossbomb                         0021781C        .\OBJ\boss1.obj
+boss_ysub                        002177A2        .\OBJ\boss1.obj
+bou                              002111C2        .\OBJ\etcspr.obj
+boucg                            00231348        .\OBJ\data.obj
+boupat                           002112DE        .\OBJ\etcspr.obj
+box                              0020BE8E        .\OBJ\box.obj
+boxpat                           0020C2A2        .\OBJ\box.obj
+boxwrt                           002013DC        .\OBJ\io.obj
+break                            002081CC        .\OBJ\break.obj
+break2                           002082DC        .\OBJ\break.obj
+break2pat                        00208702        .\OBJ\break.obj
+break4                           00233C9E        .\OBJ\data.obj
+breakcg                          0022F21C        .\OBJ\data.obj
+breakgosub                       0020D1AA        .\OBJ\brkabe.obj
+brkabe                           0020D0D8        .\OBJ\brkabe.obj
+brkabecg                         0022FD3E        .\OBJ\data.obj
+brkabepat                        0020D272        .\OBJ\brkabe.obj
+brobo                            002119B2        .\OBJ\brobo.obj
+brobocg                          00238756        .\OBJ\data.obj
+brobopat                         00211BE4        .\OBJ\brobo.obj
+bryuka                           0020FC4E        .\OBJ\bryuka.obj
+bryukapat                        0020FD90        .\OBJ\bryuka.obj
+btama                            00217AA0        .\OBJ\boss1.obj
+bten                             0021711A        .\OBJ\bten.obj
+btencg                           0023ABEE        .\OBJ\data.obj
+btenpat                          00217204        .\OBJ\bten.obj
+burancocg                        00233ABC        .\OBJ\data.obj
+buranko                          0020790E        .\OBJ\buranko.obj
+burankocg                        0022F468        .\OBJ\data.obj
+burankopat                       00207C04        .\OBJ\buranko.obj
+burankoposiset                   00207B36        .\OBJ\buranko.obj
+burankoposiset2                  00207B76        .\OBJ\buranko.obj
+buta                             00208B08        .\OBJ\buta.obj
+butacg                           00235646        .\OBJ\data.obj
+butapat                          00208E1E        .\OBJ\buta.obj
+chaos                            0020C912        .\OBJ\zone.obj
+chaoscg                          0022F2A0        .\OBJ\data.obj
+check_ok                         002065A0        .\OBJ\scroll.obj
+clchgadva                        00201918        .\OBJ\color.obj
+clchgctr                         002018F8        .\OBJ\color.obj
+clearcheck                       00204230        .\OBJ\game.obj
+colorset                         002020B8        .\OBJ\color.obj
+colorset2                        002020D4        .\OBJ\color.obj
+colorset3                        002020EC        .\OBJ\color.obj
+colorset4                        00202108        .\OBJ\color.obj
+cont                             00204DFE        .\OBJ\cont.obj
+contcg                           0023AEF0        .\OBJ\data.obj
+continue                         00204C9C        .\OBJ\cont.obj
+contplay                         00204F18        .\OBJ\cont.obj
+contwrt                          0021C8F4        .\OBJ\score.obj
+dai                              0020FDB4        .\OBJ\dai.obj
+dai2                             00210242        .\OBJ\dai2.obj
+dai2pat                          002106BC        .\OBJ\dai2.obj
+dai3                             00211F90        .\OBJ\dai3.obj
+dai3pat                          0021217E        .\OBJ\dai3.obj
+dai4                             00215BCE        .\OBJ\dai4.obj
+dai4pat                          00215F24        .\OBJ\dai4.obj
+dai6cg                           00234F2A        .\OBJ\data.obj
+daipat                           00210006        .\OBJ\dai.obj
+derucg                           0022F092        .\OBJ\data.obj
+diefirecg                        0022C144        .\OBJ\data.obj
+dietimer                         0000003A        .\OBJ\player.obj
+dircol                           00214C9A        .\OBJ\dircol.obj
+dircol2                          00214D04        .\OBJ\dircol.obj
+dircolm                          00214C9A        .\OBJ\dircol.obj
+dircol_d                         00214D2C        .\OBJ\dircol.obj
+dircol_l2                        00214FFE        .\OBJ\dircol.obj
+dircol_r2                        00214E70        .\OBJ\dircol.obj
+dircol_u                         00214EC4        .\OBJ\dircol.obj
+direcchg                         00213544        .\OBJ\player.obj
+divdevcnt                        002015A8        .\OBJ\io.obj
+divdevset                        0020153C        .\OBJ\io.obj
+divdevset2                       0020156E        .\OBJ\io.obj
+divdevtbl                        0021D5CE        .\OBJ\devtbl.obj
+divdevwkclr                      0020159A        .\OBJ\io.obj
+door                             002088F0        .\OBJ\door.obj
+door6cg                          0023538C        .\OBJ\data.obj
+doorpat                          002089A8        .\OBJ\door.obj
+ebigring                         00209E92        .\OBJ\ring.obj
+ebigringcg                       0023AA7A        .\OBJ\data.obj
+edchaos                          002054F8        .\OBJ\ending.obj
+edchaos2                         00205A7E        .\OBJ\enddemo.obj
+edchaoscg                        0025F668        .\OBJ\data.obj
+edchaospat                       00205736        .\OBJ\ending.obj
+edit                             0021CED6        .\OBJ\edit.obj
+efectwrt                         0021BFE0        .\OBJ\efect.obj
+efirecg                          00267E56        .\OBJ\data.obj
+ele                              00216102        .\OBJ\ele.obj
+elecg                            00234F82        .\OBJ\data.obj
+elepat                           0021619C        .\OBJ\ele.obj
+elev                             00210A8E        .\OBJ\elev.obj
+elevpat                          00210D04        .\OBJ\elev.obj
+emycol_d                         00214DD4        .\OBJ\dircol.obj
+emycol_d2                        00214DD8        .\OBJ\dircol.obj
+emycol_l                         00215028        .\OBJ\dircol.obj
+emycol_r                         00214E96        .\OBJ\dircol.obj
+emycol_u                         00214F5A        .\OBJ\dircol.obj
+end0demo                         00205D0C        .\OBJ\enddemo.obj
+end1demo                         00205D3A        .\OBJ\enddemo.obj
+end2demo                         00205D7A        .\OBJ\enddemo.obj
+end3demo                         00205DAA        .\OBJ\enddemo.obj
+end4demo                         00205DDA        .\OBJ\enddemo.obj
+end5demo                         00205DFA        .\OBJ\enddemo.obj
+end6demo                         00205E1A        .\OBJ\enddemo.obj
+end7demo                         00205E4A        .\OBJ\enddemo.obj
+endblkcg                         00261CEE        .\OBJ\data.obj
+endboss                          0020599E        .\OBJ\enddemo.obj
+endbosscg                        00260A44        .\OBJ\data.obj
+enddemo                          00205780        .\OBJ\enddemo.obj
+endhanacg                        0026175E        .\OBJ\data.obj
+ending                           002050A2        .\OBJ\ending.obj
+endpl                            0020539E        .\OBJ\ending.obj
+endplaycg                        0025F866        .\OBJ\data.obj
+endplpositbl                     00206028        .\OBJ\scroll.obj
+enkeicg                          0023C692        .\OBJ\data.obj
+fadein                           00201D68        .\OBJ\color.obj
+fadein0                          00201D6E        .\OBJ\color.obj
+fadein1                          00201DA0        .\OBJ\color.obj
+fadeout                          00201E0E        .\OBJ\color.obj
+fadeout1                         00201E2E        .\OBJ\color.obj
+fallchk                          00213502        .\OBJ\player.obj
+falltimer                        0000003E        .\OBJ\player.obj
+fblock                           0020E78C        .\OBJ\fblock.obj
+fblockpat                        0020E8C0        .\OBJ\fblock.obj
+fbutacg                          0023B926        .\OBJ\data.obj
+fbutapat                         00209452        .\OBJ\friend.obj
+fcol                             002145AA        .\OBJ\fcol.obj
+fcolflag                         00000038        .\OBJ\player.obj
+fecg                             0023217A        .\OBJ\data.obj
+fetama                           00210932        .\OBJ\fetama.obj
+fetamacg                         002340FC        .\OBJ\data.obj
+fetamapat                        00210A5C        .\OBJ\fetama.obj
+fire                             0020E2C0        .\OBJ\fire.obj
+fire6                            0020E49C        .\OBJ\fire.obj
+fire6cg                          00235200        .\OBJ\data.obj
+fire6pat                         0020E5B0        .\OBJ\fire.obj
+firecg                           002325D2        .\OBJ\data.obj
+firechg                          0020E480        .\OBJ\fire.obj
+firepat                          0020B32A        .\OBJ\yuka.obj
+fish                             0020AADC        .\OBJ\fish.obj
+fish2                            0020AB96        .\OBJ\fish.obj
+fish2cg                          00236DD4        .\OBJ\data.obj
+fish2pat                         0020AC2C        .\OBJ\fish.obj
+fishcg                           00236B6C        .\OBJ\data.obj
+fishpat                          0020AB86        .\OBJ\fish.obj
+flashin                          00201E8C        .\OBJ\color.obj
+flashout                         00201F38        .\OBJ\color.obj
+flashout1                        00201F58        .\OBJ\color.obj
+fliccg                           0023BA5C        .\OBJ\data.obj
+flicpat                          0020943A        .\OBJ\friend.obj
+flyring                          00209C72        .\OBJ\ring.obj
+footdir                          00000036        .\OBJ\player.obj
+frameout                         0020D5FC        .\OBJ\action.obj
+frameout2                        0020D5FE        .\OBJ\action.obj
+frameoutchk                      0020F668        .\OBJ\musi.obj
+fun                              002114B8        .\OBJ\fun.obj
+funpat                           002115CC        .\OBJ\fun.obj
+game                             0020375E        .\OBJ\game.obj
+gameend2                         00203B2A        .\OBJ\game.obj
+gameloop                         00203A9E        .\OBJ\game.obj
+gameloop2                        00203B54        .\OBJ\game.obj
+gameover                         0020C474        .\OBJ\zone.obj
+gole                             0020EAE4        .\OBJ\gole.obj
+golecg                           0023A53E        .\OBJ\data.obj
+golepat                          0020ECF4        .\OBJ\gole.obj
+goleset                          0020EC46        .\OBJ\gole.obj
+greencg                          0022F41E        .\OBJ\data.obj
+hachi                            0020979A        .\OBJ\hachi.obj
+hachicg                          00235EF4        .\OBJ\data.obj
+hachipat                         002099F2        .\OBJ\hachi.obj
+haguruma                         0021549E        .\OBJ\haguruma.obj
+hagurumapat                      00215642        .\OBJ\haguruma.obj
+hanacg                           002670D6        .\OBJ\data.obj
+hashi                            002072E4        .\OBJ\hashi.obj
+hashicg                          0022F582        .\OBJ\data.obj
+hashipat                         002078F0        .\OBJ\hashi.obj
+hashira                          00211000        .\OBJ\etcspr.obj
+hashiracg                        002339DA        .\OBJ\data.obj
+hassyacg                         00233DAA        .\OBJ\data.obj
+hassyapat                        00208812        .\OBJ\bgspr.obj
+hblockwrt                        00206A94        .\OBJ\scroll.obj
+hblockwrt2                       00206A96        .\OBJ\scroll.obj
+hedcolchk                        00213290        .\OBJ\player.obj
+himawaricg                       00266CD6        .\OBJ\data.obj
+hscrollset                       0020615A        .\OBJ\scroll.obj
+hscrolltbl                       00206170        .\OBJ\scroll.obj
+hs_move                          002065C2        .\OBJ\scroll.obj
+hs_plus                          002065CC        .\OBJ\scroll.obj
+htama                            002098EE        .\OBJ\hachi.obj
+htamapat                         00209AC2        .\OBJ\hachi.obj
+h_int                            002010DA        .\OBJ\int.obj
+imo                              002168F0        .\OBJ\imo.obj
+imocg                            00238BCC        .\OBJ\data.obj
+imopat                           00216D2A        .\OBJ\imo.obj
+inte                             00200B18        .\OBJ\int.obj
+ioinit                           0020116A        .\OBJ\io.obj
+item                             0020A0D4        .\OBJ\item.obj
+item2                            0020A2BE        .\OBJ\item.obj
+itemcg                           00239658        .\OBJ\data.obj
+itempat                          0020A546        .\OBJ\item.obj
+iwacg                            0023206A        .\OBJ\data.obj
+jump2cg                          0023A462        .\OBJ\data.obj
+jumpcg                           0023A360        .\OBJ\data.obj
+jumpchk                          002133A6        .\OBJ\player.obj
+jumpchk2                         00213454        .\OBJ\player.obj
+jumpcolchk                       00213560        .\OBJ\player.obj
+jumpcolsub                       0021375C        .\OBJ\player.obj
+jumpcol_d                        0021359A        .\OBJ\player.obj
+jumpcol_l                        0021363C        .\OBJ\player.obj
+jumpcol_r                        002136FA        .\OBJ\player.obj
+jumpcol_u                        0021369E        .\OBJ\player.obj
+jumpdotmax                       FFFFFFF8        .\OBJ\player.obj
+jumpflag                         0000003C        .\OBJ\player.obj
+jumpmove                         00213204        .\OBJ\player.obj
+jumpmove2                        0021324E        .\OBJ\player.obj
+jyama                            0020D00C        .\OBJ\jyama.obj
+jyamacg                          0022FC10        .\OBJ\data.obj
+jyamapat                         0020D0CA        .\OBJ\jyama.obj
+kabecolchk                       0020F7C4        .\OBJ\usa.obj
+kageb                            0020E190        .\OBJ\kageb.obj
+kagebcg                          0022FDDC        .\OBJ\data.obj
+kagebpat                         0020E20C        .\OBJ\kageb.obj
+kamere                           0020DD24        .\OBJ\kamere.obj
+kamerecg                         0023780C        .\OBJ\data.obj
+kamerepat                        0020DEFE        .\OBJ\kamere.obj
+kani                             002094AC        .\OBJ\kani.obj
+kanicg                           00235A06        .\OBJ\data.obj
+kanipat                          0020970C        .\OBJ\kani.obj
+kassya                           002122F8        .\OBJ\kassya.obj
+kassyacg                         002314FE        .\OBJ\data.obj
+kassyapat                        00212638        .\OBJ\kassya.obj
+kassyaspdset                     0021252C        .\OBJ\kassya.obj
+kazari                           002121A4        .\OBJ\kazari.obj
+kazaricg                         002319E0        .\OBJ\data.obj
+kazaripat                        002122D4        .\OBJ\kazari.obj
+keispd                           00213490        .\OBJ\player.obj
+keispd2                          002134C6        .\OBJ\player.obj
+kemuricg                         0022BC1E        .\OBJ\data.obj
+kiraricg                         0022BD22        .\OBJ\data.obj
+kowarecg                         00233978        .\OBJ\data.obj
+kusacg                           0023257E        .\OBJ\data.obj
+lamp                             0021A796        .\OBJ\b7etc.obj
+lamppat                          0021AA12        .\OBJ\b7etc.obj
+lamp_fire                        0021A866        .\OBJ\b7etc.obj
+lbosscg                          00261388        .\OBJ\data.obj
+lclchg                           00201FC6        .\OBJ\color.obj
+left_check                       002065B2        .\OBJ\scroll.obj
+levermove                        00212E6C        .\OBJ\player.obj
+limitchk                         002132C0        .\OBJ\player.obj
+lmovecol                         00212FC8        .\OBJ\player.obj
+lmovecol1                        00212FE0        .\OBJ\player.obj
+lmovecole                        00213038        .\OBJ\player.obj
+logo                             00202DCC        .\OBJ\logo.obj
+logocg                           0021DC00        .\OBJ\data.obj
+logomap                          0021E062        .\OBJ\data.obj
+loop                             0020480C        .\OBJ\spgame.obj
+loopchk                          002138D2        .\OBJ\player.obj
+mapadrset                        00206B92        .\OBJ\scroll.obj
+mapadrset2                       00206B9C        .\OBJ\scroll.obj
+mapdevr                          002016DA        .\OBJ\io.obj
+mapinit                          00206C62        .\OBJ\scroll.obj
+mapinittbl                       0021D55E        .\OBJ\devtbl.obj
+mapset                           00206CCE        .\OBJ\scroll.obj
+mapset2                          00206CEE        .\OBJ\scroll.obj
+mapwrt                           00206C14        .\OBJ\scroll.obj
+mapwrt2                          00206C3A        .\OBJ\scroll.obj
+mapwrt3                          00206C3E        .\OBJ\scroll.obj
+masin                            0021AADE        .\OBJ\masin.obj
+masincg                          0025D7B0        .\OBJ\data.obj
+masinpat                         0021AD30        .\OBJ\masin.obj
+mawaricg                         002343DE        .\OBJ\data.obj
+mawaru                           00215056        .\OBJ\mawaru.obj
+mawarupat                        0021524E        .\OBJ\mawaru.obj
+mdice                            002003EE        .\OBJ\main.obj
+mdice2                           00200416        .\OBJ\main.obj
+mdiceret                         0020042C        .\OBJ\main.obj
+metalcg                          0022C5E4        .\OBJ\data.obj
+metpat                           0022C564        .\OBJ\data.obj
+mfire                            0020E252        .\OBJ\fire.obj
+mizu                             00212A5A        .\OBJ\mizu.obj
+mizucg                           0022FF60        .\OBJ\data.obj
+mizucoli                         00203EF0        .\OBJ\game.obj
+mizuflagtbl                      00203F7C        .\OBJ\game.obj
+mizuhane                         002142AC        .\OBJ\playsub.obj
+mizupat                          00212B10        .\OBJ\mizu.obj
+mizutbl                          00203F84        .\OBJ\game.obj
+mogakicg                         0022C03A        .\OBJ\data.obj
+mogura                           0020AC60        .\OBJ\mogura.obj
+moguracg                         00236482        .\OBJ\data.obj
+mogurapat                        0020AE18        .\OBJ\mogura.obj
+movecg                           0022F66E        .\OBJ\data.obj
+musi                             0020F5D6        .\OBJ\musi.obj
+musicg                           00237582        .\OBJ\data.obj
+musipat                          0020F75C        .\OBJ\musi.obj
+mutekicg                         0022BEF2        .\OBJ\data.obj
+mutekitimer                      00000032        .\OBJ\player.obj
+myogan                           0020ED40        .\OBJ\yogan.obj
+niwacg                           0023B532        .\OBJ\data.obj
+niwapat                          0020943A        .\OBJ\friend.obj
+nocolitimer                      00000030        .\OBJ\player.obj
+noko                             00215938        .\OBJ\noko.obj
+nokocg                           0023467A        .\OBJ\data.obj
+nokopat                          00215B54        .\OBJ\noko.obj
+ochi                             0020B35A        .\OBJ\ochi.obj
+ochicg                           002324C6        .\OBJ\data.obj
+onibi                            0021A93E        .\OBJ\b7etc.obj
+onibichg                         0021AA32        .\OBJ\b7etc.obj
+onibipat                         0021AA62        .\OBJ\b7etc.obj
+overcg                           0023A1CE        .\OBJ\data.obj
+pata                             002156EC        .\OBJ\pata.obj
+patapat                          0021589C        .\OBJ\pata.obj
+patchg                           0020A6D4        .\OBJ\advasp.obj
+patchgend                        002139DC        .\OBJ\player.obj
+patchgmain                       00213980        .\OBJ\player.obj
+patchgmain2                      002139C8        .\OBJ\player.obj
+patchgsub                        002139DE        .\OBJ\player.obj
+patchgsubend                     002139D4        .\OBJ\player.obj
+patset                           0020D61A        .\OBJ\action.obj
+pause                            00201364        .\OBJ\io.obj
+pcm_end                          002745DC        .\OBJ\data.obj
+pcm_top                          00272E7C        .\OBJ\data.obj
+pcol                             0021ADA0        .\OBJ\coli.obj
+pcole                            0021AFA6        .\OBJ\coli.obj
+pedal                            00210D16        .\OBJ\pedal.obj
+pedalpat                         00210E3E        .\OBJ\pedal.obj
+pengcg                           0023B68E        .\OBJ\data.obj
+pengpat                          00209422        .\OBJ\friend.obj
+piston                           0021A40A        .\OBJ\b7etc.obj
+pistoncg                         0025E860        .\OBJ\data.obj
+pistonpat                        0021A632        .\OBJ\b7etc.obj
+pladdspd                         0000000C        .\OBJ\player.obj
+plairset                         0021404A        .\OBJ\playsub.obj
+plawa                            00213C54        .\OBJ\playsub.obj
+plawacounter                     00000032        .\OBJ\player.obj
+play00                           00212B94        .\OBJ\player.obj
+play00damage                     002137AE        .\OBJ\player.obj
+play00die                        0021381E        .\OBJ\player.obj
+play00erase                      002138BE        .\OBJ\player.obj
+play00init                       00212BB8        .\OBJ\player.obj
+play00jump                       00212DF8        .\OBJ\player.obj
+play00move                       00212BFA        .\OBJ\player.obj
+play00move_tbl                   00212C7C        .\OBJ\player.obj
+play00walk                       00212DD4        .\OBJ\player.obj
+play00_move_tbl                  00212BAE        .\OBJ\player.obj
+play01                           0021B940        .\OBJ\spact.obj
+play02                           0021BFDE        .\OBJ\spact.obj
+playcg                           00221AFE        .\OBJ\data.obj
+playchg                          00213B04        .\OBJ\player.obj
+playdamageset                    0021AFB0        .\OBJ\coli.obj
+playdieset                       0021B054        .\OBJ\coli.obj
+playload                         00217008        .\OBJ\save.obj
+playmapnotbl                     0020613E        .\OBJ\scroll.obj
+playnocg                         0023945E        .\OBJ\data.obj
+playpat                          002211E2        .\OBJ\data.obj
+playpatchg                       00213980        .\OBJ\player.obj
+playposiset                      00206048        .\OBJ\scroll.obj
+playpositbl                      002060CE        .\OBJ\scroll.obj
+playposiwkset                    00212D1A        .\OBJ\player.obj
+playpowercnt                     00212C8A        .\OBJ\player.obj
+playrunchg                       00213A0E        .\OBJ\player.obj
+playrunchg2                      00213A8E        .\OBJ\player.obj
+playrunchg3                      00213AD2        .\OBJ\player.obj
+playsave                         00216F8E        .\OBJ\save.obj
+playwrt                          00213BFA        .\OBJ\player.obj
+playwrtend                       00213C52        .\OBJ\player.obj
+playwrtpat                       002217FE        .\OBJ\data.obj
+plchg00                          00213B42        .\OBJ\player.obj
+plchg01                          00213B4A        .\OBJ\player.obj
+plchg02                          00213B52        .\OBJ\player.obj
+plchg03                          00213B5A        .\OBJ\player.obj
+plchg04                          00213B62        .\OBJ\player.obj
+plchg05                          00213B6A        .\OBJ\player.obj
+plchg06                          00213B80        .\OBJ\player.obj
+plchg07                          00213B84        .\OBJ\player.obj
+plchg08                          00213B88        .\OBJ\player.obj
+plchg09                          00213B8C        .\OBJ\player.obj
+plchg10                          00213B90        .\OBJ\player.obj
+plchg11                          00213B94        .\OBJ\player.obj
+plchg12                          00213B98        .\OBJ\player.obj
+plchg13                          00213B9C        .\OBJ\player.obj
+plchg14                          00213BA0        .\OBJ\player.obj
+plchg15                          00213BA4        .\OBJ\player.obj
+plchg16                          00213BAC        .\OBJ\player.obj
+plchg17                          00213BB0        .\OBJ\player.obj
+plchg18                          00213BB4        .\OBJ\player.obj
+plchg19                          00213BBA        .\OBJ\player.obj
+plchg20                          00213BC0        .\OBJ\player.obj
+plchg21                          00213BC4        .\OBJ\player.obj
+plchg22                          00213BCC        .\OBJ\player.obj
+plchg23                          00213BD0        .\OBJ\player.obj
+plchg24                          00213BD4        .\OBJ\player.obj
+plchg25                          00213BD8        .\OBJ\player.obj
+plchg26                          00213BE2        .\OBJ\player.obj
+plchg27                          00213BE6        .\OBJ\player.obj
+plchg28                          00213BEA        .\OBJ\player.obj
+plchg29                          00213BEE        .\OBJ\player.obj
+plchg30                          00213BF6        .\OBJ\player.obj
+plcnt_muteki                     00212C9E        .\OBJ\player.obj
+plcnt_speedup                    00212CE4        .\OBJ\player.obj
+pljump                           00000680        .\OBJ\player.obj
+pljump_w                         00000380        .\OBJ\player.obj
+plmaxspd                         00000600        .\OBJ\player.obj
+plretspd                         00000080        .\OBJ\player.obj
+plstaspd                         00000080        .\OBJ\player.obj
+plwalk_l                         0021303A        .\OBJ\player.obj
+plwalk_r                         002130A6        .\OBJ\player.obj
+plwaterchk                       00212D34        .\OBJ\player.obj
+pyukacg                          00234D4C        .\OBJ\data.obj
+random                           00202970        .\OBJ\etc.obj
+replay                           00203FCC        .\OBJ\game.obj
+replaytbl                        0020403C        .\OBJ\game.obj
+replaytbl2                       0020405C        .\OBJ\game.obj
+rideactwkno                      0000003D        .\OBJ\player.obj
+ridechk                          0020757C        .\OBJ\hashi.obj
+ridechk2                         0020757E        .\OBJ\hashi.obj
+rideonchk                        00207408        .\OBJ\hashi.obj
+rideonchk2                       002073E6        .\OBJ\hashi.obj
+rideonchk_h                      00207518        .\OBJ\hashi.obj
+rideonchk_t                      002074DC        .\OBJ\hashi.obj
+rideonset                        0020746A        .\OBJ\hashi.obj
+rideplayset                      00207AEA        .\OBJ\buranko.obj
+rideplayset2                     00207ADE        .\OBJ\buranko.obj
+rideplayset_t                    002084E6        .\OBJ\break.obj
+right_check                      00206588        .\OBJ\scroll.obj
+ring                             00209AE2        .\OBJ\ring.obj
+ringcg                           00239564        .\OBJ\data.obj
+ringgetsub                       00209C32        .\OBJ\ring.obj
+ringpat                          00209F4E        .\OBJ\ring.obj
+risucg                           0023BB96        .\OBJ\data.obj
+risupat                          00209452        .\OBJ\friend.obj
+rkagecg                          0023438A        .\OBJ\data.obj
+rogo                             002055D2        .\OBJ\ending.obj
+rogocg                           00262574        .\OBJ\data.obj
+rotmaptbl0                       00265432        .\OBJ\data.obj
+rotmaptbl1                       002656AC        .\OBJ\data.obj
+rotmaptbl2                       00265ABE        .\OBJ\data.obj
+rotmaptbl3                       00265E1A        .\OBJ\data.obj
+rotmaptbl4                       002662F4        .\OBJ\data.obj
+rotmaptbl5                       002667C6        .\OBJ\data.obj
+save                             00216DEA        .\OBJ\save.obj
+savecg                           0023A9BA        .\OBJ\data.obj
+savepat                          002170B4        .\OBJ\save.obj
+sballcg                          002335EE        .\OBJ\data.obj
+sballpat                         002119A2        .\OBJ\sisoo.obj
+scdchk                           0021498A        .\OBJ\fcol.obj
+scdchk_r                         00214AC8        .\OBJ\fcol.obj
+scdcnv                           00214C08        .\OBJ\fcol.obj
+scddirtbl                        00262900        .\OBJ\data.obj
+scdset                           002040AC        .\OBJ\game.obj
+scdsettbl                        002040BC        .\OBJ\game.obj
+scdtbl                           00262A00        .\OBJ\data.obj
+scdtblwk                         00262A00        .\OBJ\data.obj
+scdtblwk2                        00263A00        .\OBJ\data.obj
+scoli                            002113D6        .\OBJ\etcspr.obj
+scolipat                         00211472        .\OBJ\etcspr.obj
+score                            0021C504        .\OBJ\score.obj
+scorecg                          00239368        .\OBJ\data.obj
+scoreinit                        0021C7DE        .\OBJ\score.obj
+scoreset                         0021C674        .\OBJ\score.obj
+scoreup                          0021C648        .\OBJ\score.obj
+scrbinit                         002061A8        .\OBJ\scroll.obj
+scrbinittbl                      002061D2        .\OBJ\scroll.obj
+scrchk                           00206D28        .\OBJ\scrchk.obj
+scrh_move                        0020656E        .\OBJ\scroll.obj
+scrinit                          00201278        .\OBJ\io.obj
+scrl_h_end                       00206582        .\OBJ\scroll.obj
+scroll                           00206242        .\OBJ\scroll.obj
+scroll1                          0020625E        .\OBJ\scroll.obj
+scroll2                          00206262        .\OBJ\scroll.obj
+scrollb_hv                       00206724        .\OBJ\scroll.obj
+scrollb_hv2                      0020678E        .\OBJ\scroll.obj
+scrollb_v                        002067D0        .\OBJ\scroll.obj
+scrollc_hv                       00206800        .\OBJ\scroll.obj
+scrolldowrt                      00206A94        .\OBJ\scroll.obj
+scrolllewrt                      00206A94        .\OBJ\scroll.obj
+scrollriwrt                      00206A94        .\OBJ\scroll.obj
+scrollupwrt                      00206A94        .\OBJ\scroll.obj
+scrollwrt                        0020686E        .\OBJ\scroll.obj
+scrollwrt2                       002068AA        .\OBJ\scroll.obj
+scrollwrtadva                    00206842        .\OBJ\scroll.obj
+scrollwrtb                       00206910        .\OBJ\scroll.obj
+scrollwrtc                       002069B0        .\OBJ\scroll.obj
+scrollwrtz                       00206A3E        .\OBJ\scroll.obj
+scroll_end                       00206266        .\OBJ\scroll.obj
+scroll_h                         0020653A        .\OBJ\scroll.obj
+scroll_v                         002065D2        .\OBJ\scroll.obj
+scronchk                         0020D83A        .\OBJ\action.obj
+scronchk2                        0020D862        .\OBJ\action.obj
+scrsettbl                        0020629A        .\OBJ\scroll.obj
+scrv_down_ch                     002066BC        .\OBJ\scroll.obj
+scrv_move                        002066E0        .\OBJ\scroll.obj
+scrv_up_ch                       00206688        .\OBJ\scroll.obj
+scrwkchk                         0021B476        .\OBJ\sprscr.obj
+scr_dir_tbl                      00205ED8        .\OBJ\scroll.obj
+scr_set                          00205E7A        .\OBJ\scroll.obj
+sdsoniccg                        0023B1A0        .\OBJ\data.obj
+sekichyucg                       00231B50        .\OBJ\data.obj
+senpukicg                        00233734        .\OBJ\data.obj
+shima                            00207DEE        .\OBJ\shima.obj
+shimapat2                        002080F8        .\OBJ\shima.obj
+shooter                          00216624        .\OBJ\shooter.obj
+signal                           0020E8C8        .\OBJ\signal.obj
+signalpat                        0020E93E        .\OBJ\signal.obj
+sinset                           00202996        .\OBJ\etc.obj
+sisoo                            002115F8        .\OBJ\sisoo.obj
+sisoocg                          002333B2        .\OBJ\data.obj
+sisoopat                         00211960        .\OBJ\sisoo.obj
+sjump                            0020DA7A        .\OBJ\sjump.obj
+sjumppat                         0020DCD6        .\OBJ\sjump.obj
+sound                            00271B4C        .\OBJ\data.obj
+soundinit                        00201306        .\OBJ\io.obj
+soundset                         00201358        .\OBJ\io.obj
+soundset2                        0020135E        .\OBJ\io.obj
+soundtbl                         00212C84        .\OBJ\player.obj
+soundtblg                        00203756        .\OBJ\game.obj
+sp1upcg                          0022E692        .\OBJ\data.obj
+spatsetsub                       0020D71E        .\OBJ\action.obj
+spawacg                          0022DFE0        .\OBJ\data.obj
+spawamap                         0022DCE0        .\OBJ\data.obj
+spbgcnt                          0020491E        .\OBJ\spgame.obj
+spbgcnttbl                       002049F8        .\OBJ\spgame.obj
+spbgcolortbl                     00204A86        .\OBJ\spgame.obj
+spbgcolortbl2                    00204ACE        .\OBJ\spgame.obj
+spbgscr                          00204BA0        .\OBJ\spgame.obj
+spbgscr1                         00204C0A        .\OBJ\spgame.obj
+spbgscr2                         00204C3A        .\OBJ\spgame.obj
+spbgscrtbl                       00204C74        .\OBJ\spgame.obj
+spbgscrtbl2                      00204C80        .\OBJ\spgame.obj
+spbgscrtbl3                      00204C88        .\OBJ\spgame.obj
+spcg                             0023487E        .\OBJ\data.obj
+spclear                          0020C76A        .\OBJ\zone.obj
+speedset                         0020D56E        .\OBJ\action.obj
+speedset2                        0020D59A        .\OBJ\action.obj
+speedset_m                       00217860        .\OBJ\boss1.obj
+speeduptimer                     00000034        .\OBJ\player.obj
+spefeccg                         0022E788        .\OBJ\data.obj
+spgame                           00204598        .\OBJ\spgame.obj
+spgameend                        0020472C        .\OBJ\spgame.obj
+spgameend2                       00204850        .\OBJ\spgame.obj
+spgameloop                       002046E6        .\OBJ\spgame.obj
+spgameloop2                      00204756        .\OBJ\spgame.obj
+spgameloop3                      00204818        .\OBJ\spgame.obj
+spgolecg                         0022E4D4        .\OBJ\data.obj
+sphashcg                         0022E7E6        .\OBJ\data.obj
+sphouscg                         0022EF2A        .\OBJ\data.obj
+spmapset                         00204858        .\OBJ\spgame.obj
+sprevcg                          0022E5C2        .\OBJ\data.obj
+sprmapset                        0021B638        .\OBJ\sprscr.obj
+sprscr                           0021B10A        .\OBJ\sprscr.obj
+sprscre                          0021B19E        .\OBJ\sprscr.obj
+spupcg                           0022ED36        .\OBJ\data.obj
+spzon1cg                         0022E878        .\OBJ\data.obj
+spzon2cg                         0022E93A        .\OBJ\data.obj
+spzon3cg                         0022EA08        .\OBJ\data.obj
+spzon4cg                         0022EAD4        .\OBJ\data.obj
+spzon5cg                         0022EB9C        .\OBJ\data.obj
+spzon6cg                         0022EC66        .\OBJ\data.obj
+sqr                              00202C2E        .\OBJ\etc.obj
+stack                            00FFFE00        .\OBJ\main.obj
+staff                            00217220        .\OBJ\staff.obj
+staffcg                          00261F76        .\OBJ\data.obj
+start                            00200200        .\OBJ\main.obj
+stclear                          0020C52E        .\OBJ\zone.obj
+step                             00210E4C        .\OBJ\step.obj
+steppat                          00210FF8        .\OBJ\step.obj
+suimencg                         0022FE3C        .\OBJ\data.obj
+sv_end                           00206612        .\OBJ\scroll.obj
+sv_move_main                     00206618        .\OBJ\scroll.obj
+sv_move_main1                    00206640        .\OBJ\scroll.obj
+sv_move_main2                    00206652        .\OBJ\scroll.obj
+sv_move_minus                    0020667C        .\OBJ\scroll.obj
+sv_move_plus                     002066B2        .\OBJ\scroll.obj
+sv_move_sub                      0020666A        .\OBJ\scroll.obj
+sv_move_sub2                     00206664        .\OBJ\scroll.obj
+swbufdat                         0020407C        .\OBJ\game.obj
+swbuffer                         00080000        .\OBJ\game.obj
+swbufset                         00203F8C        .\OBJ\game.obj
+swichcg                          00232408        .\OBJ\data.obj
+switch                           0020881A        .\OBJ\switch.obj
+switch2                          0020BCEA        .\OBJ\switch2.obj
+switch2pat                       0020BE60        .\OBJ\switch2.obj
+switchcg                         0023401A        .\OBJ\data.obj
+swread                           0020119A        .\OBJ\io.obj
+sync                             00202964        .\OBJ\etc.obj
+sysdircnt                        0020412A        .\OBJ\game.obj
+sysdirec                         00000000        .\OBJ\game.obj
+sysdirinit                       002040D4        .\OBJ\game.obj
+sysdirinittbl                    002040E8        .\OBJ\game.obj
+sysdirspd                        00000002        .\OBJ\game.obj
+sysdirtbl                        00204182        .\OBJ\game.obj
+syspatchg                        002041C2        .\OBJ\game.obj
+taki                             0020D07A        .\OBJ\jyama.obj
+takicg                           00266AD6        .\OBJ\data.obj
+tamacg                           0022F6B6        .\OBJ\data.obj
+tekyu                            0021073E        .\OBJ\tekyu.obj
+tekyucg                          00233FB8        .\OBJ\data.obj
+tencg                            0023A11E        .\OBJ\data.obj
+tensuu                           002093CE        .\OBJ\friend.obj
+tetsukyucg                       00230754        .\OBJ\data.obj
+thashi                           00207C5E        .\OBJ\thashi.obj
+tilecg                           0022D050        .\OBJ\data.obj
+tilemap                          0022CF1C        .\OBJ\data.obj
+titlecg                          0021E26E        .\OBJ\data.obj
+titlemap                         0021E15A        .\OBJ\data.obj
+titlesp                          0021F27A        .\OBJ\data.obj
+tmcg                             00220C48        .\OBJ\data.obj
+tobiracg                         0023114A        .\OBJ\data.obj
+toge                             0020CDE4        .\OBJ\toge.obj
+togecg                           0022F854        .\OBJ\data.obj
+togehcg                          0022F8D0        .\OBJ\data.obj
+togehcg2                         0022FAE4        .\OBJ\data.obj
+togepat                          0020CFA4        .\OBJ\toge.obj
+tonderucg                        00220D3A        .\OBJ\data.obj
+tonderumap                       00220C7C        .\OBJ\data.obj
+turi                             0020B638        .\OBJ\turi.obj
+udaipat                          0021005C        .\OBJ\dai.obj
+ugokudaicg                       00231094        .\OBJ\data.obj
+ukabuiwacg                       00231E08        .\OBJ\data.obj
+ukuishicg                        00231F40        .\OBJ\data.obj
+uni                              00211C8A        .\OBJ\uni.obj
+unicg                            002389EE        .\OBJ\data.obj
+unipat                           00211EA0        .\OBJ\uni.obj
+unlze                            00201858        .\OBJ\io.obj
+usa                              0020F7C2        .\OBJ\usa.obj
+usacg                            0023850E        .\OBJ\data.obj
+usagi                            00208EDE        .\OBJ\friend.obj
+usagicg                          0023B3DA        .\OBJ\data.obj
+usagipat                         00209422        .\OBJ\friend.obj
+vblockwrt                        00206AC0        .\OBJ\scroll.obj
+vblockwrt2                       00206AC2        .\OBJ\scroll.obj
+vdpinit                          002011D6        .\OBJ\io.obj
+vramadrset                       00206BDC        .\OBJ\scroll.obj
+vramadrset2                      00206BF8        .\OBJ\scroll.obj
+v_int                            00200AC4        .\OBJ\int.obj
+warpcg                           0022F142        .\OBJ\data.obj
+water                            00211082        .\OBJ\etcspr.obj
+water1chk                        00203C20        .\OBJ\game.obj
+water1chk2                       00203C8C        .\OBJ\game.obj
+water1chk3                       00203CB0        .\OBJ\game.obj
+water2chk                        00203CB2        .\OBJ\game.obj
+water3chk                        00203CD4        .\OBJ\game.obj
+water3chk2                       00203D1A        .\OBJ\game.obj
+water3chk3                       00203D64        .\OBJ\game.obj
+water3chk4                       00203D8E        .\OBJ\game.obj
+water3chk5                       00203DCA        .\OBJ\game.obj
+water4chk                        00203DD8        .\OBJ\game.obj
+watercnt                         00203B8C        .\OBJ\game.obj
+watercntsub                      00203BEE        .\OBJ\game.obj
+watercoli                        00203DEE        .\OBJ\game.obj
+watercolitbl                     00203EC8        .\OBJ\game.obj
+waterpositbl                     00203BE6        .\OBJ\game.obj
+watertbl                         00203C18        .\OBJ\game.obj
+where_is_sonic                   002093C0        .\OBJ\friend.obj
+yacg                             002311EC        .\OBJ\data.obj
+yado                             0020F7F6        .\OBJ\yado.obj
+yadocg                           00237E2A        .\OBJ\data.obj
+yadopat                          0020F8EA        .\OBJ\yado.obj
+yarare                           00208D1E        .\OBJ\buta.obj
+yarare2                          00208DB2        .\OBJ\buta.obj
+yararecg                         00239AB8        .\OBJ\data.obj
+yari                             00211EC0        .\OBJ\yari.obj
+yaripat                          00211F56        .\OBJ\yari.obj
+yfire                            0020B198        .\OBJ\yuka.obj
+yogan                            0020EE2C        .\OBJ\yogan.obj
+yogan2                           0020F01A        .\OBJ\yogan.obj
+yogan2pat                        0020F4EA        .\OBJ\yogan.obj
+yoganc                           0020F174        .\OBJ\yogan.obj
+yogancg                          002328B0        .\OBJ\data.obj
+yogancg1                         00267556        .\OBJ\data.obj
+yogancg2                         00267856        .\OBJ\data.obj
+yogancpat                        0020F1CC        .\OBJ\yogan.obj
+yoganpat                         0020F206        .\OBJ\yogan.obj
+yturi                            0020B956        .\OBJ\turi.obj
+yuka                             0020AE74        .\OBJ\yuka.obj
+yukabcg                          002313AC        .\OBJ\data.obj
+yukae                            00215FB4        .\OBJ\yukae.obj
+yukaecg                          00235102        .\OBJ\data.obj
+yukaepat                         002160E6        .\OBJ\yukae.obj
+yukafcg                          00234A1C        .\OBJ\data.obj
+yukafpat                         002158F6        .\OBJ\pata.obj
+yukagcg                          002353DC        .\OBJ\data.obj
+yukahcg                          00235434        .\OBJ\data.obj
+yukai                            002164E6        .\OBJ\yukai.obj
+yukaicg                          00235530        .\OBJ\data.obj
+yukaipat                         002165E4        .\OBJ\yukai.obj
+z4daipat                         00208156        .\OBJ\shima.obj
+z5daipat                         00208144        .\OBJ\shima.obj
+zone                             0020C2C2        .\OBJ\zone.obj
+zone0demo                        00204268        .\OBJ\game.obj
+zone1blk                         0023BCF2        .\OBJ\data.obj
+zone1cg                          0023DCF2        .\OBJ\data.obj
+zone1demo                        002042E8        .\OBJ\game.obj
+zone1init                        002061E0        .\OBJ\scroll.obj
+zone1map                         0023F09A        .\OBJ\data.obj
+zone1scd                         00264A00        .\OBJ\data.obj
+zone1set                         002062A8        .\OBJ\scroll.obj
+zone2blk                         002411AA        .\OBJ\data.obj
+zone2cg                          002414D4        .\OBJ\data.obj
+zone2demo                        00204418        .\OBJ\game.obj
+zone2init                        002061E4        .\OBJ\scroll.obj
+zone2map                         0024301C        .\OBJ\data.obj
+zone2scd                         00264B9A        .\OBJ\data.obj
+zone2set                         00206352        .\OBJ\scroll.obj
+zone3blk                         0024580C        .\OBJ\data.obj
+zone3cg                          00246016        .\OBJ\data.obj
+zone3init                        002061EC        .\OBJ\scroll.obj
+zone3map                         0024885A        .\OBJ\data.obj
+zone3scd                         00264C62        .\OBJ\data.obj
+zone3set                         00206392        .\OBJ\scroll.obj
+zone4blk                         0024A01A        .\OBJ\data.obj
+zone4cg                          0024A7FE        .\OBJ\data.obj
+zone4init                        002061EE        .\OBJ\scroll.obj
+zone4map                         0024E352        .\OBJ\data.obj
+zone4scd                         00264DF2        .\OBJ\data.obj
+zone4set                         002063EA        .\OBJ\scroll.obj
+zone5blk                         00250782        .\OBJ\data.obj
+zone5cg                          002510F0        .\OBJ\data.obj
+zone5init                        002061FA        .\OBJ\scroll.obj
+zone5map                         0025481C        .\OBJ\data.obj
+zone5scd                         00264FE6        .\OBJ\data.obj
+zone5set                         002064C2        .\OBJ\scroll.obj
+zone6blk                         00256BCC        .\OBJ\data.obj
+zone6cg                          00257A66        .\OBJ\data.obj
+zone6demo                        00204498        .\OBJ\game.obj
+zone6init                        0020620E        .\OBJ\scroll.obj
+zone6map                         0025A212        .\OBJ\data.obj
+zone6scd                         002651DA        .\OBJ\data.obj
+zone6set                         00206500        .\OBJ\scroll.obj
+zone7init                        0020621A        .\OBJ\scroll.obj
+zonecg                           00238D5A        .\OBJ\data.obj
+zonemaptbl                       00268BD6        .\OBJ\data.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* .\OBJ\main.obj                                                             *
+*    CODE                           200000             200AC3       000AC4   *
+* .\OBJ\int.obj                                                              *
+*    CODE                           200AC4             201169       0006A6   *
+* .\OBJ\io.obj                                                               *
+*    CODE                           20116A             2018F7       00078E   *
+* .\OBJ\color.obj                                                            *
+*    CODE                           2018F8             202963       00106C   *
+* .\OBJ\etc.obj                                                              *
+*    CODE                           202964             202DCB       000468   *
+* .\OBJ\logo.obj                                                             *
+*    CODE                           202DCC             202ED3       000108   *
+* .\OBJ\adva.obj                                                             *
+*    CODE                           202ED4             203755       000882   *
+* .\OBJ\game.obj                                                             *
+*    CODE                           203756             204597       000E42   *
+* .\OBJ\spgame.obj                                                           *
+*    CODE                           204598             204C9B       000704   *
+* .\OBJ\cont.obj                                                             *
+*    CODE                           204C9C             2050A1       000406   *
+* .\OBJ\ending.obj                                                           *
+*    CODE                           2050A2             20577F       0006DE   *
+* .\OBJ\enddemo.obj                                                          *
+*    CODE                           205780             205E79       0006FA   *
+* .\OBJ\scroll.obj                                                           *
+*    CODE                           205E7A             206D27       000EAE   *
+* .\OBJ\scrchk.obj                                                           *
+*    CODE                           206D28             2072E3       0005BC   *
+* .\OBJ\hashi.obj                                                            *
+*    CODE                           2072E4             20790D       00062A   *
+* .\OBJ\buranko.obj                                                          *
+*    CODE                           20790E             207C5D       000350   *
+* .\OBJ\thashi.obj                                                           *
+*    CODE                           207C5E             207DED       000190   *
+* .\OBJ\shima.obj                                                            *
+*    CODE                           207DEE             208163       000376   *
+* .\OBJ\ball.obj                                                             *
+*    CODE                           208164             2081CB       000068   *
+* .\OBJ\break.obj                                                            *
+*    CODE                           2081CC             208785       0005BA   *
+* .\OBJ\bgspr.obj                                                            *
+*    CODE                           208786             208819       000094   *
+* .\OBJ\switch.obj                                                           *
+*    CODE                           20881A             2088EF       0000D6   *
+* .\OBJ\door.obj                                                             *
+*    CODE                           2088F0             208B07       000218   *
+* .\OBJ\buta.obj                                                             *
+*    CODE                           208B08             208EDD       0003D6   *
+* .\OBJ\friend.obj                                                           *
+*    CODE                           208EDE             2094AB       0005CE   *
+* .\OBJ\kani.obj                                                             *
+*    CODE                           2094AC             209799       0002EE   *
+* .\OBJ\hachi.obj                                                            *
+*    CODE                           20979A             209AE1       000348   *
+* .\OBJ\ring.obj                                                             *
+*    CODE                           209AE2             20A0D3       0005F2   *
+* .\OBJ\item.obj                                                             *
+*    CODE                           20A0D4             20A5D7       000504   *
+* .\OBJ\advasp.obj                                                           *
+*    CODE                           20A5D8             20AADB       000504   *
+* .\OBJ\fish.obj                                                             *
+*    CODE                           20AADC             20AC5F       000184   *
+* .\OBJ\mogura.obj                                                           *
+*    CODE                           20AC60             20AE73       000214   *
+* .\OBJ\yuka.obj                                                             *
+*    CODE                           20AE74             20B359       0004E6   *
+* .\OBJ\ochi.obj                                                             *
+*    CODE                           20B35A             20B637       0002DE   *
+* .\OBJ\turi.obj                                                             *
+*    CODE                           20B638             20BCE9       0006B2   *
+* .\OBJ\switch2.obj                                                          *
+*    CODE                           20BCEA             20BE8D       0001A4   *
+* .\OBJ\box.obj                                                              *
+*    CODE                           20BE8E             20C2C1       000434   *
+* .\OBJ\zone.obj                                                             *
+*    CODE                           20C2C2             20CDE3       000B22   *
+* .\OBJ\toge.obj                                                             *
+*    CODE                           20CDE4             20D00B       000228   *
+* .\OBJ\jyama.obj                                                            *
+*    CODE                           20D00C             20D0D7       0000CC   *
+* .\OBJ\brkabe.obj                                                           *
+*    CODE                           20D0D8             20D2F3       00021C   *
+* .\OBJ\action.obj                                                           *
+*    CODE                           20D2F4             20D895       0005A2   *
+* .\OBJ\actset.obj                                                           *
+*    CODE                           20D896             20DA79       0001E4   *
+* .\OBJ\sjump.obj                                                            *
+*    CODE                           20DA7A             20DD23       0002AA   *
+* .\OBJ\kamere.obj                                                           *
+*    CODE                           20DD24             20DFB5       000292   *
+* .\OBJ\aruma.obj                                                            *
+*    CODE                           20DFB6             20E18F       0001DA   *
+* .\OBJ\kageb.obj                                                            *
+*    CODE                           20E190             20E251       0000C2   *
+* .\OBJ\fire.obj                                                             *
+*    CODE                           20E252             20E78B       00053A   *
+* .\OBJ\fblock.obj                                                           *
+*    CODE                           20E78C             20E8C7       00013C   *
+* .\OBJ\signal.obj                                                           *
+*    CODE                           20E8C8             20E98B       0000C4   *
+* .\OBJ\bobin.obj                                                            *
+*    CODE                           20E98C             20EAE3       000158   *
+* .\OBJ\gole.obj                                                             *
+*    CODE                           20EAE4             20ED3F       00025C   *
+* .\OBJ\yogan.obj                                                            *
+*    CODE                           20ED40             20F5D5       000896   *
+* .\OBJ\musi.obj                                                             *
+*    CODE                           20F5D6             20F7C1       0001EC   *
+* .\OBJ\usa.obj                                                              *
+*    CODE                           20F7C2             20F7F5       000034   *
+* .\OBJ\yado.obj                                                             *
+*    CODE                           20F7F6             20F991       00019C   *
+* .\OBJ\ridechk.obj                                                          *
+*    CODE                           20F992             20FC4D       0002BC   *
+* .\OBJ\bryuka.obj                                                           *
+*    CODE                           20FC4E             20FDB3       000166   *
+* .\OBJ\dai.obj                                                              *
+*    CODE                           20FDB4             210063       0002B0   *
+* .\OBJ\bat.obj                                                              *
+*    CODE                           210064             210241       0001DE   *
+* .\OBJ\dai2.obj                                                             *
+*    CODE                           210242             21073D       0004FC   *
+* .\OBJ\tekyu.obj                                                            *
+*    CODE                           21073E             210931       0001F4   *
+* .\OBJ\fetama.obj                                                           *
+*    CODE                           210932             210A8D       00015C   *
+* .\OBJ\elev.obj                                                             *
+*    CODE                           210A8E             210D15       000288   *
+* .\OBJ\pedal.obj                                                            *
+*    CODE                           210D16             210E4B       000136   *
+* .\OBJ\step.obj                                                             *
+*    CODE                           210E4C             210FFF       0001B4   *
+* .\OBJ\etcspr.obj                                                           *
+*    CODE                           211000             2114B7       0004B8   *
+* .\OBJ\fun.obj                                                              *
+*    CODE                           2114B8             2115F7       000140   *
+* .\OBJ\sisoo.obj                                                            *
+*    CODE                           2115F8             2119B1       0003BA   *
+* .\OBJ\brobo.obj                                                            *
+*    CODE                           2119B2             211C89       0002D8   *
+* .\OBJ\uni.obj                                                              *
+*    CODE                           211C8A             211EBF       000236   *
+* .\OBJ\yari.obj                                                             *
+*    CODE                           211EC0             211F8F       0000D0   *
+* .\OBJ\dai3.obj                                                             *
+*    CODE                           211F90             2121A3       000214   *
+* .\OBJ\kazari.obj                                                           *
+*    CODE                           2121A4             2122F7       000154   *
+* .\OBJ\kassya.obj                                                           *
+*    CODE                           2122F8             21265F       000368   *
+* .\OBJ\awa.obj                                                              *
+*    CODE                           212660             212A59       0003FA   *
+* .\OBJ\mizu.obj                                                             *
+*    CODE                           212A5A             212B93       00013A   *
+* .\OBJ\player.obj                                                           *
+*    CODE                           212B94             213C53       0010C0   *
+* .\OBJ\playsub.obj                                                          *
+*    CODE                           213C54             2145A9       000956   *
+* .\OBJ\fcol.obj                                                             *
+*    CODE                           2145AA             214C99       0006F0   *
+* .\OBJ\dircol.obj                                                           *
+*    CODE                           214C9A             215055       0003BC   *
+* .\OBJ\mawaru.obj                                                           *
+*    CODE                           215056             21549D       000448   *
+* .\OBJ\haguruma.obj                                                         *
+*    CODE                           21549E             215649       0001AC   *
+* .\OBJ\belt.obj                                                             *
+*    CODE                           21564A             2156EB       0000A2   *
+* .\OBJ\pata.obj                                                             *
+*    CODE                           2156EC             215937       00024C   *
+* .\OBJ\noko.obj                                                             *
+*    CODE                           215938             215BCD       000296   *
+* .\OBJ\dai4.obj                                                             *
+*    CODE                           215BCE             215FB3       0003E6   *
+* .\OBJ\yukae.obj                                                            *
+*    CODE                           215FB4             216101       00014E   *
+* .\OBJ\ele.obj                                                              *
+*    CODE                           216102             216225       000124   *
+* .\OBJ\beltc.obj                                                            *
+*    CODE                           216226             2164E5       0002C0   *
+* .\OBJ\yukai.obj                                                            *
+*    CODE                           2164E6             216623       00013E   *
+* .\OBJ\shooter.obj                                                          *
+*    CODE                           216624             2168EF       0002CC   *
+* .\OBJ\imo.obj                                                              *
+*    CODE                           2168F0             216DE9       0004FA   *
+* .\OBJ\save.obj                                                             *
+*    CODE                           216DEA             217119       000330   *
+* .\OBJ\bten.obj                                                             *
+*    CODE                           21711A             21721F       000106   *
+* .\OBJ\staff.obj                                                            *
+*    CODE                           217220             2176BB       00049C   *
+* .\OBJ\boss1.obj                                                            *
+*    CODE                           2176BC             217DF1       000736   *
+* .\OBJ\boss2.obj                                                            *
+*    CODE                           217DF2             2181EB       0003FA   *
+* .\OBJ\boss3.obj                                                            *
+*    CODE                           2181EC             21886D       000682   *
+* .\OBJ\boss4.obj                                                            *
+*    CODE                           21886E             2190A9       00083C   *
+* .\OBJ\boss5.obj                                                            *
+*    CODE                           2190AA             2197E7       00073E   *
+* .\OBJ\boss6.obj                                                            *
+*    CODE                           2197E8             219D0D       000526   *
+* .\OBJ\boss7.obj                                                            *
+*    CODE                           219D0E             21A403       0006F6   *
+* .\OBJ\b7etc.obj                                                            *
+*    CODE                           21A404             21AADD       0006DA   *
+* .\OBJ\masin.obj                                                            *
+*    CODE                           21AADE             21AD9F       0002C2   *
+* .\OBJ\coli.obj                                                             *
+*    CODE                           21ADA0             21B109       00036A   *
+* .\OBJ\sprscr.obj                                                           *
+*    CODE                           21B10A             21B93F       000836   *
+* .\OBJ\spact.obj                                                            *
+*    CODE                           21B940             21BFDF       0006A0   *
+* .\OBJ\efect.obj                                                            *
+*    CODE                           21BFE0             21C503       000524   *
+* .\OBJ\score.obj                                                            *
+*    CODE                           21C504             21CED5       0009D2   *
+* .\OBJ\edit.obj                                                             *
+*    CODE                           21CED6             21D55D       000688   *
+* .\OBJ\devtbl.obj                                                           *
+*    CODE                           21D55E             21DACD       000570   *
+* .\OBJ\data.obj                                                             *
+******************************************************************************
+
+                  Linker Output Filename : .\COM\ac.s28
+                  Disk Listing  Filename : .\COM\ac.map
+                  Symbol Table  Filename : .\COM\ac.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

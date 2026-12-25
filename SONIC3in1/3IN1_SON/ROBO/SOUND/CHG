@@ -1,0 +1,25 @@
+stou mats.snd
+crdel mats.snd
+stou mdpuyo.snd
+crdel mdpuyo.snd
+stou mdpyef1.snd
+crdel mdpyef1.snd
+stou mdpyef2.snd
+crdel mdpyef2.snd
+stou mvoice.snd
+crdel mvoice.snd
+stou onpu.snd
+crdel onpu.snd
+stou read.me
+crdel read.me
+stou voice.snd
+crdel voice.snd
+stou voiceef.snd
+crdel voiceef.snd
+stou bgm.doc
+crdel bgm.doc
+stou se.doc
+crdel se.doc
+stou voice.doc
+crdel voice.doc
+

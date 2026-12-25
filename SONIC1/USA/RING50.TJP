@@ -1,0 +1,10 @@
+E:\SOA>grep "#50" *.asm
+ITEM.ASM        272:*   cmpi.w  #50,plring	Not Care.
+RING.ASM        148:*   cmpi.w  #50,plring	Not Care.
+RING.ASM        303:    cmpi.w  #50,plring	
+SHOOTER.ASM     74:     cmpi.w  #50,plring	
+SPACT.ASM       510:    cmpi.w  #50,plring	
+ZONE.ASM        435:    cmpi.w  #50,plring	
+ZONE.ASM        508:    cmpi.w  #50,plring	
+
+

@@ -1,0 +1,241 @@
+;=======================================================
+;	basic macro ('89.4.1 )
+;=======================================================
+
+;-------------------------------------------------------
+;	interrupt disable/enable
+;-------------------------------------------------------
+
+di	macro
+	move.w	#$2700,sr
+	endm
+
+ei	macro
+	move.w	#$2500,sr
+	endm
+
+;-------------------------------------------------------
+;	tv on/off
+;-------------------------------------------------------
+
+tv_on	macro
+	move.w	#($80+01)*256+01110100b,vdp_cmd
+	endm
+
+tv_off	macro
+	move.w	#($80+01)*256+00110100b,vdp_cmd
+	endm
+
+;-------------------------------------------------------
+;	vram address setup ( $0000 ~ $ffff )
+;-------------------------------------------------------
+
+svram	macro	xx
+	move.l	#(($3fff.and.xx)+$4000)*$10000+(($1c000.and.xx).shr.14),vdp_cmd
+	endm
+
+;-------------------------------------------------------
+;	color ram address setup ( $00 ~ $7f )
+;-------------------------------------------------------
+
+scram	macro	p1
+	move.l	#($c000+p1)*$10000,vdp_cmd
+	endm
+
+;-------------------------------------------------------
+;	v_scroll ram address setup ( $00 ~ $4f )
+;-------------------------------------------------------
+;
+;svsram	macro	p1
+;	move.l	#(($3fff.and.p1)+$4000)*$10000+$10,vdp_cmd
+;	endm
+
+;-------------------------------------------------------
+;	dma (ram to vram)
+;	  set	p1.l = sourse address (ram)
+;		p2.w = dest. address (vram)
+;		p3.w = length (word)
+;		p4.w = auto inc. (reg.#15)
+;-------------------------------------------------------
+
+ravdma	macro	p1,p2,p3,p4
+	move.w	#$100,z80busreq		; z80 bus request set
+	lea	vdp_cmd,a6
+	ifntrue (p4=2)
+	move.w	#($80+15)*256+p4,(a6)
+	endif
+	move.l #($9300+($ff.and.(p3)))*$10000+$9400+($ff.and.((p3).shr.8)),(a6)
+	move.w	#$9500+($ff.and.((p1.or.$ff0000)/2)),(a6)
+	move.w	#$9600+($ff.and.(((p1.or.$ff0000)/2).shr.8)),(a6)
+	move.w	#$9700+($40.or.($ff.and.(((p1.or.$ff0000)/2).shr.16))),(a6)
+ move.l	#($4000.or.($3fff.and.(p2)))*$10000+($80.or.((p2).shr.14)),dmastack
+	move.w	dmastack,(a6)
+	move.w	dmastack+2,(a6)
+	ifntrue (p4=2) 
+	move.w	#($80+15)*256+2,(a6)
+	endif
+	move.w	#$000,z80busreq		; z80 bus request set
+	endm
+
+;-------------------------------------------------------
+;	dma (ram to color ram)
+;	  set	p1.l = sourse address (ram)
+;		p2.w = dest. address (vram)
+;		p3.w = length
+;		p4.w = auto inc. (reg.#15)
+;-------------------------------------------------------
+
+racdma	macro	p1,p2,p3,p4
+	move.w	#$100,z80busreq		; z80 bus request set
+	lea	vdp_cmd,a6
+	ifntrue (p4=2) 
+	move.w	#($80+15)*256+p4,(a6)
+	endif
+	move.l #($9300+($ff.and.(p3)))*$10000+$9400+($ff.and.((p3).shr.8)),(a6)
+	move.w	#$9500+($ff.and.((p1.or.$ff0000)/2)),(a6)
+	move.w	#$9600+($ff.and.(((p1.or.$ff0000)/2).shr.8)),(a6)
+	move.w	#$9700+($40.or.($ff.and.(((p1.or.$ff0000)/2).shr.16))),(a6)
+	move.l	#($c000+p2)*$10000+$80,(a6)
+	ifntrue (p4=2)
+	move.w	#($80+15)*256+2,(a6)
+	endif
+	move.w	#$000,z80busreq		; z80 bus request set
+	endm
+
+;-------------------------------------------------------
+;	dma (rom to vram)
+;	  set	p1.l = sourse address (rom)
+;		p2.w = dest. address (vram)
+;		p3.w = length
+;		p4.w = auto inc. (reg.#15)
+;-------------------------------------------------------
+
+rovdma	macro	p1,p2,p3,p4
+	move.w	#$100,z80busreq		; z80 bus request set
+	lea	vdp_cmd,a6
+	ifntrue (p4=2) 
+	move.w	#($80+15)*256+p4,(a6)
+	endif
+	move.l #($9300+($ff.and.(p3)))*$10000+$9400+($ff.and.((p3).shr.8)),(a6)
+	move.w	#$9500+($ff.and.(p1/2)),(a6)
+	move.w	#$9600+($ff.and.((p1/2).shr.8)),(a6)
+	move.w	#$9700+($ff.and.((p1/2).shr.16)),(a6)
+ move.l	#($4000.or.($3fff.and.(p2)))*$10000+($80.or.((p2).shr.14)),dmastack
+	move.w	dmastack,(a6)
+	move.w	dmastack+2,(a6)
+	ifntrue (p4=2)
+	move.w	#($80+15)*256+2,(a6)
+	endif
+	move.w	#$000,z80busreq		; z80 bus request set
+	endm
+
+;-------------------------------------------------------
+;	dma (fill vram)
+;	  set	p1.w = dest. address (vram)
+;		p2.w = length
+;		p3.w = fill data
+;		p4.w = auto inc. (reg.#15)
+;-------------------------------------------------------
+
+filldma	macro	p1,p2,p3,p4
+	move.w	#$100,z80busreq		; z80 bus request set
+	lea	vdp_cmd,a6
+	ifntrue (p4=2)
+	move.w	#($80+15)*256+p4,(a6)
+	endif
+	move.l	#($9300+($ff.and.(p2-1)))*$10000+$9400+($ff.and.((p2-1).shr.8)),(a6)
+	move.w	#$9700+$80,(a6)
+	move.l	#($4000.or.($3fff.and.(p1)))*$10000+($80.or.((p1).shr.14)),(a6)
+	move.w	#p3,vdp_data
+loop:	defl	$
+	move.w	(a6),d7
+	andi.w	#2,d7
+	bne.b	loop
+	ifntrue (p4=2)
+	move.w	#($80+15)*256+2,(a6)
+	endif
+	move.w	#$000,z80busreq		; z80 bus request set
+	endm
+
+;-------------------------------------------------------
+;	sprite table h_offset reverse
+;	  set	1line parameter maked by cmm
+;-------------------------------------------------------
+
+srev	macro	p1,p2,p3,p4,p5
+	dc.b	p1,p2,p3.xor.$8,p4,-(p5+(((p2.and.$c)/4)+1)*8).and.$ff
+	endm
+
+;-------------------------------------------------------
+;	old cgopen set
+;	  set	p1.l = sourse top address
+;		p2.w = vram top address
+;-------------------------------------------------------
+
+cgopset	macro	p1,p2
+	lea	p1,a0
+	lea	vdp_cmd,a4
+	lea	vdp_data,a5
+	move.l	#($4000.or.($3fff.and.(p2)))*$10000+((p2).shr.14),(a4)
+	bsr	cgopen
+	endm
+
+;-------------------------------------------------------
+;	boxwrt set
+;	  set	p1.l = sourse top address
+;		p2.w = vram top address
+;		p3.b = h_size
+;		p4.b = v_size
+;-------------------------------------------------------
+
+boxset	macro	p1,p2,p3,p4
+	lea	p1,a1
+	move.l	#($4000.or.($3fff.and.(p2)))*$10000+((p2).shr.14),d0
+	moveq	#p3-1,d1
+	moveq	#p4-1,d2
+	bsr	boxwrt
+	endm
+
+;-------------------------------------------------------
+;	boxram set
+;	  set	p1.l = sourse top address
+;		p2.l = work ram top address
+;		p3.b = h_size
+;		p4.b = v_size
+;-------------------------------------------------------
+
+rboxset	macro	p1,p2,p3,p4
+	lea	p1,a1
+	move.l	#p2,d0
+	moveq	#p3-1,d1
+	moveq	#p4-1,d2
+	bsr	boxram
+	endm
+
+;-------------------------------------------------------
+;	colors set
+;	  set	p1.b = color table offset number 1
+;	  	p2.b = color table offset number 2
+;	  	p3.b = color table offset number 3
+;	  	p4.b = color table offset number 4
+;-------------------------------------------------------
+colors	macro	p1,p2,p3,p4
+	move.l	#p4*$1000000+p3*$10000+p2*$100+p1,d0
+	bsr	colorset
+	endm
+
+dcav	macro	p1,p2
+	dc.l	p1,($4000.or.($3fff.and.(p2)))*$10000+((p2).shr.14)
+	endm
+
+dcav1	macro	p1,p2
+	dc.w	1-1
+	dc.l	p1,($4000.or.($3fff.and.(p2)))*$10000+((p2).shr.14)
+	endm
+
+dclw	macro	p1,p2
+	dc.l	p1
+	dc.w	p2
+	endm
+
+

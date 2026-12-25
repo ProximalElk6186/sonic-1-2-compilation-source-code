@@ -1,0 +1,7 @@
+	XDEF	sound
+sound	equ	$71b4c
+	XDEF	pcm_top
+pcm_top	equ	$72e7c
+	XDEF	pcm_end
+pcm_end	equ	$745dc
+

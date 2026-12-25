@@ -1,0 +1,19 @@
+block_cg:
+	dc.w	$0004
+	dc.b	$86
+	dc.b	$04,$0c
+	dc.b	$87
+	dc.b	$02,$01
+	dc.b	$89
+	dc.b	$63,$04,$74,$0e
+	dc.b	$8a
+	dc.b	$02,$00
+	dc.b	$8f
+	dc.b	$04,$0d,$53,$05
+	dc.b	$ff
+
+	dc.b	$cf,$f3,$99,$fd,$73,$fc,$c3,$47,$7f,$19,$bf,$ac,$1a,$34,$ff,$41
+	dc.b	$08,$42,$7f,$ff,$f5,$3f,$cf,$ee,$ff,$3e,$7f,$5f,$0f,$f3,$15,$3f
+	dc.b	$59,$bf,$8c,$d4,$a9,$53,$fd,$04,$21,$08,$7f,$ff,$f9,$fd,$df,$a9
+	dc.b	$00
+	even

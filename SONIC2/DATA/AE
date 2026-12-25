@@ -1,0 +1,16 @@
+.KEY filename
+.BRA {
+.KET }
+hx68 {filename}.asm
+makesyms {filename}.exe 0 >{filename}.equ
+copy data.exe /
+cd /
+hx68 -a data.asm -oobj/data.o
+hlink with sonic.l to sonic.exe sc map sonic.m
+re
+orgs
+smdload sonic.exe
+dload data
+re
+go
+sy sonic

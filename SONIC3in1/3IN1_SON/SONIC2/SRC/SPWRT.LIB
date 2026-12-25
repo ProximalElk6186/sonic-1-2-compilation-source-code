@@ -1,0 +1,325 @@
+
+	xdef	spplaywrtpat
+
+spplwpat:
+spplaywrtpat:
+    ; Sonic
+	dc.w	spplw00-spplwpat
+	dc.w	spplw01-spplwpat
+	dc.w	spplw02-spplwpat
+	dc.w	spplw03-spplwpat
+	dc.w	spplw04-spplwpat
+	dc.w	spplw05-spplwpat
+	dc.w	spplw06-spplwpat
+	dc.w	spplw07-spplwpat
+	dc.w	spplw08-spplwpat
+	dc.w	spplw09-spplwpat
+	dc.w	spplw10-spplwpat
+	dc.w	spplw11-spplwpat
+	dc.w	spplw12-spplwpat
+	dc.w	spplw13-spplwpat
+	dc.w	spplw14-spplwpat
+	dc.w	spplw15-spplwpat
+	dc.w	spplw16-spplwpat
+	dc.w	spplw17-spplwpat
+    ; Fox
+	dc.w	spplw18-spplwpat
+	dc.w	spplw19-spplwpat
+	dc.w	spplw20-spplwpat
+	dc.w	spplw21-spplwpat
+	dc.w	spplw22-spplwpat
+	dc.w	spplw23-spplwpat
+	dc.w	spplw24-spplwpat
+	dc.w	spplw25-spplwpat
+	dc.w	spplw26-spplwpat
+	dc.w	spplw27-spplwpat
+	dc.w	spplw28-spplwpat
+	dc.w	spplw29-spplwpat
+	dc.w	spplw30-spplwpat
+	dc.w	spplw31-spplwpat
+	dc.w	spplw32-spplwpat
+	dc.w	spplw33-spplwpat
+	dc.w	spplw34-spplwpat
+	dc.w	spplw35-spplwpat
+    ; Tail
+	dc.w	spplw36-spplwpat
+	dc.w	spplw37-spplwpat
+	dc.w	spplw38-spplwpat
+	dc.w	spplw39-spplwpat
+	dc.w	spplw40-spplwpat
+	dc.w	spplw41-spplwpat
+	dc.w	spplw42-spplwpat
+	dc.w	spplw43-spplwpat
+	dc.w	spplw44-spplwpat
+	dc.w	spplw45-spplwpat
+	dc.w	spplw46-spplwpat
+	dc.w	spplw47-spplwpat
+	dc.w	spplw48-spplwpat
+	dc.w	spplw49-spplwpat
+	dc.w	spplw50-spplwpat
+	dc.w	spplw51-spplwpat
+	dc.w	spplw52-spplwpat
+	dc.w	spplw53-spplwpat
+	dc.w	spplw54-spplwpat
+	dc.w	spplw55-spplwpat
+	dc.w	spplw56-spplwpat
+
+ ; Sonic Running
+spplw00:
+	dc.w	$0003
+	dc.w	$f000+($0000>>1)
+	dc.w	$8000+($0200>>1)
+	dc.w	$1000+($0320>>1)
+spplw01:
+	dc.w	$0003
+	dc.w	$8000+($0360>>1)
+	dc.w	$7000+($0480>>1)
+	dc.w	$3000+($0580>>1)
+spplw02:
+	dc.w	$0003
+	dc.w	$b000+($0600>>1)
+	dc.w	$7000+($0780>>1)
+	dc.w	$5000+($0880>>1)
+spplw03:
+	dc.w	$0003
+	dc.w	$8000+($0360>>1)
+	dc.w	$7000+($0940>>1)
+	dc.w	$5000+($0a40>>1)
+
+; Sonic on 45
+spplw04:
+	dc.w	$0004
+	dc.w	$8000+($0000>>1)
+	dc.w	$3000+($0120>>1)
+	dc.w	$1000+($01a0>>1)
+	dc.w	$b000+($01e0>>1)
+spplw05:
+	dc.w	$0005
+	dc.w	$5000+($0360>>1)
+	dc.w	$1000+($0420>>1)
+	dc.w	$7000+($0460>>1)
+	dc.w	$7000+($0560>>1)
+	dc.w	$0000+($0660>>1)
+spplw06:
+	dc.w	$0005
+	dc.w	$1000+($0680>>1)
+	dc.w	$b000+($06c0>>1)
+	dc.w	$2000+($0840>>1)
+	dc.w	$5000+($08a0>>1)
+	dc.w	$3000+($0960>>1)
+spplw07:
+	dc.w	$0005
+	dc.w	$1000+($09e0>>1)
+	dc.w	$f000+($0a20>>1)
+	dc.w	$2000+($0c20>>1)
+	dc.w	$0000+($0c80>>1)
+	dc.w	$3000+($0ca0>>1)
+spplw08:
+	dc.w	$0004
+	dc.w	$3000+($0d20>>1)
+	dc.w	$3000+($0da0>>1)
+	dc.w	$b000+($0e20>>1)
+	dc.w	$3000+($0fa0>>1)
+spplw09:
+	dc.w	$0005
+	dc.w	$3000+($1020>>1)
+	dc.w	$2000+($10a0>>1)
+	dc.w	$7000+($1100>>1)
+	dc.w	$7000+($1200>>1)
+	dc.w	$0000+($1300>>1)
+spplw10:
+	dc.w	$0005
+	dc.w	$5000+($1320>>1)
+	dc.w	$1000+($13e0>>1)
+	dc.w	$7000+($1420>>1)
+	dc.w	$7000+($1520>>1)
+	dc.w	$0000+($1620>>1)
+spplw11:
+	dc.w	$0006
+	dc.w	$0000+($1640>>1)
+	dc.w	$7000+($1660>>1)
+	dc.w	$0000+($1760>>1)
+	dc.w	$1000+($1780>>1)
+	dc.w	$7000+($17c0>>1)
+	dc.w	$5000+($18c0>>1)	
+
+; Sonic on 90
+spplw12:
+	dc.w	$0003
+	dc.w	$5000+($0000>>1)
+	dc.w	$0000+($00c0>>1)
+	dc.w	$f000+($00e0>>1)
+spplw13:
+	dc.w	$0003
+	dc.w	$5000+($02e0>>1)
+	dc.w	$3000+($03a0>>1)
+	dc.w	$b000+($0420>>1)
+spplw14:
+	dc.w	$0003
+	dc.w	$2000+($05a0>>1)
+	dc.w	$2000+($0600>>1)
+	dc.w	$f000+($0660>>1)
+spplw15:
+	dc.w	$0003
+	dc.w	$5000+($0860>>1)
+	dc.w	$3000+($0920>>1)
+	dc.w	$b000+($0420>>1)
+		
+; Sonic ball
+spplw16:
+	dc.w	$0002
+	dc.w	$7000+($0000>>1)
+	dc.w	$1000+($0100>>1)
+spplw17:
+	dc.w	$0002
+	dc.w	$7000+($0140>>1)
+	dc.w	$1000+($0100>>1)
+
+; Fox
+spplw18:
+	dc.w	$0003
+	dc.w	$8000+($0000>>1)
+	dc.w	$5000+($0120>>1)
+	dc.w	$0000+($01e0>>1)
+spplw19:
+	dc.w	$0004
+	dc.w	$3000+($0200>>1)
+	dc.w	$5000+($0280>>1)
+	dc.w	$3000+($0340>>1)
+	dc.w	$3000+($03c0>>1)
+spplw20:
+	dc.w	$0004
+	dc.w	$3000+($0440>>1)
+	dc.w	$5000+($04c0>>1)
+	dc.w	$3000+($0580>>1)
+	dc.w	$3000+($0600>>1)
+spplw21:
+	dc.w	$0005
+	dc.w	$3000+($0200>>1)
+	dc.w	$5000+($0280>>1)
+	dc.w	$3000+($0680>>1)
+	dc.w	$3000+($0700>>1)
+	dc.w	$0000+($0780>>1)
+; Fox 45
+spplw22:
+	dc.w	$0003
+	dc.w	$3000+($0000>>1)
+	dc.w	$7000+($0080>>1)
+	dc.w	$7000+($0180>>1)
+spplw23:
+	dc.w	$0004
+	dc.w	$1000+($0280>>1)
+	dc.w	$7000+($02c0>>1)
+	dc.w	$8000+($03c0>>1)
+	dc.w	$1000+($04e0>>1)
+spplw24:
+	dc.w	$0005
+	dc.w	$0000+($0520>>1)
+	dc.w	$2000+($0540>>1)
+	dc.w	$7000+($05a0>>1)
+	dc.w	$0000+($06a0>>1)
+	dc.w	$5000+($06c0>>1)
+spplw25:
+	dc.w	$0004
+	dc.w	$0000+($0780>>1)
+	dc.w	$f000+($07a0>>1)
+	dc.w	$0000+($09a0>>1)
+	dc.w	$1000+($09c0>>1)
+spplw26:
+	dc.w	$0004
+	dc.w	$3000+($0a00>>1)
+	dc.w	$3000+($0a80>>1)
+	dc.w	$7000+($0b00>>1)
+	dc.w	$5000+($0c00>>1)
+spplw27:
+	dc.w	$0005
+	dc.w	$0000+($0cc0>>1)
+	dc.w	$7000+($0ce0>>1)
+	dc.w	$0000+($0de0>>1)
+	dc.w	$7000+($0e00>>1)
+	dc.w	$1000+($0f00>>1)
+spplw28:
+	dc.w	$0005
+	dc.w	$0000+($0f40>>1)
+	dc.w	$b000+($0f60>>1)
+	dc.w	$0000+($10e0>>1)
+	dc.w	$3000+($1100>>1)
+	dc.w	$1000+($1180>>1)
+spplw29:
+	dc.w	$0004
+	dc.w	$0000+($11c0>>1)
+	dc.w	$b000+($11e0>>1)
+	dc.w	$0000+($1360>>1)
+	dc.w	$7000+($1380>>1)
+; Fox 90
+spplw30:
+	dc.w	$0002
+	dc.w	$8000+($0000>>1)
+	dc.w	$7000+($0120>>1)
+spplw31:
+	dc.w	$0003
+	dc.w	$3000+($0220>>1)
+	dc.w	$0000+($02a0>>1)
+	dc.w	$b000+($02c0>>1)
+spplw32:
+	dc.w	$0002
+	dc.w	$1000+($0440>>1)
+	dc.w	$f000+($0480>>1)
+spplw33:
+	dc.w	$0003
+	dc.w	$2000+($0680>>1)
+	dc.w	$2000+($06e0>>1)
+	dc.w	$b000+($02c0>>1)
+; Fox Ball
+spplw34:
+	dc.w	$0001
+	dc.w	$7000+($0000>>1)
+spplw35:
+	dc.w	$0001
+	dc.w	$7000+($0100>>1)
+; Tail 
+spplw36:
+	dc.w	$5000+($0000>>1)
+spplw37:
+	dc.w	$8000+($00c0>>1)
+spplw38:
+	dc.w	$5000+($01e0>>1)
+spplw39:
+	dc.w	$5000+($02a0>>1)
+spplw40:
+	dc.w	$7000+($0360>>1)
+spplw41:
+	dc.w	$8000+($0460>>1)
+spplw42:
+	dc.w	$8000+($0580>>1)
+; Tail 45
+spplw43:
+	dc.w	$8000+($0000>>1)
+spplw44:
+	dc.w	$5000+($0120>>1)
+spplw45:
+	dc.w	$5000+($01e0>>1)
+spplw46:
+	dc.w	$7000+($02a0>>1)
+spplw47:
+	dc.w	$b000+($03a0>>1)
+spplw48:
+	dc.w	$8000+($0520>>1)
+spplw49:
+	dc.w	$8000+($0640>>1)
+; Tail 90
+spplw50:
+	dc.w	$5000+($0000>>1)
+spplw51:
+	dc.w	$8000+($00c0>>1)
+spplw52:
+	dc.w	$5000+($01e0>>1)
+spplw53:
+	dc.w	$5000+($02a0>>1)
+spplw54:
+	dc.w	$7000+($0360>>1)
+spplw55:
+	dc.w	$8000+($0460>>1)
+spplw56:
+	dc.w	$8000+($0580>>1)
+

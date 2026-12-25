@@ -1,0 +1,17 @@
+
+pcm : HEGDR.hex HEGVT.hex
+
+
+HEGDR.hex : HEGDR.rel HEGDT.rel
+	LNK HEGDR,HEGDT,HEGDR/N,/P:0,/H,/S
+
+HEGVT.hex : HEGVT.rel
+	LNK HEGVT,HEGVT/N,/P:0,/H,/S
+
+.src.rel :
+	@echo/
+	@echo/
+	@echo ****************  PCM Control or Data Assemble  ****************
+	IR80 $<
+
+

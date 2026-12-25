@@ -1,0 +1,227 @@
+# リンクコマンド
+LINK	= /home1/soft/cs102/ishihara/puyo/etc/lk
+
+# リンクリストファイル
+LINKLIST	= /home1/soft/cs102/ishihara/puyo/puyo.lnk
+
+# アセンブルコマンド
+ASSEMBLE	= /home1/soft/cs102/ishihara/puyo/etc/as
+
+# ソースディレクトリ
+SRCDIR	= /home1/soft/cs102/ishihara/puyo
+
+# オブジェクトディレクトリ
+OBJ_DIR	= /home1/soft/cs102/ishihara/puyo/obj
+
+# プログラム名
+PROGRAM	= /home1/soft/cs102/ishihara/puyo/rel/puyo.s28
+
+# メイクファイル
+MAKEFILE	= /home1/soft/cs102/ishihara/puyo/etc/Makefile
+
+OBJECT =			$(OBJ_DIR)/puyo.obj \
+			$(OBJ_DIR)/bios.obj \
+			$(OBJ_DIR)/drive.obj \
+			$(OBJ_DIR)/table.obj \
+			$(OBJ_DIR)/switch.obj \
+			$(OBJ_DIR)/paltbl.obj \
+			$(OBJ_DIR)/kartbl.obj \
+			$(OBJ_DIR)/action.obj \
+			$(OBJ_DIR)/act.obj \
+			$(OBJ_DIR)/over.obj \
+			$(OBJ_DIR)/sound.obj \
+			$(OBJ_DIR)/act_sp.obj \
+			$(OBJ_DIR)/status.obj \
+			$(OBJ_DIR)/field.obj \
+			$(OBJ_DIR)/title.obj \
+			$(OBJ_DIR)/demo.obj \
+			$(OBJ_DIR)/print.obj \
+			$(OBJ_DIR)/putspt.obj \
+			$(OBJ_DIR)/think.obj \
+			$(OBJ_DIR)/think_sp.obj \
+			$(OBJ_DIR)/explain.obj \
+			$(OBJ_DIR)/logo.obj \
+			$(OBJ_DIR)/chrtbl.obj \
+			$(OBJ_DIR)/name.obj \
+			$(OBJ_DIR)/ptntbl.obj \
+			$(OBJ_DIR)/test.obj \
+			$(OBJ_DIR)/coin.obj \
+			$(OBJ_DIR)/pack.obj
+# ファイルの依存関係
+
+$(PROGRAM)	:	$(MAKEFILE) $(OBJECT)
+			$(LINK)
+
+$(MAKEFILE)	:	$(LINKLIST)
+			mkg
+			make -f $(MAKEFILE)
+$(OBJ_DIR)/puyo.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				icd_blk4.prg \
+				record.inc \
+				/home1/soft/cs102/ishihara/puyo/puyo.asm
+				$(ASSEMBLE) puyo
+$(OBJ_DIR)/bios.obj	:				macro.inc \
+				symbol.asm \
+				/home1/soft/cs102/ishihara/puyo/bios.asm
+				$(ASSEMBLE) bios
+$(OBJ_DIR)/drive.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				/home1/soft/cs102/ishihara/puyo/drive.asm
+				$(ASSEMBLE) drive
+$(OBJ_DIR)/table.obj	:				macro.inc \
+				symbol.asm \
+				drive.inc \
+				bios.inc \
+				sound.inc \
+				cg/graph.inc \
+				cg/fix/fix1_sym.inc \
+				chara.inc \
+				utymd.inc \
+				/home1/soft/cs102/ishihara/puyo/table.asm
+				$(ASSEMBLE) table
+$(OBJ_DIR)/switch.obj	:				macro.inc \
+				symbol.asm \
+				/home1/soft/cs102/ishihara/puyo/switch.asm
+				$(ASSEMBLE) switch
+$(OBJ_DIR)/paltbl.obj	:				/home1/soft/cs102/ishihara/puyo/paltbl.asm
+				$(ASSEMBLE) paltbl
+$(OBJ_DIR)/kartbl.obj	:				/home1/soft/cs102/ishihara/puyo/kartbl.asm
+				$(ASSEMBLE) kartbl
+$(OBJ_DIR)/action.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				/home1/soft/cs102/ishihara/puyo/action.asm
+				$(ASSEMBLE) action
+$(OBJ_DIR)/act.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				cg/graph.inc \
+				kao.inc \
+				/home1/soft/cs102/ishihara/puyo/act.asm
+				$(ASSEMBLE) act
+$(OBJ_DIR)/over.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				cg/graph.inc \
+				password.tbl \
+				/home1/soft/cs102/ishihara/puyo/over.asm
+				$(ASSEMBLE) over
+$(OBJ_DIR)/sound.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				/home1/soft/cs102/ishihara/puyo/sound.asm
+				$(ASSEMBLE) sound
+$(OBJ_DIR)/act_sp.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				/home1/soft/cs102/ishihara/puyo/act_sp.asm
+				$(ASSEMBLE) act_sp
+$(OBJ_DIR)/status.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				/home1/soft/cs102/ishihara/puyo/status.asm
+				$(ASSEMBLE) status
+$(OBJ_DIR)/field.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				cg/graph.inc \
+				utymd.inc \
+				/home1/soft/cs102/ishihara/puyo/field.asm
+				$(ASSEMBLE) field
+$(OBJ_DIR)/title.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				kao.inc \
+				cg/graph.inc \
+				cg/fix/fix1_sym.inc \
+				sega.asm \
+				staff.asm \
+				/home1/soft/cs102/ishihara/puyo/title.asm
+				$(ASSEMBLE) title
+$(OBJ_DIR)/demo.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				cg/graph.inc \
+				kao.inc \
+				print_d.asm \
+				/home1/soft/cs102/ishihara/puyo/demo.asm
+				$(ASSEMBLE) demo
+$(OBJ_DIR)/print.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				cg/graph.inc \
+				/home1/soft/cs102/ishihara/puyo/print.asm
+				$(ASSEMBLE) print
+$(OBJ_DIR)/putspt.obj	:				macro.inc \
+				symbol.asm \
+				/home1/soft/cs102/ishihara/puyo/putspt.asm
+				$(ASSEMBLE) putspt
+$(OBJ_DIR)/think.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				monster.inc \
+				/home1/soft/cs102/ishihara/puyo/think.asm
+				$(ASSEMBLE) think
+$(OBJ_DIR)/think_sp.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				/home1/soft/cs102/ishihara/puyo/think_sp.asm
+				$(ASSEMBLE) think_sp
+$(OBJ_DIR)/explain.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				/home1/soft/cs102/ishihara/puyo/explain.asm
+				$(ASSEMBLE) explain
+$(OBJ_DIR)/logo.obj	:				/home1/soft/cs102/ishihara/puyo/logo.asm
+				$(ASSEMBLE) logo
+$(OBJ_DIR)/chrtbl.obj	:				/home1/soft/cs102/ishihara/puyo/chrtbl.asm
+				$(ASSEMBLE) chrtbl
+$(OBJ_DIR)/name.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				cg/fix/fix1_sym.inc \
+				mes.asm \
+				/home1/soft/cs102/ishihara/puyo/name.asm
+				$(ASSEMBLE) name
+$(OBJ_DIR)/ptntbl.obj	:				cg/fix/fix1_sym.inc \
+				msg_0.map \
+				msg_1.map \
+				msg_2.map \
+				msg_3.map \
+				msg_4.map \
+				msg_5.map \
+				/home1/soft/cs102/ishihara/puyo/ptntbl.asm
+				$(ASSEMBLE) ptntbl
+$(OBJ_DIR)/test.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				/home1/soft/cs102/ishihara/puyo/test.asm
+				$(ASSEMBLE) test
+$(OBJ_DIR)/coin.obj	:				macro.inc \
+				symbol.asm \
+				bios.inc \
+				sound.inc \
+				/home1/soft/cs102/ishihara/puyo/coin.asm
+				$(ASSEMBLE) coin
+$(OBJ_DIR)/pack.obj	:				macro.inc \
+				symbol.asm \
+				/home1/soft/cs102/ishihara/puyo/pack.asm
+				$(ASSEMBLE) pack
+

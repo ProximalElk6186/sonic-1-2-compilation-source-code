@@ -1,0 +1,13 @@
+;
+;	【マップ　テーブル】
+;
+
+; yajirushi0
+;	(Hsize  16 Vsize  16)
+
+	set
+
+label	equ	$
+	dc.b	$00,$00
+
+	spt	$00,$05,$011C+_,$00

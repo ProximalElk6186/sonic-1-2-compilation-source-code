@@ -1,0 +1,43 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+k_gro_00                         0F04D6        k_gro_m.obj
+k_gro_01                         0F04FA        k_gro_m.obj
+k_gro_02                         0F052E        k_gro_m.obj
+k_gro_03                         0F0564        k_gro_m.obj
+k_gro_04                         0F0590        k_gro_m.obj
+k_gro_05                         0F05CC        k_gro_m.obj
+k_gro_06                         0F0602        k_gro_m.obj
+k_gro_07                         0F064E        k_gro_m.obj
+
+
+******************************************************************************
+*                      S E C T I O N      S U M M A R Y                      *
+******************************************************************************
+*    Section Name                  Start      End         Description        *
+******************************************************************************
+* CODE                             0EF270    0F0573                          *
+******************************************************************************
+
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* k_gro.obj                                                                  *
+*    CODE                           0EF270             0F04D5       001266   *
+* k_gro_m.obj                                                                *
+*    CODE                           0F04D6             0F0673       00019E   *
+******************************************************************************
+
+                  Linker Output Filename : k_gro.s28
+                  Disk Listing  Filename : k_gro.map
+                  Symbol Table  Filename : k_gro.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

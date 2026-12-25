@@ -1,0 +1,100 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+bg12                             000B3DD0        bg00.obj
+bg13                             000B40D8        bg00.obj
+bg14                             000B4390        bg00.obj
+bg15                             000B543E        bg00.obj
+bg16                             000B57B0        bg00.obj
+face_dra                         0009F3F8        face.obj
+face_hap                         000A9A70        face.obj
+face_lul                         000A8454        face.obj
+face_min                         000A4876        face.obj
+face_mumy                        000AFD3E        face.obj
+face_nas                         000ADC24        face.obj
+face_pano                        000B100E        face.obj
+face_pote                        000AE9C4        face.obj
+face_sat                         000AC5B6        face.obj
+face_sco                         000A59A8        face.obj
+face_she                         000AB04C        face.obj
+face_ske                         000A34EE        face.obj
+face_tara                        000A0FE0        face.obj
+face_wit                         000A6D44        face.obj
+face_zoh                         000A23B4        face.obj
+face_zon                         0009FB06        face.obj
+font_dra                         00098900        font.obj
+font_hap                         0009BDE6        font.obj
+font_lul                         0009B576        font.obj
+font_min                         0009A3D6        font.obj
+font_mumy                        0009D548        font.obj
+font_nas                         0009D2DE        font.obj
+font_pano                        0009DEF0        font.obj
+font_pote                        0009D9C8        font.obj
+font_sat                         0009C9B0        font.obj
+font_sco                         0009AABC        font.obj
+font_she                         0009C13E        font.obj
+font_ske                         00099E06        font.obj
+font_tara                        00099374        font.obj
+font_wit                         0009AFBA        font.obj
+font_zoh                         000996DC        font.obj
+font_zon                         0009900E        font.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* bg06.obj                                                                   *
+*    CODE                           079800             07A4C9       000CCA   *
+* chara.obj                                                                  *
+*    CODE                           086800             087EAF       0016B0   *
+* bg0d.obj                                                                   *
+*    CODE                           081C00             0867A1       004BA2   *
+* face.obj                                                                   *
+*    CODE                           09E500             0B25BD       0140BE   *
+* bg08.obj                                                                   *
+*    CODE                           072000             074EC9       002ECA   *
+* bg09.obj                                                                   *
+*    CODE                           074EF0             0773FB       00250C   *
+* bg0a.obj                                                                   *
+*    CODE                           077400             0797F5       0023F6   *
+* bg02.obj                                                                   *
+*    CODE                           070000             071D11       001D12   *
+* bg03.obj                                                                   *
+*    CODE                           0BB300             0BBAC3       0007C4   *
+* bg04.obj                                                                   *
+*    CODE                           0BBB00             0BCA41       000F42   *
+* bg05.obj                                                                   *
+*    CODE                           0BCA80             0BE3FB       00197C   *
+* bg07.obj                                                                   *
+*    CODE                           07A500             07AAC3       0005C4   *
+* font.obj                                                                   *
+*    CODE                           098900             09E4F1       005BF2   *
+* bg00.obj                                                                   *
+*    CODE                           0B3400             0B61AF       002DB0   *
+* bg01.obj                                                                   *
+*    CODE                           0B6000             0BB291       005292   *
+* bg43.obj                                                                   *
+*    CODE                           07B080             07B7A1       000722   *
+* bg0c.obj                                                                   *
+*    CODE                           07ED00             081BDF       002EE0   *
+* bg42.obj                                                                   *
+*    CODE                           07AB00             07B027       000528   *
+* bg0b.obj                                                                   *
+*    CODE                           07B800             07ECED       0034EE   *
+* menu.obj                                                                   *
+*    CODE                           026000             029B8F       003B90   *
+* bg41.obj                                                                   *
+*    CODE                           029B90             02F7FD       005C6E   *
+******************************************************************************
+
+                  Linker Output Filename : graphmd2.s28
+                  Disk Listing  Filename : graphmd2.map
+                  Symbol Table  Filename : graphmd2.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

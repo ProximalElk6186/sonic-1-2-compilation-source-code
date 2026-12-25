@@ -1,0 +1,19 @@
+30101S2
+r zone5sp
+l zone5_b1
+l zone5_b2
+l zone5_b3
+p
+3
+2
+1
+0
+6
+bs zone5
+zone5blk
++c
+cc zone5
+zone5cg
+ps zone5
+q
+

@@ -1,0 +1,1555 @@
+;------------------------------------------------------------------------------
+
+;	zone 0f0 action set table
+
+asettbl0f0:
+	ifne	0
+;zone0f
+	dc.w	13
+	dcblw	ring_act,ringpat,$26bc,0,$00		;1:
+	dcblw	item_act,itempat,$0680,0,$00		;2:
+
+	dcblw	buranko_act,buranko0fpat,$0000,2,$88	;3:
+	dcblw	shima_act,dai0fpat,$4000,0,$01		;8:
+	dcblw	shima_act,dai0fpat,$4000,1,$9a		;8:
+	dcblw	sikakeya_act,sikakeyapat,$0417,1,$00	;0:
+	dcblw	bgspr_act,fall0fpat,$4428,0,$39		;3:
+	dcblw	ochi_act,ochipat,$2000,0,$00		;3:
+	dcblw	nobi_act,nobipat,$2000,0,$00		;3:
+
+	dcblw	leaf_act,scopecpat,$8680,0,$00		;15:
+	dcblw	leaf_act,scopecpat,$8680,1,$01		;15:
+	dcblw	leaf_act,scopecpat,$8680,2,$02		;15:
+
+	dcblw	bjump_act,bjumppat,$0500,0,$01		;1:
+
+;door07
+	dc.w	$0c80,$044c+norv+nflag
+	dc.b	door07_act,$03
+;break2
+	dc.w	$0c80,$044c+norv+nflag
+	dc.b	break2_act,$00
+;dai3
+	dc.w	$0c80,$044c+norv+nflag
+	dc.b	dai3_act,$03
+;dai3
+	dc.w	$0c80,$044c+norv+nflag
+	dc.b	dai3_act,$11
+;kdai
+	dc.w	$0c80,$044c+norv+nflag
+	dc.b	kdai_act,$10
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$14e0,$0250+norv+nflag
+	dc.b	shima_act,$02
+
+
+;pirania
+	dc.w	$0000,$0000+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;fly
+	dc.w	$0000,$0000+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;mole kabe
+	dc.w	$0000,$0000+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;mole0
+	dc.w	$0000,$0000+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+
+
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$0000,$0000+norv+sflag
+	dc.b	item_act,$01
+
+
+
+
+       endc
+
+
+
+
+
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$0150,$0378+norv+nflag
+	dc.b	sikakeya_act,$00
+;------------------------------------------------------------------------------
+;Piller(rise)
+	dc.w	$0328,$03bb+norv+nflag
+	dc.b	nobi_act,$00
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$04d0,$0378+norv+nflag
+	dc.b	sikakeya_act,$00
+;------------------------------------------------------------------------------
+;mole0
+;	dc.w	$0543,$038d+udrv+sflag
+;	dc.b	y_mole0_act,mole_ia
+;------------------------------------------------------------------------------
+;mole0
+	dc.w	$0692,$034c+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;------------------------------------------------------------------------------
+;item
+	dc.w	$0850,$03c1+norv+sflag
+	dc.b	item_act,$04
+;shima
+;	dc.w	$0860,$03d8+norv+nflag
+;	dc.b	shima_act,$9b
+;leaf
+	dc.w	$08e0,$03f0+norv+nflag
+	dc.b	leaf_act,$00
+;mole0
+	dc.w	$08f0,$033c+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;------------------------------------------------------------------------------
+;bjump
+	dc.w	$0904,$0418+norv+nflag
+	dc.b	bjump_act,$03
+;leaf
+	dc.w	$0958,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;fly
+;	dc.w	$0985,$02a1+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+;sjump
+	dc.w	$0988,$0360+norv+nflag
+	dc.b	sjump_act,$12
+;fly
+;	dc.w	$0999,$02bc+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+;mole kabe
+	dc.w	$09c0,$041c+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$0a10,$0240+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;leaf
+	dc.w	$0a50,$03f8+norv+nflag
+	dc.b	leaf_act,$00
+;leaf
+	dc.w	$0a58,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;colichg
+	dc.w	$0a80,$02e0+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;colichg
+	dc.w	$0af8,$0200+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$0b00,$02e0+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;leaf
+	dc.w	$0b00,$03f8+norv+nflag
+	dc.b	leaf_act,$01
+;leaf
+	dc.w	$0ba0,$03f0+norv+nflag
+	dc.b	leaf_act,$00
+;colichg
+	dc.w	$0ba0,$0420+norv+nflag
+	dc.b	colichg_act,nnaah+$01
+;save
+	dc.w	$0bb8,$02f8+norv+sflag
+	dc.b	save_act,$01		
+;------------------------------------------------------------------------------
+;mole0
+;	dc.w	$0c70,$02cc+udrv+sflag
+;	dc.b	y_mole0_act,mole_ia
+;pirania
+	dc.w	$0c80,$0478+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;------------------------------------------------------------------------------
+;sjump
+	dc.w	$0d08,$03c0+norv+nflag
+	dc.b	sjump_act,$12
+;colichg
+	dc.w	$0d38,$0240+norv+nflag
+	dc.b	colichg_act,nnaah+$02
+;colichg
+	dc.w	$0d60,$038d+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;Piller(rise)
+	dc.w	$0d70,$02fb+norv+nflag
+	dc.b	nobi_act,$00
+;colichg
+	dc.w	$0d78,$0290+norv+nflag
+	dc.b	colichg_act,npaav+$02
+;colichg
+	dc.w	$0de8,$0230+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$0e50,$02a8+norv+nflag
+	dc.b	sikakeya_act,$00
+;leaf
+	dc.w	$0ec8,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;pirania
+	dc.w	$0ed0,$0498+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;------------------------------------------------------------------------------
+;Piller(rise)
+	dc.w	$0f30,$04ba+norv+nflag
+	dc.b	nobi_act,$00
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$0f4f,$0582+norv+sflag
+	dc.b	item_act,$04
+;mole0
+	dc.w	$0f61,$037e+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;pirania
+	dc.w	$0f95,$048a+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;awa
+	dc.w	$0f99,$058a+norv+nflag
+	dc.b	awa_act,$80
+;kdai
+	dc.w	$0fe8,$04f8+norv+nflag
+	dc.b	kdai_act,$10
+;------------------------------------------------------------------------------
+;pirania
+	dc.w	$1037,$057e+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;bjump
+;	dc.w	$105b,$05d9+norv+nflag
+;	dc.b	bjump_act,$03
+;pirania
+	dc.w	$106b,$0555+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;bjump
+	dc.w	$109f,$02ba+norv+nflag
+	dc.b	bjump_act,$03
+;awa
+	dc.w	$10e1,$054b+norv+nflag
+	dc.b	awa_act,$80
+;------------------------------------------------------------------------------
+;sjump
+	dc.w	$1148,$03c0+norv+nflag
+	dc.b	sjump_act,$10
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$1150,$0642+norv+sflag
+	dc.b	item_act,$07
+;dai3
+;	dc.w	$115b,$0623+norv+nflag
+;	dc.b	dai3_act,$10
+;leaf
+	dc.w	$1178,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;mole kabe
+	dc.w	$11a0,$03bc+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;dai3
+;	dc.w	$11be,$05d0+norv+nflag
+;	dc.b	dai3_act,$11
+;kdai
+	dc.w	$11c0,$0598+norv+nflag
+	dc.b	kdai_act,$10
+;colichg
+	dc.w	$11da,$0287+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;awa
+	dc.w	$11ef,$0629+norv+nflag
+	dc.b	awa_act,$80
+;------------------------------------------------------------------------------
+;dai3
+;	dc.w	$1223,$05b0+norv+nflag
+;	dc.b	dai3_act,$11
+;colichg
+	dc.w	$1230,$03b0+norv+nflag
+	dc.b	colichg_act,npaav+$01
+;leaf
+	dc.w	$1240,$0260+norv+nflag
+	dc.b	leaf_act,$01
+;colichg
+	dc.w	$1250,$0350+norv+nflag
+	dc.b	colichg_act,nnabh+$00
+;mole kabe
+	dc.w	$1260,$03bc+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;colichg
+	dc.w	$1280,$02a0+norv+nflag
+	dc.b	colichg_act,npaav+$00
+;item
+	dc.w	$12b5,$0273+norv+sflag
+	dc.b	item_act,$06
+;------------------------------------------------------------------------------
+;bjump
+	dc.w	$132c,$0298+norv+nflag
+	dc.b	bjump_act,$03
+;mole0
+	dc.w	$1374,$057c+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;Piller(fall)
+	dc.w	$13e0,$05d0+norv+nflag
+	dc.b	ochi_act,$00
+;------------------------------------------------------------------------------
+;Small
+	dc.w	$1400,$0260+norv+nflag
+	dc.b	shima_act,$01
+;pirania
+;	dc.w	$1430,$0430+norv+sflag
+;	dc.b	y_pirania_act,pirania_ia
+;shima
+	dc.w	$1460,$0458+norv+nflag
+	dc.b	shima_act,$03
+;awa
+	dc.w	$1465,$064b+norv+nflag
+	dc.b	awa_act,$80
+;colichg
+	dc.w	$14a0,$04a0+norv+nflag
+	dc.b	colichg_act,nnaah+$02
+;break2
+	dc.w	$14a0,$05a0+norv+nflag
+	dc.b	break2_act,$00
+;mole0
+	dc.w	$14a6,$02fe+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$14e0,$0250+norv+nflag
+	dc.b	shima_act,$02
+;shima
+	dc.w	$14e0,$0458+norv+nflag
+	dc.b	shima_act,$03
+;break2
+	dc.w	$14e0,$05a0+norv+nflag
+	dc.b	break2_act,$00
+;fly
+	dc.w	$14e4,$02a5+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$14ec,$02ce+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$14f0,$0300+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$1530,$03b0+norv+nflag
+	dc.b	colichg_act,npbav+$02
+;Piller(fall)
+	dc.w	$1560,$05d0+norv+nflag
+	dc.b	ochi_act,$00
+;colichg
+	dc.w	$1578,$02a8+norv+nflag
+	dc.b	colichg_act,nnbbv+$02
+;item
+	dc.w	$158f,$0344+norv+sflag
+	dc.b	item_act,$04
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$1590,$0250+norv+nflag
+	dc.b	shima_act,$03
+;save
+	dc.w	$15d0,$0339+norv+sflag
+	dc.b	save_act,$02		
+;pirania
+	dc.w	$15e0,$0552+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$15f1,$0643+norv+sflag
+	dc.b	item_act,$04
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$1608,$0230+norv+nflag
+	dc.b	colichg_act,nnbbv+$01
+;mole0
+	dc.w	$1670,$03bc+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;pirania
+	dc.w	$1680,$057e+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;bjump
+	dc.w	$16a8,$05b7+norv+nflag
+	dc.b	bjump_act,$03
+;item
+	dc.w	$16f0,$03c2+norv+sflag
+	dc.b	item_act,$06
+;------------------------------------------------------------------------------
+;awa
+	dc.w	$1701,$05c9+norv+nflag
+	dc.b	awa_act,$80
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$171c,$0261+norv+sflag
+	dc.b	item_act,$04
+;mole0
+	dc.w	$1731,$05be+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;save
+	dc.w	$1750,$0258+norv+sflag
+	dc.b	save_act,$03		
+;colichg
+	dc.w	$1778,$0230+norv+nflag
+	dc.b	colichg_act,nnbbv+$01
+;shima
+	dc.w	$1797,$0608+norv+nflag
+	dc.b	shima_act,$9b
+;dai3
+	dc.w	$17a0,$0525+norv+nflag
+	dc.b	dai3_act,$10
+;colichg
+	dc.w	$17c8,$0210+norv+nflag
+	dc.b	colichg_act,pnaav+$01
+;colichg
+	dc.w	$17c8,$02d0+norv+nflag
+	dc.b	colichg_act,pnaav+$02
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$17e0,$0278+norv+nflag
+	dc.b	shima_act,$01
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$17e0,$0640+norv+sflag
+	dc.b	item_act,$01
+;------------------------------------------------------------------------------
+;item
+	dc.w	$1814,$0502+norv+sflag
+	dc.b	item_act,$04
+;dai3
+	dc.w	$1815,$0541+norv+nflag
+	dc.b	dai3_act,$10
+;shima
+	dc.w	$1828,$0608+norv+nflag
+	dc.b	shima_act,$9a
+;shima
+;	dc.w	$1860,$0608+norv+nflag
+;	dc.b	shima_act,$9a
+;Piller(rise)
+;	dc.w	$1891,$05ba+norv+nflag
+;	dc.b	nobi_act,$00
+;leaf
+	dc.w	$18c0,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;------------------------------------------------------------------------------
+;leaf
+	dc.w	$1900,$03f0+norv+nflag
+	dc.b	leaf_act,$02
+;sjump
+	dc.w	$1908,$0320+norv+nflag
+	dc.b	sjump_act,$12
+;sikakeya
+	dc.w	$1950,$0300+norv+nflag
+	dc.b	sikakeya_act,$00
+;Piller(rise)
+	dc.w	$197f,$0579+norv+nflag
+	dc.b	nobi_act,$00
+;leaf
+	dc.w	$19c0,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;awa
+	dc.w	$19e3,$058b+norv+nflag
+	dc.b	awa_act,$80
+;------------------------------------------------------------------------------
+;Piller(fall)
+	dc.w	$1a00,$0500+norv+nflag
+	dc.b	ochi_act,$00
+;pirania
+	dc.w	$1a0b,$050c+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;leaf
+	dc.w	$1a30,$03f8+norv+nflag
+	dc.b	leaf_act,$02
+;leaf
+	dc.w	$1a80,$0260+norv+nflag
+	dc.b	leaf_act,$01
+;colichg
+	dc.w	$1a88,$0200+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;Piller(fall)
+	dc.w	$1a90,$0500+norv+nflag
+	dc.b	ochi_act,$00
+;mole0
+	dc.w	$1ae4,$058f+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;mole0
+	dc.w	$1af2,$027c+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;leaf
+	dc.w	$1af8,$03f8+norv+nflag
+	dc.b	leaf_act,$01
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$1b50,$05a9+norv+nflag
+	dc.b	sikakeya_act,$00
+;leaf
+	dc.w	$1b58,$0260+norv+nflag
+	dc.b	leaf_act,$01
+;awa
+	dc.w	$1b97,$05cb+norv+nflag
+	dc.b	awa_act,$80
+;sjump
+	dc.w	$1bc7,$0640+norv+nflag
+	dc.b	sjump_act,$12
+;break2
+	dc.w	$1be0,$05e0+norv+nflag
+	dc.b	break2_act,$00
+;------------------------------------------------------------------------------
+;pirania
+	dc.w	$1c20,$0428+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;colichg
+	dc.w	$1c20,$0490+norv+nflag
+	dc.b	colichg_act,nnaah+$02
+;shima
+	dc.w	$1c60,$0458+norv+nflag
+	dc.b	shima_act,$03
+;pirania
+	dc.w	$1ca0,$0428+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;mole0
+	dc.w	$1ce0,$02ba+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;shima
+	dc.w	$1ce0,$0458+norv+nflag
+	dc.b	shima_act,$03
+;colichg
+	dc.w	$1ce0,$0470+norv+nflag
+	dc.b	colichg_act,nnaah+$01
+;break2
+	dc.w	$1ce0,$05a0+norv+nflag
+	dc.b	break2_act,$00
+;------------------------------------------------------------------------------
+;pirania
+	dc.w	$1d2c,$0618+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;item
+	dc.w	$1d33,$0423+norv+sflag
+	dc.b	item_act,$05
+;pirania
+	dc.w	$1d48,$0600+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;leaf
+	dc.w	$1d64,$03f0+norv+nflag
+	dc.b	leaf_act,$00
+;leaf
+	dc.w	$1dc8,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;sikakeya
+	dc.w	$1dd0,$03a0+norv+nflag
+	dc.b	sikakeya_act,$00
+;------------------------------------------------------------------------------
+;mole0
+;	dc.w	$1e12,$03bd+udrv+sflag
+;	dc.b	y_mole0_act,mole_ia
+;leaf
+	dc.w	$1e48,$03f0+norv+nflag
+	dc.b	leaf_act,$00
+;leaf
+	dc.w	$1ec8,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;kdai
+	dc.w	$1ed8,$03d0+norv+nflag
+	dc.b	kdai_act,$10
+;item
+	dc.w	$1ee3,$0443+norv+sflag
+	dc.b	item_act,$04
+;------------------------------------------------------------------------------
+;pirania
+	dc.w	$1f00,$0545+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;pirania
+	dc.w	$1f03,$043c+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;pirania
+	dc.w	$1f26,$0427+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;pirania
+	dc.w	$1f26,$0576+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;awa
+	dc.w	$1f33,$05cc+norv+nflag
+	dc.b	awa_act,$80
+;pirania
+	dc.w	$1fa3,$05b2+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;leaf
+	dc.w	$1fb0,$03f0+norv+nflag
+	dc.b	leaf_act,$00
+;leaf
+	dc.w	$1fc8,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;sikakeya
+	dc.w	$1fd0,$0260+norv+nflag
+	dc.b	sikakeya_act,$00
+;------------------------------------------------------------------------------
+;sjump
+	dc.w	$2008,$02c0+norv+nflag
+	dc.b	sjump_act,$10
+;leaf
+	dc.w	$2060,$03f8+norv+nflag
+	dc.b	leaf_act,$01
+;leaf
+	dc.w	$2080,$0260+norv+nflag
+	dc.b	leaf_act,$00
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$2080,$05c8+norv+nflag
+	dc.b	shima_act,$02
+;toge
+	dc.w	$2080,$0642+norv+nflag
+	dc.b	toge_act,$30
+;colichg
+	dc.w	$2088,$0200+norv+nflag
+	dc.b	colichg_act,nnaav+$01
+;fly
+	dc.w	$20f8,$0370+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$2100,$0260+norv+nflag
+	dc.b	colichg_act,nnbav+$81
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$2120,$0571+norv+sflag
+	dc.b	item_act,$06
+;fly
+	dc.w	$2122,$0379+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$214e,$0370+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;awa
+	dc.w	$216b,$05eb+norv+nflag
+	dc.b	awa_act,$80
+;colichg
+	dc.w	$21b8,$0370+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;sjump
+	dc.w	$21c8,$03c0+norv+nflag
+	dc.b	sjump_act,$10
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$2210,$02f0+norv+nflag
+	dc.b	sikakeya_act,$00
+;colichg
+	dc.w	$2230,$03b0+norv+nflag
+	dc.b	colichg_act,npaav+$01
+;sjump
+	dc.w	$2247,$0600+norv+nflag
+	dc.b	sjump_act,$12
+;leaf
+	dc.w	$2250,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;colichg
+	dc.w	$2250,$0350+norv+nflag
+	dc.b	colichg_act,nnabh+$00
+;mole kabe
+	dc.w	$2260,$03bc+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;colichg
+	dc.w	$2280,$02a0+norv+nflag
+	dc.b	colichg_act,npaav+$00
+;break2
+	dc.w	$22e0,$0592+norv+nflag
+	dc.b	break2_act,$00
+;------------------------------------------------------------------------------
+;leaf
+	dc.w	$2300,$0400+norv+nflag
+	dc.b	leaf_act,$02
+;leaf
+	dc.w	$2350,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;awa
+	dc.w	$2397,$058b+norv+nflag
+	dc.b	awa_act,$80
+;Piller(fall)
+	dc.w	$23e0,$04e0+norv+nflag
+	dc.b	ochi_act,$00
+;------------------------------------------------------------------------------
+;leaf
+	dc.w	$2410,$0260+norv+nflag
+	dc.b	leaf_act,$01
+;mole0
+	dc.w	$245e,$056c+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;leaf
+	dc.w	$24c0,$0400+norv+nflag
+	dc.b	leaf_act,$02
+;colichg
+	dc.w	$24e0,$0458+norv+nflag
+	dc.b	colichg_act,nnbah+$01
+;bjump
+	dc.w	$24e0,$057b+norv+nflag
+	dc.b	bjump_act,$03
+;------------------------------------------------------------------------------
+;leaf
+	dc.w	$2510,$0260+norv+nflag
+	dc.b	leaf_act,$02
+;leaf
+	dc.w	$2570,$03f0+norv+nflag
+	dc.b	leaf_act,$00
+;leaf
+	dc.w	$25e0,$0260+norv+nflag
+	dc.b	leaf_act,$01
+;------------------------------------------------------------------------------
+;bjump
+	dc.w	$269a,$039e+norv+nflag
+	dc.b	bjump_act,$03
+;leaf
+	dc.w	$26c0,$0260+norv+nflag
+	dc.b	leaf_act,$01
+;------------------------------------------------------------------------------
+;leaf
+	dc.w	$2770,$0408+norv+nflag
+	dc.b	leaf_act,$02
+;fly
+;	dc.w	$27e3,$039f+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+;fly
+;	dc.w	$27c5,$0399+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+;fly
+;	dc.w	$27fa,$03b5+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+;------------------------------------------------------------------------------
+;fly
+;	dc.w	$2809,$03cf+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+
+
+;gole
+	dc.w	$298c,$03b0+norv+nflag
+	dc.b	gole_act,$00
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;
+;
+;
+;	zone 0f1 action set table
+;zone0f
+;	dc.w	13
+;	dcblw	ring_act,ringpat,$26bc,0,$00		;1:
+;	dcblw	item_act,itempat,$0680,0,$00		;2:
+;
+;	dcblw	buranko_act,buranko0fpat,$0000,2,$88	;3:
+;	dcblw	shima_act,dai0fpat,$4000,0,$01		;8:
+;	dcblw	shima_act,dai0fpat,$4000,1,$9a		;8:
+;	dcblw	sikakeya_act,sikakeyapat,$0417,1,$00	;0:
+;	dcblw	bgspr_act,fall0fpat,$4428,0,$39		;3:
+;	dcblw	ochi_act,ochipat,$2000,0,$00		;3:
+;	dcblw	nobi_act,nobipat,$2000,0,$00		;3:
+;
+;	dcblw	leaf_act,scopecpat,$8680,0,$00		;15:
+;	dcblw	leaf_act,scopecpat,$8680,1,$01		;15:
+;	dcblw	leaf_act,scopecpat,$8680,2,$02		;15:
+;
+;	dcblw	bjump_act,bjumppat,$0500,0,$01		;1:
+;
+;
+;bjump 03=rolling 10=normal
+;	dc.w	$09a7,$0319+norv+nflag
+;	dc.b	bjump_act,$03
+;Piller(stretch)
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	nobi_act,$00
+;Piller(fall)
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	ochi_act,$00
+;door07
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	door07_act,$03
+;break2
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	break2_act,$00
+;dai3
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	dai3_act,$03
+;dai3
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	dai3_act,$11
+;kdai
+;	dc.w	$0c80,$044c+norv+nflag
+;	dc.b	kdai_act,$10
+;
+;
+;pirania
+;	dc.w	$0000,$0000+norv+sflag
+;	dc.b	y_pirania_act,pirania_ia
+;fly
+;	dc.w	$0000,$0000+norv+sflag
+;	dc.b	y_fly_act,fly_ia
+;mole kabe
+;	dc.w	$0000,$0000+udrv+sflag
+;	dc.b	y_mole_act,mole_ia
+;mole0
+;	dc.w	$0000,$0000+udrv+sflag
+;	dc.b	y_mole0_act,mole_ia
+;awa 00=
+;	dc.w	$0000,$0000+norv+sflag
+;	dc.b	awa_act,$80
+;
+;
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+;	dc.w	$0000,$0000+norv+sflag
+;	dc.b	item_act,$01
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+
+
+
+asettbl0f1:
+
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$00d0,$0379+norv+nflag
+	dc.b	sikakeya_act,$00
+;sikakeya
+	dc.w	$0250,$03a0+norv+nflag
+	dc.b	sikakeya_act,$00
+;------------------------------------------------------------------------------
+;item
+	dc.w	$0310,$05e1+norv+sflag
+	dc.b	item_act,$04
+;dai3
+	dc.w	$0340,$0520+norv+nflag
+	dc.b	dai3_act,$11
+;buranko
+	dc.w	$03a8,$03d8+lrrv+nflag
+	dc.b	buranko_act,$08
+;dai3
+	dc.w	$03c0,$0520+norv+nflag
+	dc.b	dai3_act,$11
+;------------------------------------------------------------------------------
+;dai3
+	dc.w	$0440,$0520+norv+nflag
+	dc.b	dai3_act,$11
+;dai3
+	dc.w	$04c0,$0520+norv+nflag
+	dc.b	dai3_act,$11
+;buranko
+	dc.w	$04e8,$0408+norv+nflag
+	dc.b	buranko_act,$86
+;------------------------------------------------------------------------------
+;dai3
+	dc.w	$0540,$0520+norv+nflag
+	dc.b	dai3_act,$11
+;colichg
+	dc.w	$0588,$05c0+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;sjump
+	dc.w	$05c8,$0640+norv+nflag
+	dc.b	sjump_act,$12
+;pirania
+	dc.w	$05e8,$05e8+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;mole0
+	dc.w	$05ef,$03bc+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;awa
+	dc.w	$05fe,$0649+norv+nflag
+	dc.b	awa_act,$81
+;------------------------------------------------------------------------------
+;leaf
+	dc.w	$0640,$0558+norv+nflag
+	dc.b	leaf_act,$01
+;pirania
+	dc.w	$0690,$052a+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;fly
+	dc.w	$0694,$0315+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;shima
+;	dc.w	$06a0,$03f8+norv+nflag
+;	dc.b	shima_act,$90
+;fly
+	dc.w	$06c9,$02fc+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$06f3,$0327+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;------------------------------------------------------------------------------
+;bjump 03=rolling 10=normal
+	dc.w	$070a,$03d9+norv+nflag
+	dc.b	bjump_act,$03
+;sikakeya
+	dc.w	$0720,$04f8+norv+nflag
+	dc.b	sikakeya_act,$00
+;leaf
+	dc.w	$0780,$0558+norv+nflag
+	dc.b	leaf_act,$01
+;pirania
+	dc.w	$07d0,$0538+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;Piller(fall)
+	dc.w	$07e0,$0620+norv+nflag
+	dc.b	ochi_act,$00
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$0820,$04f8+norv+nflag
+	dc.b	sikakeya_act,$00
+;bjump
+	dc.w	$082b,$039b+norv+nflag
+	dc.b	bjump_act,$03
+;Piller(rise)
+;	dc.w	$082f,$0699+norv+nflag
+;	dc.b	nobi_act,$00
+;fly
+	dc.w	$0834,$02b4+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;sjump
+	dc.w	$0848,$06c0+norv+nflag
+	dc.b	sjump_act,$12
+;pirania
+	dc.w	$087c,$0620+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;fly
+	dc.w	$088b,$02b4+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;Piller stretch
+	dc.w	$08e1,$041a+norv+nflag
+	dc.b	nobi_act,$00
+;fly
+	dc.w	$08e2,$02b4+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;awa
+	dc.w	$08e3,$076b+norv+nflag
+	dc.b	awa_act,$81
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$0920,$0658+norv+nflag
+	dc.b	sikakeya_act,$00
+;pirania
+	dc.w	$0928,$0660+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;mole kabe
+	dc.w	$0940,$041c+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;colichg
+	dc.w	$0978,$0410+norv+nflag
+	dc.b	colichg_act,npaav+$02
+;sjump
+	dc.w	$097c,$0440+norv+nflag
+	dc.b	sjump_act,$10
+;bjump 03=rolling 10=normal
+	dc.w	$09a7,$0319+norv+nflag
+	dc.b	bjump_act,$03
+;sjump
+	dc.w	$09d0,$038a+norv+nflag
+	dc.b	sjump_act,$02
+;------------------------------------------------------------------------------
+;Piller(fall)
+	dc.w	$0a00,$0620+norv+nflag
+	dc.b	ochi_act,$00
+;break2
+	dc.w	$0a60,$0311+norv+nflag
+	dc.b	break2_act,$00
+;colichg
+	dc.w	$0a88,$0300+norv+nflag
+	dc.b	colichg_act,nnbbv+$02
+;Piller(fall)
+	dc.w	$0a90,$0620+norv+nflag
+	dc.b	ochi_act,$00
+;pirania
+	dc.w	$0aa0,$067b+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;shima
+	dc.w	$0ae0,$0598+norv+nflag
+	dc.b	shima_act,$03
+;colichg
+	dc.w	$0ae0,$05d0+norv+nflag
+	dc.b	colichg_act,nnaah+$01
+;------------------------------------------------------------------------------
+;item
+	dc.w	$0b15,$0762+norv+sflag
+	dc.b	item_act,$05
+;pirania
+	dc.w	$0b28,$0560+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;break2
+	dc.w	$0b60,$0320+norv+nflag
+	dc.b	break2_act,$00
+;awa
+	dc.w	$0b62,$076b+norv+nflag
+	dc.b	awa_act,$81
+;pirania
+	dc.w	$0b83,$0528+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;save
+	dc.w	$0b9c,$039c+norv+sflag
+	dc.b	save_act,$01		
+;break2
+	dc.w	$0ba0,$0320+norv+nflag
+	dc.b	break2_act,$00
+;leaf
+	dc.w	$0ba0,$0548+norv+nflag
+	dc.b	leaf_act,$00
+;item
+	dc.w	$0ba6,$0248+norv+sflag
+	dc.b	item_act,$07
+;bjump
+	dc.w	$0bec,$06d8+norv+nflag
+	dc.b	bjump_act,$03
+;------------------------------------------------------------------------------
+;buranko
+;	dc.w	$0c00,$0610+norv+nflag
+;	dc.b	buranko_act,$08
+;buranko
+	dc.w	$0c60,$0397+lrrv+nflag
+	dc.b	buranko_act,$06
+;sjump
+	dc.w	$0c90,$0478+norv+nflag
+	dc.b	sjump_act,$00+rollj
+;awa
+	dc.w	$0ca0,$076a+norv+nflag
+	dc.b	awa_act,$81
+;sjump
+	dc.w	$0cb0,$0478+norv+nflag
+	dc.b	sjump_act,$00+rollj
+;item
+	dc.w	$0ce2,$05d7+norv+sflag
+	dc.b	item_act,$07
+;dai3
+	dc.w	$0ce5,$0616+norv+nflag
+	dc.b	dai3_act,$10
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$0d08,$0350+norv+nflag
+	dc.b	colichg_act,nnbav+$02
+;pirania
+	dc.w	$0d50,$05d8+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;mole0
+	dc.w	$0d58,$075d+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;fly
+	dc.w	$0d60,$0499+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;Piller(fall)
+;	dc.w	$0d6f,$0348+norv+nflag
+;	dc.b	ochi_act,$00
+;fly
+	dc.w	$0d93,$035a+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$0d9c,$0499+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;break2
+	dc.w	$0da0,$06e0+norv+nflag
+	dc.b	break2_act,$00
+;Piller stretch
+;	dc.w	$0dbb,$0298+norv+nflag
+;	dc.b	nobi_act,$00
+;fly
+	dc.w	$0dc8,$0367+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$0de0,$02a4+norv+sflag
+	dc.b	item_act,$07
+;------------------------------------------------------------------------------
+;fly
+	dc.w	$0e05,$0367+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;bjump
+	dc.w	$0e2a,$075b+norv+nflag
+	dc.b	bjump_act,$03
+;sjump 00=R_up 02=Y_up 10=R_rt 12=Y_rt
+	dc.w	$0e47,$02c0+norv+nflag
+	dc.b	sjump_act,$12
+;sikakeya
+	dc.w	$0e50,$04b8+norv+nflag
+	dc.b	sikakeya_act,$00
+;item
+	dc.w	$0ea0,$056c+norv+sflag
+	dc.b	item_act,$04
+;shima
+	dc.w	$0ea0,$0580+norv+nflag
+	dc.b	shima_act,$00
+;shima
+	dc.w	$0ea0,$070b+norv+nflag
+	dc.b	shima_act,$02
+;Piller(fall)
+	dc.w	$0ea4,$0360+norv+nflag
+	dc.b	ochi_act,$00
+;Piller(fall)
+	dc.w	$0edc,$0360+norv+nflag
+	dc.b	ochi_act,$00
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$0ee0,$0608+norv+nflag
+	dc.b	shima_act,$02
+;------------------------------------------------------------------------------
+;mole0
+	dc.w	$0f05,$02bc+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;colichg
+	dc.w	$0f30,$0488+norv+nflag
+	dc.b	colichg_act,nnabv+$02
+;awa
+	dc.w	$0f32,$07aa+norv+nflag
+	dc.b	awa_act,$81
+;sjump
+	dc.w	$0f48,$04e0+norv+nflag
+	dc.b	sjump_act,$12
+;mole0
+	dc.w	$0f50,$02bc+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;pirania
+	dc.w	$0f6a,$0779+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;item
+	dc.w	$0f70,$07a2+norv+sflag
+	dc.b	item_act,$04
+;Piller(stretch)
+	dc.w	$0fef,$02db+norv+nflag
+	dc.b	nobi_act,$00
+;------------------------------------------------------------------------------
+;Piller(fall)
+;	dc.w	$1019,$03d1+norv+nflag
+;	dc.b	ochi_act,$00
+;colichg
+	dc.w	$1040,$0330+norv+nflag
+	dc.b	colichg_act,nnaav+$01
+;colichg
+	dc.w	$1040,$03d0+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;colichg
+	dc.w	$1068,$0330+norv+nflag
+	dc.b	colichg_act,nnabv+$01
+;colichg
+	dc.w	$1068,$0378+norv+nflag
+	dc.b	colichg_act,nnabv+$01
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$1138,$0450+norv+nflag
+	dc.b	colichg_act,nnaav+$01
+;colichg
+	dc.w	$1168,$03d0+norv+nflag
+	dc.b	colichg_act,nnbbv+$01
+;fly
+	dc.w	$1174,$0281+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;sjump
+	dc.w	$1190,$04c0+norv+nflag
+	dc.b	sjump_act,$10
+;fly
+	dc.w	$11a0,$0281+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;colichg
+	dc.w	$11b8,$04b0+norv+nflag
+	dc.b	colichg_act,npaav+$01
+;colichg
+	dc.w	$11d0,$0450+norv+nflag
+	dc.b	colichg_act,nnabh+$00
+;mole kabe
+	dc.w	$11e0,$04bc+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$1200,$03a0+norv+nflag
+	dc.b	colichg_act,npaav+$00
+;mole0
+	dc.w	$1230,$036e+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;save
+	dc.w	$1238,$02d8+norv+sflag
+	dc.b	save_act,$02		
+;break2
+	dc.w	$1320,$0300+norv+nflag
+	dc.b	break2_act,$00
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$1338,$03f0+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;pirania
+	dc.w	$1340,$073a+lrrv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;sjump
+	dc.w	$1348,$0440+norv+nflag
+	dc.b	sjump_act,$10
+;bjump
+	dc.w	$1398,$0559+norv+nflag
+	dc.b	bjump_act,$03
+;colichg
+	dc.w	$13b8,$0430+norv+nflag
+	dc.b	colichg_act,npaav+$01
+;colichg
+	dc.w	$13d0,$03d0+norv+nflag
+	dc.b	colichg_act,nnabh+$00
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$13d0,$06f0+norv+sflag
+	dc.b	item_act,$04
+;mole kabe
+	dc.w	$13e0,$043d+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;colichg
+	dc.w	$13e0,$05d0+norv+nflag
+	dc.b	colichg_act,nnaah+$01
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$13f0,$06f0+norv+sflag
+	dc.b	item_act,$04
+;------------------------------------------------------------------------------
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$1400,$02f3+norv+sflag
+	dc.b	item_act,$04
+;colichg
+	dc.w	$1400,$0320+norv+nflag
+	dc.b	colichg_act,npaav+$00
+;leaf
+	dc.w	$1400,$0540+norv+nflag
+	dc.b	leaf_act,$00
+;awa
+	dc.w	$1420,$078a+norv+nflag
+	dc.b	awa_act,$81
+;mole kabe
+	dc.w	$1421,$053b+udrv+sflag
+	dc.b	y_mole_act,mole_ia
+;Piller(fall)
+	dc.w	$1440,$0720+norv+nflag
+	dc.b	ochi_act,$00
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+;	dc.w	$1487,$0543+norv+sflag
+;	dc.b	item_act,$04
+;bjump
+	dc.w	$14dd,$031f+norv+nflag
+	dc.b	bjump_act,$03
+;colichg
+	dc.w	$14e0,$0398+norv+nflag
+	dc.b	colichg_act,npbav+$01
+;leaf
+	dc.w	$14f0,$0558+norv+nflag
+	dc.b	leaf_act,$01
+;------------------------------------------------------------------------------
+;shima
+	dc.w	$1558,$06ae+norv+nflag
+	dc.b	shima_act,$00
+;break2
+	dc.w	$15a0,$0320+norv+nflag
+	dc.b	break2_act,$00
+;Piller(fall)
+	dc.w	$15a0,$0350+norv+nflag
+	dc.b	ochi_act,$00
+;leaf
+;	dc.w	$15b0,$0530+norv+nflag
+;	dc.b	leaf_act,$02
+;pirania
+	dc.w	$15b7,$06b8+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;sjump
+	dc.w	$15b8,$0740+lrrv+nflag
+	dc.b	sjump_act,$12
+;break2
+	dc.w	$15e0,$0320+norv+nflag
+	dc.b	break2_act,$00
+;shima
+	dc.w	$15e0,$0640+norv+nflag
+	dc.b	shima_act,$00
+;awa
+	dc.w	$15e3,$06ec+norv+nflag
+	dc.b	awa_act,$81
+;------------------------------------------------------------------------------
+;sjump
+	dc.w	$1638,$0520+lrrv+nflag
+	dc.b	sjump_act,$10
+;dai3
+	dc.w	$1682,$0648+norv+nflag
+	dc.b	dai3_act,$11
+;mole0
+	dc.w	$16e0,$06cd+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;------------------------------------------------------------------------------
+;dai3
+	dc.w	$1704,$062c+norv+nflag
+	dc.b	dai3_act,$10
+;sikakeya
+	dc.w	$1720,$06ac+norv+nflag
+	dc.b	sikakeya_act,$00
+;sikakeya
+	dc.w	$1720,$06bb+norv+nflag
+	dc.b	sikakeya_act,$00
+;sikakeya
+	dc.w	$1720,$06ca+norv+nflag
+	dc.b	sikakeya_act,$00
+;sikakeya
+	dc.w	$1720,$06d9+norv+nflag
+	dc.b	sikakeya_act,$00
+;Piller(stretch)
+	dc.w	$1760,$03da+norv+nflag
+	dc.b	nobi_act,$00
+;sikakeya
+	dc.w	$17a0,$03d0+norv+nflag
+	dc.b	sikakeya_act,$00
+;mole0
+	dc.w	$17ce,$04dc+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;colichg
+	dc.w	$17f8,$04c0+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;------------------------------------------------------------------------------
+;Stretcing piller
+	dc.w	$1800,$02f9+norv+nflag
+	dc.b	nobi_act,$00
+;sjump
+	dc.w	$1847,$0780+norv+nflag
+	dc.b	sjump_act,$12
+;kdai 10=statics 11=falling
+	dc.w	$1870,$0510+norv+nflag
+	dc.b	dai3_act,$11
+;pirania
+	dc.w	$189f,$050e+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;break2
+	dc.w	$18e0,$0700+norv+nflag
+	dc.b	break2_act,$00
+;kdai 10=statics 11=falling
+	dc.w	$18f0,$0510+norv+nflag
+	dc.b	dai3_act,$11
+;------------------------------------------------------------------------------
+;pirania
+	dc.w	$190c,$052e+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;awa
+	dc.w	$191d,$078b+norv+nflag
+	dc.b	awa_act,$81
+;Piller(fall)
+	dc.w	$1960,$0370+norv+nflag
+	dc.b	ochi_act,$00
+;bjump
+	dc.w	$196b,$06f8+norv+nflag
+	dc.b	bjump_act,$03
+;leaf
+	dc.w	$19b0,$05b0+norv+nflag
+	dc.b	leaf_act,$02
+;save
+	dc.w	$19c0,$03f8+norv+sflag
+	dc.b	save_act,$03		
+;colichg
+	dc.w	$19f8,$03d0+norv+nflag
+	dc.b	colichg_act,pnbav+$01
+;------------------------------------------------------------------------------
+;pirania
+	dc.w	$1a00,$0722+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;bjump
+	dc.w	$1a2c,$04b8+norv+nflag
+	dc.b	bjump_act,$03
+;item
+	dc.w	$1a4d,$0540+norv+sflag
+	dc.b	item_act,$04
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$1a60,$0418+norv+nflag
+	dc.b	shima_act,$01
+;dai3
+	dc.w	$1a68,$076e+norv+nflag
+	dc.b	dai3_act,$11
+;pirania
+	dc.w	$1a6d,$0747+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;kdai
+;	dc.w	$1a90,$03d0+norv+nflag
+;	dc.b	kdai_act,$10
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$1aa1,$02f9+norv+nflag
+	dc.b	shima_act,$01
+;leaf
+	dc.w	$1aa8,$05b0+norv+nflag
+	dc.b	leaf_act,$00
+;break2
+	dc.w	$1ae0,$0712+norv+nflag
+	dc.b	break2_act,$00
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$1af0,$03a0+norv+nflag
+	dc.b	shima_act,$02
+;------------------------------------------------------------------------------
+;Small shima 00=static 01=Hdir 02=Vdir 03=falls
+	dc.w	$1b10,$04a8+norv+nflag
+	dc.b	shima_act,$01
+;pirania
+	dc.w	$1b20,$050e+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;kdai 10=statics 11=falling
+;	dc.w	$1b6e,$0480+norv+nflag
+;	dc.b	dai3_act,$10
+;pirania
+	dc.w	$1b75,$05c0+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;kdai
+	dc.w	$1b80,$02b0+norv+nflag
+	dc.b	kdai_act,$10
+;awa
+	dc.w	$1b99,$070c+norv+nflag
+	dc.b	awa_act,$81
+;kdai 10=statics 11=falling
+;	dc.w	$1bc8,$0460+norv+nflag
+;	dc.b	dai3_act,$10
+;pirania
+	dc.w	$1bd0,$05f4+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;------------------------------------------------------------------------------
+;kdai 10=statics 11=falling
+	dc.w	$1c00,$04c0+norv+nflag
+	dc.b	dai3_act,$10
+;mole0
+	dc.w	$1c1f,$06fe+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;leaf
+	dc.w	$1c20,$0600+norv+nflag
+	dc.b	leaf_act,$00
+;colichg
+	dc.w	$1c60,$0658+norv+nflag
+	dc.b	colichg_act,nnaah+$01
+;mole0
+	dc.w	$1cba,$035e+udrv+sflag
+	dc.b	y_mole0_act,mole_ia
+;------------------------------------------------------------------------------
+;Piller(fall)
+	dc.w	$1d20,$06a0+norv+nflag
+	dc.b	ochi_act,$00
+;sjump
+	dc.w	$1d2f,$0369+norv+nflag
+	dc.b	sjump_act,$00
+;dai3
+;	dc.w	$1d40,$06fa+norv+nflag
+;	dc.b	dai3_act,$11
+;sjump
+	dc.w	$1d70,$0569+norv+nflag
+	dc.b	sjump_act,$02
+;awa
+	dc.w	$1da1,$074b+norv+nflag
+	dc.b	awa_act,$81
+;item
+	dc.w	$1db3,$0483+norv+sflag
+	dc.b	item_act,$04
+;item
+	dc.w	$1dd1,$0483+norv+sflag
+	dc.b	item_act,$04
+;sjump
+	dc.w	$1df0,$048a+norv+nflag
+	dc.b	sjump_act,$00
+;------------------------------------------------------------------------------
+;Stretcing piller
+	dc.w	$1ee1,$035a+norv+nflag
+	dc.b	nobi_act,$00
+;------------------------------------------------------------------------------
+;Stretcing piller
+	dc.w	$1f2f,$035b+norv+nflag
+	dc.b	nobi_act,$00
+;item
+	dc.w	$1f40,$04c1+norv+sflag
+	dc.b	item_act,$01
+;kdai 10=statics 11=falling
+	dc.w	$1f50,$0254+norv+nflag
+	dc.b	dai3_act,$10
+;Piller(fall)
+	dc.w	$1fa0,$0620+norv+nflag
+	dc.b	ochi_act,$00
+;sikakeya
+	dc.w	$1fd0,$037a+norv+nflag
+	dc.b	sikakeya_act,$00
+;sikakeya
+	dc.w	$1fd0,$038a+norv+nflag
+	dc.b	sikakeya_act,$00
+;pirania
+	dc.w	$1fd0,$0560+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;------------------------------------------------------------------------------
+;Piller(fall)
+	dc.w	$2000,$0620+norv+nflag
+	dc.b	ochi_act,$00
+;leaf
+	dc.w	$2008,$0588+norv+nflag
+	dc.b	leaf_act,$02
+;item
+	dc.w	$2010,$0223+norv+sflag
+	dc.b	item_act,$04
+;pirania
+	dc.w	$2020,$0578+norv+sflag
+	dc.b	y_pirania_act,pirania_ia
+;item
+	dc.w	$202c,$0223+norv+sflag
+	dc.b	item_act,$04
+;sikakeya
+	dc.w	$2050,$039a+norv+nflag
+	dc.b	sikakeya_act,$00
+;item
+	dc.w	$2073,$0223+norv+sflag
+	dc.b	item_act,$01
+;mole0
+;	dc.w	$2081,$03bc+udrv+sflag
+;	dc.b	y_mole0_act,mole_ia
+;colichg
+	dc.w	$20e0,$05c0+norv+nflag
+	dc.b	colichg_act,nnbah+$01
+;bjump
+	dc.w	$20e0,$0678+norv+nflag
+	dc.b	bjump_act,$03
+
+
+;--------------------------------------------------------------------------
+;fly
+	dc.w	$210d,$04a3+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$215a,$04a3+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;buranko
+	dc.w	$2180,$03d8+norv+nflag
+	dc.b	buranko_act,$05
+;fly
+	dc.w	$21a8,$04a3+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$2220,$0490+norv+nflag
+	dc.b	sikakeya_act,$00
+;sjump
+	dc.w	$22c8,$04c0+norv+nflag
+	dc.b	sjump_act,$10
+;------------------------------------------------------------------------------
+;break2
+	dc.w	$2320,$0400+norv+nflag
+	dc.b	break2_act,$00
+;colichg
+	dc.w	$2378,$0450+norv+nflag
+	dc.b	colichg_act,nnaav+$02
+;fly
+	dc.w	$23bb,$0387+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;fly
+	dc.w	$23f6,$038c+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;------------------------------------------------------------------------------
+;colichg
+	dc.w	$2400,$0420+norv+nflag
+	dc.b	colichg_act,npbav+$00
+;fly
+	dc.w	$2436,$0388+norv+sflag
+	dc.b	y_fly_act,fly_ia
+;colichg
+	dc.w	$2488,$04b0+norv+nflag
+	dc.b	colichg_act,nnbav+$01
+;------------------------------------------------------------------------------
+;sikakeya
+	dc.w	$2521,$04d9+norv+nflag
+	dc.b	sikakeya_act,$00
+;Stretcing piller
+	dc.w	$258d,$0439+norv+sflag
+	dc.b	nobi_act,$00
+;------------------------------------------------------------------------------
+
+;item  01=up, 02=fox, 03=eggman, 04=rings, 05=speedup, 06=shield, 07=invincible
+	dc.w	$2621,$03f1+norv+sflag
+	dc.b	item_act,$04
+
+;save
+	dc.w	$2800,$0438+norv+sflag
+	dc.b	save_act,$04		
+
+
+;masin
+	dc.w	$2c9c,$04b1+norv+sflag
+	dc.b	masin_act,$00
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------

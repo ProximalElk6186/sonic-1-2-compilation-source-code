@@ -1,0 +1,1 @@
+snbug68k sonic.sym tbl.sym tbl2.sym acttbl.sym ringact.sym data.sym

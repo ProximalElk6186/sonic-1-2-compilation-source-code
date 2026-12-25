@@ -1,0 +1,180 @@
+;------------------------------------
+;for special stage action work ram
+;------------------------------------
+
+timer		equ	$2a	;2 (use only in intro and splite)
+xposi_v		equ	$2a	;4 virtual position
+yposi_v		equ	$2e	;4
+numofpats	equ	$32	;2
+rad		equ	$34	;2
+direchold	equ	$36	;1
+pausetimer	equ	$37	;1
+actwkadr	equ	$38	;4
+ringcount	equ	$3c	;3	each byte represents a place holder $100 = 100
+patdir		equ	$3f	;1	pattern direction				
+nodamage	equ	cdsts	;1
+
+;-----------------
+;cddat bit 
+;-----------------
+
+cd_pause	equ	6
+
+;---------------------------
+;for check point & message
+;---------------------------
+
+whichball	equ	$2a
+patcounter	equ	$2c
+cycleflag	equ	$2e
+killflag	equ	$2f
+
+; messages
+
+GETMESSAGE	equ	0*2		; the get
+RINGSMESSAGE	equ	1*2		; ring message
+COOLMESSAGE	equ	2*2		; got enough rings
+BUMMERMESSAGE	equ	3*2
+PLAYERVSMESSAGE	equ	4*2
+MOSTWINSMESSAGE	equ	5*2
+SONICWINSMESSAGE equ	6*2
+MILESWINSMESSAGE equ	7*2
+TIEMESSAGE	equ	8*2
+WINTWICEMESSAGE	equ	9*2
+TAILSWINMESSAGE	equ	10*2
+TOGOMESSAGE	equ	11*2
+; letters
+
+LG		equ	$00
+LE		equ	$01
+LT		equ	$02
+LR		equ	$03
+LI		equ	$04
+LN		equ	$05
+LS		equ	$06
+LC		equ	$07
+LO		equ	$08
+LL		equ	$09
+LU		equ	$0a
+LH		equ	$0b
+LP		equ	$0c
+LA		equ	$0d
+LY		equ	$0e
+LM		equ	$0f
+LW		equ	$10
+LX		equ	$11
+LD		equ	$12
+LV		equ	$13
+
+;--------------------------------------------------------
+;special stage only use work ram (ramf7+$3e - ramf7+$5f)
+;--------------------------------------------------------
+
+cxposi		equ	ramf7+$3e	;2 center position
+cyposi		equ	ramf7+$40	;2
+position_sw	equ	ramf7+$42	;1
+
+FRONTPOS	equ	110
+REARPOS		equ	128
+FRONTPRI	equ	3
+REARPRI		equ	2
+
+;Special Stage ram
+
+flipbuffer	equ	ramd0+$000	;$700	buffer for flipped writes
+hscrollbuff2	equ	ramd0+$700	;$400 byte buffer for flipped scroll
+bga0save	equ	ramd0+$b00	;4 for a0
+bga1save	equ	ramd0+$b04	;4 for a1
+displayedScript	equ	ramd0+$b08	;1 
+lastFrameIndex	equ	ramd0+$b09	;1 
+scriptIndex	equ	ramd0+$b0a	;1 index into script table
+frameIndex	equ	ramd0+$b0b	;1 index into frame table
+bdbuffer	equ	ramd0+$b0c	;1 double buffer flag
+btimer		equ	ramd0+$b0d	;1 timer 
+bgflipped	equ	ramd0+$b0e	;1 0 = left(default): ff = flipped(right)
+bgswitch	equ	ramd0+$b0f	;1 0 = scrollbuff : 1 = scrollbuff2
+framename	equ	ramd0+$b10	;1 the name of the frame we are in
+switchlatch	equ	ramd0+$b11 	;1 latch to know which way we are going
+frameRate	equ	ramd0+$b12	;4
+thisFrameRate	equ	ramd0+$b16	;4
+frameAccel	equ	ramd0+$b1a	;4
+rateIndex	equ	ramd0+$b1e	;1
+numOfWaitCount	equ	ramd0+$b1f	;1
+bgtimer		equ	ramd0+$b20	;1
+numOfWaits	equ	ramd0+$b21	;1
+lastScriptIndex	equ	ramd0+$b22	;1
+introFlag	equ	ramd0+$b23	;1
+masterScroll	equ	ramd0+$b24	;4
+displayedFrame	equ	ramd0+$b28	;4
+workingFrame	equ	ramd0+$b2c	;4
+worldYY		equ	ramd0+$b30	;4
+oldWorldYY	equ	ramd0+$b34	;4
+tickTimer	equ	ramd0+$b38	;1
+displayFrameName equ	ramd0+$b39	;1
+bga2save	equ	ramd0+$b3a	;4
+bgd2save	equ	ramd0+$b3e	;12
+colorcounter	equ	ramd0+$b4a	;2
+itemIndex	equ	ramd0+$b4c	;1
+bombpatno	equ	ramd0+$b4d	;1
+maxrate		equ	ramd0+$b4e	;1
+milesRingCount	equ	ramd0+$b4f	;1
+spjumpx		equ	ramd0+$b50	;2
+spjumpy		equ	ramd0+$b52	;2
+bgcolorram	equ	ramd0+$b54	;14
+playque		equ	ramd0+$b62	;32
+itemTablePointer equ	ramd0+$b82	;4
+killme		equ	ramd0+$b86	;1
+final		equ	ramd0+$b87	;1
+itemPointer	equ	ramd0+$b88	;4
+numneeded	equ	ramd0+$b8c	;2
+pathPointer	equ	ramd0+$b8e	;4
+fuckthebig3	equ	ramd0+$b92	;1
+emblemFlag	equ	ramd0+$b93	;1
+tempstageno	equ	ramd0+$b94	;1
+tubeCycle	equ	ramd0+$b95	;1
+tubeCounter	equ	ramd0+$b96	;1
+tubeCycleMask	equ	ramd0+$b97	;1
+ringCycle	equ	ramd0+$b98	;1
+ringCCounter	equ	ramd0+$b99	;1
+totalRings	equ	ramd0+$b9a	;2
+suganoEdit	equ	ramd0+$b9c	;1
+tubeTimer	equ	ramd0+$b9d	;1
+starCounter1	equ	ramd0+$b9e	;1
+starCounter2	equ	ramd0+$b9f	;1
+stopFlash	equ	ramd0+$ba0	;1
+flashTimer	equ	ramd0+$ba1	;1
+flashCount	equ	ramd0+$ba2	;2
+togoRings	equ	ramd0+$ba4	;2
+flashPause	equ	ramd0+$ba6	;1
+readyToGo	equ	ramd0+$ba7	;1
+
+spsonicwk	equ	actwk00		
+spmileswk	equ	actwk01
+spscorewk	equ	actwk02
+spintrowk	equ	actwk03
+springwk	equ	actwk04
+spsonicshadowwk	equ	actwk05
+spmilesshadowwk	equ	actwk06
+sptailwk	equ	actwk07		
+spitemswk	equ	actwk08		; 08 - 127
+
+spsrunram	equ	$00ff0000	;$58
+spsrun45ram	equ	$00ff0b00	;$cc
+spsrun90ram	equ	$00ff2480	;$4d
+spsballram	equ	$00ff2e20	;$12
+spfoxram	equ	$00ff3060	;$3d
+spfox45ram	equ	$00ff3800	;$a4
+spfox90ram	equ	$00ff4c80	;$3a
+spfoxballram	equ	$00ff53c0	;$10
+sptailram	equ	$00ff55c0	;$35
+sptail45ram	equ	$00ff5c60	;$3b
+sptail90ram	equ	$00ff63c0	;$35	to 6a60
+
+; item offset tables	$6a60 - $855c
+frameItemTable	equ	$ffff6a60		; constant address
+; Path tables		$855c - ?
+pathTable	equ	$ffff855c		; constant address
+; Items (rings/bombs)	? - ?
+itemTable	equ	$ffff8778		; will change
+
+

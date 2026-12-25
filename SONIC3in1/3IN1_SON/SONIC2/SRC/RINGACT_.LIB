@@ -1,0 +1,2839 @@
+
+	xdef	ringacttbl
+;------------------------------------------------------------------------------
+ring_h_1	equ	$0000
+ring_h_2	equ	$1000
+ring_h_3	equ	$2000
+ring_h_4	equ	$3000
+ring_h_5	equ	$4000
+ring_h_6	equ	$5000
+ring_h_7	equ	$6000
+ring_h_8	equ	$7000
+ring_v_1	equ	$8000
+ring_v_2	equ	$9000
+ring_v_3	equ	$a000
+ring_v_4	equ	$b000
+ring_v_5	equ	$c000
+ring_v_6	equ	$d000
+ring_v_7	equ	$e000
+ring_v_8	equ	$f000
+;------------------------------------------------------------------------------
+ringacttbl:
+	dc.w	ringact000-ringacttbl,ringact001-ringacttbl
+	dc.w	ringact010-ringacttbl,ringact011-ringacttbl
+	dc.w	ringact020-ringacttbl,ringact021-ringacttbl
+	dc.w	ringact030-ringacttbl,ringact031-ringacttbl
+	dc.w	ringact040-ringacttbl,ringact041-ringacttbl
+	dc.w	ringact050-ringacttbl,ringact051-ringacttbl
+	dc.w	ringact060-ringacttbl,ringact061-ringacttbl
+	dc.w	ringact070-ringacttbl,ringact071-ringacttbl
+	dc.w	ringact080-ringacttbl,ringact081-ringacttbl
+	dc.w	ringact090-ringacttbl,ringact091-ringacttbl
+	dc.w	ringact0a0-ringacttbl,ringact0a1-ringacttbl
+	dc.w	ringact0b0-ringacttbl,ringact0b1-ringacttbl
+	dc.w	ringact0c0-ringacttbl,ringact0c1-ringacttbl
+	dc.w	ringact0d0-ringacttbl,ringact0d1-ringacttbl
+	dc.w	ringact0e0-ringacttbl,ringact0e1-ringacttbl
+	dc.w	ringact0f0-ringacttbl,ringact0f1-ringacttbl
+	dc.w	ringact100-ringacttbl,ringact101-ringacttbl
+
+;------------------------------------------------------------------------------
+ringact000:
+;0-0
+
+
+	dc.w	$0124,$0240+ring_h_3
+	dc.w	$04c8,$0286+ring_h_1
+	dc.w	$04b1,$02a2+ring_h_1
+	dc.w	$048f,$02b3+ring_h_1
+	dc.w	$01e8,$0230+ring_h_3
+	dc.w	$03e8,$01e0+ring_h_3
+	dc.w	$0570,$0238+ring_h_5
+	dc.w	$0a25,$0243+ring_h_1
+	dc.w	$0a3c,$0261+ring_h_1
+	dc.w	$0a5d,$0272+ring_h_1
+	dc.w	$0a84,$0275+ring_h_1
+;24
+	dc.w	$0ed0,$01c8+ring_h_1
+	dc.w	$0ed0,$01e8+ring_h_1
+	dc.w	$0ed0,$0208+ring_h_1
+	dc.w	$0ec6,$0229+ring_h_1
+	dc.w	$0eaf,$0243+ring_h_1
+	dc.w	$0e8d,$0251+ring_h_1
+
+	dc.w	$14c8,$0198+ring_v_3
+	dc.w	$14b8,$01a4+ring_v_2
+	dc.w	$14d8,$01a4+ring_v_2
+;14
+	dc.w	$1108,$03b0+ring_h_1
+	dc.w	$112c,$03a4+ring_h_1
+	dc.w	$1148,$0388+ring_h_1
+	dc.w	$1288,$0328+ring_h_3
+	dc.w	$1474,$0390+ring_h_3
+
+	dc.w	$17d0,$02ec+ring_h_1
+	dc.w	$17d0,$030c+ring_h_1
+	dc.w	$17d0,$032c+ring_h_1
+	dc.w	$17d0,$034c+ring_h_1
+
+	dc.w	$1a80,$0220+ring_h_1
+	dc.w	$1ad0,$0268+ring_h_1
+	dc.w	$1a30,$0268+ring_h_1
+	dc.w	$1ab6,$0233+ring_h_1
+	dc.w	$1a4a,$0233+ring_h_1
+
+	dc.w	$1c00,$02a0+ring_h_1
+	dc.w	$1c50,$02e8+ring_h_1
+	dc.w	$1bb0,$02e8+ring_h_1
+	dc.w	$1c36,$02b3+ring_h_1
+	dc.w	$1bca,$02b3+ring_h_1
+
+	dc.w	$1db4,$02c0+ring_h_2
+	dc.w	$1e20,$02c0+ring_h_1
+;26
+	dc.w	$1ee0,$00f8+ring_h_4
+	dc.w	$1ed4,$0110+ring_h_5
+;15
+	dc.w	$1e68,$0370+ring_h_3
+
+	dc.w	$2850,$02c2+ring_h_1
+	dc.w	$2850,$02ed+ring_h_1
+	dc.w	$284c,$0319+ring_h_1
+	dc.w	$2834,$033e+ring_h_1
+	dc.w	$280d,$0351+ring_h_1
+
+	dc.w	$2798,$0248+ring_h_3
+	dc.w	$2548,$02e0+ring_h_3
+	dc.w	$2150,$0358+ring_v_2
+	dc.w	$21c0,$0358+ring_v_2
+;18
+	dc.w	$1080,$01a0+ring_h_1
+	dc.w	$10d0,$01e8+ring_h_1
+	dc.w	$1030,$01e8+ring_h_1
+	dc.w	$10b6,$01b3+ring_h_1
+	dc.w	$104a,$01b3+ring_h_1
+	dc.w	$2010,$0368+ring_h_5
+	dc.w	$2280,$01a0+ring_h_1
+	dc.w	$22d0,$01e8+ring_h_1
+	dc.w	$2230,$01e8+ring_h_1
+	dc.w	$22b6,$01b3+ring_h_1
+	dc.w	$224a,$01b3+ring_h_1
+
+	dc.w	$06a0,$02c0+ring_h_1
+	dc.w	$06cc,$02c0+ring_h_2
+	dc.w	$071c,$02c0+ring_h_2
+	dc.w	$0760,$02c0+ring_h_1
+;21
+	dc.w	$1200,$02a0+ring_h_1
+	dc.w	$1230,$0297+ring_h_1
+	dc.w	$1260,$0280+ring_h_1
+	dc.w	$1290,$0269+ring_h_1
+	dc.w	$12c0,$0260+ring_h_1
+	dc.w	$12f0,$0269+ring_h_1
+	dc.w	$1320,$0280+ring_h_1
+	dc.w	$1350,$0297+ring_h_1
+	dc.w	$1380,$02a0+ring_h_1
+;9
+	dc.w	$2400,$02a0+ring_h_1
+	dc.w	$2430,$0297+ring_h_1
+	dc.w	$2460,$0280+ring_h_1
+	dc.w	$2490,$0269+ring_h_1
+	dc.w	$24c0,$0260+ring_h_1
+ 
+	dc.w	$24f0,$0269+ring_h_1
+	dc.w	$2520,$0280+ring_h_1
+	dc.w	$2550,$0297+ring_h_1
+	dc.w	$2580,$02a0+ring_h_1
+	dc.w	$25b0,$0297+ring_h_1
+	dc.w	$25e0,$0280+ring_h_1
+	dc.w	$2610,$0269+ring_h_1
+	dc.w	$2640,$0260+ring_h_1
+	dc.w	$2670,$0269+ring_h_1
+	dc.w	$26a0,$0280+ring_h_1
+	dc.w	$26d0,$0297+ring_h_1
+	dc.w	$2700,$02a0+ring_h_1
+
+	dc.w	$2610,$01c0+ring_h_5
+	dc.w	$261c,$01a8+ring_h_4
+;27-163
+	dc.w	$1f1c,$02c0+ring_h_2
+	dc.w	$1f60,$02c0+ring_h_2
+	dc.w	$0980,$0368+ring_h_1
+	dc.w	$0960,$0358+ring_h_1
+	dc.w	$0940,$0348+ring_h_1
+	dc.w	$09a0,$0378+ring_h_1
+	dc.w	$09c0,$0388+ring_h_1
+;9
+	dc.w	$0db0,$03a4+ring_h_1
+	dc.w	$0dc8,$0384+ring_h_1
+	dc.w	$0d88,$03b4+ring_h_1
+	dc.w	$0d58,$03b4+ring_h_1
+	dc.w	$11a8,$0330+ring_h_3
+	dc.w	$2440,$0364+ring_h_1
+	dc.w	$2458,$0344+ring_h_1
+	dc.w	$241c,$0374+ring_h_1
+	dc.w	$23f0,$0376+ring_h_1
+;11-183
+	dc.w	$14e0,$00f0+ring_h_4
+	dc.w	$14d4,$0100+ring_h_5
+	dc.w	$0940,$0140+ring_h_4
+	dc.w	$0934,$0158+ring_h_5
+	dc.w	$22a0,$0170+ring_h_4
+	dc.w	$22ac,$0158+ring_h_3
+	dc.w	$22b8,$0140+ring_h_2
+	dc.w	$22c4,$0128+ring_h_1
+	dc.w	$2218,$0170+ring_h_4
+	dc.w	$2224,$0158+ring_h_3
+	dc.w	$2224,$0158+ring_h_3
+	dc.w	$2230,$0140+ring_h_2
+	dc.w	$223c,$0128+ring_h_1
+;41
+	dc.w	$1e4c,$02c0+ring_h_2
+	dc.w	$1ea0,$02c0+ring_h_1
+	dc.w	$1ecc,$02c0+ring_h_2
+	dc.w	$2128,$02c0+ring_h_3
+	dc.w	$219c,$02c0+ring_h_2
+	dc.w	$21e0,$02c0+ring_h_1
+;11-235
+	dc.w	$0e30,$00b0+ring_h_3	
+	dc.w	$0e3c,$0098+ring_h_2	
+	dc.w	$0e48,$0080+ring_h_1	
+	dc.w	$0468,$02b5+ring_h_1	
+
+	dc.w	$1df0,$0100+ring_v_2
+	dc.w	$1de4,$010c+ring_h_2
+
+
+
+
+	dc.w	-1
+
+
+
+
+
+
+;------------------------------------------------------------------------------
+
+
+ringact001:
+
+
+
+;0-1
+
+	dc.w	$01a0,$0298+ring_h_3
+	dc.w	$02a8,$0280+ring_h_3
+	dc.w	$037c,$02f0+ring_h_4
+	dc.w	$0468,$02bc+ring_h_3
+	dc.w	$03fc,$01ac+ring_h_4
+	dc.w	$03f0,$01c0+ring_h_5
+	dc.w	$0408,$0198+ring_h_3
+;25
+	dc.w	$06bc,$02ac+ring_h_4
+	dc.w	$0700,$032c+ring_h_4
+	dc.w	$0950,$02c8+ring_h_1
+	dc.w	$0950,$02f0+ring_h_1
+	dc.w	$094c,$0318+ring_h_1
+	dc.w	$0937,$033b+ring_h_1
+	dc.w	$0913,$034f+ring_h_1
+	dc.w	$0b08,$02e0+ring_h_3
+	dc.w	$0ba8,$02b0+ring_h_3
+	dc.w	$0c68,$0228+ring_h_1
+	dc.w	$0c68,$0250+ring_h_1
+	dc.w	$0c68,$0278+ring_h_1
+	dc.w	$0c68,$0200+ring_h_1
+	dc.w	$0dfc,$03ac+ring_h_4
+	dc.w	$0f08,$0270+ring_h_1
+	dc.w	$0ee8,$0260+ring_h_1
+	dc.w	$0ec8,$0250+ring_h_1
+	dc.w	$0f28,$0280+ring_h_1
+	dc.w	$0f48,$0290+ring_h_1
+;32
+	dc.w	$1100,$0320+ring_h_1
+	dc.w	$1150,$0368+ring_h_1
+	dc.w	$10b0,$0368+ring_h_1
+	dc.w	$10ca,$0333+ring_h_1
+	dc.w	$1136,$0333+ring_h_1
+	dc.w	$1280,$03a0+ring_h_1
+	dc.w	$12d0,$03e8+ring_h_1
+	dc.w	$1230,$03e8+ring_h_1
+	dc.w	$124a,$03b3+ring_h_1
+	dc.w	$12b6,$03b3+ring_h_1
+	dc.w	$181c,$02c0+ring_h_2
+	dc.w	$1860,$02c0+ring_h_1
+;13-70
+	dc.w	$1594,$0114+ring_h_3
+	dc.w	$1588,$0128+ring_h_4
+
+
+	dc.w	$1880,$0120+ring_h_1
+	dc.w	$18d0,$0168+ring_h_1
+	dc.w	$1830,$0168+ring_h_1
+	dc.w	$184a,$0133+ring_h_1
+	dc.w	$18b6,$0133+ring_h_1
+
+	dc.w	$1a00,$01a0+ring_h_1
+	dc.w	$1a50,$01e8+ring_h_1
+	dc.w	$19b0,$01e8+ring_h_1
+	dc.w	$19ca,$01b3+ring_h_1
+	dc.w	$1a36,$01b3+ring_h_1
+
+	dc.w	$1620,$02c0+ring_h_1
+	dc.w	$164c,$02c0+ring_h_2
+	dc.w	$169c,$02c0+ring_h_2
+	dc.w	$16e0,$02c0+ring_h_1
+;23
+	dc.w	$1c50,$0348+ring_h_1
+	dc.w	$1c50,$0368+ring_h_1
+	dc.w	$1c50,$0388+ring_h_1
+	dc.w	$1c47,$03a8+ring_h_1
+	dc.w	$1c30,$03c0+ring_h_1
+
+	dc.w	$1c11,$03cf+ring_h_1
+	dc.w	$1b80,$02a0+ring_h_1
+	dc.w	$1bb0,$0297+ring_h_1
+	dc.w	$1be0,$0280+ring_h_1
+	dc.w	$1c10,$0269+ring_h_1
+
+	dc.w	$1c40,$0260+ring_h_1
+ 	dc.w	$1c70,$0269+ring_h_1
+	dc.w	$1ca0,$0290+ring_h_1
+	dc.w	$1cd0,$0297+ring_h_1
+	dc.w	$1d00,$02a0+ring_h_1
+
+	dc.w	$1d30,$0297+ring_h_1
+	dc.w	$1d60,$0280+ring_h_1
+	dc.w	$1d90,$0269+ring_h_1
+	dc.w	$1dc0,$0260+ring_h_1
+	dc.w	$1df0,$0269+ring_h_1
+
+	dc.w	$1e20,$0280+ring_h_1
+	dc.w	$1e50,$0297+ring_h_1
+	dc.w	$1e80,$02a0+ring_h_1
+	dc.w	$1eb0,$0297+ring_h_1
+	dc.w	$1ee0,$0280+ring_h_1
+
+	dc.w	$1f10,$0269+ring_h_1
+	dc.w	$1f40,$0260+ring_h_1
+ 	dc.w	$1f70,$0269+ring_h_1
+	dc.w	$1fa0,$0280+ring_h_1
+	dc.w	$1fd0,$0297+ring_h_1
+;30-123
+	dc.w	$2000,$02a0+ring_h_1
+	dc.w	$1d94,$04a0+ring_h_2
+	dc.w	$1e14,$04a0+ring_h_2
+	dc.w	$1e94,$04a0+ring_h_2
+	dc.w	$20a0,$0440+ring_h_1
+	dc.w	$20cc,$0440+ring_h_2
+
+	dc.w	$2120,$0440+ring_h_1
+	dc.w	$214c,$0440+ring_h_2
+	dc.w	$219c,$0440+ring_h_2
+	dc.w	$18a0,$0440+ring_h_1
+	dc.w	$18cc,$0440+ring_h_2
+	dc.w	$191c,$0440+ring_h_2
+;20
+	dc.w	$2380,$03a0+ring_h_1
+	dc.w	$23b0,$0397+ring_h_1
+	dc.w	$23e0,$0380+ring_h_1
+	dc.w	$2410,$0369+ring_h_1
+	dc.w	$2440,$0360+ring_h_1
+
+	dc.w	$2470,$0369+ring_h_1
+	dc.w	$24a0,$0380+ring_h_1
+	dc.w	$24d0,$0397+ring_h_1
+	dc.w	$2500,$03a0+ring_h_1
+	dc.w	$2450,$0448+ring_h_1
+
+	dc.w	$2450,$0468+ring_h_1
+	dc.w	$2450,$0488+ring_h_1
+	dc.w	$2447,$04a8+ring_h_1
+	dc.w	$2432,$04c1+ring_h_1
+	dc.w	$2413,$04d0+ring_h_1
+;15-158
+	dc.w	$2538,$03e8+ring_h_4
+	dc.w	$25f8,$0400+ring_h_4
+
+	dc.w	$2180,$021c+ring_h_1
+	dc.w	$21d0,$0268+ring_h_1
+
+	dc.w	$2130,$0268+ring_h_1
+	dc.w	$2149,$0232+ring_h_1
+	dc.w	$21b7,$0232+ring_h_1
+;13
+
+	dc.w	$177c,$03ac+ring_h_4
+	dc.w	$166c,$03c8+ring_h_1
+	dc.w	$166c,$03f0+ring_h_1
+	dc.w	$166c,$0418+ring_h_1
+	dc.w	$166c,$0440+ring_h_1
+	dc.w	$166c,$0468+ring_h_1
+	dc.w	$0f50,$03d0+ring_h_1
+	dc.w	$0f30,$03c0+ring_h_1
+	dc.w	$0f70,$03e0+ring_h_1
+;12
+	dc.w	$25a0,$02b8+ring_h_1
+	dc.w	$2594,$02cc+ring_h_2
+	dc.w	$25d4,$02cc+ring_h_2
+	dc.w	$25e0,$02b8+ring_h_1
+
+	dc.w	$2410,$0220+ring_h_5
+	dc.w	$241c,$0210+ring_h_4
+	dc.w	$2428,$0200+ring_h_3
+	dc.w	$2434,$01f0+ring_h_2
+	dc.w	$2440,$01e0+ring_h_1
+
+	dc.w	$0d34,$02c1+ring_h_2
+	dc.w	$11da,$00c0+ring_v_3
+	dc.w	$11cc,$00cc+ring_v_3
+	dc.w	$11e8,$00cc+ring_v_3
+;32
+	dc.w	$1258,$01b4+ring_h_4
+	dc.w	$1264,$0198+ring_h_3
+	dc.w	$1270,$017c+ring_h_2
+	dc.w	$127c,$0160+ring_h_1
+;10-225
+
+
+
+
+	dc.w	-1
+
+;------------------------------------------------------------------------------
+ringact010:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact011:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact020:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact021:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact030:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact031:
+	dc.w	-1
+
+
+;------------------------------------------------------------------------------
+
+
+ringact040:
+
+
+;4-0 metropolis
+
+
+
+;Total 242 rings have been placed.
+
+
+
+
+	dc.w	$00b0,$0250+ring_h_3
+
+	dc.w	$0230,$01e0+ring_v_2	;At the steam catapult
+	dc.w	$0230,$0188+ring_v_2
+	dc.w	$02b0,$01e0+ring_v_2
+	dc.w	$02b0,$0188+ring_v_2
+
+	dc.w	$0350,$0230+ring_h_3
+
+	dc.w	$0605,$0272+ring_h_1	;Right-lower + 1
+	dc.w	$062c,$026a+ring_h_1
+	dc.w	$064c,$0254+ring_h_1
+	dc.w	$0662,$0236+ring_h_1
+	dc.w	$066c,$0214+ring_h_1
+	dc.w	$0670,$01f0+ring_h_1
+
+	dc.w	$0560,$0168+ring_h_1
+	dc.w	$0540,$0160+ring_h_1
+	dc.w	$0520,$0158+ring_h_1
+;23
+
+	dc.w	$05e0,$0087+ring_h_1
+	dc.w	$0600,$008f+ring_h_1
+	dc.w	$0620,$0097+ring_h_1
+
+	dc.w	$08a8,$00ac+ring_h_3
+
+
+	dc.w	$0a2c,$0128+ring_v_3	;Bumpers at the both side
+	dc.w	$0a54,$0128+ring_v_3	;Bumpers at the both side
+;15
+
+
+	dc.w	$0985,$0370+ring_h_1	;Right-lower
+	dc.w	$09ac,$0368+ring_h_1
+	dc.w	$09cc,$0352+ring_h_1
+	dc.w	$09e2,$0334+ring_h_1
+	dc.w	$09ec,$0312+ring_h_1
+
+	dc.w	$0a85,$03f0+ring_h_1	;Right-lower + 1
+	dc.w	$0aac,$03e8+ring_h_1
+	dc.w	$0acc,$03d2+ring_h_1
+	dc.w	$0ae2,$03b4+ring_h_1
+	dc.w	$0aec,$0392+ring_h_1
+	dc.w	$0aef,$036e+ring_h_1
+
+	dc.w	$097a,$0670+ring_h_1	;Left-lower
+	dc.w	$0953,$0668+ring_h_1
+	dc.w	$0933,$0652+ring_h_1
+	dc.w	$091d,$0634+ring_h_1
+	dc.w	$0913,$0612+ring_h_1
+
+	dc.w	$0a85,$0670+ring_h_1	;Right-lower
+	dc.w	$0aac,$0668+ring_h_1
+	dc.w	$0acc,$0652+ring_h_1
+	dc.w	$0ae2,$0634+ring_h_1
+	dc.w	$0aec,$0612+ring_h_1
+
+	dc.w	$0b23,$051d+ring_v_2	;Above the steam catapult
+	dc.w	$0b30,$0510+ring_v_3	;Above the steam catapult
+	dc.w	$0b3d,$051d+ring_v_2	;Above the steam catapult
+;28
+
+
+
+	dc.w	$1285,$05f0+ring_h_1	;Right-lower
+	dc.w	$12ac,$05e8+ring_h_1
+	dc.w	$12cc,$05d2+ring_h_1
+	dc.w	$12e2,$05b4+ring_h_1
+	dc.w	$12ec,$0592+ring_h_1
+
+	dc.w	$12c0,$0510+ring_v_3	;Bumpers at the both side
+;8
+
+
+
+
+	dc.w	$0f8f,$046f+ring_h_1
+
+	dc.w	$1000-$00,$04f0-$00+ring_h_1	;Lower loop
+	dc.w	$1000-$27,$04f0-$08+ring_h_1
+	dc.w	$1000-$49,$04f0-$1e+ring_h_1
+	dc.w	$1000-$61,$04f0-$3c+ring_h_1
+	dc.w	$1000-$6f,$04f0-$5e+ring_h_1
+	dc.w	$1000+$27,$04f0-$08+ring_h_1
+	dc.w	$1000+$49,$04f0-$1e+ring_h_1
+	dc.w	$1000+$61,$04f0-$3c+ring_h_1
+	dc.w	$1000+$6f,$04f0-$5e+ring_h_1
+
+	dc.w	$0c7a-$00,$0470-$00+ring_h_1	;Left-Lower
+	dc.w	$0c7a-$27,$0470-$08+ring_h_1
+	dc.w	$0c7a-$47,$0470-$1e+ring_h_1
+	dc.w	$0c7a-$5d,$0470-$3c+ring_h_1
+	dc.w	$0c7a-$67,$0470-$5e+ring_h_1
+
+	dc.w	$1528,$0772+ring_h_1
+	dc.w	$1557,$0772+ring_h_1
+
+	dc.w	$14fa-$00,$0770-$00+ring_h_1	;Left-Lower
+	dc.w	$14fa-$27,$0770-$08+ring_h_1
+	dc.w	$14fa-$47,$0770-$1e+ring_h_1
+	dc.w	$14fa-$5d,$0770-$3c+ring_h_1
+	dc.w	$14fa-$67,$0770-$5e+ring_h_1
+
+	dc.w	$1585+$00,$0770-$00+ring_h_1	;Right-Lower
+	dc.w	$1585+$27,$0770-$08+ring_h_1
+	dc.w	$1585+$47,$0770-$1e+ring_h_1
+	dc.w	$1585+$5d,$0770-$3c+ring_h_1
+	dc.w	$1585+$67,$0770-$5e+ring_h_1
+;27
+
+
+
+
+
+	dc.w	$0ba0,$00d7+ring_h_1
+	dc.w	$0bc0,$00df+ring_h_1
+	dc.w	$0be0,$00e7+ring_h_1
+
+	dc.w	$0c94,$00c0+ring_h_2	;At the spike square
+	dc.w	$0cf4,$00c0+ring_h_2
+	dc.w	$0d54,$00b4+ring_h_2
+;9-110
+
+
+
+	dc.w	$0dac,$0018+ring_v_4	;Bumpers at the both side
+	dc.w	$0dd4,$0018+ring_v_4	;Bumpers at the both side
+
+
+	dc.w	$0f20,$0747+ring_h_1
+	dc.w	$0f40,$073f+ring_h_1
+	dc.w	$0f60,$0737+ring_h_1
+
+;25
+
+	dc.w	$0ffa,$00f0+ring_h_1	;Left-lower
+	dc.w	$0fd3,$00e8+ring_h_1
+	dc.w	$0fb3,$00d2+ring_h_1
+	dc.w	$0f9d,$00b4+ring_h_1
+	dc.w	$0f93,$0092+ring_h_1
+
+	dc.w	$0f40,$017f+ring_h_1
+	dc.w	$0f60,$0187+ring_h_1
+	dc.w	$0f80,$018f+ring_h_1
+
+	dc.w	$128e,$024f+ring_h_1	;2 + left-lower + 2
+	dc.w	$128e,$0270+ring_h_1
+	dc.w	$12fa,$02f0+ring_h_1	;Left-lower
+	dc.w	$12d3,$02e8+ring_h_1
+	dc.w	$12b3,$02d2+ring_h_1
+	dc.w	$129d,$02b4+ring_h_1
+	dc.w	$1293,$0292+ring_h_1
+	dc.w	$1321,$02f2+ring_h_1
+	dc.w	$1347,$02f2+ring_h_1
+;19
+
+
+	dc.w	$1585,$02f2+ring_h_1	;Right-lower
+	dc.w	$15ac,$02ea+ring_h_1
+	dc.w	$15cc,$02d4+ring_h_1
+	dc.w	$15e2,$02b6+ring_h_1
+	dc.w	$15ec,$0294+ring_h_1
+
+	dc.w	$1585,$020e+ring_h_1	;Right-upper
+	dc.w	$15ac,$0216+ring_h_1
+	dc.w	$15cc,$022c+ring_h_1
+	dc.w	$15e2,$024a+ring_h_1
+	dc.w	$15ec,$026c+ring_h_1
+
+	dc.w	$152c,$01a0+ring_v_4	;Bumpers at the both side
+	dc.w	$1554,$01a0+ring_v_4	;Bumpers at the both side
+;14
+
+
+
+	dc.w	$1460,$0157+ring_h_1
+	dc.w	$1440,$015f+ring_h_1
+	dc.w	$1420,$0167+ring_h_1
+
+	dc.w	$1730,$03e8+ring_h_3
+	dc.w	$1808,$03e8+ring_h_3
+	dc.w	$1930,$04c8+ring_h_2
+	dc.w	$19a8,$04e8+ring_h_3
+
+	dc.w	$1aa0,$04f7+ring_h_1
+	dc.w	$1ac0,$04ff+ring_h_1
+	dc.w	$1ae0,$0507+ring_h_1
+;15
+
+
+	dc.w	$16fa-$00,$02f0-$00+ring_h_1	;Left-Lower
+	dc.w	$16fa-$27,$02f0-$08+ring_h_1
+	dc.w	$16fa-$47,$02f0-$1e+ring_h_1
+	dc.w	$16fa-$5d,$02f0-$3c+ring_h_1
+	dc.w	$16fa-$67,$02f0-$5e+ring_h_1
+
+	dc.w	$1b6e,$0348+ring_h_1
+	dc.w	$1b6e,$036c+ring_h_1
+
+	dc.w	$1b05+$00,$03f0-$00+ring_h_1	;Right-Lower
+	dc.w	$1b05+$27,$03f0-$08+ring_h_1
+	dc.w	$1b05+$47,$03f0-$1e+ring_h_1
+	dc.w	$1b05+$5d,$03f0-$3c+ring_h_1
+	dc.w	$1b05+$67,$03f0-$5e+ring_h_1
+
+;15-198
+
+
+	dc.w	$16d0,$00b0+ring_h_2
+	dc.w	$1732,$0090+ring_h_2
+	dc.w	$1790,$0070+ring_h_2
+
+
+	dc.w	$1ca0,$01b7+ring_h_1
+	dc.w	$1cc0,$01bf+ring_h_1
+	dc.w	$1ce0,$01c7+ring_h_1
+
+	dc.w	$1da0,$01d7+ring_h_1
+	dc.w	$1dc0,$01df+ring_h_1
+	dc.w	$1de0,$01e7+ring_h_1
+;18
+
+	dc.w	$1d40,$04a0+ring_v_4	;Bumpers at the both side
+	dc.w	$1d40,$0020+ring_v_4	;Bumpers at the both side
+	dc.w	$1d40,$0120+ring_v_4	;Bumpers at the both side
+	dc.w	$1d40,$0220+ring_v_4	;Bumpers at the both side
+
+	dc.w	$1f40,$0220+ring_v_4	;Bumpers at the both side
+
+	dc.w	$0224,$01c0+ring_h_2
+	dc.w	$02a4,$01c0+ring_h_2
+;24-240
+
+
+	dc.w	-1
+
+
+
+
+
+
+;------------------------------------------------------------------------------
+
+
+ringact041:
+
+
+;4-1 metropolis
+
+
+;Total 207 rings have been plced
+
+
+
+
+
+
+;19 At the starting
+	dc.w	$0160,$0600+ring_h_1	;Going up
+	dc.w	$0180,$0608+ring_h_1
+	dc.w	$01a0,$0610+ring_h_1
+
+	dc.w	$0220,$05e0+ring_h_3	
+
+	dc.w	$03b4,$0630+ring_h_2	;On the platform
+	dc.w	$04ac,$0630+ring_h_2	;On the platform
+	dc.w	$0730,$04a8+ring_v_3	;Bumpers st the both side
+	dc.w	$0750,$04a8+ring_v_3	;Bumpers st the both side
+
+	dc.w	$0730,$0528+ring_v_3	;Bumpers st the both side
+	dc.w	$0750,$0528+ring_v_3	;Bumpers st the both side
+
+	dc.w	$0730,$0620+ring_v_3	;Bumpers st the both side
+	dc.w	$0750,$0620+ring_v_3	;Bumpers st the both side
+
+	dc.w	$0730,$06a0+ring_v_3	;Bumpers st the both side
+	dc.w	$0750,$06a0+ring_v_3	;Bumpers st the both side
+
+;34
+
+	dc.w	$03e0,$04f2+ring_h_3
+
+	dc.w	$02e0,$0447+ring_h_1	;Going down
+	dc.w	$02c0,$043f+ring_h_1
+	dc.w	$02a0,$0437+ring_h_1
+
+	dc.w	$04a8,$0388+ring_h_3
+
+	dc.w	$0760,$01d2+ring_h_3
+	dc.w	$09b0,$01d2+ring_h_3
+
+	dc.w	$0aa0,$0207+ring_h_1	;Going up
+	dc.w	$0ac0,$01ff+ring_h_1
+	dc.w	$0ae0,$01f7+ring_h_1
+
+	dc.w	$0b38,$0192+ring_h_2
+	dc.w	$0c20,$0622+ring_v_3	
+
+;23
+	dc.w	$0bb0,$0350+ring_h_3
+
+	dc.w	$0ce0,$039e+ring_h_1
+	dc.w	$0cd0,$03be+ring_h_1
+	dc.w	$0cc0,$03de+ring_h_1
+	dc.w	$0cb0,$03fe+ring_h_1
+	dc.w	$0ca0,$041e+ring_h_1
+
+	dc.w	$0c90,$043e+ring_h_1
+	dc.w	$0c80,$045e+ring_h_1
+	dc.w	$0c70,$047e+ring_h_1
+	dc.w	$0c60,$049e+ring_h_1
+	dc.w	$0c50,$04be+ring_h_1
+
+	dc.w	$0c40,$04de+ring_h_1
+	dc.w	$0c30,$04fe+ring_h_1
+	dc.w	$0c20,$051e+ring_h_1
+	dc.w	$0c10,$053e+ring_h_1
+	dc.w	$0c00,$055e+ring_h_1
+
+;18-94
+	dc.w	$08f0,$05d0+ring_v_3
+	dc.w	$0aa8,$065b+ring_h_3
+	dc.w	$0ee8,$00e8+ring_h_3
+
+
+	dc.w	$0ca0,$0647+ring_h_1	;Going up
+	dc.w	$0cc0,$063f+ring_h_1
+	dc.w	$0ce0,$0637+ring_h_1
+
+	dc.w	$0e40,$0420+ring_v_3
+
+	dc.w	$08f0,$05d0+ring_v_3
+	dc.w	$08f0,$05d0+ring_v_3
+	dc.w	$08f0,$05d0+ring_v_3
+
+	dc.w	$0f28,$0354+ring_h_3
+	dc.w	$0ee8,$0168+ring_h_3
+
+
+;30-124
+	dc.w	$11b4,$01b0+ring_h_2	;on the platform
+
+	dc.w	$1338,$00d0+ring_h_3
+
+	dc.w	$0de6,$05b0+ring_h_3	;The secret path
+
+	dc.w	$1070,$04b0+ring_h_3	;On the belt
+	dc.w	$10d0,$04b0+ring_h_3	;On the belt
+
+	dc.w	$1460,$0708+ring_h_4
+
+
+
+	dc.w	$1664,$0418+ring_h_3
+
+	dc.w	$185c,$0460+ring_h_3
+
+	dc.w	$18d8,$0360+ring_h_2	;The spike squars
+	dc.w	$1878,$0340+ring_h_2	;The spike squars
+	dc.w	$1818,$0320+ring_h_2	;The spike squars
+	dc.w	$17a8,$0300+ring_h_2	;The spike squars
+
+	dc.w	$1760,$0217+ring_h_1	;Going up
+	dc.w	$1780,$020f+ring_h_1	;Going up
+	dc.w	$17a0,$0207+ring_h_1	;Going up
+
+	dc.w	$1a00,$07e0+ring_h_3
+	dc.w	$1028,$0768+ring_h_3
+;41-165
+	dc.w	$1a78-$00,$036f-$00+ring_h_1	;Left-Lower
+	dc.w	$1a78-$27,$036f-$08+ring_h_1
+	dc.w	$1a78-$47,$036f-$1e+ring_h_1
+	dc.w	$1a78-$5d,$036f-$3c+ring_h_1
+	dc.w	$1a78-$67,$036f-$5e+ring_h_1
+
+	dc.w	$1908+$00,$01ef-$00+ring_h_1	;Right-Lower
+	dc.w	$1908+$27,$01ef-$08+ring_h_1
+	dc.w	$1908+$47,$01ef-$1e+ring_h_1
+	dc.w	$1908+$5d,$01ef-$3c+ring_h_1
+	dc.w	$1908+$67,$01ef-$5e+ring_h_1
+	dc.w	$1971,$016c+ring_h_1
+	dc.w	$1971,$0148+ring_h_1
+	dc.w	$1971,$0124+ring_h_1
+
+	dc.w	$1375-$00,$0670-$00+ring_h_1	;Lefter loop
+	dc.w	$1375-$28,$0670-$0d+ring_h_1
+	dc.w	$1375-$46,$0670-$26+ring_h_1
+	dc.w	$1375-$5e,$0670-$47+ring_h_1
+	dc.w	$1375-$63,$0670-$6f+ring_h_1
+
+	dc.w	$1375-$5e,$0590+$47+ring_h_1
+	dc.w	$1375-$46,$0590+$26+ring_h_1
+	dc.w	$1375-$28,$0590+$0d+ring_h_1
+	dc.w	$1375-$00,$0590+$00+ring_h_1
+	dc.w	$1588+$00,$0670-$00+ring_h_1	;Right-Lower
+
+	dc.w	$1588+$27,$0670-$08+ring_h_1
+	dc.w	$1588+$47,$0670-$1e+ring_h_1
+	dc.w	$1588+$5d,$0670-$3c+ring_h_1
+	dc.w	$1588+$67,$0670-$5e+ring_h_1
+
+	dc.w	$1108+$00,$05ef-$00+ring_h_1	;Right-Lower
+	dc.w	$1108+$27,$05ef-$08+ring_h_1
+	dc.w	$1108+$47,$05ef-$1e+ring_h_1
+	dc.w	$1108+$5d,$05ef-$3c+ring_h_1
+	dc.w	$1108+$67,$05ef-$5e+ring_h_1
+
+	dc.w	$0a08+$00,$056f-$00+ring_h_1	;Right-Lower
+	dc.w	$0a08+$27,$056f-$08+ring_h_1
+	dc.w	$0a08+$47,$056f-$1e+ring_h_1
+	dc.w	$0a08+$5d,$056f-$3c+ring_h_1
+	dc.w	$0a08+$67,$056f-$5e+ring_h_1
+
+	dc.w	$07f8-$00,$07ef-$00+ring_h_1	;Left-Lower
+	dc.w	$07f8-$27,$07ef-$08+ring_h_1
+	dc.w	$07f8-$47,$07ef-$1e+ring_h_1
+	dc.w	$07f8-$5d,$07ef-$3c+ring_h_1
+	dc.w	$07f8-$67,$07ef-$5e+ring_h_1
+
+	dc.w	$0792,$076e+ring_h_1
+;44-209
+
+	dc.w	$078b+$00,$0370-$00+ring_h_1	;Righter loop
+	dc.w	$078b+$28,$0370-$0d+ring_h_1
+	dc.w	$078b+$46,$0370-$26+ring_h_1
+	dc.w	$078b+$5e,$0370-$47+ring_h_1
+	dc.w	$078b+$63,$0370-$6f+ring_h_1
+
+	dc.w	$078b+$5e,$0290+$47+ring_h_1
+	dc.w	$078b+$46,$0290+$26+ring_h_1
+	dc.w	$078b+$28,$0290+$0d+ring_h_1
+	dc.w	$078b+$00,$0290+$00+ring_h_1
+
+	dc.w	$0763,$028d+ring_h_1
+	dc.w	$073a,$028d+ring_h_1
+	dc.w	$0712,$028d+ring_h_1
+	dc.w	$06ea,$0289+ring_h_1
+	dc.w	$06c4,$027f+ring_h_1
+	dc.w	$069c,$0275+ring_h_1
+
+	dc.w	$0676-$00,$026f-$00+ring_h_1	;Left-Lower
+	dc.w	$0676-$27,$026f-$08+ring_h_1
+	dc.w	$0676-$47,$026f-$1e+ring_h_1
+	dc.w	$0676-$5d,$026f-$3c+ring_h_1
+	dc.w	$0676-$67,$026f-$5e+ring_h_1
+
+	dc.w	$060c,$01ed+ring_h_1
+
+;21-230
+
+
+
+	dc.w	-1
+
+
+
+
+;------------------------------------------------------------------------------
+
+
+ringact050:
+
+
+;4-2 metropolis
+
+
+
+
+	dc.w	$0100,$01d0+ring_h_3
+	dc.w	$0450,$01d0+ring_h_5
+	dc.w	$045c,$01b8+ring_h_4
+	dc.w	$0468,$01a0+ring_h_3
+	dc.w	$0b98,$01cc+ring_h_3
+	dc.w	$0a90,$0168+ring_h_3
+
+	dc.w	$0864,$0108+ring_h_1
+	dc.w	$0880,$0110+ring_h_1
+	dc.w	$089c,$0118+ring_h_1
+;24
+	dc.w	$0e88+$00,$01ef-$00+ring_h_1	;Right-Lower + 3
+	dc.w	$0e88+$27,$01ef-$08+ring_h_1
+	dc.w	$0e88+$47,$01ef-$1e+ring_h_1
+	dc.w	$0e88+$5d,$01ef-$3c+ring_h_1
+	dc.w	$0e88+$67,$01ef-$5e+ring_h_1
+	dc.w	$0ef0,$016d+ring_h_1
+	dc.w	$0ef0,$0149+ring_h_1
+	dc.w	$0ef0,$0125+ring_h_1
+
+	dc.w	$0be4,$0510+ring_h_1		;+3
+	dc.w	$0bc0,$0510+ring_h_1
+	dc.w	$0b9c,$0510+ring_h_1
+	dc.w	$0c08+$00,$0511+$00+ring_h_1	;Right-Lower
+	dc.w	$0c08+$27,$0511+$08+ring_h_1
+	dc.w	$0c08+$47,$0511+$1e+ring_h_1
+	dc.w	$0c08+$5d,$0511+$3c+ring_h_1
+	dc.w	$0c08+$67,$0511+$5e+ring_h_1
+	dc.w	$0c70,$0594+ring_h_1		;+3
+	dc.w	$0c70,$05b8+ring_h_1
+	dc.w	$0c70,$05dc+ring_h_1
+;19-43
+	dc.w	$0975-$00,$056f-$00+ring_h_1	;Lefter loop
+	dc.w	$0975-$28,$056f-$0d+ring_h_1
+	dc.w	$0975-$46,$056f-$26+ring_h_1
+	dc.w	$0975-$5e,$056f-$47+ring_h_1
+	dc.w	$0975-$63,$056f-$6f+ring_h_1
+
+	dc.w	$0975-$5e,$0491+$47+ring_h_1
+	dc.w	$0975-$46,$0491+$26+ring_h_1
+	dc.w	$0975-$28,$0491+$0d+ring_h_1
+	dc.w	$0975-$00,$0491+$00+ring_h_1
+	dc.w	$099a,$0490+ring_h_1
+
+	dc.w	$11a0,$02a0+ring_h_3
+	dc.w	$14cc,$0328+ring_h_3
+	dc.w	$1968,$00d0+ring_h_3
+	dc.w	$1aa0,$00f8+ring_h_3
+
+	dc.w	$1da0,$0307+ring_h_1
+	dc.w	$1d80,$030f+ring_h_1
+	dc.w	$1d60,$0317+ring_h_1
+;24
+	dc.w	$1d28,$0460+ring_h_3
+	dc.w	$1e68,$0464+ring_h_3
+	dc.w	$1f50,$0400+ring_h_3
+
+	dc.w	$2190,$02a8+ring_h_3
+	dc.w	$2528,$04a8+ring_h_3
+
+	dc.w	$29a0,$0470+ring_h_3
+	dc.w	$29ac,$045c+ring_h_2
+	dc.w	$29b8,$0448+ring_h_1
+
+;21-87
+	dc.w	$04b0,$05e8+ring_h_3
+	dc.w	$05a8,$05e8+ring_h_3
+	dc.w	$06a0,$05a0+ring_h_3
+	dc.w	$09a0,$0030+ring_h_3
+;
+	dc.w	$12a8,$00ec+ring_h_3
+	dc.w	$13a8,$012c+ring_h_3
+	dc.w	$14a8,$016c+ring_h_3
+
+	dc.w	$1128,$0120+ring_v_3
+	dc.w	$1158,$0120+ring_v_3
+
+	dc.w	$11a8,$03a8+ring_h_3
+
+	dc.w	$1728,$07a0+ring_v_3
+	dc.w	$1758,$07a0+ring_v_3
+;36-123
+	dc.w	$0d18,$072c+ring_h_3	
+	dc.w	$0b5c,$0610+ring_h_4	
+	dc.w	$0aa0,$03c8+ring_h_3	
+	dc.w	$10e8,$0694+ring_h_3	
+	dc.w	$1628,$0348+ring_h_3	
+
+	dc.w	$1b28,$038c+ring_h_3	
+	dc.w	$1a90,$03ac+ring_h_3	
+;22
+	dc.w	$16a8,$052c+ring_h_3	
+	dc.w	$0aa8,$074c+ring_h_3	
+
+
+
+
+
+
+	dc.w	-1
+
+
+
+
+;------------------------------------------------------------------------------
+ringact051:
+	dc.w	-1
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+ringact070:
+
+;7-0 hill top 1
+	dc.w	$0118,$0378+ring_h_3
+	dc.w	$01e0,$03f0+ring_h_1
+	dc.w	$0200,$0400+ring_h_1
+	dc.w	$0220,$0410+ring_h_1
+	dc.w	$0240,$0420+ring_h_1
+	dc.w	$0260,$0430+ring_h_1
+	dc.w	$0280,$0440+ring_h_1
+	dc.w	$02a0,$0450+ring_h_1
+	dc.w	$02c0,$0460+ring_h_1
+;11
+	dc.w	$03c0,$0420+ring_h_3
+	dc.w	$0440,$0400+ring_h_3
+	dc.w	$0648,$03b8+ring_h_3
+	dc.w	$07a0,$02e0+ring_v_5
+	dc.w	$0928,$0350+ring_h_3
+	dc.w	$0ca0,$0338+ring_v_3
+	dc.w	$0d10,$0420+ring_h_3
+	dc.w	$10f0,$0230+ring_v_5
+	dc.w	$1170,$0128+ring_v_5
+;33
+	dc.w	$11a0,$04e8+ring_v_1
+	dc.w	$11c0,$04d8+ring_v_1
+	dc.w	$11e0,$04c8+ring_v_1
+	dc.w	$1200,$04b8+ring_v_1
+	dc.w	$1220,$04a8+ring_v_1
+	dc.w	$1240,$0498+ring_v_1
+	dc.w	$1260,$0488+ring_v_1
+
+
+	dc.w	$1300,$0130+ring_v_1
+	dc.w	$1320,$0140+ring_v_1
+	dc.w	$1340,$0150+ring_v_1
+	dc.w	$1360,$0160+ring_v_1
+	dc.w	$1380,$0170+ring_v_1
+
+	dc.w	$1320,$05c8+ring_v_1
+	dc.w	$1340,$05d8+ring_v_1
+	dc.w	$1360,$05e8+ring_v_1
+	dc.w	$1380,$05f8+ring_v_1
+	dc.w	$13a0,$0608+ring_v_1
+	dc.w	$13c0,$0618+ring_v_1
+	dc.w	$13e0,$0628+ring_v_1
+;19
+	dc.w	$15b8,$0360+ring_h_3
+	dc.w	$1630,$0250+ring_v_5
+
+	dc.w	$1660,$04a0+ring_v_5
+	dc.w	$1670,$04ac+ring_v_4
+	dc.w	$1650,$04ac+ring_v_4
+	dc.w	$1d08,$0518+ring_h_3
+;24
+	dc.w	$2400,$05c0+ring_h_3
+	dc.w	$23e0,$05e0+ring_h_3
+	dc.w	$23c0,$0600+ring_h_3
+	dc.w	$23a0,$0620+ring_h_3
+
+	dc.w	$2500,$0620+ring_h_1
+	dc.w	$2550,$0668+ring_h_1
+	dc.w	$24b0,$0668+ring_h_1
+	dc.w	$24c9,$0632+ring_h_1
+	dc.w	$2536,$0632+ring_h_1
+
+	dc.w	$236c,$06a8+ring_v_5
+;22-121
+	dc.w	$1720,$04c0+ring_h_1
+	dc.w	$174c,$04c0+ring_h_2
+	dc.w	$17a0,$04c0+ring_h_1
+	dc.w	$1720,$0640+ring_h_1
+	dc.w	$174c,$0640+ring_h_2
+
+	dc.w	$0a20,$02c0+ring_h_1
+	dc.w	$0a4c,$02c0+ring_h_2
+	dc.w	$0aa0,$02c0+ring_h_1
+	dc.w	$0acc,$02c0+ring_h_2
+	dc.w	$0b20,$02c0+ring_h_1
+	dc.w	$0b4c,$02c0+ring_h_2
+	dc.w	$0b9c,$02c0+ring_h_2
+	dc.w	$0be0,$02c0+ring_h_1
+
+	dc.w	$273c,$0764+ring_h_1
+	dc.w	$2754,$074c+ring_h_1
+	dc.w	$271c,$0774+ring_h_1
+	dc.w	$26f8,$0776+ring_h_1
+;23-144
+	dc.w	$1680,$0120+ring_h_1
+	dc.w	$16d0,$0168+ring_h_1
+	dc.w	$1630,$0168+ring_h_1
+	dc.w	$1648,$0134+ring_h_1
+	dc.w	$16b8,$0134+ring_h_1
+
+	dc.w	$0e98,$0268+ring_h_4
+	dc.w	$0e8c,$0280+ring_h_5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	dc.w	-1
+
+
+
+;------------------------------------------------------------------------------
+ringact071:
+
+;7-1 hill top 2
+
+	dc.w	$00b4,$0658+ring_h_3
+
+	dc.w	$0330,$0610+ring_h_1
+	dc.w	$0350,$0618+ring_h_1
+	dc.w	$0370,$0620+ring_h_1
+	dc.w	$0390,$0628+ring_h_1
+;7
+	dc.w	$0700,$0520+ring_v_1
+	dc.w	$0750,$0568+ring_v_1
+	dc.w	$06b0,$0568+ring_v_1
+	dc.w	$06c9,$0532+ring_v_1
+	dc.w	$0735,$0532+ring_v_1
+
+	dc.w	$1d80,$00a0+ring_v_1
+	dc.w	$1dd0,$00e8+ring_v_1
+	dc.w	$1d30,$00e8+ring_v_1
+	dc.w	$1d4a,$00b2+ring_v_1
+	dc.w	$1db6,$00b2+ring_v_1
+
+	dc.w	$0c40,$0558+ring_h_1
+	dc.w	$0c60,$0568+ring_h_1
+	dc.w	$0c80,$0578+ring_h_1
+	dc.w	$0ca0,$0588+ring_h_1
+	dc.w	$0cc0,$0598+ring_h_1
+
+	dc.w	$0e60,$0628+ring_h_1
+	dc.w	$0e80,$0638+ring_h_1
+	dc.w	$0ea0,$0648+ring_h_1
+	dc.w	$0ec0,$0658+ring_h_1
+	dc.w	$0ee0,$0668+ring_h_1
+
+;20
+	dc.w	$0c80,$0620+ring_h_1
+	dc.w	$0cd0,$0668+ring_h_1
+	dc.w	$0c30,$0668+ring_h_1
+	dc.w	$0c4b,$0633+ring_h_1
+	dc.w	$0cb6,$0633+ring_h_1
+
+	dc.w	$11dc,$04bc+ring_h_4
+	dc.w	$1330,$04f8+ring_h_1
+	dc.w	$1350,$0500+ring_h_1
+	dc.w	$1370,$0508+ring_h_1
+	dc.w	$1260,$0140+ring_h_1
+
+	dc.w	$1240,$0650+ring_h_1
+	dc.w	$1260,$0660+ring_h_1
+	dc.w	$1280,$0670+ring_h_1
+	dc.w	$12a0,$0680+ring_h_1
+	dc.w	$12c0,$0690+ring_h_1
+;18-57
+	dc.w	$17c8,$0730+ring_h_3
+	dc.w	$1808,$0630+ring_h_3
+	dc.w	$1848,$0530+ring_h_3
+	dc.w	$1888,$06b0+ring_h_3
+	dc.w	$1888,$06b0+ring_h_3
+
+	dc.w	$2324,$0388+ring_h_2
+	dc.w	$2318,$03a0+ring_h_3
+	dc.w	$2310,$03b8+ring_h_4
+;24
+
+	dc.w	$24a0,$0450+ring_h_1
+	dc.w	$24c0,$0460+ring_h_1
+	dc.w	$24e0,$0470+ring_h_1
+	dc.w	$2500,$0480+ring_h_1
+	dc.w	$2520,$0490+ring_h_1
+	dc.w	$2540,$04a0+ring_h_1
+	dc.w	$2560,$04b0+ring_h_1
+
+	dc.w	$2480,$05b8+ring_h_1
+	dc.w	$24a0,$05a8+ring_h_1
+	dc.w	$24c0,$0598+ring_h_1
+	dc.w	$24e0,$0588+ring_h_1
+	dc.w	$2500,$0578+ring_h_1
+
+	dc.w	$2560,$06a8+ring_h_1
+	dc.w	$2580,$06b8+ring_h_1
+	dc.w	$25a0,$06c8+ring_h_1
+	dc.w	$25c0,$06d8+ring_h_1
+	dc.w	$25e0,$06e8+ring_h_1
+	dc.w	$2600,$06f8+ring_h_1
+	dc.w	$2620,$0708+ring_h_1
+
+
+	dc.w	$27c0,$0260+ring_h_1
+	dc.w	$27a0,$0250+ring_h_1
+	dc.w	$2780,$0240+ring_h_1
+	dc.w	$27e0,$0270+ring_h_1
+	dc.w	$2800,$0280+ring_h_1
+
+	dc.w	$2780,$0340+ring_h_1
+	dc.w	$2760,$0350+ring_h_1
+	dc.w	$2740,$0360+ring_h_1
+	dc.w	$2720,$0370+ring_h_1
+	dc.w	$2700,$0380+ring_h_1
+
+	dc.w	$27a0,$0450+ring_h_1
+	dc.w	$27c0,$0460+ring_h_1
+	dc.w	$27e0,$0470+ring_h_1
+	dc.w	$2800,$0480+ring_h_1
+	dc.w	$2820,$0490+ring_h_1
+	dc.w	$2840,$04a0+ring_h_1
+	dc.w	$2860,$04b0+ring_h_1
+;36-117
+	dc.w	$04e8,$0664+ring_h_3
+	dc.w	$08bc,$07bc+ring_h_1
+	dc.w	$08d0,$079c+ring_h_1
+	dc.w	$089c,$07d0+ring_h_1
+	dc.w	$0874,$07d4+ring_h_1
+	dc.w	$08d4,$0774+ring_h_1
+
+	dc.w	$07b8,$0640+ring_h_1
+	dc.w	$07cc,$0624+ring_h_1
+	dc.w	$0798,$0650+ring_h_1
+	dc.w	$07d4,$0600+ring_h_1
+	dc.w	$0770,$0654+ring_h_1
+
+	dc.w	$0d3c,$07bc+ring_h_1
+	dc.w	$0d50,$079c+ring_h_1
+	dc.w	$0d1c,$07d0+ring_h_1
+	dc.w	$0d54,$0774+ring_h_1
+	dc.w	$0cf8,$07d4+ring_h_1
+
+	dc.w	$0f44,$0734+ring_h_1
+	dc.w	$0f54,$0711+ring_h_1
+	dc.w	$0f28,$074c+ring_h_1
+	dc.w	$0f04,$0754+ring_h_1
+	dc.w	$0f54,$06ea+ring_h_1
+;25
+	dc.w	$1c68,$0468+ring_h_3
+	dc.w	$1be8,$0468+ring_h_3
+
+	dc.w	$29a8,$066c+ring_h_3
+	dc.w	$2928,$066c+ring_h_3
+
+	dc.w	$29c4,$04e0+ring_h_1
+	dc.w	$29dc,$04c4+ring_h_1
+	dc.w	$29a4,$04f0+ring_h_1
+	dc.w	$297c,$04f4+ring_h_1
+
+	dc.w	$2530,$02a4+ring_h_1
+	dc.w	$2510,$02b0+ring_h_1
+	dc.w	$2548,$028c+ring_h_1
+
+	dc.w	$1e3c,$023c+ring_h_1
+	dc.w	$1e50,$021c+ring_h_1
+	dc.w	$1e1c,$0250+ring_h_1
+	dc.w	$1e54,$01f4+ring_h_1
+	dc.w	$1df4,$0250+ring_h_1
+;24-166
+
+	dc.w	$1440,$0260+ring_h_3
+	dc.w	$1530,$02a8+ring_h_3
+
+	dc.w	$132c,$03a4+ring_h_1
+	dc.w	$1348,$038c+ring_h_1
+	dc.w	$1308,$03b4+ring_h_1
+
+	dc.w	$0f34,$01a4+ring_h_1
+	dc.w	$0f14,$01b0+ring_h_1
+	dc.w	$0f4a,$0189+ring_h_1
+
+	dc.w	$0c40,$0250+ring_h_1
+	dc.w	$0c20,$0240+ring_h_1
+	dc.w	$0c00,$0230+ring_h_1
+	dc.w	$0c60,$0260+ring_h_1
+	dc.w	$0c80,$0270+ring_h_1
+
+	dc.w	$0518,$05a4+ring_h_1
+	dc.w	$04f8,$05ac+ring_h_1
+	dc.w	$04d8,$05b4+ring_h_1
+	dc.w	$0538,$059c+ring_h_1
+;21
+	dc.w	$1728,$0090+ring_v_6
+	dc.w	$1758,$0090+ring_v_6
+
+	dc.w	$18b0,$0200+ring_h_5
+	dc.w	$18b0,$0220+ring_h_5
+
+	dc.w	$1b00,$0120+ring_h_4
+
+
+
+
+
+
+
+
+
+
+
+
+
+	dc.w	-1
+
+;------------------------------------------------------------------------------
+ringact080:
+;8-0
+	dc.w	$02b0,$0178+ring_h_4
+	dc.w	$03e0,$0170+ring_h_3
+	dc.w	$0528,$0148+ring_h_3
+	dc.w	$0628,$0128+ring_h_4
+	dc.w	$06c0,$01a8+ring_v_6
+	dc.w	$0614,$0270+ring_h_5
+	dc.w	$05c0,$02c0+ring_v_5
+	dc.w	$050e,$0370+ring_h_5
+	dc.w	$04c0,$03bc+ring_v_8
+	dc.w	$04c0,$047c+ring_v_8
+	dc.w	$0530,$057c+ring_v_1
+	dc.w	$0550,$0584+ring_v_1
+	dc.w	$0570,$058c+ring_v_1
+	dc.w	$0590,$0594+ring_v_1
+	dc.w	$05b0,$059c+ring_v_1
+	dc.w	$05d0,$05a4+ring_v_1
+	dc.w	$05f0,$05ac+ring_v_1
+	dc.w	$06dc,$0568+ring_h_3
+	dc.w	$08a8,$0568+ring_h_3
+	dc.w	$0928,$0548+ring_h_3
+	dc.w	$09a8,$0520+ring_h_4
+	dc.w	$0af0,$04d0+ring_h_1
+	dc.w	$0af0,$04f4+ring_h_1
+	dc.w	$0aec,$0518+ring_h_1
+	dc.w	$0adf,$0538+ring_h_1
+	dc.w	$0ac6,$0553+ring_h_1
+	dc.w	$0aa8,$0566+ring_h_1
+	dc.w	$0a82,$056f+ring_h_1
+	dc.w	$0a5d,$0570+ring_h_1
+	dc.w	$0710,$0380+ring_h_1
+	dc.w	$0718,$03a8+ring_h_1
+	dc.w	$0718,$0358+ring_h_1
+	dc.w	$0730,$0337+ring_h_1
+	dc.w	$0730,$03cb+ring_h_1
+	dc.w	$0754,$03e8+ring_h_1
+	dc.w	$0754,$0318+ring_h_1
+	dc.w	$077c,$0310+ring_h_1
+	dc.w	$077c,$03f0+ring_h_1
+	dc.w	$0908,$0318+ring_h_4
+	dc.w	$0ab4,$0318+ring_h_4
+	dc.w	$0bf1,$0306+ring_h_1
+	dc.w	$0be8,$032c+ring_h_1
+	dc.w	$0bd4,$034b+ring_h_1
+	dc.w	$0bb6,$0364+ring_h_1
+	dc.w	$0b90,$0370+ring_h_1
+	dc.w	$0f90,$0370+ring_h_1
+	dc.w	$0fb8,$0378+ring_h_1
+	dc.w	$0fdc,$0388+ring_h_1
+	dc.w	$0ffc,$03a2+ring_h_1
+	dc.w	$1010,$03c6+ring_h_1
+	dc.w	$101c,$03ec+ring_h_1
+	dc.w	$0e88,$0450+ring_h_3
+	dc.w	$0db8,$0460+ring_h_4
+	dc.w	$0e00,$0510+ring_h_3
+	dc.w	$0e5a,$0530+ring_h_2
+	dc.w	$0e96,$0550+ring_h_2
+	dc.w	$11f0,$0448+ring_h_1
+	dc.w	$11f0,$0468+ring_h_1
+	dc.w	$11f0,$0488+ring_h_1
+	dc.w	$11e8,$04a8+ring_h_1
+	dc.w	$11be,$04dc+ring_h_1
+	dc.w	$11a0,$04eb+ring_h_1
+	dc.w	$11d8,$04c6+ring_h_1
+	dc.w	$1180,$04f0+ring_h_1
+	dc.w	$0f68,$0528+ring_h_3
+	dc.w	$1100,$04c8+ring_h_3
+	dc.w	$1230,$03e8+ring_h_3
+	dc.w	$1300,$03a0+ring_h_4
+	dc.w	$14d8,$03a0+ring_h_4
+	dc.w	$1648,$03b0+ring_h_3
+	dc.w	$16a8,$03e8+ring_h_3
+	dc.w	$172c,$03d4+ring_h_5
+	dc.w	$132c,$0498+ring_h_4
+	dc.w	$1494,$04a0+ring_h_4
+	dc.w	$07f0,$0328+ring_h_3
+	dc.w	$1948,$01b8+ring_h_3
+	dc.w	$1988,$0138+ring_h_3
+	dc.w	$19c8,$00b8+ring_h_3
+	dc.w	$1a08,$0038+ring_h_3
+	dc.w	$1a48,$07b8+ring_h_3
+	dc.w	$1a88,$0738+ring_h_3
+	dc.w	$1ac8,$06b8+ring_h_3
+	dc.w	$1b08,$0638+ring_h_3
+	dc.w	$1b48,$05b8+ring_h_3
+	dc.w	$1b88,$0538+ring_h_3
+	dc.w	$1c68,$0518+ring_h_3
+	dc.w	$1e70,$0518+ring_h_3
+	dc.w	$2070,$0518+ring_h_3
+	dc.w	$1d68,$0558+ring_h_3
+	dc.w	$1f68,$0558+ring_h_3
+	dc.w	$0ac8,$0450+ring_h_3
+	dc.w	$0998,$0428+ring_h_3
+
+	dc.w	-1
+
+;------------------------------------------------------------------------------
+ringact081:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact090:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact091:
+	dc.w	-1
+;------------------------------------------------------------------------------
+
+
+ringact0a0:
+
+
+	dc.w	$01a0,$06c4+ring_h_3
+	dc.w	$0320,$06a4+ring_h_4
+        dc.w	$0708,$0680+ring_h_3
+;10
+	dc.w	$0930,$062c+ring_h_3
+	dc.w	$0a20,$062c+ring_h_3
+	dc.w	$0af0,$05ec+ring_h_3
+	dc.w	$0d30,$04ac+ring_h_3
+
+	dc.w	$0cb4,$0440+ring_v_3
+	dc.w	$0ccc,$0440+ring_v_3
+	dc.w	$1728,$068c+ring_h_3
+	dc.w	$1f28,$030c+ring_h_3
+	dc.w	$1f28,$0228+ring_h_3
+	dc.w	$21e8,$01a8+ring_h_3
+;30-40
+	dc.w	$21b0,$0228+ring_h_3
+
+	dc.w	$1073,$04e8+ring_h_1
+	dc.w	$106f,$050b+ring_h_1
+	dc.w	$105b,$0526+ring_h_1
+	dc.w	$1039,$0533+ring_h_1
+	dc.w	$1014,$0534+ring_h_1
+
+	dc.w	$11b0,$04c4+ring_h_3
+	dc.w	$12b8,$03c8+ring_v_3
+	dc.w	$12d0,$03c8+ring_v_3
+	dc.w	$13a8,$0248+ring_h_3
+;20
+	dc.w	$14c0,$0440+ring_v_1
+	dc.w	$14a0,$0448+ring_v_1
+	dc.w	$14e0,$0438+ring_v_1
+	dc.w	$13c0,$0440+ring_v_1
+	dc.w	$13a0,$0438+ring_v_1
+	dc.w	$13e0,$0448+ring_v_1
+
+	dc.w	$14a8,$0368+ring_h_3
+
+	dc.w	$1820,$0178+ring_v_1
+	dc.w	$1840,$0180+ring_v_1
+	dc.w	$1860,$0188+ring_v_1
+	dc.w	$1880,$0190+ring_v_1
+	dc.w	$18a0,$0198+ring_v_1
+	dc.w	$18c0,$01a0+ring_v_1
+	dc.w	$18e0,$01a8+ring_v_1
+;16-76
+	dc.w	$1dc0,$0200+ring_v_2
+	dc.w	$1db0,$020c+ring_h_1
+	dc.w	$1dd0,$020c+ring_h_1
+
+	dc.w	$1e40,$0200+ring_v_2
+	dc.w	$1e30,$020c+ring_h_1
+	dc.w	$1e50,$020c+ring_h_1
+
+	dc.w	$1ec0,$0200+ring_v_2
+	dc.w	$1eb0,$020c+ring_h_1
+	dc.w	$1ed0,$020c+ring_h_1
+
+	dc.w	$1773,$03e8+ring_h_1
+	dc.w	$176f,$040b+ring_h_1
+	dc.w	$175b,$0426+ring_h_1
+	dc.w	$1739,$0433+ring_h_1
+	dc.w	$1714,$0434+ring_h_1
+;17
+	dc.w	$25c0,$0018+ring_v_4
+	dc.w	$25cc,$0024+ring_v_2
+	dc.w	$25b4,$0024+ring_v_2
+	dc.w	$2228,$0368+ring_h_3
+;11-104
+;	dc.w	$00e8,$06a8+ring_h_3
+	dc.w	$08b4,$0548+ring_h_2
+
+	dc.w	$07d0,$0570+ring_h_4
+	dc.w	$07dc,$055c+ring_h_3
+	dc.w	$07e8,$0548+ring_h_2
+	dc.w	$07f4,$0534+ring_h_1
+
+	dc.w	$14c0,$0280+ring_h_1
+	dc.w	$14a0,$0288+ring_h_1
+	dc.w	$14e0,$0278+ring_h_1
+;18
+	dc.w	$13a8,$0260+ring_h_3
+	dc.w	$1740,$0158+ring_h_3
+	dc.w	$1eb4,$04c8+ring_h_2
+	dc.w	$1fb4,$0448+ring_h_2
+
+	dc.w	$27a8,$0320+ring_h_3
+	dc.w	$29b4,$0304+ring_v_2
+	dc.w	$29cc,$0304+ring_v_2
+	dc.w	$29c0,$02f8+ring_v_3
+;20
+	dc.w	$20b4,$0360+ring_h_2
+	dc.w	$2034,$03c8+ring_h_2
+	dc.w	$2b28,$04a8+ring_h_3
+	dc.w	$2928,$04a8+ring_h_3
+	dc.w	$28a8,$04a8+ring_h_3
+;13-155
+	dc.w	$27a8,$00a8+ring_h_3
+	dc.w	$2868,$028c+ring_h_3
+
+	dc.w	$2cc0,$0680+ring_h_1
+	dc.w	$2ca0,$0688+ring_h_1
+	dc.w	$2ce0,$0678+ring_h_1
+
+	dc.w	$2db4,$0548+ring_h_2
+	dc.w	$0ef0,$04e8+ring_h_1
+	dc.w	$0ed0,$04e0+ring_h_1
+	dc.w	$0f10,$04f0+ring_h_1
+	dc.w	$0f70,$0508+ring_h_1
+	dc.w	$0f50,$0500+ring_h_1
+	dc.w	$0f90,$0510+ring_h_1
+	dc.w	$0e90,$04d0+ring_h_1
+	dc.w	$0e70,$04c8+ring_h_1
+	dc.w	$0e50,$04c0+ring_h_1
+;20-
+	dc.w	$17c0,$04f0+ring_h_3
+	dc.w	$18a8,$0238+ring_h_3
+	dc.w	$1cb0,$06d0+ring_h_3
+
+	dc.w	$2440,$037c+ring_h_1
+	dc.w	$2420,$0374+ring_h_1
+	dc.w	$2460,$0384+ring_h_1
+
+	dc.w	$2540,$03bc+ring_h_1
+	dc.w	$2520,$03b4+ring_h_1
+	dc.w	$2560,$03c4+ring_h_1
+
+	dc.w	$1a18,$0550+ring_v_5
+	dc.w	$2120,$0078+ring_h_1
+	dc.w	$2140,$0080+ring_h_1
+	dc.w	$2160,$0088+ring_h_1
+
+	dc.w	$2240,$00c0+ring_h_1
+	dc.w	$2220,$00b8+ring_h_1
+	dc.w	$2260,$00c8+ring_h_1
+
+	dc.w	$29c0,$05e0+ring_h_1
+	dc.w	$29a0,$05d8+ring_h_1
+	dc.w	$29e0,$05e8+ring_h_1
+	dc.w	$1a28,$03e8+ring_h_3
+;32-207
+	dc.w	$11a8,$0290+ring_h_3
+;-210
+
+
+
+
+
+
+
+	dc.w	-1
+
+
+
+;------------------------------------------------------------------------------
+
+
+ringact0a1:
+
+
+
+
+
+	dc.w	$15d8,$0258+ring_h_3
+	dc.w	$1678,$0258+ring_h_3
+
+	dc.w	$1fa8,$00d8+ring_h_3
+	dc.w	$2028,$00d8+ring_h_3
+	dc.w	$20a8,$00d8+ring_h_3
+
+	dc.w	$0cc0,$018c+ring_h_3
+
+	dc.w	$1128,$00d8+ring_h_3
+;21
+	dc.w	$1198,$0244+ring_h_1
+	dc.w	$11c0,$023a+ring_h_1
+	dc.w	$11e8,$0230+ring_h_1
+
+	dc.w	$1298,$0230+ring_h_1
+	dc.w	$12c0,$023a+ring_h_1
+	dc.w	$12e8,$0244+ring_h_1
+
+	dc.w	$0bc0,$0390+ring_v_3
+
+	dc.w	$18f8,$01f8+ring_h_3
+	dc.w	$19e8,$01f8+ring_h_3
+
+	dc.w	$0ec8,$036c+ring_h_3
+	dc.w	$0e68,$0558+ring_h_3
+	dc.w	$0ee8,$0558+ring_h_3
+;24
+	dc.w	$0c20,$0514+ring_h_1
+	dc.w	$0c40,$051c+ring_h_1
+	dc.w	$0c60,$0524+ring_h_1
+
+	dc.w	$0ba0,$04f4+ring_h_1
+	dc.w	$0bc0,$04fc+ring_h_1
+	dc.w	$0be0,$0504+ring_h_1
+
+	dc.w	$13a8,$0348+ring_h_3
+	dc.w	$1428,$0348+ring_h_3
+
+	dc.w	$2070,$0300+ring_h_3
+
+	dc.w	$0228,$05a8+ring_h_3
+	dc.w	$0428,$058c+ring_h_3
+;21-66
+	dc.w	$0934,$03cc+ring_h_2
+	dc.w	$0a34,$03cc+ring_h_2
+
+	dc.w	$0fd8,$0490+ring_h_3
+	dc.w	$1aa8,$066c+ring_h_3
+	dc.w	$1f28,$06b0+ring_h_3
+	dc.w	$21a8,$0690+ring_h_3
+
+	dc.w	$1e68,$04b0+ring_h_3
+
+	dc.w	$1bc0,$0060+ring_h_1
+	dc.w	$1ba0,$0058+ring_h_1
+	dc.w	$1be0,$0068+ring_h_1
+
+	dc.w	$05e8,$0350+ring_h_3
+	dc.w	$05e8,$0250+ring_h_3
+
+	dc.w	$0828,$0164+ring_h_3
+;28
+	dc.w	$0f60,$02a0+ring_h_1
+	dc.w	$0f72,$0280+ring_h_1
+	dc.w	$0f3e,$02b0+ring_h_1
+
+	dc.w	$14c0,$00a0+ring_v_4
+	dc.w	$14b4,$00ac+ring_v_3
+	dc.w	$14cc,$00ac+ring_v_3
+
+	dc.w	$0e28,$0150+ring_h_3
+
+	dc.w	$0fdc,$0124+ring_h_1
+	dc.w	$0ff0,$0108+ring_h_1
+	dc.w	$0fbc,$0134+ring_h_1
+
+	dc.w	$0c40,$0094+ring_v_3
+	dc.w	$0c34,$00d4+ring_v_2
+	dc.w	$0c4c,$00d4+ring_v_2
+	dc.w	$0c40,$00f8+ring_v_3
+	dc.w	$0c34,$0134+ring_v_2
+	dc.w	$0c4c,$0134+ring_v_2
+	dc.w	$0c40,$0158+ring_v_3
+;36-133
+	dc.w	$06a8,$04b0+ring_h_3
+	dc.w	$07a0,$04f8+ring_h_1
+	dc.w	$07c0,$0500+ring_h_1
+	dc.w	$07e0,$0508+ring_h_1
+
+	dc.w	$0748,$0238+ring_h_3
+	dc.w	$0ca0,$0238+ring_h_1
+	dc.w	$0cc0,$0240+ring_h_1
+	dc.w	$0ce0,$0248+ring_h_1
+
+	dc.w	$0dc0,$0280+ring_h_1
+	dc.w	$0da0,$0278+ring_h_1
+	dc.w	$0de0,$0288+ring_h_1
+
+	dc.w	$17a8,$0238+ring_h_3
+	dc.w	$13b0,$0610+ring_h_3
+	dc.w	$17a8,$0688+ring_h_3
+;24
+	dc.w	$2014,$0408+ring_v_4
+	dc.w	$2460,$02a0+ring_h_1
+	dc.w	$243f,$02b0+ring_h_1
+	dc.w	$2474,$0280+ring_h_1
+	dc.w	$2418,$02b4+ring_h_1
+
+	dc.w	$1d38,$0628+ring_h_1
+	dc.w	$1e48,$0628+ring_h_1
+	dc.w	$1dc0,$06a4+ring_h_1
+	dc.w	$1d60,$0676+ring_h_1
+	dc.w	$1e20,$0676+ring_h_1
+	dc.w	$1d88,$0694+ring_h_1
+	dc.w	$1df8,$0694+ring_h_1
+	dc.w	$1d48,$0650+ring_h_1
+	dc.w	$1e3c,$0650+ring_h_1
+
+	dc.w	$2428,$03e0+ring_h_3
+;20-177
+	dc.w	$0140,$0580+ring_h_1
+	dc.w	$0120,$0578+ring_h_1
+	dc.w	$0160,$0588+ring_h_1
+	dc.w	$0da8,$0458+ring_h_3
+;-183
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	dc.w	-1
+
+
+;------------------------------------------------------------------------------
+
+
+ringact0b0:
+
+;Dusthill zone 0
+
+
+; Total 160 rings have been placed.
+
+
+
+;
+	dc.w	$00f0,$0680+ring_h_3
+	dc.w	$0168,$0670+ring_h_3
+
+	dc.w	$02b0,$05d8+ring_h_3
+
+	dc.w	$0496,$0670+ring_h_1
+	dc.w	$04c2,$0665+ring_h_1
+	dc.w	$04e3,$064e+ring_h_1
+	dc.w	$04f8,$0630+ring_h_1
+	dc.w	$04ff,$060a+ring_h_1
+;14
+	dc.w	$0594,$05f4+ring_h_1
+	dc.w	$05b4,$05e4+ring_h_1
+	dc.w	$05c4,$05c4+ring_h_1
+	dc.w	$0574,$0772+ring_h_1
+
+	dc.w	$06d8,$056c+ring_h_3
+	dc.w	$0830,$0560+ring_h_3
+	dc.w	$0968,$0550+ring_h_3
+	dc.w	$0a48,$058c+ring_h_3
+	dc.w	$0b10,$056c+ring_h_4
+
+	dc.w	$0ca0,$0630+ring_h_3
+	dc.w	$0e38,$05ec+ring_h_3
+;25
+	dc.w	$1258,$06f5+ring_h_1
+	dc.w	$1278,$06f5+ring_h_1
+	dc.w	$1298,$06f4+ring_h_1
+	dc.w	$12b4,$06e4+ring_h_1
+	dc.w	$12c4,$06c8+ring_h_1
+
+	dc.w	$1370,$06ac+ring_h_3
+
+	dc.w	$1508,$06ec+ring_h_3
+	dc.w	$16d0,$075c+ring_h_3
+;14
+	dc.w	$1818+$00,$076f-$00+ring_h_1	;Right-Lower
+	dc.w	$1818+$27,$076f-$08+ring_h_1
+	dc.w	$1818+$47,$076f-$1e+ring_h_1
+	dc.w	$1818+$5d,$076f-$3c+ring_h_1
+	dc.w	$1818+$67,$076f-$5e+ring_h_1
+	dc.w	$1881,$06ec+ring_h_1
+	dc.w	$1881,$06c9+ring_h_1
+
+	dc.w	$18d0,$0674+ring_h_3
+	dc.w	$19a8,$06cc+ring_h_4
+	dc.w	$1b28,$06a8+ring_h_3
+;16-68
+	dc.w	$1b42,$0749+ring_h_1
+	dc.w	$1b55,$0765+ring_h_1
+	dc.w	$1b79,$0771+ring_h_1
+	dc.w	$1ba4,$0772+ring_h_1
+	dc.w	$1bcd,$0772+ring_h_1
+	dc.w	$1ce0,$0790+ring_h_4
+	dc.w	$1e76,$07b1+ring_h_1
+	dc.w	$1b55,$0765+ring_h_1
+	dc.w	$1e99,$07ae+ring_h_1
+	dc.w	$1eb6,$079e+ring_h_1
+	dc.w	$1ec3,$077f+ring_h_1
+	dc.w	$1ec4,$075f+ring_h_1
+	dc.w	$1ec4,$0741+ring_h_1
+
+	dc.w	$1f10,$04cc+ring_h_3
+
+	dc.w	$203c,$0504+ring_h_1
+	dc.w	$204c,$0524+ring_h_1
+	dc.w	$206c,$0534+ring_h_1
+;22
+	dc.w	$0242,$0748+ring_h_1
+	dc.w	$0254,$0764+ring_h_1
+	dc.w	$0274,$076f+ring_h_1
+	dc.w	$0297,$0770+ring_h_1
+	dc.w	$02bc,$0770+ring_h_1
+
+	dc.w	$0595,$0770+ring_h_1
+	dc.w	$05b0,$0762+ring_h_1
+	dc.w	$05be,$0749+ring_h_1
+
+	dc.w	$0710,$06a0+ring_h_3
+	dc.w	$07b8,$06ac+ring_h_3
+
+	dc.w	$0930,$0605+ring_h_1
+	dc.w	$0950,$0615+ring_h_1
+	dc.w	$0970,$0625+ring_h_1
+	dc.w	$09d0,$0685+ring_h_1
+	dc.w	$09b0,$0695+ring_h_1
+	dc.w	$0990,$06a5+ring_h_1
+;20-
+	dc.w	$0a94,$07b4+ring_h_1
+	dc.w	$0ab4,$07a4+ring_h_1
+	dc.w	$0ac4,$0784+ring_h_1
+
+	dc.w	$1150,$04b0+ring_h_4
+	dc.w	$12f0,$0528+ring_h_3
+
+	dc.w	$1598,$04f8+ring_h_3
+;12-
+	dc.w	$0424,$0770+ring_h_4
+	dc.w	$07e8,$048c+ring_h_4
+	dc.w	$07e8,$04a4+ring_h_4
+	dc.w	$0790,$0598+ring_v_5
+	dc.w	$0bb8,$0534+ring_h_3
+;20-142
+	dc.w	$0cf0,$072c+ring_h_4
+	dc.w	$0cf0,$06cc+ring_h_4
+	dc.w	$1024,$05ac+ring_h_3
+	dc.w	$0f98,$04d0+ring_h_3
+	dc.w	$1460,$0550+ring_h_3
+	dc.w	$10b0,$05dc+ring_h_3
+	dc.w	$1438,$078c+ring_h_3
+	dc.w	$1618,$06f0+ring_h_2
+	dc.w	$1658,$06d0+ring_h_2
+	dc.w	$16b8,$06b0+ring_h_4
+;31
+	dc.w	$1788,$056c+ring_h_3
+	dc.w	$1808,$056c+ring_h_3
+
+
+
+
+
+
+	dc.w	-1
+
+
+
+
+
+
+;------------------------------------------------------------------------------
+
+
+ringact0b1:
+
+
+;Dusthill zone 1
+
+
+	dc.w	$00d8,$057c+ring_h_3
+
+	dc.w	$0650,$05b0+ring_h_1
+	dc.w	$06d8,$0528+ring_h_1
+	dc.w	$06ac,$057c+ring_h_1
+	dc.w	$0680,$059c+ring_h_1
+	dc.w	$06c8,$0554+ring_h_1
+
+	dc.w	$0620,$05b0+ring_h_1
+	dc.w	$0598,$0528+ring_h_1
+	dc.w	$05c4,$057c+ring_h_1
+	dc.w	$05a8,$0554+ring_h_1
+	dc.w	$05ec,$059c+ring_h_1
+
+	dc.w	$0458,$0570+ring_h_2
+	dc.w	$0498,$0550+ring_h_2
+
+	dc.w	$0152,$05b2+ring_h_1	
+	dc.w	$0175,$05b2+ring_h_1
+	dc.w	$0195,$05af+ring_h_1
+	dc.w	$01b2,$05a3+ring_h_1
+	dc.w	$01c0,$0588+ring_h_1
+;19
+	dc.w	$0592,$04b2+ring_h_1
+	dc.w	$056d,$04b1+ring_h_1
+	dc.w	$0550,$04a2+ring_h_1
+	dc.w	$053f,$0487+ring_h_1
+	dc.w	$053e,$0466+ring_h_1
+	dc.w	$053e,$0445+ring_h_1
+
+	dc.w	$0548,$0350+ring_h_3
+	dc.w	$053c,$0368+ring_h_4
+
+	dc.w	$0620,$0372+ring_h_3
+	dc.w	$06a8,$04ac+ring_h_3
+;19
+	dc.w	$0688,$0320+ring_h_2
+	dc.w	$06c8,$0300+ring_h_2
+	dc.w	$0708,$02e0+ring_h_2
+	dc.w	$0748,$02c0+ring_h_2
+	dc.w	$0788,$02a0+ring_h_2
+
+	dc.w	$0f14,$00f0+ring_h_2
+
+	dc.w	$1570,$0160+ring_h_3
+
+	dc.w	$1698,$014c+ring_h_1	;5
+	dc.w	$16a2,$017f+ring_h_1
+	dc.w	$16bf,$01ac+ring_h_1
+	dc.w	$16eb,$01c7+ring_h_1
+	dc.w	$1720,$01d4+ring_h_1
+;20-58
+	dc.w	$1d70,$02dc+ring_h_3
+	dc.w	$1d64,$02f0+ring_h_4
+	dc.w	$1ca8,$02dc+ring_h_3
+	dc.w	$1c9c,$02f0+ring_h_4
+
+	dc.w	$1ea8,$02ec+ring_h_3
+	dc.w	$1f28,$03a4+ring_h_3
+	dc.w	$1c28,$04d0+ring_h_3
+
+	dc.w	$1e3f,$0448+ring_h_1
+	dc.w	$1e30,$0464+ring_h_1
+	dc.w	$1e13,$0471+ring_h_1
+	dc.w	$1df0,$0472+ring_h_1
+;30
+	dc.w	$1d34,$04a4+ring_h_1
+	dc.w	$1d44,$0480+ring_h_1
+	dc.w	$1d10,$04b4+ring_h_1
+	dc.w	$1ce8,$04b4+ring_h_1
+;
+	dc.w	$03b0,$066c+ring_h_4	;11
+	dc.w	$04a8,$0610+ring_h_3
+	dc.w	$04f0,$0672+ring_h_3
+	dc.w	$0328,$0568+ring_h_5
+;19-107
+	dc.w	$0b76,$05f0+ring_h_1
+	dc.w	$0b95,$05ee+ring_h_1
+	dc.w	$0baf,$05e4+ring_h_1
+	dc.w	$0bbe,$05ce+ring_h_1
+	dc.w	$0bc1,$05af+ring_h_1
+	dc.w	$0bc1,$0590+ring_h_1
+
+	dc.w	$0c76,$0570+ring_h_1
+	dc.w	$0c95,$056e+ring_h_1
+	dc.w	$0caf,$0564+ring_h_1
+	dc.w	$0cbe,$054e+ring_h_1
+	dc.w	$0cc1,$052f+ring_h_1
+	dc.w	$0cc1,$0510+ring_h_1
+
+	dc.w	$0e94,$06b4+ring_h_1
+	dc.w	$0eb4,$06a4+ring_h_1
+	dc.w	$0ec4,$0684+ring_h_1
+	dc.w	$0e70,$06b5+ring_h_1
+
+	dc.w	$0de6,$07ae+ring_h_1
+	dc.w	$0e00,$07af+ring_h_1
+
+	dc.w	$0e1c,$07ae+ring_h_1
+	dc.w	$0ecb,$0775+ring_h_1
+	dc.w	$0ee6,$0771+ring_h_1
+	dc.w	$0f00,$0770+ring_h_1
+	dc.w	$0f1c,$0771+ring_h_1
+	dc.w	$0f38,$0775+ring_h_1
+;24
+	dc.w	$0fe6,$07ae+ring_h_1
+	dc.w	$1000,$07af+ring_h_1
+	dc.w	$101c,$07ae+ring_h_1
+
+	dc.w	$1458,$0660+ring_h_3
+	dc.w	$15b0,$06b2+ring_h_1
+	dc.w	$15d0,$06b2+ring_h_1
+	dc.w	$1620,$0610+ring_h_4
+;15-146
+	dc.w	$1698+$00,$056f-$00+ring_h_1	;Right-Lower
+	dc.w	$1698+$27,$056f-$08+ring_h_1
+	dc.w	$1698+$47,$056f-$1e+ring_h_1
+	dc.w	$1698+$5d,$056f-$3c+ring_h_1
+	dc.w	$1698+$67,$056f-$5e+ring_h_1
+	dc.w	$16ff,$04e9+ring_h_1
+
+;
+	dc.w	$0a68,$046c+ring_h_3
+	dc.w	$0b70,$047c+ring_h_3
+	dc.w	$0c60,$042c+ring_h_4
+	dc.w	$0d18,$03cc+ring_h_3
+;18
+	dc.w	$0e94,$0374+ring_h_1
+	dc.w	$0eb4,$0364+ring_h_1
+	dc.w	$0ec4,$0344+ring_h_1
+	dc.w	$0e70,$0374+ring_h_1
+	dc.w	$0e4c,$0374+ring_h_1
+
+	dc.w	$1041,$034d+ring_h_1
+	dc.w	$1041,$036b+ring_h_1
+	dc.w	$1042,$038b+ring_h_1
+	dc.w	$1053,$03a4+ring_h_1
+	dc.w	$1071,$03af+ring_h_1
+
+	dc.w	$1194,$03b4+ring_h_1
+	dc.w	$11b4,$03a4+ring_h_1
+	dc.w	$11c4,$0384+ring_h_1
+	dc.w	$116c,$03b5+ring_h_1
+
+	dc.w	$1300,$03ac+ring_h_1
+	dc.w	$12e0,$039c+ring_h_1
+	dc.w	$12c0,$038c+ring_h_1
+	dc.w	$1320,$03bc+ring_h_1
+	dc.w	$1340,$03cc+ring_h_1
+;19-183
+	dc.w	$14a8,$0398+ring_h_3
+	dc.w	$1828,$03ac+ring_h_3
+
+	dc.w	$1a8c,$05a4+ring_h_1
+	dc.w	$1a7c,$0584+ring_h_1
+	dc.w	$1aac,$05b4+ring_h_1
+	dc.w	$1ad0,$05b5+ring_h_1
+
+	dc.w	$1be4,$0580+ring_h_3
+
+	dc.w	$0300,$062c+ring_h_1
+	dc.w	$02e0,$061c+ring_h_1
+	dc.w	$02c0,$060c+ring_h_1
+	dc.w	$0320,$063c+ring_h_1
+	dc.w	$0340,$064c+ring_h_1
+;23
+	dc.w	$0928,$0260+ring_h_3
+	dc.w	$091c,$0274+ring_h_4
+	dc.w	$0a70,$02b4+ring_h_3
+	dc.w	$1608,$02e4+ring_h_3
+	dc.w	$1944,$03a0+ring_h_3
+
+	dc.w	$1a60,$0350+ring_h_1
+	dc.w	$1a80,$0300+ring_h_1
+	dc.w	$1a10,$0370+ring_h_1
+	dc.w	$1a78,$032c+ring_h_1
+	dc.w	$1a3c,$0368+ring_h_1
+;21-227
+
+
+	dc.w	-1
+
+
+
+;------------------------------------------------------------------------------
+
+;casino night
+
+ringact0c0:
+
+
+	dc.w	$00a4,$02ac+ring_h_3
+	dc.w	$0268,$0278+ring_h_3
+;6
+	dc.w	$0a9c,$0460+ring_h_4
+	dc.w	$0a9c,$047c+ring_h_3
+;7
+	dc.w	$0948,$066c+ring_h_3
+	dc.w	$09d0,$066c+ring_h_3
+;9
+	dc.w	$0468,$05e8+ring_h_3
+	dc.w	$0474,$05d0+ring_h_2
+;5
+	dc.w	$0f00,$05b0+ring_h_1
+	dc.w	$0f50,$0600+ring_h_1
+	dc.w	$0eb0,$0600+ring_h_1
+;3-30
+	dc.w	$0e14,$06bc+ring_h_1
+	dc.w	$0e28,$06d0+ring_h_1
+	dc.w	$0e3c,$06e4+ring_h_1
+
+	dc.w	$0e84,$06e4+ring_h_1
+	dc.w	$0e9c,$06cc+ring_h_1
+	dc.w	$0eb4,$06b4+ring_h_1
+	dc.w	$0ecc,$069c+ring_h_1
+
+	dc.w	$1794,$073c+ring_h_1
+	dc.w	$17a8,$0750+ring_h_1
+	dc.w	$17bc,$0764+ring_h_1
+;10
+	dc.w	$1804,$0764+ring_h_1
+	dc.w	$181c,$074c+ring_h_1
+	dc.w	$1834,$0734+ring_h_1
+	dc.w	$184c,$071c+ring_h_1
+
+	dc.w	$1880,$0630+ring_h_1
+	dc.w	$1830,$0680+ring_h_1
+	dc.w	$18d0,$0680+ring_h_1
+
+	dc.w	$1a10,$04b8+ring_h_1
+	dc.w	$1a24,$04cc+ring_h_1
+	dc.w	$1a38,$04e0+ring_h_1
+;10
+	dc.w	$1a88,$04e0+ring_h_1
+	dc.w	$1aa0,$04c8+ring_h_1
+	dc.w	$1ab8,$04b0+ring_h_1
+	dc.w	$1ad0,$0498+ring_h_1
+
+	dc.w	$1b00,$03b0+ring_h_1
+	dc.w	$1ab0,$0400+ring_h_1
+	dc.w	$1b50,$0400+ring_h_1
+
+	dc.w	$08c0,$0578+ring_h_1
+	dc.w	$08e0,$0580+ring_h_1
+	dc.w	$0900,$0588+ring_h_1
+	dc.w	$0920,$0590+ring_h_1
+	dc.w	$0940,$0598+ring_h_1
+;12-62
+	dc.w	$145c,$0370+ring_h_4
+	dc.w	$145c,$0390+ring_h_4
+;8
+	dc.w	$1948,$0358+ring_h_3
+	dc.w	$1954,$0370+ring_h_2
+	dc.w	$1960,$0388+ring_h_1
+	dc.w	$1954,$0340+ring_h_2
+	dc.w	$1960,$0328+ring_h_1
+;9-79
+	dc.w	$2380,$0440+ring_h_4
+	dc.w	$2370,$0468+ring_h_4
+	dc.w	$2360,$0490+ring_h_4
+;12-
+	dc.w	$2140,$0550+ring_h_1
+	dc.w	$2120,$0540+ring_h_1
+	dc.w	$2100,$0530+ring_h_1
+	dc.w	$2160,$0560+ring_h_1
+	dc.w	$2180,$0570+ring_h_1
+
+;5
+	dc.w	$1bf0,$0488+ring_h_1
+	dc.w	$1bd0,$0478+ring_h_1
+	dc.w	$1c10,$0498+ring_h_1
+
+	dc.w	$1c70,$0500+ring_h_1
+	dc.w	$1c70,$0520+ring_h_1
+	dc.w	$1c70,$0540+ring_h_1
+	dc.w	$1c70,$0560+ring_h_1
+	dc.w	$1c70,$0580+ring_h_1
+	dc.w	$1c70,$05a0+ring_h_1
+
+	dc.w	$200c,$06b4+ring_h_1
+	dc.w	$2020,$06c8+ring_h_1
+	dc.w	$2034,$06dc+ring_h_1
+;12-108
+	dc.w	$2140,$06b0+ring_h_1
+	dc.w	$2180,$06b0+ring_h_1
+	dc.w	$21c0,$06b0+ring_h_1
+	dc.w	$2200,$06b0+ring_h_1
+	dc.w	$2240,$06b0+ring_h_1
+	dc.w	$2280,$06b0+ring_h_1
+	dc.w	$22c0,$06b0+ring_h_1
+	dc.w	$2300,$06b0+ring_h_1
+	dc.w	$2340,$06b0+ring_h_1
+	dc.w	$2380,$06b0+ring_h_1
+	dc.w	$23c0,$06b0+ring_h_1
+;11-
+	dc.w	$25d0,$0410+ring_h_5
+	dc.w	$25c0,$0428+ring_h_5
+
+	dc.w	$26c0,$0528+ring_h_5
+	dc.w	$26b0,$0540+ring_h_5
+;20-
+	dc.w	$0614,$0674+ring_h_3
+
+	dc.w	$0de0,$0088+ring_h_1
+	dc.w	$0de0,$00cc+ring_h_1
+	dc.w	$0e00,$0098+ring_h_1
+	dc.w	$0e00,$00bc+ring_h_1
+	dc.w	$0dc0,$00bc+ring_h_1
+	dc.w	$0dc0,$0098+ring_h_1
+
+	dc.w	$0d7c,$005c+ring_v_2
+	dc.w	$0da4,$005c+ring_v_2
+;13-152
+	dc.w	$0e1c,$005c+ring_v_2
+	dc.w	$0e44,$005c+ring_v_2
+
+	dc.w	$11e8,$03c0+ring_h_3
+	dc.w	$11dc,$03d8+ring_h_4
+	dc.w	$11e8,$03f0+ring_h_3
+
+	dc.w	$13a8,$02d8+ring_h_3
+	dc.w	$13a8,$02f0+ring_h_3
+
+	dc.w	$019c,$0298+ring_h_3
+
+	dc.w	$0408,$0118+ring_h_3
+	dc.w	$0408,$0130+ring_h_3
+;29
+	dc.w	$02f0,$0320+ring_h_1
+	dc.w	$0210,$0320+ring_h_1
+	dc.w	$0219,$0344+ring_h_1
+	dc.w	$02e7,$0344+ring_h_1
+	dc.w	$02cf,$0363+ring_h_1
+	dc.w	$0231,$0363+ring_h_1
+	dc.w	$0256,$0371+ring_h_1
+	dc.w	$02aa,$0371+ring_h_1
+;8-189
+	dc.w	$0070,$00f0+ring_h_4
+	dc.w	$0070,$0118+ring_h_4
+
+	dc.w	$0754,$05c0+ring_h_2
+	dc.w	$07d4,$05c0+ring_h_2
+
+	dc.w	$130c,$0190+ring_h_3
+;15
+	dc.w	$1610,$0220+ring_h_1
+	dc.w	$16f0,$0220+ring_h_1
+	dc.w	$16f0,$01e0+ring_h_1
+	dc.w	$16d8,$01a8+ring_h_1
+	dc.w	$16d8,$0258+ring_h_1
+	dc.w	$1628,$0258+ring_h_1
+	dc.w	$1660,$0270+ring_h_1
+	dc.w	$16a0,$0270+ring_h_1
+	dc.w	$16a0,$0190+ring_h_1
+	dc.w	$1628,$00a8+ring_h_1
+	dc.w	$1660,$0090+ring_h_1
+	dc.w	$1610,$00e0+ring_h_1
+
+	dc.w	$1008,$0694+ring_h_1
+	dc.w	$0fe8,$0684+ring_h_1
+	dc.w	$1028,$06a4+ring_h_1
+
+	dc.w	$1670,$0720+ring_h_1
+	dc.w	$1590,$0720+ring_h_1
+	dc.w	$15e0,$0770+ring_h_1
+	dc.w	$1620,$0770+ring_h_1
+	dc.w	$1658,$0758+ring_h_1
+	dc.w	$15a8,$0758+ring_h_1
+;21
+	dc.w	$0fc0,$0324+ring_h_3
+	dc.w	$208c,$0210+ring_h_3
+;6-231
+	dc.w	$0210,$00e8+ring_v_2
+	dc.w	$0204,$00f4+ring_h_2
+
+
+
+
+	dc.w	-1
+
+
+
+;------------------------------------------------------------------------------
+
+
+ringact0c1:
+
+
+	dc.w	$0414,$05bc+ring_h_1
+	dc.w	$0428,$05d0+ring_h_1
+	dc.w	$043c,$05e4+ring_h_1
+
+	dc.w	$0484,$05e4+ring_h_1
+	dc.w	$049c,$05cc+ring_h_1
+	dc.w	$04b4,$05b4+ring_h_1
+	dc.w	$04cc,$059c+ring_h_1
+
+	dc.w	$0500,$04b0+ring_h_1
+	dc.w	$04b0,$0500+ring_h_1
+	dc.w	$0550,$0500+ring_h_1
+;10
+	dc.w	$0e8c,$0234+ring_h_1
+	dc.w	$0ea0,$0248+ring_h_1
+	dc.w	$0eb4,$025c+ring_h_1
+
+	dc.w	$0f0c,$025c+ring_h_1
+	dc.w	$0f24,$0244+ring_h_1
+	dc.w	$0f3c,$022c+ring_h_1
+	dc.w	$0f54,$0214+ring_h_1
+
+	dc.w	$0f80,$0130+ring_h_1
+	dc.w	$0f30,$0180+ring_h_1
+	dc.w	$0fd0,$0180+ring_h_1
+;10
+	dc.w	$1a94,$053c+ring_h_1
+	dc.w	$1aa8,$0550+ring_h_1
+	dc.w	$1abc,$0564+ring_h_1
+
+	dc.w	$1b00,$0568+ring_h_1
+	dc.w	$1b18,$0550+ring_h_1
+	dc.w	$1b30,$0538+ring_h_1
+	dc.w	$1b48,$0520+ring_h_1
+
+	dc.w	$1b80,$0430+ring_h_1
+	dc.w	$1b30,$0480+ring_h_1
+	dc.w	$1bd0,$0480+ring_h_1
+;10
+	dc.w	$218c,$03b4+ring_h_1
+	dc.w	$21a0,$03c8+ring_h_1
+	dc.w	$21b4,$03dc+ring_h_1
+
+	dc.w	$220c,$03dc+ring_h_1
+	dc.w	$2224,$03c4+ring_h_1
+	dc.w	$223c,$03ac+ring_h_1
+	dc.w	$2254,$0394+ring_h_1
+
+	dc.w	$2280,$02b0+ring_h_1
+	dc.w	$2230,$0300+ring_h_1
+	dc.w	$22d0,$0300+ring_h_1
+;10
+	dc.w	$1000,$0690+ring_h_1
+	dc.w	$0fe0,$0680+ring_h_1
+	dc.w	$1020,$06a0+ring_h_1
+
+	dc.w	$1070,$0688+ring_h_1
+	dc.w	$1070,$0660+ring_h_1
+	dc.w	$1070,$0638+ring_h_1
+	dc.w	$1070,$0610+ring_h_1
+	dc.w	$1070,$05e8+ring_h_1
+	dc.w	$1070,$05c0+ring_h_1
+	dc.w	$1070,$0598+ring_h_1
+;10
+	dc.w	$02f0,$00e8+ring_v_3
+	dc.w	$02e0,$00f4+ring_v_2
+	dc.w	$0304,$00f4+ring_v_2
+	dc.w	$020e,$00e8+ring_v_3
+	dc.w	$01fc,$00f4+ring_v_2
+	dc.w	$0220,$00f4+ring_v_2
+;14-64
+	dc.w	$0128,$0568+ring_h_3
+
+	dc.w	$02f0,$0590+ring_h_1
+	dc.w	$02ec,$05b0+ring_h_1
+	dc.w	$02e0,$05ce+ring_h_1
+	dc.w	$02c7,$05e6+ring_h_1
+	dc.w	$02a4,$05f1+ring_h_1
+;8
+	dc.w	$1670,$0410+ring_h_1
+	dc.w	$166c,$0432+ring_h_1
+	dc.w	$165f,$0453+ring_h_1
+	dc.w	$1642,$046a+ring_h_1
+	dc.w	$161c,$0471+ring_h_1
+;5-
+	dc.w	$0868,$0408+ring_h_3
+	dc.w	$085c,$041c+ring_h_4
+
+	dc.w	$1c80,$0510+ring_h_1
+	dc.w	$1c98,$051c+ring_h_1
+	dc.w	$1c68,$0504+ring_h_1
+
+	dc.w	$1cf0,$04e0+ring_h_1
+	dc.w	$1cf0,$0500+ring_h_1
+	dc.w	$1cf0,$04c0+ring_h_1
+	dc.w	$1cf0,$04a0+ring_h_1
+;17-
+	dc.w	$06e0,$0560+ring_h_1
+	dc.w	$06f0,$0545+ring_h_1
+	dc.w	$06c5,$0571+ring_h_1
+	dc.w	$06f2,$0522+ring_h_1
+	dc.w	$06a1,$0573+ring_h_1
+
+	dc.w	$02e4,$0390+ring_v_3
+	dc.w	$02fc,$0390+ring_v_3
+
+	dc.w	$06e4,$0300+ring_v_3
+	dc.w	$06fc,$0300+ring_v_3
+;20-
+	dc.w	$0a30,$05a8+ring_v_1
+	dc.w	$0a30,$05c8+ring_v_1
+	dc.w	$0a30,$05e8+ring_v_1
+	dc.w	$0a30,$0608+ring_v_1
+	dc.w	$0a30,$0628+ring_v_1
+	dc.w	$0a30,$0648+ring_v_1
+	dc.w	$0a30,$0668+ring_v_1
+	dc.w	$0a30,$0688+ring_v_1
+	dc.w	$0a30,$06a8+ring_v_1
+	dc.w	$0a30,$06c8+ring_v_1
+	dc.w	$0a30,$06e8+ring_v_1
+
+	dc.w	$0994,$0428+ring_h_3
+	dc.w	$0e44,$0470+ring_h_3
+	dc.w	$118c,$0390+ring_h_3
+;20-
+	dc.w	$1ef0,$0368+ring_h_1
+	dc.w	$1f10,$0378+ring_h_1
+	dc.w	$1f30,$0388+ring_h_1
+
+	dc.w	$1f68,$060c+ring_h_3
+
+	dc.w	$1f10,$0628+ring_h_1
+	dc.w	$1ff0,$0628+ring_h_1
+	dc.w	$1fe8,$0646+ring_h_1
+	dc.w	$1f18,$0646+ring_h_1
+	dc.w	$1f2c,$065f+ring_h_1
+	dc.w	$1fd4,$065f+ring_h_1
+	dc.w	$1fb8,$066e+ring_h_1
+	dc.w	$1f48,$066e+ring_h_1
+;14-148
+	dc.w	$0c14,$0630+ring_h_3
+	dc.w	$0c8c,$0610+ring_h_3
+
+	dc.w	$0dc8,$0540+ring_h_3
+	dc.w	$0dc8,$0558+ring_h_3
+	dc.w	$0dc8,$0570+ring_h_3
+
+	dc.w	$0e88,$0540+ring_h_3
+	dc.w	$0e88,$0558+ring_h_3
+	dc.w	$0e88,$0570+ring_h_3
+;33-181
+	dc.w	$0e80,$0330+ring_h_1
+	dc.w	$0ea0,$0340+ring_h_1
+	dc.w	$0ec0,$0350+ring_h_1
+	dc.w	$0ee0,$0360+ring_h_1
+	dc.w	$0f00,$0370+ring_h_1
+	dc.w	$0f20,$0380+ring_h_1
+
+	dc.w	$17c0,$00e8+ring_h_3
+	dc.w	$1848,$00d8+ring_h_3
+	dc.w	$18c8,$00c8+ring_h_3
+
+	dc.w	$1840,$0774+ring_v_2
+	dc.w	$1830,$0780+ring_h_1
+	dc.w	$1850,$0780+ring_h_1
+
+	dc.w	$17b0,$0780+ring_h_1
+	dc.w	$17d0,$0780+ring_h_1
+	dc.w	$17c0,$0774+ring_v_2
+
+	dc.w	$18c0,$0774+ring_v_2
+	dc.w	$18b0,$0780+ring_h_1
+	dc.w	$18d0,$0780+ring_h_1
+
+	dc.w	$1940,$0774+ring_v_2
+	dc.w	$1930,$0780+ring_h_1
+	dc.w	$1950,$0780+ring_h_1
+
+	dc.w	$19c0,$0774+ring_v_2
+	dc.w	$19b0,$0780+ring_h_1
+	dc.w	$19d0,$0780+ring_h_1
+
+	dc.w	$1a40,$0774+ring_v_2
+	dc.w	$1a30,$0780+ring_h_1
+	dc.w	$1a50,$0780+ring_h_1
+;39-223
+	dc.w	$110c,$03a0+ring_h_3
+
+	dc.w	$1894,$0628+ring_h_1
+	dc.w	$189e,$0648+ring_h_1
+	dc.w	$18b4,$0663+ring_h_1
+	dc.w	$18d7,$0670+ring_h_1
+	dc.w	$192b,$0670+ring_h_1
+	dc.w	$194b,$0663+ring_h_1
+	dc.w	$1963,$0648+ring_h_1
+	dc.w	$196c,$0628+ring_h_1
+
+	dc.w	$2480,$0454+ring_h_1
+	dc.w	$2480,$048c+ring_h_1
+	dc.w	$2464,$0470+ring_h_1
+	dc.w	$249c,$0470+ring_h_1
+
+	dc.w	$2450,$04a4+ring_h_1
+	dc.w	$2450,$04dc+ring_h_1
+	dc.w	$2434,$04c0+ring_h_1
+	dc.w	$246c,$04c0+ring_h_1
+
+	dc.w	$2494,$04c0+ring_h_1
+	dc.w	$24cc,$04c0+ring_h_1
+	dc.w	$24b0,$04a4+ring_h_1
+	dc.w	$24b0,$04dc+ring_h_1
+;20
+	dc.w	$2528,$0660+ring_h_3
+	dc.w	$2428,$0658+ring_h_1
+	dc.w	$2410,$0624+ring_h_1
+	dc.w	$245c,$0670+ring_h_1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	dc.w	-1
+
+
+;------------------------------------------------------------------------------
+ringact0d0:
+;d-0
+	dc.w	$00a8,$01b0+ring_h_3
+
+	dc.w	$0d00,$02b0+ring_h_1
+	dc.w	$0d00,$0370+ring_h_1
+	dc.w	$0d50,$0310+ring_h_1
+	dc.w	$0d40,$0350+ring_h_1
+	dc.w	$0d40,$02d0+ring_h_1
+	dc.w	$0cc0,$02d0+ring_h_1
+	dc.w	$0cb0,$0310+ring_h_1
+
+	dc.w	$0e80,$0130+ring_h_1
+	dc.w	$0e80,$01f0+ring_h_1
+	dc.w	$0e30,$0190+ring_h_1
+	dc.w	$0ed0,$0190+ring_h_1
+	dc.w	$0e40,$0150+ring_h_1
+	dc.w	$0ec0,$0150+ring_h_1
+	dc.w	$0ec0,$01d0+ring_h_1
+
+	dc.w	$1d00,$02b0+ring_h_1
+	dc.w	$1d00,$0370+ring_h_1
+	dc.w	$1cb0,$0310+ring_h_1
+	dc.w	$1d50,$0310+ring_h_1
+	dc.w	$1cc0,$02d0+ring_h_1
+	dc.w	$1d40,$02d0+ring_h_1
+	dc.w	$1d40,$0350+ring_h_1
+
+	dc.w	$1d80,$03b0+ring_h_1
+	dc.w	$1d80,$0470+ring_h_1
+	dc.w	$1d30,$0410+ring_h_1
+	dc.w	$1dd0,$0410+ring_h_1
+	dc.w	$1d40,$03d0+ring_h_1
+	dc.w	$1dc0,$03d0+ring_h_1
+	dc.w	$1dc0,$0450+ring_h_1
+
+	dc.w	$1300,$04b0+ring_h_1
+	dc.w	$1300,$0570+ring_h_1
+	dc.w	$12b0,$0510+ring_h_1
+	dc.w	$1350,$0510+ring_h_1
+	dc.w	$12c0,$04d0+ring_h_1
+	dc.w	$1340,$04d0+ring_h_1
+	dc.w	$1340,$0550+ring_h_1
+
+	dc.w	$1380,$05b0+ring_h_1
+	dc.w	$1330,$0600+ring_h_1
+	dc.w	$13d0,$0600+ring_h_1
+	dc.w	$1348,$05c8+ring_h_1
+	dc.w	$13b8,$05c8+ring_h_1
+
+	dc.w	$1f00,$04b0+ring_h_1
+	dc.w	$1eb0,$0500+ring_h_1
+	dc.w	$1f50,$0500+ring_h_1
+	dc.w	$1ec8,$04c8+ring_h_1
+	dc.w	$1f38,$04c8+ring_h_1
+
+	dc.w	$2280,$04b0+ring_h_1
+	dc.w	$2230,$0500+ring_h_1
+	dc.w	$22d0,$0500+ring_h_1
+	dc.w	$2248,$04c8+ring_h_1
+	dc.w	$22b8,$04c8+ring_h_1
+	;
+	dc.w	$091d,$0180+ring_h_3
+
+	dc.w	$019f,$0178+ring_h_3
+	
+	dc.w	$0ad7,$01ae+ring_h_3
+
+	dc.w	$0be4,$0171+ring_h_3
+
+	dc.w	$128a,$0370+ring_h_3
+
+	dc.w	$12ef,$02e8+ring_v_3
+
+	dc.w	$128a,$0290+ring_h_3
+
+	dc.w	$1090,$01a6+ring_v_5
+
+	dc.w	$12c7,$0107+ring_h_5
+
+	dc.w	$13a8,$00dd+ring_h_3
+
+	dc.w	$1524,$00bd+ring_h_3
+
+	dc.w	$1621,$0270+ring_h_3
+	
+	dc.w	$1ec8,$0537+ring_h_1
+
+	dc.w	$20d7,$04f0+ring_h_3
+	
+	dc.w	$2248,$0538+ring_h_1
+
+	dc.w	$245a,$04b9+ring_h_3
+
+	dc.w	$2410,$020a+ring_v_5
+
+	dc.w	$2166,$032c+ring_h_3
+
+	dc.w	$2427,$0430+ring_h_3
+
+	dc.w	$129d,$0430+ring_h_4
+	dc.w	$0a26,$0271+ring_h_3
+
+	dc.w	$1477,$0314+ring_v_5
+
+	dc.w	$15a8,$035f+ring_h_3
+
+	dc.w	$0a1e,$03f0+ring_h_4
+
+	dc.w	$0912,$0320+ring_h_3
+
+	dc.w	$0a10,$051a+ring_v_6
+	dc.w	$0a28,$054a+ring_h_2
+	dc.w	$0a28,$0562+ring_h_2
+
+	dc.w	$0c2e,$0533+ring_h_3
+
+	dc.w	$0d26,$056e+ring_h_3
+
+	dc.w	$0e28,$0533+ring_h_3
+
+	dc.w	$1025,$0511+ring_h_3
+
+	dc.w	$156e,$058b+ring_v_3
+
+	dc.w	$1e90,$020f+ring_v_4
+
+	dc.w	$1f90,$041f+ring_v_4
+	dc.w	$1fa2,$041f+ring_v_4
+
+	dc.w	$20d5,$043c+ring_h_6
+	dc.w	$20d5,$0454+ring_h_6
+
+	dc.w	$15b9,$046e+ring_v_4
+	dc.w	$15cc,$046e+ring_v_4
+
+	dc.w	$1ca3,$05bf+ring_h_4
+	dc.w	-1
+
+;------------------------------------------------------------------------------
+
+
+ringact0d1:
+
+
+
+	dc.w	$00a0,$00f8+ring_h_3
+
+	dc.w	$0c00,$0430+ring_h_1
+	dc.w	$0c00,$04f0+ring_h_1
+	dc.w	$0bb0,$0490+ring_h_1
+	dc.w	$0c50,$0490+ring_h_1
+	dc.w	$0bc0,$0450+ring_h_1
+	dc.w	$0c40,$0450+ring_h_1
+	dc.w	$0c40,$04d0+ring_h_1
+
+	dc.w	$0f80,$0630+ring_h_1
+	dc.w	$0f30,$0680+ring_h_1
+	dc.w	$0fd0,$0680+ring_h_1
+	dc.w	$0f48,$0648+ring_h_1
+	dc.w	$0fb8,$0648+ring_h_1
+
+	dc.w	$1680,$03b0+ring_h_1
+	dc.w	$1680,$0470+ring_h_1
+	dc.w	$1630,$0410+ring_h_1
+	dc.w	$16d0,$0410+ring_h_1
+	dc.w	$1640,$03d0+ring_h_1
+	dc.w	$16c0,$03d0+ring_h_1
+	dc.w	$16c0,$0450+ring_h_1
+
+	dc.w	$1700,$04b0+ring_h_1
+	dc.w	$1700,$0570+ring_h_1
+	dc.w	$16b0,$0510+ring_h_1
+	dc.w	$1750,$0510+ring_h_1
+	dc.w	$16c0,$04d0+ring_h_1
+	dc.w	$1740,$04d0+ring_h_1
+	dc.w	$1740,$0550+ring_h_1
+
+	dc.w	$1f80,$0330+ring_h_1
+	dc.w	$1f80,$03f0+ring_h_1
+	dc.w	$1f30,$0390+ring_h_1
+	dc.w	$1fd0,$0390+ring_h_1
+	dc.w	$1f40,$0350+ring_h_1
+	dc.w	$1fc0,$0350+ring_h_1
+	dc.w	$1fc0,$03d0+ring_h_1
+
+	dc.w	$0500,$0430+ring_h_1
+	dc.w	$0500,$04f0+ring_h_1
+	dc.w	$04b0,$0490+ring_h_1
+	dc.w	$0550,$0490+ring_h_1
+	dc.w	$04c0,$0450+ring_h_1
+	dc.w	$0540,$0450+ring_h_1
+	dc.w	$0540,$04d0+ring_h_1
+
+	dc.w	$0600,$0530+ring_h_1
+	dc.w	$0600,$05f0+ring_h_1
+	dc.w	$05b0,$0590+ring_h_1
+	dc.w	$0650,$0590+ring_h_1
+	dc.w	$05c0,$0550+ring_h_1
+	dc.w	$0640,$0550+ring_h_1
+	dc.w	$0640,$05d0+ring_h_1
+
+	dc.w	$1d80,$0330+ring_h_1
+	dc.w	$1d30,$0380+ring_h_1
+	dc.w	$1dd0,$0380+ring_h_1
+	dc.w	$1d48,$0348+ring_h_1
+	dc.w	$1db8,$0348+ring_h_1
+
+	dc.w	$0680,$02b0+ring_h_1
+	dc.w	$0680,$0370+ring_h_1
+	dc.w	$0630,$0310+ring_h_1
+	dc.w	$06d0,$0310+ring_h_1
+	dc.w	$0640,$02d0+ring_h_1
+	dc.w	$06c0,$02d0+ring_h_1
+	dc.w	$06c0,$0350+ring_h_1
+
+	dc.w	$1380,$022c+ring_h_1
+	dc.w	$132c,$0280+ring_h_1
+	dc.w	$13d4,$0280+ring_h_1
+	dc.w	$13bc,$0244+ring_h_1
+	dc.w	$1345,$0244+ring_h_1
+
+	dc.w	$1d80,$01ac+ring_h_1
+	dc.w	$1d2c,$0200+ring_h_1
+	dc.w	$1dd4,$0200+ring_h_1
+	dc.w	$1dbd,$01c5+ring_h_1
+	dc.w	$1d45,$01c5+ring_h_1
+
+	dc.w	$1f80,$01ac+ring_h_1
+	dc.w	$1f2c,$0200+ring_h_1
+	dc.w	$1fd4,$0200+ring_h_1
+	dc.w	$1f45,$01c4+ring_h_1
+	dc.w	$1fbc,$01c4+ring_h_1
+
+	dc.w	$2180,$012c+ring_h_1
+	dc.w	$212c,$017c+ring_h_1
+	dc.w	$21d4,$017c+ring_h_1
+	dc.w	$21bc,$0145+ring_h_1
+	dc.w	$2146,$0145+ring_h_1
+
+	dc.w	$2300,$01ac+ring_h_1
+	dc.w	$22ac,$01fc+ring_h_1
+	dc.w	$2354,$01fc+ring_h_1
+	dc.w	$233c,$01c5+ring_h_1
+	dc.w	$22c6,$01c5+ring_h_1
+
+	;
+
+	dc.w	$0cdc,$03f9+ring_v_6
+	dc.w	$0ccc,$03f9+ring_v_6
+	
+	dc.w	$0f26,$0597+ring_h_3
+
+	dc.w	$0f8b,$0120+ring_h_4
+	
+	dc.w	$0f10,$0108+ring_v_6
+	dc.w	$0e96,$0050+ring_h_4
+
+	dc.w	$033c,$03cb+ring_h_3
+	dc.w	$0330,$03e3+ring_h_4
+	dc.w	$033c,$03f8+ring_h_3
+
+	dc.w	$024a,$05f3+ring_h_3
+	
+	dc.w	$0510,$0132+ring_v_3
+
+	dc.w	$0ee2,$0328+ring_h_3
+
+	dc.w	$0b0f,$0251+ring_h_1
+	dc.w	$0b0f,$0265+ring_h_1
+	dc.w	$0b0f,$0279+ring_h_1
+	dc.w	$0b0f,$028d+ring_h_1
+	dc.w	$0afb,$0265+ring_h_1
+	dc.w	$0b23,$0265+ring_h_1
+
+
+	
+	dc.w	$10f4,$0468+ring_h_3
+	dc.w	$10e8,$0480+ring_h_4
+	dc.w	$10f4,$0498+ring_h_3
+
+	dc.w	$1ddf,$047e+ring_h_3
+
+	dc.w	$15a3,$06c6+ring_h_3
+	dc.w	-1
+
+
+;------------------------------------------------------------------------------
+ringact0e0:
+	dc.w	-1
+;------------------------------------------------------------------------------
+ringact0e1:
+	dc.w	-1
+;------------------------------------------------------------------------------
+	include	"ringact.libs"
+;------------------------------------------------------------------------------
+

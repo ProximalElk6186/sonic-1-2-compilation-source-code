@@ -1,0 +1,6003 @@
+
+>L 0,2000
+BF_KEEP:
+  0000 F3      	DI	
+BF_ENE:
+  0001 F3      	DI	
+BF_PAS:
+  0002 F3      	DI	
+BF_CLR:
+  0003 31FC1F  	LD	SP,1FFC
+OBJ_DHPOS:
+  0006 DD210040	LD	IX,4000 .GENE0
+OBJ_OFS_NO:
+  000A AF      	XOR	A
+OBJ_POS:
+  000B 32FD1F  	LD	(1FFD),A
+OBJ_TEC:
+  000E 32FF1F  	LD	(1FFF),A
+OBJ_SEBANGO:
+  0011 3E01    	LD	A,01 .BF_ENE
+OBJ_PCNT:
+  0013 320060  	LD	(6000 .GENE1),A
+OBJ_PTBL:
+  0016 0608    	LD	B,08 .OBJ_DVPOS
+OBJ_HMOVE_B:
+  0018 3E07    	LD	A,07 .BANK_SOUND	;©C³“_ @@@@
+OBJ_VMOVE_B:
+  001A 320060  	LD	(6000 .GENE1),A
+OBJ_POS2:
+  001D 0F      	RRCA	
+OBJ_WFLAG:
+  001E 10FA    	DJNZ	001A .OBJ_VMOVE_B
+DLIM_IL:
+  0020 1810    	JR	0032 .OBJ_MCNT
+OBJ_HPOS_S:
+  0022 00      	NOP	
+OBJ_VPOS:
+  0023 010204  	LD	BC,0402
+OBJ_HMOV:
+  0026 08      	EX	AF,AF'
+  0027 1020    	DJNZ	0049
+  0029 40      	LD	B,B
+OBJ_FMH0:
+  002A 80      	ADD	A,B
+OBJ_FMH1:
+  002B FF      	RST	38
+OBJ_FMV0:
+  002C FEFC    	CP	FC
+  002E F8      	RET	M
+  002F F0      	RET	P
+OBJ_DASH:
+  0030 E0      	RET	PO
+OBJ_MFLAG:
+  0031 C0      	RET	NZ
+OBJ_MCNT:
+  0032 21FF1F  	LD	HL,1FFF
+  0035 7E      	LD	A,(HL)
+OBJ_FMV:
+  0036 B7      	OR	A
+  0037 F23500  	JP	P,0035
+  003A D681    	SUB	81
+  003C 77      	LD	(HL),A
+OBJ_KEY2:
+  003D FE06    	CP	06 .OBJ_DHPOS
+OBJ_NO:
+  003F 3078    	JR	NC,00B9
+  0041 110000  	LD	DE,0000 .BF_KEEP
+  0044 FD21D600	LD	IY,00D6
+  0048 CB27    	SLA	A
+  004A CB27    	SLA	A
+  004C CB27    	SLA	A
+  004E 0600    	LD	B,00 .BF_KEEP
+  0050 4F      	LD	C,A
+  0051 FD09    	ADD	IY,BC
+  0053 FD5E00  	LD	E,(IY)
+  0056 FD5601  	LD	D,(IY+01 .BF_ENE)
+  0059 FD4E02  	LD	C,(IY+02 .BF_PAS)
+  005C FD4603  	LD	B,(IY+03 .BF_CLR)
+  005F D9      	EXX	
+  0060 1680    	LD	D,80
+  0062 21FD1F  	LD	HL,1FFD
+  0065 72      	LD	(HL),D
+  0066 DD36002B	LD	(IX),2B .OBJ_FMH1
+  006A 1E2A    	LD	E,2A .OBJ_FMH0
+  006C FD4E04  	LD	C,(IY+04 .KY_SL)
+  006F DD7201  	LD	(IX+01 .BF_ENE),D
+  0072 3600    	LD	(HL),00 .BF_KEEP
+  0074 D9      	EXX	
+  0075 2600    	LD	H,00 .BF_KEEP
+  0077 1A      	LD	A,(DE)
+  0078 E6F0    	AND	F0
+  007A 0F      	RRCA	
+  007B 0F      	RRCA	
+  007C 0F      	RRCA	
+  007D 0F      	RRCA	
+  007E C622    	ADD	A,22 .OBJ_HPOS_S
+  0080 6F      	LD	L,A
+  0081 7E      	LD	A,(HL)
+  0082 D9      	EXX	
+  0083 82      	ADD	A,D
+  0084 57      	LD	D,A
+  0085 75      	LD	(HL),L
+  0086 DD7300  	LD	(IX),E
+  0089 DD7201  	LD	(IX+01 .BF_ENE),D
+  008C 74      	LD	(HL),H
+  008D 41      	LD	B,C
+  008E 10FE    	DJNZ	008E
+CAREA_R:
+  0090 D9      	EXX	
+  0091 1A      	LD	A,(DE)
+  0092 E60F    	AND	0F .OBJ_SPD
+  0094 C622    	ADD	A,22 .OBJ_HPOS_S
+  0096 6F      	LD	L,A
+  0097 7E      	LD	A,(HL)
+  0098 D9      	EXX	
+  0099 82      	ADD	A,D
+  009A 57      	LD	D,A
+  009B 75      	LD	(HL),L
+  009C DD7300  	LD	(IX),E
+  009F DD7201  	LD	(IX+01 .BF_ENE),D
+  00A2 74      	LD	(HL),H
+  00A3 41      	LD	B,C
+  00A4 10FE    	DJNZ	00A4
+  00A6 D9      	EXX	
+  00A7 3AFF1F  	LD	A,(1FFF)
+  00AA CB7F    	BIT	7,A
+  00AC C23200  	JP	NZ,0032 .OBJ_MCNT
+  00AF 13      	INC	DE
+  00B0 0B      	DEC	BC
+  00B1 79      	LD	A,C
+  00B2 B0      	OR	B
+  00B3 C27700  	JP	NZ,0077
+  00B6 C33200  	JP	0032 .OBJ_MCNT
+  00B9 118896  	LD	DE,9688
+  00BC 217869  	LD	HL,6978
+VDP_CMD:
+  00BF 0E2A    	LD	C,2A .OBJ_FMH0
+DLIM_OD:
+  00C1 1A      	LD	A,(DE)
+  00C2 DD7100  	LD	(IX),C
+  00C5 DD7701  	LD	(IX+01 .BF_ENE),A
+  00C8 060B    	LD	B,0B .OBJ_POS
+  00CA 10FE    	DJNZ	00CA
+  00CC 13      	INC	DE
+  00CD 2B      	DEC	HL
+  00CE 7D      	LD	A,L
+  00CF B4      	OR	H
+CAREA_D:
+  00D0 C2C100  	JP	NZ,00C1 .DLIM_OD
+  00D3 C33200  	JP	0032 .OBJ_MCNT
+  00D6 EE00    	XOR	00 .BF_KEEP
+DLIM_OR:
+  00D8 52      	LD	D,D
+  00D9 03      	INC	BC
+  00DA 17      	RLA	
+  00DB 00      	NOP	
+  00DC 00      	NOP	
+  00DD 00      	NOP	
+  00DE 40      	LD	B,B
+  00DF 04      	INC	B
+DLIM_IR:
+  00E0 70      	LD	(HL),B
+  00E1 07      	RLCA	
+MAIN_LOOP:
+  00E2 010000  	LD	BC,0000 .BF_KEEP
+  00E5 00      	NOP	
+  00E6 B0      	OR	B
+  00E7 0B      	DEC	BC
+  00E8 1610    	LD	D,10 .OBJ_KICK
+  00EA 1B      	DEC	DE
+  00EB 00      	NOP	
+  00EC 00      	NOP	
+  00ED 00      	NOP	
+  00EE 90      	SUB	B
+  00EF 00      	NOP	
+  00F0 00      	NOP	
+  00F1 00      	NOP	
+  00F2 00      	NOP	
+  00F3 00      	NOP	
+  00F4 00      	NOP	
+  00F5 00      	NOP	
+  00F6 00      	NOP	
+  00F7 00      	NOP	
+  00F8 00      	NOP	
+  00F9 010091  	LD	BC,9100
+  00FC 3B      	DEC	SP
+  00FD C7      	RST	00 .BF_KEEP
+  00FE FD      	???
+  00FF 52      	LD	D,D
+EX_TBL:
+  0100 DD      	???
+  0101 53      	LD	D,E
+  0102 BF      	CP	A
+  0103 7D      	LD	A,L
+  0104 0F      	RRCA	
+  0105 76      	HALT	
+  0106 ED      	???
+  0107 7E      	LD	A,(HL)
+  0108 FE8D    	CP	8D
+  010A 64      	LD	H,H
+  010B EE77    	XOR	77
+  010D E9      	JP	(HL)
+  010E 6E      	LD	L,(HL)
+  010F 65      	LD	H,L
+CENAREA_P1:
+  0110 3D      	DEC	A
+  0111 54      	LD	D,H
+  0112 2D      	DEC	L
+  0113 50      	LD	D,B
+  0114 00      	NOP	
+  0115 00      	NOP	
+  0116 00      	NOP	
+  0117 0D      	DEC	C
+  0118 4B      	LD	C,E
+  0119 2EED    	LD	L,ED
+  011B C4FD5D  	CALL	NZ,5DFD
+  011E DD      	???
+  011F ECCB90  	CALL	PE,90CB
+  0122 00      	NOP	
+  0123 00      	NOP	
+  0124 4A      	LD	C,D
+  0125 B2      	OR	D
+  0126 59      	LD	E,C
+  0127 B3      	OR	E
+  0128 4C      	LD	C,H
+  0129 3244BA  	LD	(BA44),A
+  012C 43      	LD	B,E
+  012D 44      	LD	B,H
+  012E 49      	LD	C,C
+  012F 51      	LD	D,C
+SAREA_P1:
+  0130 44      	LD	B,H
+  0131 34      	INC	(HL)
+  0132 53      	LD	D,E
+  0133 42      	LD	B,D
+  0134 44      	LD	B,H
+  0135 43      	LD	B,E
+  0136 44      	LD	B,H
+  0137 42      	LD	B,D
+  0138 43      	LD	B,E
+  0139 24      	INC	H
+  013A 34      	INC	(HL)
+  013B 2B      	DEC	HL
+  013C 43      	LD	B,E
+  013D 19      	ADD	HL,DE
+  013E 3B      	DEC	SP
+  013F 3A4C03  	LD	A,(034C)
+  0142 BB      	CP	E
+  0143 2C      	INC	L
+  0144 1B      	DEC	DE
+  0145 BB      	CP	E
+  0146 AB      	XOR	E
+  0147 BB      	CP	E
+  0148 CBAB    	RES	5,E
+  014A CBBC    	RES	7,H
+  014C CBBC    	RES	7,H
+  014E BC      	CP	H
+  014F BC      	CP	H
+  0150 BB      	CP	E
+  0151 BC      	CP	H
+  0152 CACABB  	JP	Z,BBCA
+  0155 BC      	CP	H
+  0156 B9      	CP	C
+  0157 AB      	XOR	E
+  0158 BB      	CP	E
+  0159 0A      	LD	A,(BC)
+  015A B9      	CP	C
+  015B 0A      	LD	A,(BC)
+  015C 19      	ADD	HL,DE
+  015D 0A      	LD	A,(BC)
+  015E 320033  	LD	(3300),A
+  0161 02      	LD	(BC),A
+  0162 322333  	LD	(3323),A
+  0165 33      	INC	SP
+  0166 13      	INC	DE
+  0167 33      	INC	SP
+  0168 33      	INC	SP
+  0169 33      	INC	SP
+  016A 33      	INC	SP
+  016B 33      	INC	SP
+  016C 23      	INC	HL
+  016D 32343B  	LD	(3B34),A
+  0170 24      	INC	H
+  0171 23      	INC	HL
+  0172 222132  	LD	(3221),HL
+  0175 111221  	LD	DE,2112
+  0178 110903  	LD	DE,0309
+  017B 9A      	SBC	A,D
+  017C A2      	AND	D
+  017D 2A9A10  	LD	HL,(109A)
+SPOS_H1:
+  0180 0A      	LD	A,(BC)
+  0181 A0      	AND	B
+  0182 09      	ADD	HL,BC
+  0183 A9      	XOR	C
+  0184 AB      	XOR	E
+  0185 09      	ADD	HL,BC
+  0186 0B      	DEC	BC
+  0187 AA      	XOR	D
+  0188 9B      	SBC	A,E
+  0189 2ABA10  	LD	HL,(10BA)
+  018C BA      	CP	D
+  018D 01CA3A  	LD	BC,3ACA
+  0190 09      	ADD	HL,BC
+  0191 AA      	XOR	D
+  0192 02      	LD	(BC),A
+  0193 A9      	XOR	C
+  0194 90      	SUB	B
+  0195 92      	SUB	D
+  0196 A0      	AND	B
+  0197 20A0    	JR	NZ,0139
+  0199 1A      	LD	A,(DE)
+  019A 21A2B2  	LD	HL,B2A2
+  019D 13      	INC	DE
+  019E BA      	CP	D
+  019F 3A12B9  	LD	A,(B912)
+  01A2 93      	SUB	E
+  01A3 AA      	XOR	D
+  01A4 00      	NOP	
+  01A5 9A      	SBC	A,D
+  01A6 00      	NOP	
+  01A7 B2      	OR	D
+  01A8 AA      	XOR	D
+  01A9 29      	ADD	HL,HL
+  01AA B1      	OR	C
+  01AB AB      	XOR	E
+  01AC 01A9AB  	LD	BC,ABA9
+  01AF 31BC22  	LD	SP,22BC
+  01B2 09      	ADD	HL,BC
+  01B3 20BA    	JR	NZ,016F
+  01B5 42      	LD	B,D
+  01B6 B1      	OR	C
+  01B7 211023  	LD	HL,2310
+  01BA B0      	OR	B
+  01BB 43      	LD	B,E
+  01BC AB      	XOR	E
+  01BD 324A2B  	LD	(2B4A),A
+  01C0 43      	LD	B,E
+  01C1 3C      	INC	A
+  01C2 34      	INC	(HL)
+  01C3 2A4090  	LD	HL,(9040)
+  01C6 4A      	LD	C,D
+  01C7 2203A2  	LD	(A203),HL
+  01CA 11A3A0  	LD	DE,A0A3
+  01CD A3      	AND	E
+  01CE 2B      	DEC	HL
+  01CF C31000  	JP	0010 .OBJ_KICK
+  01D2 AB      	XOR	E
+  01D3 21B920  	LD	HL,20B9
+  01D6 AA      	XOR	D
+  01D7 2AB39B  	LD	HL,(9BB3)
+  01DA B2      	OR	D
+  01DB 3B      	DEC	SP
+  01DC B0      	OR	B
+  01DD 9B      	SBC	A,E
+  01DE 90      	SUB	B
+  01DF 2B      	DEC	HL
+  01E0 C9      	RET	
+  01E1 4B      	LD	C,E
+  01E2 B9      	CP	C
+  01E3 1A      	LD	A,(DE)
+  01E4 90      	SUB	B
+  01E5 1A      	LD	A,(DE)
+  01E6 A0      	AND	B
+  01E7 39      	ADD	HL,SP
+  01E8 B2      	OR	D
+  01E9 00      	NOP	
+  01EA B2      	OR	D
+  01EB 22CA49  	LD	(49CA),HL
+  01EE B9      	CP	C
+  01EF B0      	OR	B
+  01F0 29      	ADD	HL,HL
+  01F1 AA      	XOR	D
+  01F2 22A912  	LD	(12A9),HL
+  01F5 12      	LD	(DE),A
+  01F6 210B4A  	LD	HL,4A0B
+  01F9 22A031  	LD	(31A0),HL
+  01FC 010922  	LD	BC,2209
+  01FF 13      	INC	DE
+  0200 9A      	SBC	A,D
+  0201 03      	INC	BC
+  0202 29      	ADD	HL,HL
+  0203 92      	SUB	D
+  0204 3B      	DEC	SP
+  0205 A2      	AND	D
+  0206 3AA2A9  	LD	A,(A9A2)
+  0209 1091    	DJNZ	019C
+  020B 9A      	SBC	A,D
+  020C 30A9    	JR	NC,01B7
+  020E 21B13A  	LD	HL,3AB1
+  0211 AA      	XOR	D
+  0212 301A    	JR	NC,022E
+  0214 90      	SUB	B
+  0215 39      	ADD	HL,SP
+  0216 19      	ADD	HL,DE
+  0217 3A9220  	LD	A,(2092)
+  021A 210001  	LD	HL,0100 .EX_TBL
+  021D A2      	AND	D
+  021E 3B      	DEC	SP
+  021F 0A      	LD	A,(BC)
+  0220 2091    	JR	NZ,01B3
+  0222 9A      	SBC	A,D
+  0223 99      	SBC	A,C
+  0224 1B      	DEC	DE
+  0225 02      	LD	(BC),A
+  0226 A9      	XOR	C
+  0227 90      	SUB	B
+  0228 01AA12  	LD	BC,12AA
+  022B A9      	XOR	C
+  022C 99      	SBC	A,C
+  022D 2B      	DEC	HL
+  022E 21BA11  	LD	HL,11BA
+  0231 9B      	SBC	A,E
+  0232 A2      	AND	D
+  0233 0B      	DEC	BC
+  0234 12      	LD	(DE),A
+  0235 AA      	XOR	D
+  0236 A3      	AND	E
+  0237 0A      	LD	A,(BC)
+  0238 2A0291  	LD	HL,(9102)
+  023B A1      	AND	C
+  023C 2AA20A  	LD	HL,(0AA2)
+  023F 22A922  	LD	(22A9),HL
+  0242 A3      	AND	E
+  0243 00      	NOP	
+  0244 00      	NOP	
+  0245 229900  	LD	(0099),HL
+  0248 29      	ADD	HL,HL
+  0249 1B      	DEC	DE
+  024A 23      	INC	HL
+  024B B1      	OR	C
+  024C A3      	AND	E
+  024D B2      	OR	D
+  024E 2A221A  	LD	HL,(1A22)
+  0251 13      	INC	DE
+  0252 A1      	AND	C
+  0253 2011    	JR	NZ,0266
+  0255 A1      	AND	C
+  0256 92      	SUB	D
+  0257 90      	SUB	B
+  0258 93      	SUB	E
+  0259 AB      	XOR	E
+  025A 24      	INC	H
+  025B BA      	CP	D
+  025C A3      	AND	E
+  025D 0A      	LD	A,(BC)
+  025E 31A11A  	LD	SP,1AA1
+  0261 2A92A0  	LD	HL,(A092)
+  0264 09      	ADD	HL,BC
+  0265 9A      	SBC	A,D
+  0266 A4      	AND	H
+  0267 BB      	CP	E
+  0268 B3      	OR	E
+  0269 23      	INC	HL
+  026A B2      	OR	D
+  026B A2      	AND	D
+  026C 19      	ADD	HL,DE
+  026D B2      	OR	D
+  026E 3AA10A  	LD	A,(0AA1)
+  0271 A0      	AND	B
+  0272 3B      	DEC	SP
+  0273 AA      	XOR	D
+  0274 19      	ADD	HL,DE
+  0275 0A      	LD	A,(BC)
+  0276 B2      	OR	D
+  0277 0A      	LD	A,(BC)
+  0278 A9      	XOR	C
+  0279 04      	INC	B
+  027A CB      	???
+  027B 33      	INC	SP
+  027C BA      	CP	D
+  027D 00      	NOP	
+  027E 93      	SUB	E
+  027F 9A      	SBC	A,D
+  0280 A2      	AND	D
+  0281 29      	ADD	HL,HL
+  0282 92      	SUB	D
+  0283 0A      	LD	A,(BC)
+  0284 30A9    	JR	NC,022F
+  0286 33      	INC	SP
+  0287 C339A3  	JP	A339
+  028A 2B      	DEC	HL
+  028B 02      	LD	(BC),A
+  028C 110092  	LD	DE,9200
+  028F 0A      	LD	A,(BC)
+  0290 21AA32  	LD	HL,32AA
+  0293 B9      	CP	C
+  0294 3B      	DEC	SP
+  0295 20A1    	JR	NZ,0238
+  0297 A2      	AND	D
+  0298 3AC24C  	LD	A,(4CC2)
+  029B A3      	AND	E
+  029C 1A      	LD	A,(DE)
+  029D A3      	AND	E
+  029E 10B2    	DJNZ	0252
+  02A0 29      	ADD	HL,HL
+  02A1 229B12  	LD	(129B),HL
+  02A4 4B      	LD	C,E
+  02A5 B0      	OR	B
+  02A6 32020A  	LD	(0A02),A
+  02A9 33      	INC	SP
+  02AA 99      	SBC	A,C
+  02AB 93      	SUB	E
+  02AC 31B002  	LD	SP,02B0
+  02AF 13      	INC	DE
+  02B0 B0      	OR	B
+  02B1 00      	NOP	
+  02B2 A9      	XOR	C
+  02B3 90      	SUB	B
+MAIN_LOOP_TBL:
+  02B4 0B      	DEC	BC
+  02B5 09      	ADD	HL,BC
+  02B6 09      	ADD	HL,BC
+  02B7 1C      	INC	E
+  02B8 A3      	AND	E
+  02B9 2AAA92  	LD	HL,(92AA)
+  02BC A0      	AND	B
+  02BD 2AA022  	LD	HL,(22A0)
+  02C0 AB      	XOR	E
+  02C1 12      	LD	(DE),A
+  02C2 AB      	XOR	E
+  02C3 21AA2B  	LD	HL,2BAA
+  02C6 101A    	DJNZ	02E2
+  02C8 99      	SBC	A,C
+  02C9 19      	ADD	HL,DE
+  02CA 0A      	LD	A,(BC)
+  02CB 19      	ADD	HL,DE
+  02CC 91      	SUB	C
+  02CD A2      	AND	D
+  02CE 1A      	LD	A,(DE)
+  02CF 9A      	SBC	A,D
+  02D0 2011    	JR	NZ,02E3
+  02D2 A0      	AND	B
+  02D3 A2      	AND	D
+  02D4 3B      	DEC	SP
+  02D5 12      	LD	(DE),A
+  02D6 0A      	LD	A,(BC)
+  02D7 22A111  	LD	(11A1),HL
+  02DA A2      	AND	D
+  02DB 29      	ADD	HL,HL
+  02DC 1022    	DJNZ	0300
+  02DE A1      	AND	C
+  02DF 39      	ADD	HL,SP
+  02E0 0111A1  	LD	BC,A111
+  02E3 39      	ADD	HL,SP
+  02E4 2A331B  	LD	HL,(1B33)
+  02E7 33      	INC	SP
+  02E8 0A      	LD	A,(BC)
+  02E9 3292A1  	LD	(A192),A
+  02EC 09      	ADD	HL,BC
+  02ED A2      	AND	D
+  02EE 99      	SBC	A,C
+  02EF 90      	SUB	B
+INTRRUPT:
+  02F0 BA      	CP	D
+  02F1 03      	INC	BC
+  02F2 9B      	SBC	A,E
+  02F3 A2      	AND	D
+  02F4 A2      	AND	D
+  02F5 3B      	DEC	SP
+  02F6 92      	SUB	D
+  02F7 3B      	DEC	SP
+  02F8 A3      	AND	E
+  02F9 3B      	DEC	SP
+  02FA A2      	AND	D
+  02FB 9B      	SBC	A,E
+  02FC 02      	LD	(BC),A
+  02FD AB      	XOR	E
+  02FE 10B0    	DJNZ	02B0
+  0300 09      	ADD	HL,BC
+  0301 92      	SUB	D
+  0302 90      	SUB	B
+  0303 A2      	AND	D
+  0304 20C3    	JR	NZ,02C9
+  0306 3000    	JR	NC,0308
+  0308 B9      	CP	C
+  0309 91      	SUB	C
+  030A 2AB11A  	LD	HL,(1AB1)
+  030D B2      	OR	D
+  030E 29      	ADD	HL,HL
+  030F A3      	AND	E
+  0310 AA      	XOR	D
+  0311 31A000  	LD	SP,00A0
+  0314 0192A9  	LD	BC,A992
+  0317 13      	INC	DE
+  0318 AA      	XOR	D
+  0319 02      	LD	(BC),A
+  031A 09      	ADD	HL,BC
+  031B 11AA22  	LD	DE,22AA
+  031E 99      	SBC	A,C
+  031F 19      	ADD	HL,DE
+  0320 0120A1  	LD	BC,A120
+INT_JP_TBL:
+  0323 12      	LD	(DE),A
+  0324 A0      	AND	B
+  0325 99      	SBC	A,C
+  0326 12      	LD	(DE),A
+  0327 AA      	XOR	D
+  0328 12      	LD	(DE),A
+  0329 1A      	LD	A,(DE)
+  032A A3      	AND	E
+  032B 00      	NOP	
+  032C 2002    	JR	NZ,0330 .SAREA_P2
+  032E 12      	LD	(DE),A
+  032F 29      	ADD	HL,HL
+SAREA_P2:
+  0330 93      	SUB	E
+  0331 12      	LD	(DE),A
+  0332 010102  	LD	BC,0201
+  0335 2A0111  	LD	HL,(1101)
+  0338 9A      	SBC	A,D
+  0339 1A      	LD	A,(DE)
+  033A 202A    	JR	NZ,0366
+  033C 90      	SUB	B
+INT_NORMAL:
+  033D 09      	ADD	HL,BC
+  033E 00      	NOP	
+  033F 90      	SUB	B
+  0340 A1      	AND	C
+  0341 9A      	SBC	A,D
+  0342 91      	SUB	C
+  0343 A2      	AND	D
+  0344 A9      	XOR	C
+  0345 A0      	AND	B
+  0346 19      	ADD	HL,DE
+  0347 A1      	AND	C
+  0348 0A      	LD	A,(BC)
+  0349 91      	SUB	C
+  034A 9A      	SBC	A,D
+  034B 00      	NOP	
+  034C 2AAA2A  	LD	HL,(2AAA .GFC_W01_TOUT)
+  034F 99      	SBC	A,C
+CENAREA_P2:
+  0350 0A      	LD	A,(BC)
+  0351 02      	LD	(BC),A
+  0352 A0      	AND	B
+  0353 91      	SUB	C
+  0354 09      	ADD	HL,BC
+  0355 019092  	LD	BC,9290
+  0358 09      	ADD	HL,BC
+  0359 19      	ADD	HL,DE
+  035A 00      	NOP	
+  035B 19      	ADD	HL,DE
+  035C 0110A1  	LD	BC,A110
+  035F 00      	NOP	
+  0360 02      	LD	(BC),A
+  0361 0A      	LD	A,(BC)
+  0362 1000    	DJNZ	0364
+  0364 19      	ADD	HL,DE
+  0365 010910  	LD	BC,1009
+  0368 21A121  	LD	HL,21A1
+  036B 110011  	LD	DE,1100
+  036E 2001    	JR	NZ,0371
+  0370 02      	LD	(BC),A
+  0371 00      	NOP	
+  0372 119119  	LD	DE,1991 .PC_MES00
+  0375 110010  	LD	DE,1000
+  0378 010000  	LD	BC,0000 .BF_KEEP
+  037B 1090    	DJNZ	030D
+  037D 00      	NOP	
+  037E 91      	SUB	C
+  037F 91      	SUB	C
+INT_GAME:
+  0380 90      	SUB	B
+  0381 00      	NOP	
+  0382 00      	NOP	
+  0383 99      	SBC	A,C
+  0384 1009    	DJNZ	038F
+  0386 99      	SBC	A,C
+  0387 00      	NOP	
+  0388 99      	SBC	A,C
+  0389 1A      	LD	A,(DE)
+  038A 90      	SUB	B
+  038B 09      	ADD	HL,BC
+  038C 90      	SUB	B
+  038D 09      	ADD	HL,BC
+  038E 00      	NOP	
+  038F 91      	SUB	C
+  0390 09      	ADD	HL,BC
+  0391 00      	NOP	
+  0392 00      	NOP	
+  0393 90      	SUB	B
+  0394 00      	NOP	
+  0395 00      	NOP	
+  0396 09      	ADD	HL,BC
+  0397 19      	ADD	HL,DE
+  0398 010991  	LD	BC,9109
+  039B 01A000  	LD	BC,00A0
+  039E 00      	NOP	
+  039F 90      	SUB	B
+  03A0 90      	SUB	B
+  03A1 09      	ADD	HL,BC
+  03A2 00      	NOP	
+  03A3 91      	SUB	C
+  03A4 90      	SUB	B
+  03A5 1091    	DJNZ	0338
+  03A7 09      	ADD	HL,BC
+  03A8 1000    	DJNZ	03AA
+  03AA 00      	NOP	
+  03AB 00      	NOP	
+  03AC 019000  	LD	BC,0090 .CAREA_R
+  03AF 00      	NOP	
+  03B0 1000    	DJNZ	03B2
+  03B2 29      	ADD	HL,HL
+  03B3 1010    	DJNZ	03C5
+  03B5 010010  	LD	BC,1000
+  03B8 010010  	LD	BC,1000
+  03BB 010010  	LD	BC,1000
+  03BE 1001    	DJNZ	03C1
+  03C0 00      	NOP	
+  03C1 010000  	LD	BC,0000 .BF_KEEP
+  03C4 00      	NOP	
+  03C5 00      	NOP	
+  03C6 00      	NOP	
+  03C7 00      	NOP	
+  03C8 00      	NOP	
+  03C9 00      	NOP	
+  03CA 09      	ADD	HL,BC
+  03CB 010900  	LD	BC,0009
+  03CE 00      	NOP	
+  03CF 00      	NOP	
+  03D0 09      	ADD	HL,BC
+  03D1 00      	NOP	
+  03D2 19      	ADD	HL,DE
+  03D3 00      	NOP	
+  03D4 00      	NOP	
+  03D5 09      	ADD	HL,BC
+  03D6 19      	ADD	HL,DE
+  03D7 00      	NOP	
+SPOS_V1:
+  03D8 00      	NOP	
+  03D9 91      	SUB	C
+  03DA 90      	SUB	B
+  03DB 00      	NOP	
+  03DC 90      	SUB	B
+  03DD 00      	NOP	
+  03DE 09      	ADD	HL,BC
+  03DF 19      	ADD	HL,DE
+  03E0 00      	NOP	
+  03E1 00      	NOP	
+  03E2 00      	NOP	
+  03E3 90      	SUB	B
+  03E4 00      	NOP	
+  03E5 00      	NOP	
+  03E6 00      	NOP	
+  03E7 90      	SUB	B
+  03E8 00      	NOP	
+  03E9 00      	NOP	
+  03EA 09      	ADD	HL,BC
+  03EB 00      	NOP	
+  03EC 09      	ADD	HL,BC
+  03ED 19      	ADD	HL,DE
+  03EE 00      	NOP	
+  03EF 00      	NOP	
+  03F0 00      	NOP	
+  03F1 00      	NOP	
+  03F2 00      	NOP	
+  03F3 09      	ADD	HL,BC
+  03F4 1091    	DJNZ	0387
+  03F6 00      	NOP	
+  03F7 00      	NOP	
+  03F8 00      	NOP	
+  03F9 010000  	LD	BC,0000 .BF_KEEP
+  03FC 010000  	LD	BC,0000 .BF_KEEP
+  03FF 010000  	LD	BC,0000 .BF_KEEP
+  0402 00      	NOP	
+  0403 1000    	DJNZ	0405
+  0405 00      	NOP	
+  0406 00      	NOP	
+  0407 1000    	DJNZ	0409
+  0409 019100  	LD	BC,0091
+  040C 00      	NOP	
+  040D 00      	NOP	
+  040E 1091    	DJNZ	03A1
+  0410 00      	NOP	
+  0411 00      	NOP	
+  0412 00      	NOP	
+  0413 00      	NOP	
+  0414 00      	NOP	
+  0415 00      	NOP	
+  0416 00      	NOP	
+  0417 00      	NOP	
+  0418 00      	NOP	
+  0419 00      	NOP	
+  041A 00      	NOP	
+  041B 00      	NOP	
+  041C 00      	NOP	
+  041D 00      	NOP	
+  041E 09      	ADD	HL,BC
+  041F 00      	NOP	
+  0420 00      	NOP	
+  0421 00      	NOP	
+  0422 00      	NOP	
+  0423 09      	ADD	HL,BC
+  0424 00      	NOP	
+INT_LINK:
+  0425 00      	NOP	
+  0426 09      	ADD	HL,BC
+  0427 00      	NOP	
+  0428 00      	NOP	
+  0429 90      	SUB	B
+  042A 00      	NOP	
+INT_SPWAIT:
+  042B 00      	NOP	
+  042C 00      	NOP	
+  042D 90      	SUB	B
+  042E 00      	NOP	
+  042F 00      	NOP	
+  0430 00      	NOP	
+  0431 09      	ADD	HL,BC
+  0432 00      	NOP	
+  0433 00      	NOP	
+  0434 00      	NOP	
+  0435 00      	NOP	
+  0436 00      	NOP	
+  0437 00      	NOP	
+  0438 00      	NOP	
+  0439 00      	NOP	
+INT_DUMMY:
+  043A 00      	NOP	
+  043B 00      	NOP	
+  043C 019100  	LD	BC,0091
+  043F 00      	NOP	
+  0440 9A      	SBC	A,D
+  0441 19      	ADD	HL,DE
+VINT:
+  0442 A9      	XOR	C
+  0443 BD      	CP	L
+  0444 EED6    	XOR	D6
+  0446 56      	LD	D,(HL)
+  0447 55      	LD	D,L
+  0448 56      	LD	D,(HL)
+  0449 7F      	LD	A,A
+  044A 47      	LD	B,A
+  044B 1F      	RRA	
+  044C 2E7D    	LD	L,7D
+  044E 2D      	DEC	L
+  044F DD      	???
+  0450 ED      	???
+  0451 CDDAD5  	CALL	D5DA
+  0454 5F      	LD	E,A
+  0455 D7      	RST	10 .OBJ_KICK
+  0456 F277FD  	JP	P,FD77
+  0459 84      	ADD	A,H
+  045A FF      	RST	38
+  045B 66      	LD	H,(HL)
+  045C 6E      	LD	L,(HL)
+  045D D7      	RST	10 .OBJ_KICK
+  045E FF      	RST	38
+  045F 56      	LD	D,(HL)
+  0460 6D      	LD	L,L
+  0461 D6F5    	SUB	F5
+  0463 66      	LD	H,(HL)
+  0464 E5      	PUSH	HL
+  0465 46      	LD	B,(HL)
+  0466 AE      	XOR	(HL)
+  0467 6C      	LD	L,H
+  0468 D6F6    	SUB	F6
+  046A 5E      	LD	E,(HL)
+  046B 64      	LD	H,H
+  046C E3      	EX	(SP),HL
+  046D 47      	LD	B,A
+  046E 58      	LD	E,B
+  046F 25      	DEC	H
+  0470 7D      	LD	A,L
+  0471 C634    	ADD	A,34 .OBJ_FMH
+  0473 3D      	DEC	A
+  0474 EF      	RST	28 .HL_WORD
+  0475 71      	LD	(HL),C
+  0476 0C      	INC	C
+  0477 DC0D4D  	CALL	C,4D0D
+  047A BC      	CP	H
+  047B B1      	OR	C
+  047C AA      	XOR	D
+  047D 02      	LD	(BC),A
+  047E 90      	SUB	B
+  047F 10AC    	DJNZ	042D
+  0481 EEC3    	XOR	C3
+  0483 55      	LD	D,L
+  0484 54      	LD	D,H
+  0485 55      	LD	D,L
+  0486 55      	LD	D,L
+  0487 51      	LD	D,C
+  0488 43      	LD	B,E
+  0489 34      	INC	(HL)
+  048A 04      	INC	B
+  048B 56      	LD	D,(HL)
+  048C 54      	LD	D,H
+  048D ED      	???
+  048E DEDD    	SBC	A,DD
+  0490 EE47    	XOR	47
+  0492 ED72    	SBC	HL,SP
+  0494 E5      	PUSH	HL
+  0495 6C      	LD	L,H
+EDIT_SAVE:
+  0496 E66E    	AND	6E
+  0498 49      	LD	C,C
+  0499 2E75    	LD	L,75
+  049B AD      	XOR	L
+  049C DE1D    	SBC	A,1D .OBJ_POS2
+  049E CCBCCC  	CALL	Z,CCBC
+  04A1 E45DDE  	CALL	PO,DE5D
+  04A4 67      	LD	H,A
+  04A5 5E      	LD	E,(HL)
+  04A6 CBE5    	SET	4,L
+  04A8 64      	LD	H,H
+  04A9 C453EB  	CALL	NZ,EB53
+  04AC 66      	LD	H,(HL)
+  04AD EA47DF  	JP	PE,DF47
+  04B0 56      	LD	D,(HL)
+  04B1 DE42    	SBC	A,42
+  04B3 53      	LD	D,E
+  04B4 45      	LD	B,L
+  04B5 65      	LD	H,L
+  04B6 E3      	EX	(SP),HL
+  04B7 66      	LD	H,(HL)
+  04B8 CDE4DD  	CALL	DDE4
+  04BB DD      	???
+  04BC DE4C    	SBC	A,4C
+  04BE D5      	PUSH	DE
+  04BF 4D      	LD	C,L
+  04C0 E5      	PUSH	HL
+  04C1 DED4    	SBC	A,D4
+  04C3 67      	LD	H,A
+  04C4 53      	LD	D,E
+  04C5 6C      	LD	L,H
+  04C6 6C      	LD	L,H
+  04C7 6A      	LD	L,D
+  04C8 FC4ED4  	CALL	M,D44E
+  04CB 4E      	LD	C,(HL)
+  04CC DB73    	IN	A,(73)
+  04CE E46D46  	CALL	PO,466D
+  04D1 45      	LD	B,L
+TRANSEND:
+  04D2 A3      	AND	E
+  04D3 4E      	LD	C,(HL)
+  04D4 3D      	DEC	A
+  04D5 49      	LD	C,C
+  04D6 14      	INC	D
+  04D7 B5      	OR	L
+  04D8 E5      	PUSH	HL
+  04D9 BD      	CP	L
+  04DA DEBE    	SBC	A,BE
+  04DC 46      	LD	B,(HL)
+MEMBER_TRAN:
+  04DD 53      	LD	D,E
+  04DE 65      	LD	H,L
+  04DF 5C      	LD	E,H
+  04E0 EC6CDD  	CALL	PE,DD6C
+  04E3 5C      	LD	E,H
+  04E4 ED      	???
+  04E5 6C      	LD	L,H
+  04E6 DE66    	SBC	A,66
+  04E8 4D      	LD	C,L
+  04E9 ED4D    	RETI	
+  04EB C5      	PUSH	BC
+  04EC 55      	LD	D,L
+  04ED 43      	LD	B,E
+  04EE ED      	???
+  04EF 5D      	LD	E,L
+  04F0 66      	LD	H,(HL)
+  04F1 CD3054  	CALL	5430
+  04F4 44      	LD	B,H
+  04F5 45      	LD	B,L
+  04F6 C5      	PUSH	BC
+  04F7 54      	LD	D,H
+  04F8 4E      	LD	C,(HL)
+  04F9 06ED    	LD	B,ED
+  04FB D5      	PUSH	DE
+  04FC 5E      	LD	E,(HL)
+  04FD ED      	???
+  04FE 6D      	LD	L,L
+  04FF EC6155  	CALL	PE,5561
+  0502 6B      	LD	L,E
+  0503 4A      	LD	C,D
+  0504 AE      	XOR	(HL)
+  0505 D454EC  	CALL	NC,EC54
+  0508 3B      	DEC	SP
+  0509 BD      	CP	L
+  050A C6DD    	ADD	A,DD
+  050C DBE3    	IN	A,(E3)
+  050E 4C      	LD	C,H
+  050F 52      	LD	D,D
+  0510 56      	LD	D,(HL)
+  0511 5D      	LD	E,L
+  0512 55      	LD	D,L
+  0513 57      	LD	D,A
+  0514 3ED4    	LD	A,D4
+  0516 0C      	INC	C
+  0517 CECD    	ADC	A,CD
+  0519 DB52    	IN	A,(52)
+  051B DD      	???
+  051C BB      	CP	E
+  051D 25      	DEC	H
+  051E 7D      	LD	A,L
+  051F DC5C55  	CALL	C,555C
+  0522 D66E    	SUB	6E
+  0524 C5      	PUSH	BC
+  0525 16DE    	LD	D,DE
+  0527 D5      	PUSH	DE
+  0528 D1      	POP	DE
+  0529 E5      	PUSH	HL
+  052A 5E      	LD	E,(HL)
+  052B C4E4BC  	CALL	NZ,BCE4
+  052E 75      	LD	(HL),L
+  052F 6D      	LD	L,L
+  0530 E26EBA  	JP	PO,BA6E
+  0533 E414B4  	CALL	PO,B414
+  0536 DCE45D  	CALL	C,5DE4
+  0539 C63D    	ADD	A,3D .OBJ_KEY2
+  053B 56      	LD	D,(HL)
+  053C 69      	LD	L,C
+  053D 14      	INC	D
+  053E 6B      	LD	L,E
+  053F DE64    	SBC	A,64
+  0541 ECCEDD  	CALL	PE,DDCE
+  0544 F7      	RST	30 .OBJ_DASH
+  0545 54      	LD	D,H
+  0546 CE7C    	ADC	A,7C
+  0548 E7      	RST	20 .DLIM_IL
+  0549 CBCE    	SET	1,(HL)
+  054B B5      	OR	L
+  054C A7      	AND	A
+  054D DD66ED  	LD	H,(IX-13 .OBJ_PCNT)
+  0550 C6EE    	ADD	A,EE
+  0552 DD34BC  	INC	(IX-44)
+  0555 DD56EA  	LD	D,(IX-16 .OBJ_PTBL)
+  0558 6C      	LD	L,H
+  0559 55      	LD	D,L
+  055A C5      	PUSH	BC
+  055B 5E      	LD	E,(HL)
+  055C 64      	LD	H,H
+  055D DD      	???
+  055E CD465D  	CALL	5D46
+  0561 55      	LD	D,L
+  0562 5C      	LD	E,H
+  0563 ED      	???
+  0564 36E4    	LD	(HL),E4
+  0566 4E      	LD	C,(HL)
+  0567 BD      	CP	L
+  0568 52      	LD	D,D
+  0569 BD      	CP	L
+  056A 4C      	LD	C,H
+  056B C37EEA  	JP	EA7E
+  056E 43      	LD	B,E
+  056F 6D      	LD	L,L
+  0570 2D      	DEC	L
+  0571 46      	LD	B,(HL)
+  0572 DD      	???
+  0573 65      	LD	H,L
+  0574 BB      	CP	E
+  0575 4A      	LD	C,D
+  0576 D4AEBD  	CALL	NC,BDAE
+  0579 4B      	LD	C,E
+  057A ED      	???
+  057B 4C      	LD	C,H
+  057C 35      	DEC	(HL)
+  057D 6B      	LD	L,E
+  057E C66E    	ADD	A,6E
+  0580 5C      	LD	E,H
+  0581 CE53    	ADC	A,53
+  0583 BD      	CP	L
+  0584 46      	LD	B,(HL)
+ALLTEAM_SET:
+  0585 24      	INC	H
+  0586 C9      	RET	
+  0587 4D      	LD	C,L
+  0588 D5      	PUSH	DE
+  0589 C5      	PUSH	BC
+  058A 4E      	LD	C,(HL)
+  058B 44      	LD	B,H
+  058C 13      	INC	DE
+  058D E5      	PUSH	HL
+  058E 6A      	LD	L,D
+  058F DE4D    	SBC	A,4D
+  0591 46      	LD	B,(HL)
+  0592 CC4EC4  	CALL	Z,C44E
+  0595 35      	DEC	(HL)
+  0596 35      	DEC	(HL)
+  0597 5C      	LD	E,H
+  0598 53      	LD	D,E
+  0599 A4      	AND	H
+  059A 0E3B    	LD	C,3B
+  059C E1      	POP	HL
+  059D 55      	LD	D,L
+  059E 5C      	LD	E,H
+  059F DBD5    	IN	A,(D5)
+  05A1 DD      	???
+  05A2 B5      	OR	L
+  05A3 C5      	PUSH	BC
+  05A4 EA5D6D  	JP	PE,6D5D
+  05A7 62      	LD	H,D
+  05A8 DC565E  	CALL	C,5E56
+  05AB D444CC  	CALL	NC,CC44
+  05AE CA6B1D  	JP	Z,1D6B
+  05B1 D64E    	SUB	4E
+  05B3 4D      	LD	C,L
+  05B4 5C      	LD	E,H
+  05B5 4D      	LD	C,L
+  05B6 25      	DEC	H
+  05B7 6B      	LD	L,E
+  05B8 DC3E3C  	CALL	C,3C3E
+  05BB CA4CEE  	JP	Z,EE4C
+  05BE A5      	AND	L
+  05BF 66      	LD	H,(HL)
+  05C0 5B      	LD	E,E
+  05C1 C2636C  	JP	NZ,6C63
+  05C4 5E      	LD	E,(HL)
+  05C5 D66E    	SUB	6E
+  05C7 DC5EE6  	CALL	C,E65E
+  05CA 4B      	LD	C,E
+  05CB DD      	???
+  05CC C0      	RET	NZ
+  05CD F666    	OR	66
+  05CF EE55    	XOR	55
+  05D1 D5      	PUSH	DE
+  05D2 65      	LD	H,L
+  05D3 C3646E  	JP	6E64
+  05D6 DCCD53  	CALL	C,53CD
+  05D9 BD      	CP	L
+  05DA 4D      	LD	C,L
+  05DB D5      	PUSH	DE
+  05DC 5D      	LD	E,L
+  05DD 4C      	LD	C,H
+  05DE EC5DE6  	CALL	PE,E65D
+  05E1 C5      	PUSH	BC
+  05E2 4B      	LD	C,E
+  05E3 4C      	LD	C,H
+  05E4 36C5    	LD	(HL),C5
+  05E6 D3BC    	OUT	(BC),A
+  05E8 64      	LD	H,H
+  05E9 44      	LD	B,H
+  05EA AE      	XOR	(HL)
+  05EB 5C      	LD	E,H
+  05EC D30B    	OUT	(0B .OBJ_POS),A
+  05EE B4      	OR	H
+  05EF E5      	PUSH	HL
+  05F0 BD      	CP	L
+  05F1 51      	LD	D,C
+  05F2 DC36CD  	CALL	C,CD36
+  05F5 55      	LD	D,L
+  05F6 5D      	LD	E,L
+  05F7 DC4DE3  	CALL	C,E34D
+  05FA 5C      	LD	E,H
+  05FB 45      	LD	B,L
+  05FC 00      	NOP	
+  05FD 1665    	LD	D,65
+  05FF CEC5    	ADC	A,C5
+  0601 43      	LD	B,E
+  0602 D4D34C  	CALL	NC,4CD3
+  0605 EB      	EX	DE,HL
+  0606 2A4D3D  	LD	HL,(3D4D)
+  0609 CCEA56  	CALL	Z,56EA
+  060C 5C      	LD	E,H
+  060D 44      	LD	B,H
+  060E 4B      	LD	C,E
+  060F 66      	LD	H,(HL)
+  0610 23      	INC	HL
+  0611 CDE255  	CALL	55E2
+  0614 EED9    	XOR	D9
+  0616 4A      	LD	C,D
+  0617 2EB4    	LD	L,B4
+  0619 C41D61  	CALL	NZ,611D
+  061C 3056    	JR	NC,0674
+  061E 53      	LD	D,E
+  061F D5      	PUSH	DE
+  0620 34      	INC	(HL)
+  0621 55      	LD	D,L
+  0622 DCC14D  	CALL	C,4DC1
+  0625 4D      	LD	C,L
+  0626 ECDDCC  	CALL	PE,CCDD
+  0629 CE56    	ADC	A,56
+  062B 91      	SUB	C
+  062C 35      	DEC	(HL)
+  062D 6D      	LD	L,L
+  062E 95      	SUB	L
+  062F 6C      	LD	L,H
+  0630 C6D4    	ADD	A,D4
+  0632 42      	LD	B,D
+  0633 AC      	XOR	H
+  0634 BC      	CP	H
+  0635 CDCDA4  	CALL	A4CD
+  0638 DD      	???
+  0639 24      	INC	H
+  063A 56      	LD	D,(HL)
+  063B E9      	JP	(HL)
+  063C 51      	LD	D,C
+  063D 54      	LD	D,H
+  063E BD      	CP	L
+  063F 44      	LD	B,H
+  0640 AC      	XOR	H
+  0641 34      	INC	(HL)
+  0642 CDAD4A  	CALL	4AAD
+  0645 D4A65D  	CALL	NC,5DA6
+  0648 C5      	PUSH	BC
+  0649 D3D4    	OUT	(D4),A
+  064B 44      	LD	B,H
+  064C 44      	LD	B,H
+  064D 4B      	LD	C,E
+  064E BD      	CP	L
+  064F 35      	DEC	(HL)
+  0650 E4E6DB  	CALL	PO,DBE6
+  0653 DD      	???
+  0654 55      	LD	D,L
+  0655 DD      	???
+  0656 AD      	XOR	L
+  0657 66      	LD	H,(HL)
+  0658 CC56E2  	CALL	Z,E256
+  065B 42      	LD	B,D
+  065C 45      	LD	B,L
+  065D 4B      	LD	C,E
+  065E 24      	INC	H
+  065F D0      	RET	NC
+  0660 C25B3D  	JP	NZ,3D5B
+  0663 CD4ECC  	CALL	CC4E
+  0666 2B      	DEC	HL
+  0667 90      	SUB	B
+  0668 DB56    	IN	A,(56)
+  066A 44      	LD	B,H
+  066B D355    	OUT	(55),A
+  066D 33      	INC	SP
+  066E 15      	DEC	D
+  066F BC      	CP	H
+  0670 C34DDE  	JP	DE4D
+  0673 65      	LD	H,L
+  0674 DD      	???
+  0675 C0      	RET	NZ
+  0676 CB24    	SLA	H
+  0678 6C      	LD	L,H
+  0679 DEB7    	SBC	A,B7
+  067B B3      	OR	E
+  067C 1C      	INC	E
+  067D 4D      	LD	C,L
+  067E C5      	PUSH	BC
+  067F 5C      	LD	E,H
+  0680 ED      	???
+  0681 2C      	INC	L
+  0682 29      	ADD	HL,HL
+  0683 D45C35  	CALL	NC,355C
+  0686 35      	DEC	(HL)
+  0687 C5      	PUSH	BC
+  0688 A6      	AND	(HL)
+  0689 54      	LD	D,H
+  068A CDC9E6  	CALL	E6C9
+  068D BD      	CP	L
+  068E CDE54D  	CALL	4DE5
+  0691 33      	INC	SP
+  0692 32CA45  	LD	(45CA),A
+  0695 D44549  	CALL	NC,4945
+  0698 4B      	LD	C,E
+  0699 34      	INC	(HL)
+  069A 25      	DEC	H
+  069B DD      	???
+  069C CCCC5D  	CALL	Z,5DCC
+  069F EB      	EX	DE,HL
+  06A0 64      	LD	H,H
+  06A1 AD      	XOR	L
+  06A2 4C      	LD	C,H
+  06A3 B4      	OR	H
+  06A4 54      	LD	D,H
+  06A5 BB      	CP	E
+  06A6 CC45CD  	CALL	Z,CD45
+  06A9 364C    	LD	(HL),4C
+  06AB 4D      	LD	C,L
+  06AC DA4C35  	JP	C,354C
+  06AF 4E      	LD	C,(HL)
+  06B0 90      	SUB	B
+  06B1 4B      	LD	C,E
+  06B2 DE26    	SBC	A,26 .OBJ_HMOV
+  06B4 64      	LD	H,H
+  06B5 4D      	LD	C,L
+  06B6 3A3B53  	LD	A,(533B)
+  06B9 AA      	XOR	D
+  06BA 42      	LD	B,D
+  06BB CDBD3C  	CALL	3CBD
+  06BE 4A      	LD	C,D
+  06BF CD5C40  	CALL	405C
+  06C2 4B      	LD	C,E
+  06C3 94      	SUB	H
+  06C4 45      	LD	B,L
+  06C5 4D      	LD	C,L
+  06C6 CCDD5D  	CALL	Z,5DDD
+  06C9 D4556D  	CALL	NC,6D55
+  06CC CB52    	BIT	2,D
+  06CE B5      	OR	L
+  06CF 1B      	DEC	DE
+  06D0 3C      	INC	A
+  06D1 53      	LD	D,E
+  06D2 CBCC    	SET	1,H
+  06D4 04      	INC	B
+  06D5 4D      	LD	C,L
+  06D6 DE56    	SBC	A,56
+  06D8 BE      	CP	(HL)
+  06D9 BA      	CP	D
+  06DA CD53B4  	CALL	B453
+  06DD 55      	LD	D,L
+  06DE D0      	RET	NC
+  06DF 46      	LD	B,(HL)
+  06E0 0D      	DEC	C
+  06E1 A3      	AND	E
+  06E2 55      	LD	D,L
+  06E3 45      	LD	B,L
+  06E4 BD      	CP	L
+  06E5 CA325C  	JP	Z,5C32
+  06E8 DEC1    	SBC	A,C1
+  06EA D4B1CC  	CALL	NC,CCB1
+  06ED 51      	LD	D,C
+  06EE C34342  	JP	4243
+  06F1 55      	LD	D,L
+  06F2 CDCD5B  	CALL	5BCD
+  06F5 04      	INC	B
+  06F6 CDC443  	CALL	43C4
+  06F9 B4      	OR	H
+  06FA 6D      	LD	L,L
+  06FB A5      	AND	L
+  06FC DB59    	IN	A,(59)
+  06FE CCB0BC  	CALL	Z,BCB0
+  0701 C5      	PUSH	BC
+  0702 A3      	AND	E
+  0703 4B      	LD	C,E
+  0704 B1      	OR	C
+  0705 B6      	OR	(HL)
+  0706 54      	LD	D,H
+  0707 EC4DCC  	CALL	PE,CC4D
+  070A 56      	LD	D,(HL)
+  070B DC449B  	CALL	C,9B44
+  070E DD      	???
+  070F 50      	LD	D,B
+  0710 DCA4BB  	CALL	C,BBA4
+  0713 34      	INC	(HL)
+  0714 4C      	LD	C,H
+  0715 C4CD6A  	CALL	NZ,6ACD
+  0718 CD24CC  	CALL	CC24
+  071B 46      	LD	B,(HL)
+  071C A4      	AND	H
+  071D C3A5B1  	JP	B1A5
+  0720 D4C334  	CALL	NC,34C3
+  0723 BB      	CP	E
+  0724 CAC44D  	JP	Z,4DC4
+  0727 AC      	XOR	H
+VDP_WAIT:
+  0728 B4      	OR	H
+  0729 3B      	DEC	SP
+  072A 3B      	DEC	SP
+  072B 4B      	LD	C,E
+  072C D5      	PUSH	DE
+  072D 59      	LD	E,C
+  072E C5      	PUSH	BC
+VDP_INIT:
+  072F A2      	AND	D
+  0730 C455DD  	CALL	NZ,DD55
+  0733 4D      	LD	C,L
+  0734 3C      	INC	A
+  0735 CC54DD  	CALL	Z,DD54
+  0738 5A      	LD	E,D
+  0739 C3B234  	JP	34B2
+  073C CD49CA  	CALL	CA49
+  073F D5      	PUSH	DE
+  0740 3B      	DEC	SP
+  0741 63      	LD	H,E
+  0742 C4CB41  	CALL	NZ,41CB
+  0745 AB      	XOR	E
+  0746 A4      	AND	H
+  0747 CDCDA6  	CALL	A6CD
+  074A 4B      	LD	C,E
+  074B 1B      	DEC	DE
+  074C 03      	INC	BC
+  074D 45      	LD	B,L
+  074E 23      	INC	HL
+  074F CB63    	BIT	4,E
+  0751 DD      	???
+  0752 C33DC4  	JP	C43D .PLAYER_CNT
+  0755 DC53DC  	CALL	C,DC53
+  0758 45      	LD	B,L
+  0759 40      	LD	B,B
+  075A 0A      	LD	A,(BC)
+  075B 5B      	LD	E,E
+  075C CC5594  	CALL	Z,9455
+  075F CDC4CD  	CALL	CDC4
+  0762 DA34AA  	JP	C,AA34
+  0765 3B      	DEC	SP
+  0766 50      	LD	D,B
+  0767 B2      	OR	D
+  0768 44      	LD	B,H
+  0769 CE95    	ADC	A,95
+VADRS_SET:
+  076B 5D      	LD	E,L
+  076C C44513  	CALL	NZ,1345
+  076F 4D      	LD	C,L
+  0770 B5      	OR	L
+  0771 AD      	XOR	L
+OUT_OBJ:
+  0772 1C      	INC	E
+  0773 59      	LD	E,C
+  0774 D40354  	CALL	NC,5403
+  0777 C30C42  	JP	420C
+  077A D45DC9  	CALL	NC,C95D
+  077D DC02CB  	CALL	C,CB02 .W_P1_COL
+  0780 CA45B1  	JP	Z,B145
+  0783 04      	INC	B
+  0784 13      	INC	DE
+  0785 C0      	RET	NZ
+  0786 5C      	LD	E,H
+  0787 45      	LD	B,L
+  0788 5D      	LD	E,L
+  0789 E453AB  	CALL	PO,AB53
+  078C A4      	AND	H
+  078D AC      	XOR	H
+OUT_COL:
+  078E 0C      	INC	C
+  078F B4      	OR	H
+  0790 2C      	INC	L
+  0791 AA      	XOR	D
+  0792 3B      	DEC	SP
+  0793 43      	LD	B,E
+  0794 9B      	SBC	A,E
+  0795 B3      	OR	E
+  0796 54      	LD	D,H
+  0797 4B      	LD	C,E
+  0798 BE      	CP	(HL)
+  0799 3C      	INC	A
+  079A 15      	DEC	D
+  079B 4A      	LD	C,D
+  079C BC      	CP	H
+  079D 41      	LD	B,C
+  079E D44CB0  	CALL	NC,B04C
+  07A1 2D      	DEC	L
+  07A2 43      	LD	B,E
+  07A3 12      	LD	(DE),A
+  07A4 AC      	XOR	H
+  07A5 1034    	DJNZ	07DB
+  07A7 54      	LD	D,H
+  07A8 DD      	???
+  07A9 44      	LD	B,H
+  07AA BC      	CP	H
+  07AB BD      	CP	L
+  07AC 9B      	SBC	A,E
+  07AD 23      	INC	HL
+  07AE C4543C  	CALL	NZ,3C54
+  07B1 23      	INC	HL
+  07B2 5C      	LD	E,H
+  07B3 D5      	PUSH	DE
+  07B4 5D      	LD	E,L
+  07B5 D49359  	CALL	NC,5993
+  07B8 C4C432  	CALL	NZ,32C4
+  07BB DD      	???
+  07BC 4D      	LD	C,L
+  07BD 54      	LD	D,H
+  07BE 30AD    	JR	NC,076D
+  07C0 B2      	OR	D
+  07C1 2D      	DEC	L
+  07C2 04      	INC	B
+  07C3 33      	INC	SP
+  07C4 AA      	XOR	D
+  07C5 CDB403  	CALL	03B4
+  07C8 12      	LD	(DE),A
+  07C9 3C      	INC	A
+  07CA 45      	LD	B,L
+  07CB AA      	XOR	D
+  07CC 42      	LD	B,D
+  07CD 3235CB  	LD	(CB35),A
+  07D0 B4      	OR	H
+  07D1 DBBB    	IN	A,(BB)
+  07D3 B4      	OR	H
+  07D4 4B      	LD	C,E
+  07D5 D4D240  	CALL	NC,40D2
+  07D8 D344    	OUT	(44),A
+  07DA 4C      	LD	C,H
+  07DB 52      	LD	D,D
+  07DC 12      	LD	(DE),A
+  07DD CB04    	RLC	H
+  07DF CC49BC  	CALL	Z,BC49
+  07E2 14      	INC	D
+  07E3 A2      	AND	D
+  07E4 33      	INC	SP
+  07E5 3C      	INC	A
+  07E6 B3      	OR	E
+  07E7 4B      	LD	C,E
+  07E8 CB      	???
+  07E9 34      	INC	(HL)
+  07EA 9B      	SBC	A,E
+  07EB DCC2CA  	CALL	C,CAC2
+  07EE CC44C5  	CALL	Z,C544
+  07F1 64      	LD	H,H
+  07F2 2C      	INC	L
+  07F3 34      	INC	(HL)
+  07F4 CBC5    	SET	0,L
+  07F6 5B      	LD	E,E
+  07F7 D4CC43  	CALL	NC,43CC
+  07FA A2      	AND	D
+  07FB 2A2DD2  	LD	HL,(D22D)
+  07FE 53      	LD	D,E
+  07FF 04      	INC	B
+  0800 3AC2C3  	LD	A,(C3C2)
+  0803 45      	LD	B,L
+  0804 2C      	INC	L
+  0805 CC09AD  	CALL	Z,AD09 .PMD_TR1
+  0808 C5      	PUSH	BC
+  0809 CBBD    	RES	7,L
+  080B 15      	DEC	D
+  080C 25      	DEC	H
+  080D 44      	LD	B,H
+  080E DA5CDC  	JP	C,DC5C
+  0811 14      	INC	D
+  0812 C0      	RET	NZ
+  0813 CB45    	BIT	0,L
+  0815 54      	LD	D,H
+  0816 3B      	DEC	SP
+  0817 DB5B    	IN	A,(5B)
+  0819 C3BCA4  	JP	A4BC
+  081C A1      	AND	C
+  081D 54      	LD	D,H
+  081E CC940C  	CALL	Z,0C94
+  0821 22249C  	LD	(9C24),HL
+  0824 BA      	CP	D
+  0825 25      	DEC	H
+  0826 5C      	LD	E,H
+  0827 C4BC9C  	CALL	NZ,9CBC
+  082A CB2B    	SRA	E
+  082C DD      	???
+  082D 32C434  	LD	(34C4),A
+  0830 BC      	CP	H
+  0831 45      	LD	B,L
+  0832 53      	LD	D,E
+  0833 41      	LD	B,C
+  0834 CD34C4  	CALL	C434 .PLAT_FLAG
+  0837 BC      	CP	H
+  0838 14      	INC	D
+  0839 CBCB    	SET	1,E
+  083B A4      	AND	H
+  083C A4      	AND	H
+  083D 3C      	INC	A
+  083E 33      	INC	SP
+  083F 23      	INC	HL
+  0840 44      	LD	B,H
+  0841 2B      	DEC	HL
+  0842 A3      	AND	E
+  0843 4B      	LD	C,E
+  0844 DBBC    	IN	A,(BC)
+  0846 DC3445  	CALL	C,4534
+  0849 3B      	DEC	SP
+  084A 4C      	LD	C,H
+  084B 33      	INC	SP
+  084C 1B      	DEC	DE
+  084D 2B      	DEC	HL
+  084E BB      	CP	E
+  084F 33      	INC	SP
+  0850 5C      	LD	E,H
+  0851 C9      	RET	
+  0852 14      	INC	D
+  0853 CC3CB5  	CALL	Z,B53C
+  0856 3C      	INC	A
+  0857 CCA3BC  	CALL	Z,BCA3 .KP_BALL_HIT
+  085A B3      	OR	E
+  085B BC      	CP	H
+  085C 53      	LD	D,E
+  085D C243CC  	JP	NZ,CC43
+  0860 B5      	OR	L
+  0861 53      	LD	D,E
+  0862 DD      	???
+  0863 25      	DEC	H
+  0864 54      	LD	D,H
+  0865 C9      	RET	
+  0866 43      	LD	B,E
+  0867 B2      	OR	D
+  0868 0C      	INC	C
+  0869 BD      	CP	L
+  086A 34      	INC	(HL)
+  086B 41      	LD	B,C
+  086C 3A49DD  	LD	A,(DD49)
+  086F 40      	LD	B,B
+  0870 CCCBB4  	CALL	Z,B4CB
+  0873 53      	LD	D,E
+  0874 54      	LD	D,H
+  0875 BB      	CP	E
+  0876 AA      	XOR	D
+  0877 2B      	DEC	HL
+  0878 1B      	DEC	DE
+  0879 C23C1C  	JP	NZ,1C3C
+  087C C5      	PUSH	BC
+  087D 04      	INC	B
+  087E 3C      	INC	A
+  087F 44      	LD	B,H
+  0880 CB39    	SRL	C
+  0882 CD4B45  	CALL	454B
+  0885 BC      	CP	H
+  0886 DB45    	IN	A,(45)
+  0888 CB44    	BIT	0,H
+  088A 1023    	DJNZ	08AF
+  088C 3C      	INC	A
+  088D 0B      	DEC	BC
+  088E 34      	INC	(HL)
+  088F 4B      	LD	C,E
+  0890 29      	ADD	HL,HL
+  0891 2B      	DEC	HL
+  0892 CCD292  	CALL	Z,92D2
+  0895 CA341B  	JP	Z,1B34
+  0898 33      	INC	SP
+  0899 25      	DEC	H
+  089A 2B      	DEC	HL
+  089B BC      	CP	H
+  089C B1      	OR	C
+  089D 0C      	INC	C
+  089E 45      	LD	B,L
+  089F BB      	CP	E
+  08A0 CC53AB  	CALL	Z,AB53
+  08A3 CC9BC4  	CALL	Z,C49B
+  08A6 34      	INC	(HL)
+  08A7 5C      	LD	E,H
+  08A8 44      	LD	B,H
+  08A9 CB45    	BIT	0,L
+  08AB C4B42A  	CALL	NZ,2AB4
+  08AE CCBBDC  	CALL	Z,DCBB
+  08B1 CB3B    	SRL	E
+  08B3 24      	INC	H
+  08B4 44      	LD	B,H
+  08B5 2C      	INC	L
+  08B6 34      	INC	(HL)
+  08B7 2B      	DEC	HL
+  08B8 C5      	PUSH	BC
+  08B9 5A      	LD	E,D
+  08BA DC4433  	CALL	C,3344
+  08BD AC      	XOR	H
+  08BE CCAC34  	CALL	Z,34AC
+  08C1 CBB2    	RES	6,D
+  08C3 B5      	OR	L
+  08C4 3AB04C  	LD	A,(4CB0)
+  08C7 BB      	CP	E
+  08C8 A2      	AND	D
+  08C9 44      	LD	B,H
+  08CA 05      	DEC	B
+  08CB CD0B25  	CALL	250B
+  08CE 4B      	LD	C,E
+  08CF BD      	CP	L
+  08D0 303B    	JR	NC,090D
+  08D2 D45BA4  	CALL	NC,A45B
+  08D5 B4      	OR	H
+  08D6 3AC394  	LD	A,(94C3)
+  08D9 4C      	LD	C,H
+  08DA CA2BBC  	JP	Z,BC2B
+  08DD AC      	XOR	H
+  08DE 33      	INC	SP
+  08DF 94      	SUB	H
+  08E0 A3      	AND	E
+  08E1 4A      	LD	C,D
+  08E2 3C      	INC	A
+  08E3 BB      	CP	E
+  08E4 4B      	LD	C,E
+  08E5 CAB434  	JP	Z,34B4
+  08E8 2C      	INC	L
+  08E9 30BD    	JR	NC,08A8
+  08EB 34      	INC	(HL)
+  08EC 43      	LD	B,E
+  08ED AB      	XOR	E
+  08EE C1      	POP	BC
+  08EF 44      	LD	B,H
+  08F0 39      	ADD	HL,SP
+  08F1 9C      	SBC	A,H
+  08F2 D9      	EXX	
+  08F3 44      	LD	B,H
+  08F4 9A      	SBC	A,D
+  08F5 0B      	DEC	BC
+  08F6 3003    	JR	NC,08FB
+  08F8 2B      	DEC	HL
+  08F9 10CB    	DJNZ	08C6
+  08FB 12      	LD	(DE),A
+  08FC BC      	CP	H
+  08FD 45      	LD	B,L
+  08FE 43      	LD	B,E
+  08FF CC0C53  	CALL	Z,530C
+  0902 CC02BC  	CALL	Z,BC02
+  0905 02      	LD	(BC),A
+  0906 43      	LD	B,E
+  0907 CBAA    	RES	5,D
+  0909 49      	LD	C,C
+  090A B4      	OR	H
+  090B 2AAC42  	LD	HL,(42AC)
+  090E B1      	OR	C
+  090F 43      	LD	B,E
+  0910 1A      	LD	A,(DE)
+  0911 3B      	DEC	SP
+  0912 CB4A    	BIT	1,D
+  0914 1B      	DEC	DE
+  0915 92      	SUB	D
+  0916 0B      	DEC	BC
+  0917 0C      	INC	C
+  0918 93      	SUB	E
+  0919 A2      	AND	D
+  091A 23      	INC	HL
+  091B 33      	INC	SP
+  091C 50      	LD	D,B
+  091D 3C      	INC	A
+  091E 2AA41B  	LD	HL,(1BA4)
+  0921 BB      	CP	E
+  0922 CCD54A  	CALL	Z,4AD5
+  0925 C345B3  	JP	B345
+  0928 2D      	DEC	L
+  0929 CAB230  	JP	Z,30B2
+  092C 02      	LD	(BC),A
+  092D 22A9A9  	LD	(A9A9),HL
+  0930 9B      	SBC	A,E
+  0931 B4      	OR	H
+  0932 BB      	CP	E
+  0933 BB      	CP	E
+  0934 43      	LD	B,E
+  0935 23      	INC	HL
+  0936 CC3A34  	CALL	Z,343A
+  0939 A4      	AND	H
+  093A 0C      	INC	C
+  093B 1C      	INC	E
+  093C 15      	DEC	D
+  093D 39      	ADD	HL,SP
+  093E B3      	OR	E
+  093F B3      	OR	E
+DSP_OK:
+  0940 3A319B  	LD	A,(9B31)
+  0943 44      	LD	B,H
+  0944 3B      	DEC	SP
+  0945 CBBB    	RES	7,E
+  0947 32BB33  	LD	(33BB),A
+  094A 4B      	LD	C,E
+  094B CA20CC  	JP	Z,CC20
+  094E 04      	INC	B
+  094F 1B      	DEC	DE
+  0950 23      	INC	HL
+  0951 3B      	DEC	SP
+  0952 CC444B  	CALL	Z,4B44
+  0955 BC      	CP	H
+  0956 B4      	OR	H
+  0957 2233BC  	LD	(BC33),HL
+  095A 323BCB  	LD	(CB3B),A
+  095D BA      	CP	D
+  095E 323BB4  	LD	(B43B),A
+  0961 B4      	OR	H
+DSP_NG:
+  0962 43      	LD	B,E
+  0963 B2      	OR	D
+  0964 AA      	XOR	D
+  0965 C24C0B  	JP	NZ,0B4C
+  0968 3093    	JR	NC,08FD
+  096A B9      	CP	C
+  096B B0      	OR	B
+  096C 53      	LD	D,E
+  096D BB      	CP	E
+  096E 33      	INC	SP
+  096F BB      	CP	E
+  0970 C42C29  	CALL	NZ,292C
+  0973 34      	INC	(HL)
+  0974 BB      	CP	E
+  0975 99      	SBC	A,C
+  0976 2A1B24  	LD	HL,(241B)
+  0979 B1      	OR	C
+  097A 2B      	DEC	HL
+  097B B4      	OR	H
+  097C 9B      	SBC	A,E
+  097D AB      	XOR	E
+  097E 3C      	INC	A
+  097F 3B      	DEC	SP
+  0980 B3      	OR	E
+  0981 B0      	OR	B
+  0982 0C      	INC	C
+  0983 14      	INC	D
+  0984 34      	INC	(HL)
+  0985 3B      	DEC	SP
+DSP_OK2:
+  0986 BA      	CP	D
+  0987 03      	INC	BC
+  0988 2B      	DEC	HL
+  0989 C323B4  	JP	B423
+  098C 13      	INC	DE
+  098D 3ABCA2  	LD	A,(A2BC)
+  0990 1A      	LD	A,(DE)
+  0991 9C      	SBC	A,H
+  0992 B0      	OR	B
+  0993 A2      	AND	D
+  0994 41      	LD	B,C
+  0995 C1      	POP	BC
+  0996 33      	INC	SP
+  0997 0B      	DEC	BC
+  0998 220493  	LD	(9304),HL
+  099B 42      	LD	B,D
+  099C A1      	AND	C
+  099D CB3C    	SRL	H
+  099F 24      	INC	H
+  09A0 9C      	SBC	A,H
+  09A1 B2      	OR	D
+  09A2 BB      	CP	E
+  09A3 90      	SUB	B
+  09A4 93      	SUB	E
+  09A5 2099    	JR	NZ,0940 .DSP_OK
+  09A7 03      	INC	BC
+BOX_WT0:
+  09A8 CA3AA4  	JP	Z,A43A
+  09AB CA4A24  	JP	Z,244A
+  09AE 40      	LD	B,B
+  09AF B4      	OR	H
+  09B0 1A      	LD	A,(DE)
+  09B1 4A      	LD	C,D
+  09B2 CAAB3B  	JP	Z,3BAB
+  09B5 CA433B  	JP	Z,3B43
+  09B8 C0      	RET	NZ
+  09B9 4A      	LD	C,D
+  09BA 10CC    	DJNZ	0988
+  09BC C21A94  	JP	NZ,941A
+  09BF 44      	LD	B,H
+  09C0 3A21BC  	LD	A,(BC21)
+  09C3 B5      	OR	L
+  09C4 0C      	INC	C
+  09C5 AB      	XOR	E
+  09C6 B2      	OR	D
+  09C7 90      	SUB	B
+  09C8 23      	INC	HL
+  09C9 43      	LD	B,E
+  09CA 03      	INC	BC
+  09CB 0B      	DEC	BC
+  09CC CC413C  	CALL	Z,3C41
+  09CF C1      	POP	BC
+  09D0 33      	INC	SP
+  09D1 29      	ADD	HL,HL
+  09D2 33      	INC	SP
+  09D3 3232BA  	LD	(BA32),A
+  09D6 BC      	CP	H
+  09D7 3ACBA3  	LD	A,(A3CB)
+  09DA 2AA4BB  	LD	HL,(BBA4)
+  09DD AB      	XOR	E
+  09DE 43      	LD	B,E
+  09DF 0B      	DEC	BC
+  09E0 B3      	OR	E
+BOX_WT2:
+  09E1 34      	INC	(HL)
+  09E2 112413  	LD	DE,1324
+  09E5 9A      	SBC	A,D
+  09E6 B0      	OR	B
+  09E7 A0      	AND	B
+  09E8 2B      	DEC	HL
+  09E9 CB20    	SLA	B
+  09EB CBA3    	RES	4,E
+  09ED 1B      	DEC	DE
+  09EE 94      	SUB	H
+  09EF BB      	CP	E
+  09F0 93      	SUB	E
+  09F1 53      	LD	D,E
+  09F2 1C      	INC	E
+  09F3 CB      	???
+  09F4 32022B  	LD	(2B02),A
+  09F7 A3      	AND	E
+  09F8 224413  	LD	(1344),HL
+  09FB CB93    	RES	2,E
+  09FD 2B      	DEC	HL
+  09FE C0      	RET	NZ
+  09FF 12      	LD	(DE),A
+  0A00 1C      	INC	E
+  0A01 CA9B92  	JP	Z,929B
+  0A04 20B2    	JR	NZ,09B8
+  0A06 2A23A1  	LD	HL,(A123)
+  0A09 43      	LD	B,E
+  0A0A 2B      	DEC	HL
+  0A0B A1      	AND	C
+  0A0C 3B      	DEC	SP
+  0A0D 00      	NOP	
+  0A0E 13      	INC	DE
+  0A0F 2A1AB9  	LD	HL,(B91A)
+  0A12 40      	LD	B,B
+  0A13 AB      	XOR	E
+  0A14 33      	INC	SP
+  0A15 2A22BA  	LD	HL,(BA22)
+  0A18 C9      	RET	
+  0A19 0A      	LD	A,(BC)
+  0A1A A0      	AND	B
+  0A1B 3ABB2B  	LD	A,(2BBB)
+BOX_FL0:
+  0A1E B3      	OR	E
+  0A1F 34      	INC	(HL)
+  0A20 3C      	INC	A
+  0A21 B3      	OR	E
+  0A22 23      	INC	HL
+  0A23 51      	LD	D,C
+  0A24 BB      	CP	E
+  0A25 3B      	DEC	SP
+  0A26 09      	ADD	HL,BC
+  0A27 BC      	CP	H
+  0A28 CBA0    	RES	4,B
+  0A2A C244CB  	JP	NZ,CB44
+  0A2D 112334  	LD	DE,3423
+  0A30 3B      	DEC	SP
+  0A31 B4      	OR	H
+  0A32 23      	INC	HL
+  0A33 CB3B    	SRL	E
+  0A35 2AA191  	LD	HL,(91A1)
+  0A38 1A      	LD	A,(DE)
+  0A39 93      	SUB	E
+  0A3A 3C      	INC	A
+  0A3B A2      	AND	D
+  0A3C 99      	SBC	A,C
+  0A3D 34      	INC	(HL)
+  0A3E 20B3    	JR	NZ,09F3
+  0A40 2A1AB2  	LD	HL,(B21A)
+  0A43 3AB0BB  	LD	A,(BBB0)
+  0A46 AB      	XOR	E
+  0A47 92      	SUB	D
+  0A48 4C      	LD	C,H
+  0A49 CB      	???
+  0A4A 34      	INC	(HL)
+  0A4B A9      	XOR	C
+  0A4C 19      	ADD	HL,DE
+  0A4D 23      	INC	HL
+  0A4E A4      	AND	H
+  0A4F 59      	LD	E,C
+  0A50 CB      	???
+  0A51 33      	INC	SP
+  0A52 BC      	CP	H
+  0A53 329B19  	LD	(199B),A
+  0A56 A4      	AND	H
+  0A57 9B      	SBC	A,E
+BOX_WRT_K:
+  0A58 C9      	RET	
+  0A59 BB      	CP	E
+  0A5A B4      	OR	H
+  0A5B 49      	LD	C,C
+  0A5C C24234  	JP	NZ,3442
+  0A5F 2A02AC  	LD	HL,(AC02)
+  0A62 94      	SUB	H
+  0A63 1C      	INC	E
+  0A64 B2      	OR	D
+  0A65 32ACB2  	LD	(B2AC),A
+  0A68 43      	LD	B,E
+  0A69 B0      	OR	B
+  0A6A 1B      	DEC	DE
+  0A6B BA      	CP	D
+  0A6C 43      	LD	B,E
+  0A6D 209A    	JR	NZ,0A09
+  0A6F 92      	SUB	D
+  0A70 3A090A  	LD	A,(0A09)
+  0A73 CA209B  	JP	Z,9B20
+  0A76 101B    	DJNZ	0A93
+  0A78 13      	INC	DE
+  0A79 C345AB  	JP	AB45
+  0A7C 04      	INC	B
+  0A7D 30AB    	JR	NC,0A2A
+  0A7F 02      	LD	(BC),A
+  0A80 21BCBA  	LD	HL,BABC
+  0A83 AB      	XOR	E
+  0A84 B2      	OR	D
+  0A85 32BA39  	LD	(39BA),A
+  0A88 B2      	OR	D
+  0A89 43      	LD	B,E
+  0A8A 30A3    	JR	NC,0A2F
+  0A8C 0B      	DEC	BC
+  0A8D B3      	OR	E
+  0A8E 9B      	SBC	A,E
+  0A8F BA      	CP	D
+  0A90 B9      	CP	C
+  0A91 223930  	LD	(3039),HL
+  0A94 A9      	XOR	C
+  0A95 9B      	SBC	A,E
+  0A96 A3      	AND	E
+  0A97 49      	LD	C,C
+  0A98 A0      	AND	B
+  0A99 A9      	XOR	C
+  0A9A 43      	LD	B,E
+  0A9B B0      	OR	B
+  0A9C 12      	LD	(DE),A
+  0A9D 0C      	INC	C
+  0A9E AC      	XOR	H
+  0A9F 03      	INC	BC
+  0AA0 2020    	JR	NZ,0AC2
+  0AA2 B1      	OR	C
+  0AA3 34      	INC	(HL)
+  0AA4 9A      	SBC	A,D
+BOX_RD:
+  0AA5 2AAA24  	LD	HL,(24AA)
+  0AA8 3B      	DEC	SP
+  0AA9 B0      	OR	B
+  0AAA 0A      	LD	A,(BC)
+  0AAB 39      	ADD	HL,SP
+  0AAC A3      	AND	E
+  0AAD 0C      	INC	C
+  0AAE A2      	AND	D
+  0AAF BB      	CP	E
+  0AB0 3222AC  	LD	(AC22),A
+  0AB3 BA      	CP	D
+  0AB4 93      	SUB	E
+  0AB5 19      	ADD	HL,DE
+  0AB6 23      	INC	HL
+  0AB7 20B0    	JR	NZ,0A69
+  0AB9 19      	ADD	HL,DE
+  0ABA A2      	AND	D
+  0ABB A1      	AND	C
+  0ABC A3      	AND	E
+  0ABD 3B      	DEC	SP
+  0ABE B2      	OR	D
+  0ABF 20B1    	JR	NZ,0A72
+  0AC1 9A      	SBC	A,D
+  0AC2 B0      	OR	B
+  0AC3 9A      	SBC	A,D
+  0AC4 2221B3  	LD	(B321),HL
+  0AC7 3AA193  	LD	A,(93A1)
+  0ACA A9      	XOR	C
+  0ACB 00      	NOP	
+  0ACC A1      	AND	C
+  0ACD 32A1AB  	LD	(ABA1),A
+  0AD0 02      	LD	(BC),A
+  0AD1 221C93  	LD	(931C),HL
+  0AD4 33      	INC	SP
+  0AD5 3B      	DEC	SP
+  0AD6 23      	INC	HL
+  0AD7 3A01BC  	LD	A,(BC01)
+  0ADA A1      	AND	C
+  0ADB BB      	CP	E
+  0ADC 2AB9B9  	LD	HL,(B9B9)
+  0ADF 03      	INC	BC
+  0AE0 42      	LD	B,D
+  0AE1 49      	LD	C,C
+  0AE2 9A      	SBC	A,D
+  0AE3 1B      	DEC	DE
+  0AE4 B4      	OR	H
+  0AE5 3AA933  	LD	A,(33A9)
+  0AE8 220B34  	LD	(340B),HL
+  0AEB AB      	XOR	E
+  0AEC CB02    	RLC	D
+  0AEE 2B      	DEC	HL
+  0AEF 014BA2  	LD	BC,A24B
+  0AF2 2AA201  	LD	HL,(01A2)
+  0AF5 BB      	CP	E
+  0AF6 A2      	AND	D
+  0AF7 2AA239  	LD	HL,(39A2)
+  0AFA 39      	ADD	HL,SP
+  0AFB AA      	XOR	D
+  0AFC 1019    	DJNZ	0B17
+  0AFE 0A      	LD	A,(BC)
+  0AFF A0      	AND	B
+  0B00 02      	LD	(BC),A
+  0B01 012342  	LD	BC,4223
+  0B04 B2      	OR	D
+  0B05 3B      	DEC	SP
+  0B06 A1      	AND	C
+  0B07 3ACB93  	LD	A,(93CB)
+  0B0A AB      	XOR	E
+  0B0B 220B93  	LD	(930B),HL
+  0B0E 2101CA  	LD	HL,CA01
+  0B11 02      	LD	(BC),A
+  0B12 02      	LD	(BC),A
+BOX_CHG:
+  0B13 3A0329  	LD	A,(2903)
+  0B16 AA      	XOR	D
+  0B17 21AA22  	LD	HL,22AA
+  0B1A BA      	CP	D
+  0B1B A1      	AND	C
+  0B1C 2A019A  	LD	HL,(9A01)
+  0B1F 9A      	SBC	A,D
+  0B20 9A      	SBC	A,D
+  0B21 B3      	OR	E
+  0B22 23      	INC	HL
+  0B23 2B      	DEC	HL
+  0B24 13      	INC	DE
+  0B25 BA      	CP	D
+  0B26 3AB332  	LD	A,(32B3)
+  0B29 B0      	OR	B
+  0B2A 3AA032  	LD	A,(32A0)
+  0B2D BA      	CP	D
+  0B2E B9      	CP	C
+  0B2F 33      	INC	SP
+  0B30 2A0220  	LD	HL,(2002)
+  0B33 C0      	RET	NZ
+  0B34 32B229  	LD	(29B2),A
+  0B37 AA      	XOR	D
+  0B38 3092    	JR	NC,0ACC
+  0B3A 23      	INC	HL
+  0B3B 1B      	DEC	DE
+  0B3C 39      	ADD	HL,SP
+  0B3D 1C      	INC	E
+  0B3E B3      	OR	E
+  0B3F 312A01  	LD	SP,012A
+  0B42 AB      	XOR	E
+  0B43 BA      	CP	D
+  0B44 31A99B  	LD	SP,9BA9
+  0B47 A0      	AND	B
+  0B48 011129  	LD	BC,2911
+  0B4B 91      	SUB	C
+  0B4C 23      	INC	HL
+  0B4D 29      	ADD	HL,HL
+  0B4E 9B      	SBC	A,E
+  0B4F 3AB33A  	LD	A,(3AB3)
+  0B52 B3      	OR	E
+  0B53 AB      	XOR	E
+  0B54 A1      	AND	C
+  0B55 91      	SUB	C
+  0B56 0A      	LD	A,(BC)
+  0B57 3AA331  	LD	A,(31A3)
+  0B5A CB      	???
+  0B5B 34      	INC	(HL)
+SCROLL_SET:
+  0B5C 0B      	DEC	BC
+  0B5D A9      	XOR	C
+  0B5E 9B      	SBC	A,E
+  0B5F B1      	OR	C
+  0B60 2211B0  	LD	(B011),HL
+  0B63 29      	ADD	HL,HL
+  0B64 3122A2  	LD	SP,A222
+  0B67 3AB011  	LD	A,(11B0)
+  0B6A 2000    	JR	NZ,0B6C
+  0B6C 212A92  	LD	HL,922A
+  0B6F 22029C  	LD	(9C02),HL
+  0B72 23      	INC	HL
+  0B73 31BB13  	LD	SP,13BB
+  0B76 09      	ADD	HL,BC
+  0B77 219991  	LD	HL,9199
+  0B7A 1021    	DJNZ	0B9D
+  0B7C B0      	OR	B
+  0B7D 49      	LD	C,C
+  0B7E AA      	XOR	D
+  0B7F AB      	XOR	E
+  0B80 0A      	LD	A,(BC)
+COL_C_INIT:
+  0B81 23      	INC	HL
+  0B82 39      	ADD	HL,SP
+  0B83 B1      	OR	C
+  0B84 2A22AB  	LD	HL,(AB22)
+FADE_IN_NORMAL:
+  0B87 92      	SUB	D
+  0B88 A0      	AND	B
+  0B89 90      	SUB	B
+  0B8A 9A      	SBC	A,D
+  0B8B 221200  	LD	(0012 .OBJ_MODE),HL
+  0B8E 02      	LD	(BC),A
+  0B8F 29      	ADD	HL,HL
+  0B90 A9      	XOR	C
+  0B91 B2      	OR	D
+  0B92 2B      	DEC	HL
+  0B93 92      	SUB	D
+  0B94 92      	SUB	D
+  0B95 91      	SUB	C
+  0B96 B9      	CP	C
+  0B97 19      	ADD	HL,DE
+  0B98 1B      	DEC	DE
+  0B99 B0      	OR	B
+  0B9A 1002    	DJNZ	0B9E
+  0B9C A2      	AND	D
+  0B9D 32A0A3  	LD	(A3A0),A
+  0BA0 0A      	LD	A,(BC)
+  0BA1 B2      	OR	D
+  0BA2 B2      	OR	D
+FADE_OUT_NORMAL:
+  0BA3 3AB990  	LD	A,(90B9)
+  0BA6 211A2B  	LD	HL,2B1A
+  0BA9 B2      	OR	D
+  0BAA 39      	ADD	HL,SP
+  0BAB 00      	NOP	
+  0BAC 13      	INC	DE
+  0BAD 2B      	DEC	HL
+  0BAE 92      	SUB	D
+  0BAF 12      	LD	(DE),A
+  0BB0 AB      	XOR	E
+  0BB1 B2      	OR	D
+  0BB2 45      	LD	B,L
+  0BB3 4D      	LD	C,L
+  0BB4 E0      	RET	PO
+  0BB5 54      	LD	D,H
+  0BB6 34      	INC	(HL)
+  0BB7 4C      	LD	C,H
+  0BB8 DE6E    	SBC	A,6E
+  0BBA ECB34B  	CALL	PE,4BB3
+  0BBD 56      	LD	D,(HL)
+  0BBE 66      	LD	H,(HL)
+FADE_OUT_SLOW:
+  0BBF 55      	LD	D,L
+  0BC0 63      	LD	H,E
+  0BC1 03      	INC	BC
+  0BC2 32DEFE  	LD	(FEDE),A
+  0BC5 57      	LD	D,A
+  0BC6 DEDE    	SBC	A,DE
+  0BC8 DC153D  	CALL	C,3D15
+  0BCB EB      	EX	DE,HL
+  0BCC B5      	OR	L
+  0BCD 76      	HALT	
+  0BCE 66      	LD	H,(HL)
+  0BCF 43      	LD	B,E
+  0BD0 5E      	LD	E,(HL)
+  0BD1 FCADCC  	CALL	M,CCAD
+  0BD4 EB      	EX	DE,HL
+  0BD5 44      	LD	B,H
+  0BD6 BB      	CP	E
+  0BD7 73      	LD	(HL),E
+  0BD8 C0      	RET	NZ
+  0BD9 2D      	DEC	L
+  0BDA DC1321  	CALL	C,2113
+  0BDD BC      	CP	H
+  0BDE CCA364  	CALL	Z,64A3
+  0BE1 25      	DEC	H
+  0BE2 65      	LD	H,L
+  0BE3 66      	LD	H,(HL)
+  0BE4 50      	LD	D,B
+  0BE5 0A      	LD	A,(BC)
+  0BE6 DD      	???
+  0BE7 CC253D  	CALL	Z,3D25
+  0BEA DD      	???
+  0BEB C6AE    	ADD	A,AE
+  0BED FEDD    	CP	DD
+  0BEF 42      	LD	B,D
+  0BF0 3063    	JR	NC,0C55
+  0BF2 DD56CE  	LD	D,(IX-32 .OBJ_MCNT)
+  0BF5 B5      	OR	L
+  0BF6 DC4545  	CALL	C,4545
+  0BF9 54      	LD	D,H
+  0BFA 34      	INC	(HL)
+  0BFB 54      	LD	D,H
+  0BFC BB      	CP	E
+  0BFD 43      	LD	B,E
+  0BFE 3ABCCC  	LD	A,(CCBC)
+  0C01 CCDC3B  	CALL	Z,3BDC
+  0C04 DCDC55  	CALL	C,55DC
+  0C07 51      	LD	D,C
+  0C08 56      	LD	D,(HL)
+  0C09 65      	LD	H,L
+  0C0A 45      	LD	B,L
+  0C0B 5A      	LD	E,D
+  0C0C 2C      	INC	L
+  0C0D EA339B  	JP	PE,9B33
+  0C10 3D      	DEC	A
+  0C11 D0      	RET	NC
+  0C12 3C      	INC	A
+  0C13 DB9B    	IN	A,(9B)
+  0C15 EEDA    	XOR	DA
+  0C17 0C      	INC	C
+  0C18 EC4344  	CALL	PE,4443
+  0C1B 45      	LD	B,L
+  0C1C 5C      	LD	E,H
+  0C1D D9      	EXX	
+  0C1E 64      	LD	H,H
+  0C1F DC1C44  	CALL	C,441C
+  0C22 66      	LD	H,(HL)
+  0C23 46      	LD	B,(HL)
+  0C24 6C      	LD	L,H
+  0C25 D453DE  	CALL	NC,DE53
+  0C28 EEBB    	XOR	BB
+  0C2A D355    	OUT	(55),A
+  0C2C 55      	LD	D,L
+  0C2D 33      	INC	SP
+  0C2E 23      	INC	HL
+  0C2F CCA559  	CALL	Z,59A5
+  0C32 24      	INC	H
+  0C33 3D      	DEC	A
+  0C34 CABBBE  	JP	Z,BEBB
+  0C37 CCA54B  	CALL	Z,4BA5
+  0C3A 44      	LD	B,H
+  0C3B 4D      	LD	C,L
+  0C3C D9      	EXX	
+  0C3D CCDCDD  	CALL	Z,DDDC
+  0C40 CE46    	ADC	A,46
+  0C42 5B      	LD	E,E
+  0C43 BA      	CP	D
+  0C44 44      	LD	B,H
+  0C45 44      	LD	B,H
+  0C46 43      	LD	B,E
+  0C47 13      	INC	DE
+  0C48 65      	LD	H,L
+  0C49 55      	LD	D,L
+  0C4A 3B      	DEC	SP
+  0C4B B9      	CP	C
+  0C4C 35      	DEC	(HL)
+  0C4D 1B      	DEC	DE
+  0C4E B3      	OR	E
+  0C4F 42      	LD	B,D
+  0C50 BC      	CP	H
+  0C51 DB3C    	IN	A,(3C)
+  0C53 DEDC    	SBC	A,DC
+  0C55 46      	LD	B,(HL)
+FADE_IN_HALF:
+  0C56 54      	LD	D,H
+  0C57 5B      	LD	E,E
+  0C58 ED40    	IN	B,(C)
+  0C5A DCDA3C  	CALL	C,3CDA
+  0C5D 44      	LD	B,H
+  0C5E 33      	INC	SP
+  0C5F 52      	LD	D,D
+  0C60 DB55    	IN	A,(55)
+  0C62 CDDDB2  	CALL	B2DD
+  0C65 49      	LD	C,C
+  0C66 ED      	???
+  0C67 A5      	AND	L
+  0C68 6C      	LD	L,H
+  0C69 25      	DEC	H
+  0C6A DC6645  	CALL	C,4566
+  0C6D 3D      	DEC	A
+  0C6E 24      	INC	H
+  0C6F 34      	INC	(HL)
+  0C70 52      	LD	D,D
+  0C71 25      	DEC	H
+  0C72 4B      	LD	C,E
+  0C73 BA      	CP	D
+  0C74 DB49    	IN	A,(49)
+  0C76 D23C42  	JP	NC,423C
+  0C79 BB      	CP	E
+  0C7A CCEE24  	CALL	Z,24EE
+  0C7D 3C      	INC	A
+  0C7E BC      	CP	H
+  0C7F 34      	INC	(HL)
+  0C80 93      	SUB	E
+  0C81 4A      	LD	C,D
+  0C82 CDDC2C  	CALL	2CDC
+  0C85 45      	LD	B,L
+  0C86 49      	LD	C,C
+  0C87 C45544  	CALL	NZ,4455
+  0C8A 5C      	LD	E,H
+  0C8B DCBB03  	CALL	C,03BB
+  0C8E BD      	CP	L
+  0C8F A5      	AND	L
+  0C90 5A      	LD	E,D
+  0C91 45      	LD	B,L
+  0C92 35      	DEC	(HL)
+  0C93 2B      	DEC	HL
+  0C94 CB65    	BIT	4,L
+  0C96 CA2B9C  	JP	Z,9C2B
+  0C99 DD      	???
+  0C9A 54      	LD	D,H
+  0C9B C352DC  	JP	DC52
+  0C9E D450DD  	CALL	NC,DD50
+  0CA1 CCDC2C  	CALL	Z,2CDC
+  0CA4 CDBBB4  	CALL	B4BB
+  0CA7 54      	LD	D,H
+  0CA8 AD      	XOR	L
+  0CA9 A5      	AND	L
+  0CAA BC      	CP	H
+  0CAB 55      	LD	D,L
+  0CAC B4      	OR	H
+  0CAD 43      	LD	B,E
+  0CAE 49      	LD	C,C
+  0CAF C44454  	CALL	NZ,5444
+  0CB2 DA63C4  	JP	C,C463 .CUR_NAGE
+  0CB5 DD      	???
+  0CB6 C9      	RET	
+  0CB7 AB      	XOR	E
+FADE_OUT_HALF:
+  0CB8 45      	LD	B,L
+  0CB9 5C      	LD	E,H
+  0CBA B4      	OR	H
+  0CBB 5C      	LD	E,H
+  0CBC DC54ED  	CALL	C,ED54
+  0CBF CCC3B9  	CALL	Z,B9C3
+  0CC2 54      	LD	D,H
+  0CC3 B3      	OR	E
+  0CC4 BA      	CP	D
+  0CC5 64      	LD	H,H
+  0CC6 CDDDE3  	CALL	E3DD
+  0CC9 A0      	AND	B
+  0CCA BA      	CP	D
+  0CCB 303A    	JR	NC,0D07
+  0CCD 4A      	LD	C,D
+  0CCE 24      	INC	H
+  0CCF CA5543  	JP	Z,4355
+  0CD2 1B      	DEC	DE
+  0CD3 19      	ADD	HL,DE
+  0CD4 0C      	INC	C
+  0CD5 44      	LD	B,H
+  0CD6 95      	SUB	L
+  0CD7 49      	LD	C,C
+  0CD8 43      	LD	B,E
+  0CD9 B4      	OR	H
+  0CDA 49      	LD	C,C
+  0CDB 5C      	LD	E,H
+  0CDC E45D04  	CALL	PO,045D
+  0CDF DC0BD5  	CALL	C,D50B
+  0CE2 0E45    	LD	C,45
+  0CE4 3B      	DEC	SP
+  0CE5 CB      	???
+  0CE6 33      	INC	SP
+  0CE7 DCDC54  	CALL	C,54DC
+  0CEA CC35AD  	CALL	Z,AD35
+  0CED 56      	LD	D,(HL)
+  0CEE 3ECA    	LD	A,CA
+  0CF0 DACA44  	JP	C,44CA
+  0CF3 03      	INC	BC
+  0CF4 53      	LD	D,E
+  0CF5 15      	DEC	D
+  0CF6 42      	LD	B,D
+  0CF7 B3      	OR	E
+  0CF8 324B24  	LD	(244B),A
+  0CFB CD244C  	CALL	4C24
+  0CFE A1      	AND	C
+  0CFF 03      	INC	BC
+  0D00 50      	LD	D,B
+  0D01 45      	LD	B,L
+  0D02 CDD9CD  	CALL	CDD9
+  0D05 14      	INC	D
+  0D06 2D      	DEC	L
+  0D07 D23D45  	JP	NC,453D
+  0D0A 3C      	INC	A
+  0D0B C3B2B1  	JP	B1B2
+  0D0E BB      	CP	E
+  0D0F B3      	OR	E
+  0D10 44      	LD	B,H
+  0D11 4C      	LD	C,H
+  0D12 D9      	EXX	
+  0D13 33      	INC	SP
+  0D14 53      	LD	D,E
+  0D15 D35C    	OUT	(5C),A
+  0D17 A4      	AND	H
+  0D18 40      	LD	B,B
+  0D19 32BCAA  	LD	(AABC),A
+  0D1C 23      	INC	HL
+  0D1D 25      	DEC	H
+  0D1E 5C      	LD	E,H
+  0D1F CA155D  	JP	Z,5D15
+  0D22 CBDC    	SET	3,H
+  0D24 40      	LD	B,B
+  0D25 C5      	PUSH	BC
+  0D26 4D      	LD	C,L
+  0D27 95      	SUB	L
+  0D28 BC      	CP	H
+  0D29 A3      	AND	E
+  0D2A 33      	INC	SP
+  0D2B CCCD43  	CALL	Z,43CD
+  0D2E EC53D2  	CALL	PE,D253
+  0D31 45      	LD	B,L
+  0D32 33      	INC	SP
+  0D33 CC043C  	CALL	Z,3C04
+  0D36 9A      	SBC	A,D
+  0D37 B3      	OR	E
+  0D38 40      	LD	B,B
+  0D39 B5      	OR	L
+OUT70H:
+  0D3A 4B      	LD	C,E
+  0D3B 35      	DEC	(HL)
+  0D3C 42      	LD	B,D
+  0D3D 2B      	DEC	HL
+  0D3E D1      	POP	DE
+  0D3F A1      	AND	C
+  0D40 53      	LD	D,E
+  0D41 C9      	RET	
+  0D42 9C      	SBC	A,H
+  0D43 C33B33  	JP	333B
+  0D46 CB3C    	SRL	H
+  0D48 A5      	AND	L
+  0D49 CC2BC3  	CALL	Z,C32B
+  0D4C 319BC2  	LD	SP,C29B
+  0D4F B2      	OR	D
+  0D50 43      	LD	B,E
+  0D51 4A      	LD	C,D
+  0D52 CCD254  	CALL	Z,54D2
+  0D55 CC3BDB  	CALL	Z,DB3B
+  0D58 54      	LD	D,H
+  0D59 321443  	LD	(4314),A
+  0D5C CCC54C  	CALL	Z,4CC5
+  0D5F C2BA45  	JP	NZ,45BA
+  0D62 4B      	LD	C,E
+  0D63 CC9450  	CALL	Z,5094
+  0D66 AA      	XOR	D
+  0D67 B4      	OR	H
+  0D68 3D      	DEC	A
+  0D69 C0      	RET	NZ
+  0D6A 3C      	INC	A
+  0D6B CB44    	BIT	0,H
+  0D6D BA      	CP	D
+  0D6E A1      	AND	C
+  0D6F 4B      	LD	C,E
+  0D70 CBAB    	RES	5,E
+  0D72 BB      	CP	E
+  0D73 42      	LD	B,D
+  0D74 DA43C3  	JP	C,C343
+  0D77 50      	LD	D,B
+  0D78 B9      	CP	C
+  0D79 C31C34  	JP	341C
+  0D7C 33      	INC	SP
+  0D7D 29      	ADD	HL,HL
+  0D7E 3C      	INC	A
+  0D7F B4      	OR	H
+  0D80 42      	LD	B,D
+  0D81 94      	SUB	H
+  0D82 BC      	CP	H
+  0D83 24      	INC	H
+  0D84 44      	LD	B,H
+  0D85 1D      	DEC	E
+  0D86 CABC45  	JP	Z,45BC
+  0D89 B9      	CP	C
+  0D8A CC4432  	CALL	Z,3244
+  0D8D CB4B    	BIT	1,E
+  0D8F B0      	OR	B
+  0D90 BC      	CP	H
+  0D91 AB      	XOR	E
+  0D92 9A      	SBC	A,D
+  0D93 DB43    	IN	A,(43)
+  0D95 45      	LD	B,L
+  0D96 AC      	XOR	H
+  0D97 B0      	OR	B
+  0D98 2C      	INC	L
+  0D99 44      	LD	B,H
+OUT40H:
+  0D9A 1C      	INC	E
+  0D9B AB      	XOR	E
+  0D9C B2      	OR	D
+  0D9D 44      	LD	B,H
+  0D9E C0      	RET	NZ
+  0D9F 40      	LD	B,B
+  0DA0 9C      	SBC	A,H
+  0DA1 35      	DEC	(HL)
+  0DA2 4C      	LD	C,H
+  0DA3 C42CC3  	CALL	NZ,C32C
+  0DA6 33      	INC	SP
+  0DA7 3204AC  	LD	(AC04),A
+OUT38H:
+  0DAA 3A29CB  	LD	A,(CB29)
+  0DAD 34      	INC	(HL)
+  0DAE B2      	OR	D
+  0DAF AC      	XOR	H
+  0DB0 B4      	OR	H
+  0DB1 3B      	DEC	SP
+  0DB2 C2BC94  	JP	NZ,94BC
+  0DB5 4A      	LD	C,D
+  0DB6 CB2C    	SRA	H
+  0DB8 C232AC  	JP	NZ,AC32
+  0DBB 02      	LD	(BC),A
+  0DBC 24      	INC	H
+  0DBD 23      	INC	HL
+  0DBE BC      	CP	H
+  0DBF 45      	LD	B,L
+  0DC0 B0      	OR	B
+  0DC1 2B      	DEC	HL
+  0DC2 B1      	OR	C
+  0DC3 13      	INC	DE
+  0DC4 3AA43B  	LD	A,(3BA4)
+  0DC7 C3454B  	JP	4B45
+OUT28H:
+  0DCA A4      	AND	H
+  0DCB CDA322  	CALL	22A3
+  0DCE BC      	CP	H
+  0DCF DA39B4  	JP	C,B439
+  0DD2 54      	LD	D,H
+  0DD3 DD      	???
+  0DD4 B1      	OR	C
+  0DD5 43      	LD	B,E
+  0DD6 9B      	SBC	A,E
+  0DD7 BB      	CP	E
+  0DD8 BA      	CP	D
+  0DD9 04      	INC	B
+OUT20H:
+  0DDA 2C      	INC	L
+  0DDB 34      	INC	(HL)
+  0DDC 39      	ADD	HL,SP
+  0DDD 29      	ADD	HL,HL
+  0DDE C0      	RET	NZ
+  0DDF 4B      	LD	C,E
+  0DE0 C439BB  	CALL	NZ,BB39
+  0DE3 45      	LD	B,L
+  0DE4 CD3402  	CALL	0234
+  0DE7 4C      	LD	C,H
+  0DE8 C34303  	JP	0343
+  0DEB A0      	AND	B
+  0DEC 3ACA5A  	LD	A,(5ACA)
+  0DEF CA4332  	JP	Z,3243
+  0DF2 AB      	XOR	E
+  0DF3 BC      	CP	H
+  0DF4 2B      	DEC	HL
+  0DF5 C9      	RET	
+  0DF6 41      	LD	B,C
+  0DF7 CD243B  	CALL	3B24
+OUT10H:
+  0DFA CA042B  	JP	Z,2B04
+  0DFD 14      	INC	D
+  0DFE 4C      	LD	C,H
+  0DFF DBA0    	IN	A,(A0)
+  0E01 19      	ADD	HL,DE
+  0E02 A2      	AND	D
+  0E03 312444  	LD	SP,4424
+  0E06 303C    	JR	NC,0E44
+  0E08 B3      	OR	E
+  0E09 39      	ADD	HL,SP
+OUT08H:
+  0E0A 33      	INC	SP
+  0E0B BB      	CP	E
+  0E0C 34      	INC	(HL)
+  0E0D 30DC    	JR	NC,0DEB
+  0E0F 55      	LD	D,L
+  0E10 CDC44C  	CALL	4CC4
+  0E13 B4      	OR	H
+  0E14 BD      	CP	L
+  0E15 C453BB  	CALL	NZ,BB53
+  0E18 CC33A0  	CALL	Z,A033
+PRO_END:
+  0E1B 2ACB33  	LD	HL,(33CB)
+  0E1E B1      	OR	C
+  0E1F 1C      	INC	E
+  0E20 13      	INC	DE
+PRO_WCOL:
+  0E21 42      	LD	B,D
+  0E22 C1      	POP	BC
+  0E23 3A9031  	LD	A,(3190)
+  0E26 24      	INC	H
+  0E27 2B      	DEC	HL
+  0E28 CC9233  	CALL	Z,3392
+  0E2B 34      	INC	(HL)
+  0E2C 3C      	INC	A
+  0E2D B4      	OR	H
+  0E2E 43      	LD	B,E
+  0E2F 0A      	LD	A,(BC)
+  0E30 C9      	RET	
+  0E31 3033    	JR	NC,0E66
+  0E33 3C      	INC	A
+  0E34 DC9333  	CALL	C,3393
+  0E37 33      	INC	SP
+  0E38 B2      	OR	D
+  0E39 44      	LD	B,H
+  0E3A BA      	CP	D
+  0E3B CDDB44  	CALL	44DB
+  0E3E 2AB3AC  	LD	HL,(ACB3)
+  0E41 C449AB  	CALL	NZ,AB49
+  0E44 B1      	OR	C
+  0E45 A0      	AND	B
+  0E46 43      	LD	B,E
+PRO_WAIT:
+  0E47 43      	LD	B,E
+  0E48 BD      	CP	L
+  0E49 C35410  	JP	1054
+  0E4C 13      	INC	DE
+  0E4D 90      	SUB	B
+  0E4E 220123  	LD	(2301),HL
+  0E51 2AA121  	LD	HL,(21A1)
+  0E54 B9      	CP	C
+PL_TRANS:
+  0E55 32BC93  	LD	(93BC),A
+  0E58 BA      	CP	D
+  0E59 1B      	DEC	DE
+  0E5A C9      	RET	
+  0E5B 43      	LD	B,E
+  0E5C BC      	CP	H
+  0E5D 2B      	DEC	HL
+  0E5E B2      	OR	D
+  0E5F 4B      	LD	C,E
+  0E60 BA      	CP	D
+  0E61 20A3    	JR	NZ,0E06
+  0E63 2B      	DEC	HL
+  0E64 CAA339  	JP	Z,39A3
+  0E67 21133B  	LD	HL,3B13
+  0E6A 34      	INC	(HL)
+  0E6B 2ABB34  	LD	HL,(34BB)
+  0E6E 21BC11  	LD	HL,11BC
+  0E71 BB      	CP	E
+  0E72 43      	LD	B,E
+  0E73 A2      	AND	D
+  0E74 34      	INC	(HL)
+  0E75 0C      	INC	C
+  0E76 B9      	CP	C
+  0E77 2A3390  	LD	HL,(9033)
+  0E7A 31ABB0  	LD	SP,B0AB
+  0E7D 3ACC44  	LD	A,(44CC)
+  0E80 2C      	INC	L
+  0E81 B0      	OR	B
+  0E82 BB      	CP	E
+  0E83 13      	INC	DE
+  0E84 AC      	XOR	H
+  0E85 CB14    	RL	H
+  0E87 42      	LD	B,D
+  0E88 00      	NOP	
+  0E89 CC2222  	CALL	Z,2222
+  0E8C 99      	SBC	A,C
+  0E8D B4      	OR	H
+  0E8E 5A      	LD	E,D
+  0E8F 13      	INC	DE
+  0E90 BB      	CP	E
+  0E91 33      	INC	SP
+  0E92 A3      	AND	E
+  0E93 212032  	LD	HL,3220
+  0E96 4A      	LD	C,D
+  0E97 CA10A4  	JP	Z,A410
+  0E9A 0C      	INC	C
+  0E9B B9      	CP	C
+  0E9C A2      	AND	D
+  0E9D 2AB2BB  	LD	HL,(BBB2)
+  0EA0 3ACC13  	LD	A,(13CC)
+  0EA3 32BB9A  	LD	(9ABB),A
+  0EA6 99      	SBC	A,C
+  0EA7 23      	INC	HL
+  0EA8 3AC340  	LD	A,(40C3)
+  0EAB CB      	???
+  0EAC 32242A  	LD	(2A24),A
+  0EAF 24      	INC	H
+  0EB0 2C      	INC	L
+  0EB1 BA      	CP	D
+  0EB2 10A2    	DJNZ	0E56
+  0EB4 4A      	LD	C,D
+  0EB5 BB      	CP	E
+  0EB6 33      	INC	SP
+  0EB7 49      	LD	C,C
+  0EB8 B9      	CP	C
+  0EB9 12      	LD	(DE),A
+  0EBA 39      	ADD	HL,SP
+  0EBB 32BBA1  	LD	(A1BB),A
+  0EBE A9      	XOR	C
+  0EBF 9A      	SBC	A,D
+  0EC0 23      	INC	HL
+  0EC1 101B    	DJNZ	0EDE
+  0EC3 A3      	AND	E
+  0EC4 10BC    	DJNZ	0E82
+  0EC6 BA      	CP	D
+  0EC7 BA      	CP	D
+  0EC8 93      	SUB	E
+  0EC9 3A2BBA  	LD	A,(BA2B)
+  0ECC 9A      	SBC	A,D
+  0ECD BA      	CP	D
+OUT256_P:
+  0ECE 44      	LD	B,H
+  0ECF 91      	SUB	C
+  0ED0 12      	LD	(DE),A
+  0ED1 20A0    	JR	NZ,0E73
+  0ED3 29      	ADD	HL,HL
+  0ED4 00      	NOP	
+  0ED5 03      	INC	BC
+  0ED6 23      	INC	HL
+  0ED7 43      	LD	B,E
+  0ED8 9B      	SBC	A,E
+  0ED9 0B      	DEC	BC
+  0EDA 24      	INC	H
+  0EDB 3C      	INC	A
+  0EDC A3      	AND	E
+  0EDD 43      	LD	B,E
+  0EDE AC      	XOR	H
+  0EDF A9      	XOR	C
+  0EE0 A0      	AND	B
+  0EE1 AB      	XOR	E
+  0EE2 12      	LD	(DE),A
+  0EE3 BC      	CP	H
+  0EE4 29      	ADD	HL,HL
+  0EE5 A2      	AND	D
+  0EE6 AC      	XOR	H
+  0EE7 B2      	OR	D
+  0EE8 A2      	AND	D
+  0EE9 33      	INC	SP
+  0EEA A1      	AND	C
+  0EEB 1B      	DEC	DE
+  0EEC B2      	OR	D
+  0EED 223ABA  	LD	(BA3A),HL
+  0EF0 BC      	CP	H
+  0EF1 34      	INC	(HL)
+  0EF2 323022  	LD	(2230),A
+  0EF5 AA      	XOR	D
+  0EF6 33      	INC	SP
+  0EF7 9A      	SBC	A,D
+  0EF8 33      	INC	SP
+  0EF9 9B      	SBC	A,E
+  0EFA BA      	CP	D
+  0EFB 33      	INC	SP
+  0EFC 0A      	LD	A,(BC)
+  0EFD 1C      	INC	E
+  0EFE 04      	INC	B
+  0EFF 42      	LD	B,D
+  0F00 CC1339  	CALL	Z,3913
+  0F03 23      	INC	HL
+  0F04 AB      	XOR	E
+  0F05 AA      	XOR	D
+  0F06 B3      	OR	E
+  0F07 4B      	LD	C,E
+  0F08 CC0343  	CALL	Z,4303
+  0F0B AB      	XOR	E
+  0F0C BA      	CP	D
+  0F0D BB      	CP	E
+  0F0E 21CB93  	LD	HL,93CB
+  0F11 3B      	DEC	SP
+  0F12 14      	INC	D
+  0F13 1C      	INC	E
+  0F14 B9      	CP	C
+  0F15 33      	INC	SP
+  0F16 AB      	XOR	E
+  0F17 04      	INC	B
+  0F18 53      	LD	D,E
+  0F19 AB      	XOR	E
+  0F1A A9      	XOR	C
+  0F1B 91      	SUB	C
+  0F1C 33      	INC	SP
+  0F1D 09      	ADD	HL,BC
+  0F1E 34      	INC	(HL)
+  0F1F 30AA    	JR	NC,0ECB
+  0F21 9B      	SBC	A,E
+  0F22 B1      	OR	C
+  0F23 221AC0  	LD	(C01A),HL
+  0F26 32BCA3  	LD	(A3BC),A
+  0F29 2B      	DEC	HL
+  0F2A CB      	???
+  0F2B 34      	INC	(HL)
+  0F2C BC      	CP	H
+  0F2D B1      	OR	C
+  0F2E A2      	AND	D
+  0F2F 200A    	JR	NZ,0F3B
+  0F31 110092  	LD	DE,9200
+  0F34 222BA3  	LD	(A32B),HL
+  0F37 112000  	LD	DE,0020 .DLIM_IL
+  0F3A 23      	INC	HL
+  0F3B 2032    	JR	NZ,0F6F
+  0F3D AB      	XOR	E
+  0F3E A9      	XOR	C
+  0F3F 33      	INC	SP
+  0F40 00      	NOP	
+  0F41 AB      	XOR	E
+  0F42 B2      	OR	D
+  0F43 43      	LD	B,E
+  0F44 AB      	XOR	E
+  0F45 CB      	???
+  0F46 34      	INC	(HL)
+  0F47 19      	ADD	HL,DE
+  0F48 22BCA4  	LD	(A4BC),HL
+  0F4B 311ABA  	LD	SP,BA1A
+  0F4E 09      	ADD	HL,BC
+  0F4F AA      	XOR	D
+  0F50 AB      	XOR	E
+  0F51 B9      	CP	C
+  0F52 33      	INC	SP
+  0F53 1B      	DEC	DE
+  0F54 A0      	AND	B
+  0F55 AA      	XOR	D
+  0F56 AB      	XOR	E
+  0F57 BB      	CP	E
+  0F58 94      	SUB	H
+  0F59 43      	LD	B,E
+  0F5A 3B      	DEC	SP
+  0F5B 23      	INC	HL
+  0F5C 0B      	DEC	BC
+  0F5D C2443A  	JP	NZ,3A44
+  0F60 12      	LD	(DE),A
+  0F61 12      	LD	(DE),A
+  0F62 39      	ADD	HL,SP
+  0F63 A0      	AND	B
+  0F64 2AB933  	LD	HL,(33B9)
+  0F67 23      	INC	HL
+  0F68 2B      	DEC	HL
+  0F69 BB      	CP	E
+  0F6A A0      	AND	B
+  0F6B AA      	XOR	D
+  0F6C B9      	CP	C
+  0F6D 30BC    	JR	NC,0F2B
+  0F6F 12      	LD	(DE),A
+  0F70 102B    	DJNZ	0F9D
+  0F72 CC9321  	CALL	Z,2193
+  0F75 219000  	LD	HL,0090 .CAREA_R
+  0F78 13      	INC	DE
+  0F79 29      	ADD	HL,HL
+  0F7A 9B      	SBC	A,E
+  0F7B 14      	INC	D
+  0F7C 3090    	JR	NC,0F0E
+  0F7E 1000    	DJNZ	0F80
+  0F80 221BB0  	LD	(B01B),HL
+  0F83 34      	INC	(HL)
+  0F84 2A02BB  	LD	HL,(BB02)
+  0F87 93      	SUB	E
+  0F88 99      	SBC	A,C
+  0F89 212AB0  	LD	HL,B02A
+  0F8C 210900  	LD	HL,0009
+  0F8F 011A12  	LD	BC,121A
+  0F92 BB      	CP	E
+  0F93 9A      	SBC	A,D
+  0F94 13      	INC	DE
+  0F95 2B      	DEC	HL
+  0F96 CAAB93  	JP	Z,93AB
+  0F99 1A      	LD	A,(DE)
+  0F9A A2      	AND	D
+  0F9B 32AAA0  	LD	(A0AA),A
+  0F9E AB      	XOR	E
+  0F9F 03      	INC	BC
+  0FA0 320233  	LD	(3302),A
+  0FA3 12      	LD	(DE),A
+  0FA4 2100BB  	LD	HL,BB00
+  0FA7 34      	INC	(HL)
+  0FA8 3012    	JR	NC,0FBC
+  0FAA 2B      	DEC	HL
+  0FAB 91      	SUB	C
+  0FAC A0      	AND	B
+  0FAD 30AB    	JR	NC,0F5A
+  0FAF 92      	SUB	D
+  0FB0 AA      	XOR	D
+  0FB1 2ABBAB  	LD	HL,(ABBB)
+  0FB4 B0      	OR	B
+  0FB5 B2      	OR	D
+  0FB6 30BB    	JR	NC,0F73
+  0FB8 93      	SUB	E
+  0FB9 32BB99  	LD	(99BB),A
+  0FBC 219222  	LD	HL,2292
+  0FBF 29      	ADD	HL,HL
+  0FC0 A3      	AND	E
+  0FC1 320AA1  	LD	(A10A),A
+  0FC4 3232A9  	LD	(A932),A
+  0FC7 09      	ADD	HL,BC
+  0FC8 0A      	LD	A,(BC)
+  0FC9 B3      	OR	E
+  0FCA 39      	ADD	HL,SP
+  0FCB 10A0    	DJNZ	0F6D
+  0FCD 99      	SBC	A,C
+  0FCE 43      	LD	B,E
+  0FCF BB      	CP	E
+  0FD0 21CB11  	LD	HL,11CB
+  0FD3 02      	LD	(BC),A
+  0FD4 29      	ADD	HL,HL
+  0FD5 09      	ADD	HL,BC
+  0FD6 12      	LD	(DE),A
+  0FD7 0A      	LD	A,(BC)
+  0FD8 21BBBB  	LD	HL,BBBB
+  0FDB 12      	LD	(DE),A
+  0FDC 92      	SUB	D
+  0FDD 31BCAA  	LD	SP,AABC
+  0FE0 20A9    	JR	NZ,0F8B
+  0FE2 219211  	LD	HL,1192
+  0FE5 220921  	LD	(2109),HL
+  0FE8 A9      	XOR	C
+  0FE9 34      	INC	(HL)
+  0FEA 23      	INC	HL
+  0FEB 33      	INC	SP
+  0FEC 0A      	LD	A,(BC)
+  0FED 9A      	SBC	A,D
+  0FEE 13      	INC	DE
+  0FEF AA      	XOR	D
+  0FF0 A0      	AND	B
+  0FF1 33      	INC	SP
+  0FF2 0B      	DEC	BC
+  0FF3 AA      	XOR	D
+  0FF4 BA      	CP	D
+  0FF5 1A      	LD	A,(DE)
+  0FF6 AA      	XOR	D
+  0FF7 B9      	CP	C
+  0FF8 3002    	JR	NC,0FFC
+  0FFA 9B      	SBC	A,E
+  0FFB BC      	CP	H
+  0FFC A1      	AND	C
+  0FFD 1000    	DJNZ	0FFF
+  0FFF 1090    	DJNZ	0F91
+  1001 22339B  	LD	(9B33),HL
+  1004 91      	SUB	C
+  1005 A1      	AND	C
+  1006 33      	INC	SP
+  1007 300B    	JR	NC,1014
+  1009 02      	LD	(BC),A
+  100A 31912A  	LD	SP,2A91
+  100D A0      	AND	B
+  100E 32012A  	LD	(2A01),A
+  1011 BA      	CP	D
+  1012 A9      	XOR	C
+  1013 012221  	LD	BC,2122
+  1016 BB      	CP	E
+  1017 91      	SUB	C
+  1018 32BB12  	LD	(12BB),A
+  101B 19      	ADD	HL,DE
+  101C 12      	LD	(DE),A
+  101D 90      	SUB	B
+  101E 9A      	SBC	A,D
+  101F 9A      	SBC	A,D
+  1020 9A      	SBC	A,D
+  1021 BB      	CP	E
+  1022 2299AB  	LD	(AB99),HL
+  1025 02      	LD	(BC),A
+  1026 211ABA  	LD	HL,BA1A
+  1029 02      	LD	(BC),A
+  102A 23      	INC	HL
+  102B 33      	INC	SP
+  102C 329A23  	LD	(239A),A
+  102F 19      	ADD	HL,DE
+  1030 00      	NOP	
+  1031 91      	SUB	C
+  1032 33      	INC	SP
+  1033 3AA923  	LD	A,(23A9)
+  1036 9A      	SBC	A,D
+  1037 AA      	XOR	D
+  1038 A9      	XOR	C
+  1039 AA      	XOR	D
+  103A 32ABBB  	LD	(BBAB),A
+  103D AA      	XOR	D
+  103E A9      	XOR	C
+  103F 11090A  	LD	DE,0A09
+  1042 A0      	AND	B
+  1043 10A0    	DJNZ	0FE5
+  1045 1A      	LD	A,(DE)
+  1046 A0      	AND	B
+  1047 12      	LD	(DE),A
+  1048 319912  	LD	SP,1299
+  104B 33      	INC	SP
+  104C 2219A9  	LD	(A919),HL
+  104F 92      	SUB	D
+  1050 33      	INC	SP
+  1051 19      	ADD	HL,DE
+  1052 AA      	XOR	D
+  1053 B9      	CP	C
+  1054 229911  	LD	(1199),HL
+  1057 12      	LD	(DE),A
+  1058 00      	NOP	
+  1059 09      	ADD	HL,BC
+  105A BA      	CP	D
+  105B A2      	AND	D
+  105C 219099  	LD	HL,9990
+  105F 13      	INC	DE
+  1060 19      	ADD	HL,DE
+  1061 0A      	LD	A,(BC)
+  1062 BB      	CP	E
+  1063 91      	SUB	C
+  1064 0B      	DEC	BC
+  1065 92      	SUB	D
+  1066 2A00AB  	LD	HL,(AB00)
+  1069 91      	SUB	C
+  106A 1010    	DJNZ	107C
+  106C AB      	XOR	E
+  106D 12      	LD	(DE),A
+  106E 321A90  	LD	(901A),A
+  1071 91      	SUB	C
+  1072 322333  	LD	(3323),A
+  1075 210190  	LD	HL,9001
+  1078 21ABA2  	LD	HL,A2AB
+  107B 33      	INC	SP
+  107C 19      	ADD	HL,DE
+  107D BB      	CP	E
+  107E AB      	XOR	E
+  107F 00      	NOP	
+  1080 A1      	AND	C
+  1081 0A      	LD	A,(BC)
+  1082 A0      	AND	B
+  1083 9A      	SBC	A,D
+  1084 AA      	XOR	D
+  1085 A0      	AND	B
+  1086 AB      	XOR	E
+  1087 99      	SBC	A,C
+  1088 A9      	XOR	C
+  1089 33      	INC	SP
+  108A 219A02  	LD	HL,029A
+  108D 2122A0  	LD	HL,A022
+  1090 09      	ADD	HL,BC
+  1091 13      	INC	DE
+  1092 49      	LD	C,C
+  1093 91      	SUB	C
+  1094 9A      	SBC	A,D
+  1095 2290A9  	LD	(A990),HL
+  1098 2222AA  	LD	(AA22),HL
+  109B 00      	NOP	
+  109C A0      	AND	B
+  109D 1000    	DJNZ	109F
+  109F 09      	ADD	HL,BC
+  10A0 92      	SUB	D
+  10A1 20AB    	JR	NZ,104E
+  10A3 B9      	CP	C
+  10A4 01230A  	LD	BC,0A23
+  10A7 A1      	AND	C
+  10A8 229ABA  	LD	(BA9A),HL
+  10AB 9A      	SBC	A,D
+  10AC B0      	OR	B
+  10AD 00      	NOP	
+  10AE 90      	SUB	B
+  10AF 12      	LD	(DE),A
+  10B0 29      	ADD	HL,HL
+  10B1 AB      	XOR	E
+  10B2 A1      	AND	C
+  10B3 222220  	LD	(2022),HL
+  10B6 012211  	LD	BC,1122
+  10B9 2219A0  	LD	(A019),HL
+  10BC 43      	LD	B,E
+  10BD 320A9A  	LD	(9A0A),A
+  10C0 A9      	XOR	C
+  10C1 20AB    	JR	NZ,106E
+  10C3 90      	SUB	B
+  10C4 A9      	XOR	C
+  10C5 AA      	XOR	D
+  10C6 99      	SBC	A,C
+  10C7 AB      	XOR	E
+  10C8 BA      	CP	D
+  10C9 03      	INC	BC
+  10CA 102A    	DJNZ	10F6
+  10CC B9      	CP	C
+  10CD 9A      	SBC	A,D
+  10CE 12      	LD	(DE),A
+  10CF 22ABB3  	LD	(B3AB),HL
+  10D2 33      	INC	SP
+  10D3 220AA1  	LD	(A10A),HL
+  10D6 23      	INC	HL
+  10D7 111901  	LD	DE,0119
+  10DA 22110A  	LD	(0A11),HL
+  10DD A0      	AND	B
+  10DE 29      	ADD	HL,HL
+  10DF 99      	SBC	A,C
+  10E0 229AA2  	LD	(A29A),HL
+  10E3 209A    	JR	NZ,107F
+  10E5 B9      	CP	C
+  10E6 00      	NOP	
+  10E7 220119  	LD	(1901),HL
+  10EA 90      	SUB	B
+  10EB AA      	XOR	D
+  10EC AA      	XOR	D
+  10ED 12      	LD	(DE),A
+  10EE 0A      	LD	A,(BC)
+  10EF 90      	SUB	B
+  10F0 0111AB  	LD	BC,AB11
+  10F3 BB      	CP	E
+  10F4 92      	SUB	D
+  10F5 2099    	JR	NZ,1090
+  10F7 12      	LD	(DE),A
+  10F8 012210  	LD	BC,1022
+  10FB A0      	AND	B
+  10FC 321222  	LD	(2212),A
+  10FF 23      	INC	HL
+  1100 29      	ADD	HL,HL
+  1101 A9      	XOR	C
+  1102 12      	LD	(DE),A
+  1103 22009A  	LD	(9A00),HL
+  1106 0119AA  	LD	BC,AA19
+  1109 BA      	CP	D
+  110A BA      	CP	D
+  110B 99      	SBC	A,C
+  110C 99      	SBC	A,C
+  110D 90      	SUB	B
+  110E 91      	SUB	C
+SUB_DISP:
+  110F 00      	NOP	
+  1110 9A      	SBC	A,D
+  1111 B0      	OR	B
+  1112 19      	ADD	HL,DE
+  1113 92      	SUB	D
+  1114 20AA    	JR	NZ,10C0
+  1116 12      	LD	(DE),A
+  1117 02      	LD	(BC),A
+  1118 319091  	LD	SP,9190
+  111B 33      	INC	SP
+  111C 2011    	JR	NZ,112F
+  111E AA      	XOR	D
+  111F 12      	LD	(DE),A
+  1120 39      	ADD	HL,SP
+  1121 9A      	SBC	A,D
+  1122 90      	SUB	B
+  1123 1001    	DJNZ	1126
+  1125 2199AB  	LD	HL,AB99
+  1128 91      	SUB	C
+  1129 220AAA  	LD	(AA0A),HL
+  112C 220999  	LD	(9909),HL
+  112F 09      	ADD	HL,BC
+  1130 1091    	DJNZ	10C3
+  1132 22ABB9  	LD	(B9AB),HL
+  1135 AA      	XOR	D
+  1136 02      	LD	(BC),A
+  1137 21AAA9  	LD	HL,A9AA
+  113A 220BA9  	LD	(A90B),HL
+  113D 112222  	LD	DE,2222
+  1140 222190  	LD	(9021),HL
+  1143 222101  	LD	(0121),HL
+  1146 12      	LD	(DE),A
+  1147 210109  	LD	HL,0901
+  114A AA      	XOR	D
+  114B 0111A0  	LD	BC,A011
+  114E 29      	ADD	HL,HL
+  114F BB      	CP	E
+  1150 AA      	XOR	D
+  1151 AB      	XOR	E
+  1152 AA      	XOR	D
+  1153 AA      	XOR	D
+  1154 A0      	AND	B
+  1155 23      	INC	HL
+  1156 00      	NOP	
+  1157 9A      	SBC	A,D
+  1158 90      	SUB	B
+  1159 12      	LD	(DE),A
+  115A 100A    	DJNZ	1166
+  115C 03      	INC	BC
+  115D 210000  	LD	HL,0000 .BF_KEEP
+CNV_FX:
+  1160 02      	LD	(BC),A
+  1161 32220A  	LD	(0A22),A
+  1164 91      	SUB	C
+  1165 2000    	JR	NZ,1167
+  1167 09      	ADD	HL,BC
+  1168 AA      	XOR	D
+  1169 A0      	AND	B
+  116A 33      	INC	SP
+  116B 1A      	LD	A,(DE)
+  116C AA      	XOR	D
+  116D 02      	LD	(BC),A
+  116E 109A    	DJNZ	110A
+  1170 BA      	CP	D
+  1171 02      	LD	(BC),A
+  1172 329A99  	LD	(999A),A
+  1175 109A    	DJNZ	1111
+  1177 99      	SBC	A,C
+  1178 99      	SBC	A,C
+  1179 1129A9  	LD	DE,A929
+  117C 09      	ADD	HL,BC
+  117D AB      	XOR	E
+  117E 00      	NOP	
+  117F 00      	NOP	
+  1180 111209  	LD	DE,0912
+  1183 A0      	AND	B
+  1184 220112  	LD	(1201),HL
+  1187 12      	LD	(DE),A
+  1188 222211  	LD	(1122),HL
+  118B 1001    	DJNZ	118E
+  118D 220909  	LD	(0909),HL
+  1190 A0      	AND	B
+  1191 19      	ADD	HL,DE
+  1192 9A      	SBC	A,D
+  1193 AB      	XOR	E
+  1194 99      	SBC	A,C
+  1195 91      	SUB	C
+  1196 1A      	LD	A,(DE)
+  1197 AB      	XOR	E
+  1198 AA      	XOR	D
+  1199 B9      	CP	C
+CNV_SP:
+  119A 90      	SUB	B
+  119B 12      	LD	(DE),A
+  119C 99      	SBC	A,C
+  119D 011222  	LD	BC,2212
+  11A0 00      	NOP	
+  11A1 90      	SUB	B
+  11A2 92      	SUB	D
+  11A3 320099  	LD	(9900),A
+  11A6 00      	NOP	
+  11A7 222100  	LD	(0021),HL
+  11AA 112219  	LD	DE,1922
+  11AD AA      	XOR	D
+  11AE BA      	CP	D
+  11AF 23      	INC	HL
+  11B0 19      	ADD	HL,DE
+  11B1 AA      	XOR	D
+  11B2 90      	SUB	B
+  11B3 12      	LD	(DE),A
+  11B4 29      	ADD	HL,HL
+  11B5 AA      	XOR	D
+  11B6 00      	NOP	
+  11B7 109A    	DJNZ	1153
+  11B9 00      	NOP	
+  11BA 00      	NOP	
+  11BB 019900  	LD	BC,0099
+  11BE 9A      	SBC	A,D
+  11BF 90      	SUB	B
+  11C0 99      	SBC	A,C
+  11C1 00      	NOP	
+  11C2 1109A9  	LD	DE,A909
+  11C5 09      	ADD	HL,BC
+  11C6 AA      	XOR	D
+  11C7 02      	LD	(BC),A
+  11C8 2091    	JR	NZ,115B
+  11CA 23      	INC	HL
+  11CB 33      	INC	SP
+  11CC 09      	ADD	HL,BC
+  11CD 91      	SUB	C
+  11CE 12      	LD	(DE),A
+  11CF 222112  	LD	(1221),HL
+  11D2 19      	ADD	HL,DE
+  11D3 A9      	XOR	C
+  11D4 00      	NOP	
+  11D5 9A      	SBC	A,D
+BANK_CALL:
+  11D6 010999  	LD	BC,9909
+  11D9 AA      	XOR	D
+  11DA AA      	XOR	D
+  11DB 0A      	LD	A,(BC)
+  11DC 9A      	SBC	A,D
+  11DD A9      	XOR	C
+  11DE AA      	XOR	D
+  11DF 12      	LD	(DE),A
+  11E0 00      	NOP	
+  11E1 AA      	XOR	D
+  11E2 A0      	AND	B
+  11E3 02      	LD	(BC),A
+  11E4 221A02  	LD	(021A),HL
+  11E7 222229  	LD	(2922),HL
+  11EA 99      	SBC	A,C
+  11EB 91      	SUB	C
+  11EC 321991  	LD	(9119),A
+  11EF 1001    	DJNZ	11F2
+  11F1 90      	SUB	B
+  11F2 019011  	LD	BC,1190
+  11F5 109A    	DJNZ	1191
+  11F7 AA      	XOR	D
+  11F8 010A90  	LD	BC,900A
+  11FB 00      	NOP	
+  11FC 00      	NOP	
+  11FD 21299A  	LD	HL,9A29
+  1200 09      	ADD	HL,BC
+  1201 90      	SUB	B
+  1202 00      	NOP	
+  1203 00      	NOP	
+  1204 9A      	SBC	A,D
+  1205 90      	SUB	B
+  1206 9A      	SBC	A,D
+  1207 99      	SBC	A,C
+  1208 99      	SBC	A,C
+  1209 91      	SUB	C
+  120A 12      	LD	(DE),A
+  120B 12      	LD	(DE),A
+WAIT_INT:
+  120C 1000    	DJNZ	120E
+  120E 9A      	SBC	A,D
+  120F 00      	NOP	
+  1210 12      	LD	(DE),A
+  1211 23      	INC	HL
+  1212 222210  	LD	(1022),HL
+  1215 19      	ADD	HL,DE
+  1216 00      	NOP	
+  1217 211111  	LD	HL,1111
+  121A 0A      	LD	A,(BC)
+WAIT_GAME:
+  121B 9A      	SBC	A,D
+  121C AA      	XOR	D
+  121D AA      	XOR	D
+  121E 99      	SBC	A,C
+  121F 99      	SBC	A,C
+  1220 09      	ADD	HL,BC
+  1221 00      	NOP	
+  1222 9A      	SBC	A,D
+  1223 AB      	XOR	E
+  1224 AA      	XOR	D
+  1225 110900  	LD	DE,0009
+TRANS:
+  1228 12      	LD	(DE),A
+  1229 12      	LD	(DE),A
+  122A 09      	ADD	HL,BC
+  122B A0      	AND	B
+  122C 12      	LD	(DE),A
+  122D 222111  	LD	(1121),HL
+  1230 011111  	LD	BC,1111
+  1233 09      	ADD	HL,BC
+  1234 90      	SUB	B
+  1235 111009  	LD	DE,0910
+  1238 AA      	XOR	D
+  1239 91      	SUB	C
+  123A 1099    	DJNZ	11D5
+  123C 00      	NOP	
+  123D 22199A  	LD	(9A19),HL
+  1240 91      	SUB	C
+  1241 109A    	DJNZ	11DD
+  1243 A9      	XOR	C
+  1244 010000  	LD	BC,0000 .BF_KEEP
+  1247 119A00  	LD	DE,009A
+  124A 99      	SBC	A,C
+  124B AA      	XOR	D
+  124C 00      	NOP	
+  124D 19      	ADD	HL,DE
+  124E 00      	NOP	
+TRANS_X:
+  124F 00      	NOP	
+  1250 99      	SBC	A,C
+  1251 90      	SUB	B
+  1252 210122  	LD	HL,2201
+  1255 220009  	LD	(0900),HL
+  1258 12      	LD	(DE),A
+  1259 329012  	LD	(1290),A
+  125C 221909  	LD	(0919),HL
+  125F 99      	SBC	A,C
+  1260 90      	SUB	B
+  1261 00      	NOP	
+  1262 A9      	XOR	C
+  1263 AA      	XOR	D
+  1264 AA      	XOR	D
+  1265 A9      	XOR	C
+  1266 99      	SBC	A,C
+  1267 A9      	XOR	C
+  1268 91      	SUB	C
+  1269 90      	SUB	B
+  126A 010AAA  	LD	BC,AA0A
+  126D 09      	ADD	HL,BC
+  126E 12      	LD	(DE),A
+  126F 112222  	LD	DE,2222
+  1272 110110  	LD	DE,1001
+  1275 010001  	LD	BC,0100 .EX_TBL
+  1278 2009    	JR	NZ,1283
+  127A 00      	NOP	
+  127B 00      	NOP	
+  127C 00      	NOP	
+  127D 1000    	DJNZ	127F
+  127F 90      	SUB	B
+  1280 10AA    	DJNZ	122C
+  1282 010990  	LD	BC,9009
+  1285 91      	SUB	C
+  1286 111009  	LD	DE,0910
+  1289 A9      	XOR	C
+  128A 99      	SBC	A,C
+  128B 90      	SUB	B
+  128C 1009    	DJNZ	1297
+  128E 90      	SUB	B
+  128F 110099  	LD	DE,9900
+  1292 AA      	XOR	D
+  1293 A0      	AND	B
+  1294 119901  	LD	DE,0199
+  1297 210900  	LD	HL,0009
+  129A 221122  	LD	(2211),HL
+TRANS_NB:
+  129D 222110  	LD	(1021),HL
+  12A0 AA      	XOR	D
+  12A1 92      	SUB	D
+  12A2 220110  	LD	(1001),HL
+  12A5 00      	NOP	
+  12A6 09      	ADD	HL,BC
+  12A7 AA      	XOR	D
+  12A8 AB      	XOR	E
+  12A9 AA      	XOR	D
+  12AA 99      	SBC	A,C
+  12AB 99      	SBC	A,C
+  12AC 99      	SBC	A,C
+  12AD 9A      	SBC	A,D
+  12AE 99      	SBC	A,C
+  12AF 1001    	DJNZ	12B2
+  12B1 00      	NOP	
+  12B2 11209A  	LD	DE,9A20
+  12B5 90      	SUB	B
+  12B6 222001  	LD	(0120),HL
+  12B9 12      	LD	(DE),A
+  12BA 222209  	LD	(0922),HL
+  12BD 90      	SUB	B
+  12BE 09      	ADD	HL,BC
+  12BF 00      	NOP	
+  12C0 1000    	DJNZ	12C2
+  12C2 90      	SUB	B
+  12C3 09      	ADD	HL,BC
+TRANS_HALF:
+  12C4 00      	NOP	
+  12C5 109A    	DJNZ	1261
+  12C7 00      	NOP	
+  12C8 09      	ADD	HL,BC
+  12C9 019009  	LD	BC,0990
+  12CC 99      	SBC	A,C
+  12CD 12      	LD	(DE),A
+  12CE 2009    	JR	NZ,12D9
+  12D0 99      	SBC	A,C
+  12D1 00      	NOP	
+  12D2 09      	ADD	HL,BC
+  12D3 A9      	XOR	C
+  12D4 90      	SUB	B
+  12D5 09      	ADD	HL,BC
+  12D6 90      	SUB	B
+  12D7 110900  	LD	DE,0009
+  12DA 00      	NOP	
+  12DB 90      	SUB	B
+  12DC A9      	XOR	C
+  12DD 010122  	LD	BC,2201
+  12E0 220112  	LD	(1201),HL
+  12E3 12      	LD	(DE),A
+  12E4 211211  	LD	HL,1112
+  12E7 0A      	LD	A,(BC)
+  12E8 9A      	SBC	A,D
+  12E9 99      	SBC	A,C
+  12EA 90      	SUB	B
+TRANS_HALF_NB:
+  12EB 010000  	LD	BC,0000 .BF_KEEP
+  12EE 99      	SBC	A,C
+  12EF AA      	XOR	D
+  12F0 BA      	CP	D
+  12F1 A9      	XOR	C
+  12F2 A9      	XOR	C
+  12F3 00      	NOP	
+  12F4 00      	NOP	
+  12F5 019A91  	LD	BC,919A
+  12F8 12      	LD	(DE),A
+  12F9 011012  	LD	BC,1210
+  12FC 211091  	LD	HL,9110
+  12FF 00      	NOP	
+  1300 02      	LD	(BC),A
+  1301 222109  	LD	(0921),HL
+  1304 00      	NOP	
+  1305 90      	SUB	B
+  1306 90      	SUB	B
+  1307 99      	SBC	A,C
+  1308 A9      	XOR	C
+  1309 012000  	LD	BC,0020 .DLIM_IL
+  130C 99      	SBC	A,C
+  130D 90      	SUB	B
+  130E 00      	NOP	
+  130F 010999  	LD	BC,9909
+HEX_TO_DEC:
+  1312 110009  	LD	DE,0900
+  1315 00      	NOP	
+  1316 00      	NOP	
+  1317 00      	NOP	
+  1318 09      	ADD	HL,BC
+  1319 90      	SUB	B
+  131A 99      	SBC	A,C
+  131B 99      	SBC	A,C
+  131C 00      	NOP	
+  131D 99      	SBC	A,C
+  131E 90      	SUB	B
+  131F 00      	NOP	
+  1320 111119  	LD	DE,1911
+  1323 010110  	LD	BC,1001
+  1326 011122  	LD	BC,2211
+  1329 211100  	LD	HL,0011 .OBJ_SEBANGO
+  132C 219001  	LD	HL,0190
+  132F 09      	ADD	HL,BC
+  1330 99      	SBC	A,C
+  1331 9A      	SBC	A,D
+  1332 AA      	XOR	D
+  1333 99      	SBC	A,C
+  1334 90      	SUB	B
+  1335 09      	ADD	HL,BC
+  1336 0A      	LD	A,(BC)
+  1337 A9      	XOR	C
+  1338 99      	SBC	A,C
+  1339 A9      	XOR	C
+  133A 09      	ADD	HL,BC
+  133B 09      	ADD	HL,BC
+  133C 91      	SUB	C
+  133D 222101  	LD	(0121),HL
+  1340 010001  	LD	BC,0100 .EX_TBL
+  1343 23      	INC	HL
+  1344 2009    	JR	NZ,134F
+  1346 00      	NOP	
+  1347 1019    	DJNZ	1362
+  1349 00      	NOP	
+  134A 010000  	LD	BC,0000 .BF_KEEP
+  134D 0A      	LD	A,(BC)
+  134E 9A      	SBC	A,D
+  134F 00      	NOP	
+  1350 1009    	DJNZ	135B
+  1352 00      	NOP	
+  1353 1001    	DJNZ	1356
+  1355 09      	ADD	HL,BC
+  1356 A9      	XOR	C
+  1357 00      	NOP	
+  1358 110090  	LD	DE,9000
+  135B 1009    	DJNZ	1366
+HLXA_HL:
+  135D 99      	SBC	A,C
+  135E A0      	AND	B
+  135F 1009    	DJNZ	136A
+  1361 00      	NOP	
+  1362 09      	ADD	HL,BC
+  1363 09      	ADD	HL,BC
+  1364 00      	NOP	
+  1365 09      	ADD	HL,BC
+  1366 99      	SBC	A,C
+  1367 011122  	LD	BC,2211
+  136A 110001  	LD	DE,0100 .EX_TBL
+  136D 111121  	LD	DE,2111
+  1370 011110  	LD	BC,1011
+  1373 00      	NOP	
+  1374 0A      	LD	A,(BC)
+  1375 99      	SBC	A,C
+  1376 02      	LD	(BC),A
+  1377 09      	ADD	HL,BC
+  1378 AA      	XOR	D
+  1379 AA      	XOR	D
+  137A AA      	XOR	D
+  137B A9      	XOR	C
+  137C A9      	XOR	C
+  137D 90      	SUB	B
+  137E 011000  	LD	BC,0010 .OBJ_KICK
+  1381 09      	ADD	HL,BC
+  1382 90      	SUB	B
+  1383 011121  	LD	BC,2111
+  1386 1011    	DJNZ	1399
+  1388 111019  	LD	DE,1910
+  138B 011112  	LD	BC,1211
+  138E 00      	NOP	
+  138F 09      	ADD	HL,BC
+  1390 A9      	XOR	C
+  1391 00      	NOP	
+  1392 00      	NOP	
+  1393 09      	ADD	HL,BC
+  1394 90      	SUB	B
+  1395 00      	NOP	
+  1396 00      	NOP	
+  1397 99      	SBC	A,C
+  1398 00      	NOP	
+  1399 011009  	LD	BC,0910
+  139C 90      	SUB	B
+  139D 010999  	LD	BC,9909
+  13A0 00      	NOP	
+  13A1 110009  	LD	DE,0900
+  13A4 00      	NOP	
+  13A5 00      	NOP	
+OBJ_DSP_GG:
+  13A6 9A      	SBC	A,D
+  13A7 90      	SUB	B
+  13A8 99      	SBC	A,C
+  13A9 010009  	LD	BC,0900
+  13AC 09      	ADD	HL,BC
+  13AD 1011    	DJNZ	13C0
+  13AF 110111  	LD	DE,1101
+  13B2 221211  	LD	(1112),HL
+  13B5 00      	NOP	
+  13B6 1009    	DJNZ	13C1
+  13B8 00      	NOP	
+  13B9 119999  	LD	DE,9999
+  13BC 00      	NOP	
+  13BD 99      	SBC	A,C
+  13BE AA      	XOR	D
+  13BF 99      	SBC	A,C
+  13C0 09      	ADD	HL,BC
+  13C1 99      	SBC	A,C
+  13C2 A9      	XOR	C
+  13C3 9A      	SBC	A,D
+  13C4 99      	SBC	A,C
+  13C5 010012  	LD	BC,1200
+  13C8 1011    	DJNZ	13DB
+  13CA 1010    	DJNZ	13DC
+  13CC 00      	NOP	
+  13CD 02      	LD	(BC),A
+  13CE 12      	LD	(DE),A
+  13CF 010101  	LD	BC,0101
+  13D2 1000    	DJNZ	13D4
+  13D4 09      	ADD	HL,BC
+  13D5 00      	NOP	
+  13D6 1000    	DJNZ	13D8
+  13D8 99      	SBC	A,C
+  13D9 99      	SBC	A,C
+  13DA 99      	SBC	A,C
+  13DB 00      	NOP	
+  13DC 09      	ADD	HL,BC
+  13DD 00      	NOP	
+  13DE 110000  	LD	DE,0000 .BF_KEEP
+  13E1 99      	SBC	A,C
+  13E2 110009  	LD	DE,0900
+  13E5 09      	ADD	HL,BC
+WAIT_ONLY:
+  13E6 1001    	DJNZ	13E9
+  13E8 90      	SUB	B
+  13E9 99      	SBC	A,C
+  13EA 90      	SUB	B
+  13EB 90      	SUB	B
+  13EC 1009    	DJNZ	13F7
+  13EE 99      	SBC	A,C
+  13EF 90      	SUB	B
+  13F0 09      	ADD	HL,BC
+  13F1 012100  	LD	BC,0021
+  13F4 1010    	DJNZ	1406
+  13F6 111110  	LD	DE,1011
+  13F9 111211  	LD	DE,1112
+  13FC 00      	NOP	
+  13FD 00      	NOP	
+  13FE 90      	SUB	B
+  13FF 09      	ADD	HL,BC
+  1400 00      	NOP	
+  1401 90      	SUB	B
+  1402 09      	ADD	HL,BC
+  1403 99      	SBC	A,C
+  1404 AA      	XOR	D
+  1405 9A      	SBC	A,D
+  1406 99      	SBC	A,C
+  1407 99      	SBC	A,C
+  1408 00      	NOP	
+  1409 90      	SUB	B
+  140A 90      	SUB	B
+  140B 90      	SUB	B
+  140C 00      	NOP	
+  140D 00      	NOP	
+  140E 012122  	LD	BC,2221
+HL_STEP:
+  1411 110110  	LD	DE,1001
+  1414 00      	NOP	
+  1415 00      	NOP	
+  1416 111109  	LD	DE,0911
+  1419 00      	NOP	
+  141A 00      	NOP	
+  141B 1009    	DJNZ	1426
+  141D 99      	SBC	A,C
+  141E 00      	NOP	
+  141F 09      	ADD	HL,BC
+  1420 09      	ADD	HL,BC
+  1421 99      	SBC	A,C
+DEH_ADD:
+  1422 99      	SBC	A,C
+  1423 00      	NOP	
+  1424 211000  	LD	HL,0010 .OBJ_KICK
+  1427 11190A  	LD	DE,0A19
+  142A 99      	SBC	A,C
+  142B 99      	SBC	A,C
+  142C 011000  	LD	BC,0010 .OBJ_KICK
+  142F 00      	NOP	
+  1430 09      	ADD	HL,BC
+  1431 09      	ADD	HL,BC
+  1432 00      	NOP	
+  1433 90      	SUB	B
+  1434 99      	SBC	A,C
+CHG_WORD:
+  1435 00      	NOP	
+  1436 1000    	DJNZ	1438
+  1438 00      	NOP	
+  1439 90      	SUB	B
+  143A 111211  	LD	DE,1112
+H_CNT_UP:
+  143D 111111  	LD	DE,1111
+  1440 1010    	DJNZ	1452
+  1442 90      	SUB	B
+  1443 110099  	LD	DE,9900
+  1446 90      	SUB	B
+  1447 09      	ADD	HL,BC
+  1448 99      	SBC	A,C
+  1449 A9      	XOR	C
+  144A 99      	SBC	A,C
+  144B 99      	SBC	A,C
+  144C 99      	SBC	A,C
+  144D 99      	SBC	A,C
+  144E 90      	SUB	B
+  144F 90      	SUB	B
+  1450 00      	NOP	
+  1451 00      	NOP	
+  1452 00      	NOP	
+  1453 1011    	DJNZ	1466
+  1455 110111  	LD	DE,1101
+  1458 212001  	LD	HL,0120
+TRANS_NAME1:
+  145B 010009  	LD	BC,0900
+  145E 99      	SBC	A,C
+  145F 09      	ADD	HL,BC
+  1460 00      	NOP	
+  1461 011000  	LD	BC,0010 .OBJ_KICK
+  1464 90      	SUB	B
+  1465 00      	NOP	
+  1466 00      	NOP	
+  1467 99      	SBC	A,C
+  1468 99      	SBC	A,C
+  1469 09      	ADD	HL,BC
+  146A 00      	NOP	
+TRANS_NAME:
+  146B 00      	NOP	
+  146C 00      	NOP	
+  146D 210010  	LD	HL,1000
+  1470 00      	NOP	
+  1471 00      	NOP	
+  1472 99      	SBC	A,C
+  1473 99      	SBC	A,C
+  1474 00      	NOP	
+  1475 91      	SUB	C
+  1476 00      	NOP	
+  1477 09      	ADD	HL,BC
+  1478 09      	ADD	HL,BC
+  1479 90      	SUB	B
+  147A 00      	NOP	
+  147B 09      	ADD	HL,BC
+  147C 010100  	LD	BC,0001 .BF_ENE
+  147F 110001  	LD	DE,0100 .EX_TBL
+  1482 011122  	LD	BC,2211
+  1485 111090  	LD	DE,9010
+  1488 010090  	LD	BC,9000
+  148B 90      	SUB	B
+  148C 1099    	DJNZ	1427
+  148E AA      	XOR	D
+  148F AA      	XOR	D
+  1490 90      	SUB	B
+  1491 99      	SBC	A,C
+  1492 99      	SBC	A,C
+  1493 90      	SUB	B
+  1494 010009  	LD	BC,0900
+  1497 09      	ADD	HL,BC
+  1498 011121  	LD	BC,2111
+  149B 1000    	DJNZ	149D
+  149D 011100  	LD	BC,0011 .OBJ_SEBANGO
+  14A0 12      	LD	(DE),A
+  14A1 110100  	LD	DE,0001 .BF_ENE
+  14A4 00      	NOP	
+TRANS_NAME0:
+  14A5 99      	SBC	A,C
+  14A6 99      	SBC	A,C
+  14A7 90      	SUB	B
+  14A8 90      	SUB	B
+  14A9 09      	ADD	HL,BC
+  14AA 010010  	LD	BC,1000
+  14AD 90      	SUB	B
+  14AE 99      	SBC	A,C
+  14AF 00      	NOP	
+  14B0 1000    	DJNZ	14B2
+  14B2 00      	NOP	
+  14B3 09      	ADD	HL,BC
+  14B4 00      	NOP	
+  14B5 110900  	LD	DE,0009
+  14B8 1000    	DJNZ	14BA
+  14BA 90      	SUB	B
+  14BB 09      	ADD	HL,BC
+  14BC 99      	SBC	A,C
+  14BD 99      	SBC	A,C
+  14BE 00      	NOP	
+  14BF 00      	NOP	
+  14C0 00      	NOP	
+  14C1 00      	NOP	
+  14C2 00      	NOP	
+  14C3 010011  	LD	BC,1100
+  14C6 1011    	DJNZ	14D9
+  14C8 111110  	LD	DE,1011
+  14CB 00      	NOP	
+  14CC 00      	NOP	
+  14CD 111009  	LD	DE,0910
+  14D0 90      	SUB	B
+  14D1 09      	ADD	HL,BC
+  14D2 09      	ADD	HL,BC
+  14D3 99      	SBC	A,C
+  14D4 99      	SBC	A,C
+  14D5 99      	SBC	A,C
+  14D6 09      	ADD	HL,BC
+  14D7 9A      	SBC	A,D
+  14D8 99      	SBC	A,C
+  14D9 99      	SBC	A,C
+  14DA 00      	NOP	
+  14DB 010100  	LD	BC,0001 .BF_ENE
+  14DE 011010  	LD	BC,1010
+  14E1 1021    	DJNZ	1504
+  14E3 110100  	LD	DE,0001 .BF_ENE
+  14E6 1000    	DJNZ	14E8
+  14E8 010100  	LD	BC,0001 .BF_ENE
+  14EB 09      	ADD	HL,BC
+  14EC 90      	SUB	B
+  14ED 99      	SBC	A,C
+  14EE 09      	ADD	HL,BC
+  14EF 99      	SBC	A,C
+  14F0 00      	NOP	
+  14F1 1000    	DJNZ	14F3
+  14F3 00      	NOP	
+  14F4 00      	NOP	
+  14F5 010090  	LD	BC,9000
+  14F8 91      	SUB	C
+  14F9 00      	NOP	
+  14FA 1000    	DJNZ	14FC
+  14FC 90      	SUB	B
+  14FD 90      	SUB	B
+  14FE 010900  	LD	BC,0009
+  1501 00      	NOP	
+  1502 09      	ADD	HL,BC
+  1503 00      	NOP	
+  1504 99      	SBC	A,C
+  1505 90      	SUB	B
+  1506 00      	NOP	
+  1507 00      	NOP	
+  1508 00      	NOP	
+  1509 011111  	LD	BC,1111
+  150C 00      	NOP	
+  150D 1011    	DJNZ	1520
+  150F 111000  	LD	DE,0010 .OBJ_KICK
+  1512 00      	NOP	
+  1513 1000    	DJNZ	1515
+  1515 00      	NOP	
+  1516 00      	NOP	
+  1517 00      	NOP	
+  1518 09      	ADD	HL,BC
+  1519 9A      	SBC	A,D
+  151A 9A      	SBC	A,D
+  151B 9A      	SBC	A,D
+  151C 99      	SBC	A,C
+  151D 09      	ADD	HL,BC
+  151E 00      	NOP	
+  151F 90      	SUB	B
+  1520 99      	SBC	A,C
+  1521 00      	NOP	
+  1522 00      	NOP	
+  1523 111111  	LD	DE,1111
+  1526 111100  	LD	DE,0011 .OBJ_SEBANGO
+  1529 010010  	LD	BC,1000
+  152C 010010  	LD	BC,1000
+  152F 19      	ADD	HL,DE
+  1530 09      	ADD	HL,BC
+  1531 09      	ADD	HL,BC
+  1532 00      	NOP	
+  1533 90      	SUB	B
+  1534 09      	ADD	HL,BC
+  1535 09      	ADD	HL,BC
+  1536 09      	ADD	HL,BC
+  1537 00      	NOP	
+  1538 00      	NOP	
+  1539 00      	NOP	
+  153A 1000    	DJNZ	153C
+  153C 00      	NOP	
+  153D 1000    	DJNZ	153F
+  153F 00      	NOP	
+  1540 09      	ADD	HL,BC
+  1541 09      	ADD	HL,BC
+  1542 010190  	LD	BC,9001
+  1545 99      	SBC	A,C
+  1546 00      	NOP	
+  1547 00      	NOP	
+  1548 00      	NOP	
+  1549 09      	ADD	HL,BC
+  154A 00      	NOP	
+  154B 00      	NOP	
+  154C 00      	NOP	
+  154D 90      	SUB	B
+  154E 99      	SBC	A,C
+  154F 00      	NOP	
+  1550 111211  	LD	DE,1112
+  1553 111110  	LD	DE,1011
+  1556 00      	NOP	
+  1557 010000  	LD	BC,0000 .BF_KEEP
+  155A 00      	NOP	
+  155B 90      	SUB	B
+  155C 09      	ADD	HL,BC
+  155D 90      	SUB	B
+  155E 90      	SUB	B
+  155F 09      	ADD	HL,BC
+  1560 99      	SBC	A,C
+  1561 99      	SBC	A,C
+  1562 99      	SBC	A,C
+  1563 99      	SBC	A,C
+  1564 99      	SBC	A,C
+  1565 09      	ADD	HL,BC
+  1566 010101  	LD	BC,0101
+  1569 00      	NOP	
+  156A 1011    	DJNZ	157D
+  156C 02      	LD	(BC),A
+  156D 111101  	LD	DE,0111
+  1570 00      	NOP	
+  1571 09      	ADD	HL,BC
+  1572 00      	NOP	
+  1573 00      	NOP	
+  1574 1001    	DJNZ	1577
+  1576 09      	ADD	HL,BC
+  1577 00      	NOP	
+  1578 90      	SUB	B
+  1579 99      	SBC	A,C
+  157A 90      	SUB	B
+  157B 00      	NOP	
+  157C 00      	NOP	
+  157D 00      	NOP	
+  157E 90      	SUB	B
+  157F 90      	SUB	B
+  1580 1001    	DJNZ	1583
+  1582 00      	NOP	
+  1583 00      	NOP	
+  1584 1000    	DJNZ	1586
+  1586 00      	NOP	
+  1587 90      	SUB	B
+  1588 1009    	DJNZ	1593
+  158A 00      	NOP	
+  158B 90      	SUB	B
+  158C 09      	ADD	HL,BC
+  158D 09      	ADD	HL,BC
+  158E 09      	ADD	HL,BC
+  158F 00      	NOP	
+  1590 00      	NOP	
+  1591 00      	NOP	
+  1592 010000  	LD	BC,0000 .BF_KEEP
+  1595 00      	NOP	
+  1596 00      	NOP	
+  1597 1011    	DJNZ	15AA
+  1599 12      	LD	(DE),A
+  159A 111010  	LD	DE,1010
+  159D 1009    	DJNZ	15A8
+  159F 00      	NOP	
+  15A0 09      	ADD	HL,BC
+  15A1 09      	ADD	HL,BC
+  15A2 00      	NOP	
+  15A3 90      	SUB	B
+  15A4 99      	SBC	A,C
+  15A5 A9      	XOR	C
+  15A6 99      	SBC	A,C
+  15A7 00      	NOP	
+  15A8 00      	NOP	
+  15A9 90      	SUB	B
+  15AA 99      	SBC	A,C
+  15AB 90      	SUB	B
+  15AC 90      	SUB	B
+  15AD 09      	ADD	HL,BC
+  15AE 1011    	DJNZ	15C1
+  15B0 111201  	LD	DE,0112
+  15B3 1010    	DJNZ	15C5
+  15B5 1011    	DJNZ	15C8
+  15B7 00      	NOP	
+  15B8 00      	NOP	
+  15B9 00      	NOP	
+  15BA 99      	SBC	A,C
+  15BB 90      	SUB	B
+  15BC 00      	NOP	
+  15BD 00      	NOP	
+  15BE 00      	NOP	
+  15BF 09      	ADD	HL,BC
+  15C0 09      	ADD	HL,BC
+  15C1 00      	NOP	
+  15C2 09      	ADD	HL,BC
+  15C3 00      	NOP	
+  15C4 90      	SUB	B
+  15C5 011010  	LD	BC,1010
+  15C8 00      	NOP	
+  15C9 00      	NOP	
+  15CA 00      	NOP	
+  15CB 00      	NOP	
+  15CC 00      	NOP	
+  15CD 00      	NOP	
+  15CE 00      	NOP	
+  15CF 09      	ADD	HL,BC
+  15D0 00      	NOP	
+  15D1 90      	SUB	B
+  15D2 90      	SUB	B
+  15D3 99      	SBC	A,C
+  15D4 00      	NOP	
+  15D5 00      	NOP	
+  15D6 00      	NOP	
+  15D7 00      	NOP	
+  15D8 00      	NOP	
+  15D9 010010  	LD	BC,1000
+  15DC 1011    	DJNZ	15EF
+  15DE 010010  	LD	BC,1000
+  15E1 111010  	LD	DE,1010
+  15E4 00      	NOP	
+  15E5 1009    	DJNZ	15F0
+  15E7 09      	ADD	HL,BC
+  15E8 90      	SUB	B
+  15E9 99      	SBC	A,C
+  15EA 99      	SBC	A,C
+  15EB 99      	SBC	A,C
+  15EC 90      	SUB	B
+  15ED 99      	SBC	A,C
+  15EE A9      	XOR	C
+  15EF 90      	SUB	B
+  15F0 00      	NOP	
+  15F1 111000  	LD	DE,0010 .OBJ_KICK
+  15F4 00      	NOP	
+  15F5 00      	NOP	
+  15F6 010111  	LD	BC,1101
+  15F9 112101  	LD	DE,0121
+  15FC 00      	NOP	
+  15FD 00      	NOP	
+  15FE 00      	NOP	
+  15FF 00      	NOP	
+  1600 90      	SUB	B
+  1601 09      	ADD	HL,BC
+  1602 09      	ADD	HL,BC
+  1603 99      	SBC	A,C
+  1604 09      	ADD	HL,BC
+  1605 00      	NOP	
+  1606 00      	NOP	
+  1607 1000    	DJNZ	1609
+  1609 00      	NOP	
+  160A 09      	ADD	HL,BC
+  160B 00      	NOP	
+  160C 1001    	DJNZ	160F
+  160E 010009  	LD	BC,0900
+  1611 09      	ADD	HL,BC
+  1612 00      	NOP	
+  1613 00      	NOP	
+  1614 00      	NOP	
+  1615 00      	NOP	
+  1616 00      	NOP	
+  1617 00      	NOP	
+  1618 99      	SBC	A,C
+  1619 09      	ADD	HL,BC
+  161A 09      	ADD	HL,BC
+  161B 90      	SUB	B
+  161C 00      	NOP	
+  161D 010000  	LD	BC,0000 .BF_KEEP
+  1620 010101  	LD	BC,0101
+  1623 111101  	LD	DE,0111
+  1626 110019  	LD	DE,1900
+  1629 00      	NOP	
+  162A 00      	NOP	
+  162B 00      	NOP	
+  162C 00      	NOP	
+  162D 90      	SUB	B
+  162E 00      	NOP	
+  162F 99      	SBC	A,C
+  1630 99      	SBC	A,C
+  1631 99      	SBC	A,C
+  1632 9A      	SBC	A,D
+  1633 09      	ADD	HL,BC
+  1634 99      	SBC	A,C
+  1635 09      	ADD	HL,BC
+  1636 00      	NOP	
+  1637 010010  	LD	BC,1000
+  163A 111111  	LD	DE,1111
+  163D 00      	NOP	
+  163E 00      	NOP	
+  163F 010011  	LD	BC,1100
+  1642 011000  	LD	BC,0010 .OBJ_KICK
+  1645 00      	NOP	
+  1646 90      	SUB	B
+  1647 90      	SUB	B
+  1648 99      	SBC	A,C
+  1649 00      	NOP	
+  164A 90      	SUB	B
+  164B 00      	NOP	
+  164C 90      	SUB	B
+  164D 09      	ADD	HL,BC
+  164E 00      	NOP	
+  164F 00      	NOP	
+  1650 110100  	LD	DE,0001 .BF_ENE
+  1653 010000  	LD	BC,0000 .BF_KEEP
+  1656 90      	SUB	B
+  1657 00      	NOP	
+  1658 00      	NOP	
+  1659 09      	ADD	HL,BC
+  165A 00      	NOP	
+  165B 00      	NOP	
+  165C 90      	SUB	B
+  165D 90      	SUB	B
+  165E 00      	NOP	
+  165F 09      	ADD	HL,BC
+  1660 09      	ADD	HL,BC
+  1661 09      	ADD	HL,BC
+  1662 00      	NOP	
+  1663 00      	NOP	
+  1664 00      	NOP	
+  1665 010111  	LD	BC,1101
+  1668 110101  	LD	DE,0101
+  166B 1011    	DJNZ	167E
+  166D 00      	NOP	
+  166E 00      	NOP	
+  166F 1000    	DJNZ	1671
+  1671 09      	ADD	HL,BC
+  1672 99      	SBC	A,C
+  1673 09      	ADD	HL,BC
+  1674 00      	NOP	
+  1675 09      	ADD	HL,BC
+  1676 90      	SUB	B
+  1677 99      	SBC	A,C
+  1678 99      	SBC	A,C
+  1679 99      	SBC	A,C
+  167A 90      	SUB	B
+  167B 90      	SUB	B
+A_RND:
+  167C 90      	SUB	B
+  167D 1010    	DJNZ	168F
+  167F 110010  	LD	DE,1000
+  1682 111011  	LD	DE,1110
+  1685 1000    	DJNZ	1687
+  1687 00      	NOP	
+  1688 00      	NOP	
+  1689 00      	NOP	
+  168A 010000  	LD	BC,0000 .BF_KEEP
+  168D 90      	SUB	B
+  168E 90      	SUB	B
+  168F 90      	SUB	B
+D_100:
+  1690 99      	SBC	A,C
+  1691 09      	ADD	HL,BC
+  1692 00      	NOP	
+  1693 1000    	DJNZ	1695
+  1695 00      	NOP	
+  1696 00      	NOP	
+  1697 010110  	LD	BC,1001
+  169A 1000    	DJNZ	169C
+  169C 00      	NOP	
+  169D 09      	ADD	HL,BC
+  169E 90      	SUB	B
+  169F 90      	SUB	B
+  16A0 09      	ADD	HL,BC
+  16A1 00      	NOP	
+  16A2 90      	SUB	B
+  16A3 00      	NOP	
+  16A4 90      	SUB	B
+  16A5 09      	ADD	HL,BC
+  16A6 00      	NOP	
+  16A7 00      	NOP	
+  16A8 00      	NOP	
+  16A9 00      	NOP	
+  16AA 00      	NOP	
+  16AB 00      	NOP	
+  16AC 011110  	LD	BC,1011
+  16AF 111111  	LD	DE,1111
+  16B2 00      	NOP	
+  16B3 00      	NOP	
+  16B4 00      	NOP	
+  16B5 1090    	DJNZ	1647
+  16B7 09      	ADD	HL,BC
+  16B8 09      	ADD	HL,BC
+  16B9 09      	ADD	HL,BC
+  16BA 09      	ADD	HL,BC
+  16BB 09      	ADD	HL,BC
+  16BC 90      	SUB	B
+  16BD 99      	SBC	A,C
+  16BE 90      	SUB	B
+  16BF 99      	SBC	A,C
+  16C0 09      	ADD	HL,BC
+  16C1 09      	ADD	HL,BC
+  16C2 00      	NOP	
+  16C3 90      	SUB	B
+  16C4 1011    	DJNZ	16D7
+  16C6 111101  	LD	DE,0111
+  16C9 110010  	LD	DE,1000
+  16CC 010000  	LD	BC,0000 .BF_KEEP
+  16CF 00      	NOP	
+  16D0 09      	ADD	HL,BC
+  16D1 00      	NOP	
+  16D2 99      	SBC	A,C
+  16D3 00      	NOP	
+  16D4 00      	NOP	
+  16D5 00      	NOP	
+  16D6 90      	SUB	B
+  16D7 90      	SUB	B
+  16D8 00      	NOP	
+  16D9 00      	NOP	
+  16DA 09      	ADD	HL,BC
+  16DB 1001    	DJNZ	16DE
+  16DD 010000  	LD	BC,0000 .BF_KEEP
+  16E0 010100  	LD	BC,0001 .BF_ENE
+  16E3 00      	NOP	
+  16E4 09      	ADD	HL,BC
+  16E5 09      	ADD	HL,BC
+  16E6 09      	ADD	HL,BC
+  16E7 99      	SBC	A,C
+  16E8 90      	SUB	B
+  16E9 90      	SUB	B
+  16EA 00      	NOP	
+  16EB 00      	NOP	
+  16EC 00      	NOP	
+  16ED 00      	NOP	
+  16EE 00      	NOP	
+  16EF 00      	NOP	
+  16F0 1001    	DJNZ	16F3
+  16F2 00      	NOP	
+  16F3 1011    	DJNZ	1706
+  16F5 010111  	LD	BC,1101
+  16F8 011001  	LD	BC,0110 .CENAREA_P1
+  16FB 90      	SUB	B
+  16FC 09      	ADD	HL,BC
+  16FD 00      	NOP	
+  16FE 99      	SBC	A,C
+  16FF 09      	ADD	HL,BC
+  1700 99      	SBC	A,C
+  1701 99      	SBC	A,C
+  1702 90      	SUB	B
+  1703 90      	SUB	B
+  1704 90      	SUB	B
+  1705 90      	SUB	B
+  1706 90      	SUB	B
+  1707 00      	NOP	
+  1708 00      	NOP	
+  1709 00      	NOP	
+  170A 010011  	LD	BC,1100
+  170D 1011    	DJNZ	1720
+  170F 110100  	LD	DE,0001 .BF_ENE
+  1712 1000    	DJNZ	1714
+  1714 00      	NOP	
+  1715 00      	NOP	
+  1716 00      	NOP	
+  1717 90      	SUB	B
+  1718 90      	SUB	B
+  1719 90      	SUB	B
+  171A 99      	SBC	A,C
+  171B 09      	ADD	HL,BC
+  171C 00      	NOP	
+  171D 1001    	DJNZ	1720
+  171F 00      	NOP	
+  1720 00      	NOP	
+  1721 00      	NOP	
+  1722 00      	NOP	
+  1723 1000    	DJNZ	1725
+  1725 00      	NOP	
+  1726 010000  	LD	BC,0000 .BF_KEEP
+  1729 00      	NOP	
+  172A 00      	NOP	
+  172B 00      	NOP	
+  172C 09      	ADD	HL,BC
+  172D 09      	ADD	HL,BC
+  172E 99      	SBC	A,C
+  172F 99      	SBC	A,C
+  1730 90      	SUB	B
+  1731 90      	SUB	B
+  1732 00      	NOP	
+  1733 1001    	DJNZ	1736
+  1735 00      	NOP	
+  1736 1001    	DJNZ	1739
+  1738 011101  	LD	BC,0111
+  173B 110010  	LD	DE,1000
+  173E 00      	NOP	
+  173F 00      	NOP	
+  1740 010001  	LD	BC,0100 .EX_TBL
+  1743 90      	SUB	B
+  1744 99      	SBC	A,C
+  1745 09      	ADD	HL,BC
+  1746 99      	SBC	A,C
+  1747 99      	SBC	A,C
+  1748 99      	SBC	A,C
+  1749 09      	ADD	HL,BC
+  174A 09      	ADD	HL,BC
+  174B 09      	ADD	HL,BC
+  174C 00      	NOP	
+  174D 00      	NOP	
+  174E 00      	NOP	
+  174F 1001    	DJNZ	1752
+  1751 011011  	LD	BC,1110
+  1754 00      	NOP	
+  1755 1001    	DJNZ	1758
+  1757 1001    	DJNZ	175A
+  1759 00      	NOP	
+  175A 00      	NOP	
+  175B 00      	NOP	
+  175C 90      	SUB	B
+  175D 09      	ADD	HL,BC
+  175E 09      	ADD	HL,BC
+  175F 00      	NOP	
+  1760 09      	ADD	HL,BC
+  1761 09      	ADD	HL,BC
+  1762 09      	ADD	HL,BC
+  1763 00      	NOP	
+  1764 00      	NOP	
+  1765 010101  	LD	BC,0101
+  1768 010000  	LD	BC,0000 .BF_KEEP
+LINK_KEY_SET:
+  176B 00      	NOP	
+  176C 09      	ADD	HL,BC
+  176D 00      	NOP	
+  176E 010000  	LD	BC,0000 .BF_KEEP
+  1771 90      	SUB	B
+  1772 90      	SUB	B
+  1773 09      	ADD	HL,BC
+  1774 09      	ADD	HL,BC
+  1775 09      	ADD	HL,BC
+  1776 09      	ADD	HL,BC
+  1777 09      	ADD	HL,BC
+  1778 00      	NOP	
+  1779 90      	SUB	B
+  177A 00      	NOP	
+  177B 1011    	DJNZ	178E
+  177D 1011    	DJNZ	1790
+  177F 110110  	LD	DE,1001
+  1782 1010    	DJNZ	1794
+  1784 00      	NOP	
+  1785 90      	SUB	B
+  1786 00      	NOP	
+  1787 00      	NOP	
+  1788 09      	ADD	HL,BC
+  1789 00      	NOP	
+  178A 00      	NOP	
+  178B 90      	SUB	B
+  178C 99      	SBC	A,C
+  178D 99      	SBC	A,C
+  178E 09      	ADD	HL,BC
+  178F 99      	SBC	A,C
+  1790 90      	SUB	B
+  1791 90      	SUB	B
+  1792 00      	NOP	
+  1793 00      	NOP	
+  1794 1000    	DJNZ	1796
+  1796 011011  	LD	BC,1110
+  1799 1010    	DJNZ	17AB
+  179B 1001    	DJNZ	179E
+  179D 00      	NOP	
+  179E 00      	NOP	
+  179F 00      	NOP	
+  17A0 00      	NOP	
+  17A1 00      	NOP	
+  17A2 00      	NOP	
+  17A3 09      	ADD	HL,BC
+  17A4 09      	ADD	HL,BC
+PAUSE_CHECK:
+  17A5 90      	SUB	B
+  17A6 90      	SUB	B
+  17A7 00      	NOP	
+  17A8 09      	ADD	HL,BC
+  17A9 00      	NOP	
+  17AA 00      	NOP	
+  17AB 010010  	LD	BC,1000
+  17AE 1010    	DJNZ	17C0
+  17B0 010000  	LD	BC,0000 .BF_KEEP
+  17B3 09      	ADD	HL,BC
+  17B4 00      	NOP	
+  17B5 90      	SUB	B
+  17B6 90      	SUB	B
+  17B7 00      	NOP	
+  17B8 00      	NOP	
+  17B9 90      	SUB	B
+  17BA 90      	SUB	B
+  17BB 90      	SUB	B
+  17BC 09      	ADD	HL,BC
+  17BD 09      	ADD	HL,BC
+  17BE 00      	NOP	
+  17BF 010000  	LD	BC,0000 .BF_KEEP
+  17C2 010101  	LD	BC,0101
+  17C5 111111  	LD	DE,1111
+  17C8 1000    	DJNZ	17CA
+  17CA 00      	NOP	
+  17CB 00      	NOP	
+  17CC 09      	ADD	HL,BC
+  17CD 09      	ADD	HL,BC
+  17CE 09      	ADD	HL,BC
+  17CF 00      	NOP	
+  17D0 09      	ADD	HL,BC
+  17D1 09      	ADD	HL,BC
+  17D2 09      	ADD	HL,BC
+  17D3 09      	ADD	HL,BC
+  17D4 09      	ADD	HL,BC
+  17D5 90      	SUB	B
+  17D6 90      	SUB	B
+  17D7 90      	SUB	B
+  17D8 09      	ADD	HL,BC
+  17D9 00      	NOP	
+  17DA 010101  	LD	BC,0101
+  17DD 1010    	DJNZ	17EF
+  17DF 110100  	LD	DE,0001 .BF_ENE
+  17E2 1000    	DJNZ	17E4
+  17E4 00      	NOP	
+  17E5 00      	NOP	
+  17E6 09      	ADD	HL,BC
+  17E7 00      	NOP	
+  17E8 09      	ADD	HL,BC
+  17E9 00      	NOP	
+  17EA 00      	NOP	
+  17EB 09      	ADD	HL,BC
+  17EC 00      	NOP	
+  17ED 90      	SUB	B
+  17EE 09      	ADD	HL,BC
+  17EF 00      	NOP	
+  17F0 010001  	LD	BC,0100 .EX_TBL
+  17F3 010001  	LD	BC,0100 .EX_TBL
+  17F6 00      	NOP	
+  17F7 010009  	LD	BC,0900
+  17FA 00      	NOP	
+  17FB 90      	SUB	B
+  17FC 00      	NOP	
+  17FD 90      	SUB	B
+  17FE 90      	SUB	B
+  17FF 90      	SUB	B
+  1800 09      	ADD	HL,BC
+  1801 00      	NOP	
+  1802 09      	ADD	HL,BC
+  1803 00      	NOP	
+  1804 90      	SUB	B
+  1805 1000    	DJNZ	1807
+  1807 010011  	LD	BC,1100
+  180A 010110  	LD	BC,1001
+  180D 111010  	LD	DE,1010
+  1810 00      	NOP	
+  1811 00      	NOP	
+  1812 00      	NOP	
+  1813 90      	SUB	B
+  1814 99      	SBC	A,C
+  1815 09      	ADD	HL,BC
+  1816 09      	ADD	HL,BC
+  1817 90      	SUB	B
+  1818 90      	SUB	B
+  1819 90      	SUB	B
+  181A 90      	SUB	B
+  181B 00      	NOP	
+  181C 09      	ADD	HL,BC
+  181D 00      	NOP	
+  181E 00      	NOP	
+  181F 90      	SUB	B
+  1820 1000    	DJNZ	1822
+  1822 1001    	DJNZ	1825
+  1824 011101  	LD	BC,0111
+  1827 00      	NOP	
+  1828 1000    	DJNZ	182A
+  182A 00      	NOP	
+  182B 00      	NOP	
+  182C 00      	NOP	
+  182D 90      	SUB	B
+  182E 09      	ADD	HL,BC
+  182F 09      	ADD	HL,BC
+  1830 00      	NOP	
+  1831 00      	NOP	
+  1832 90      	SUB	B
+  1833 00      	NOP	
+  1834 00      	NOP	
+  1835 00      	NOP	
+  1836 00      	NOP	
+  1837 00      	NOP	
+  1838 010010  	LD	BC,1000
+  183B 010010  	LD	BC,1000
+  183E 00      	NOP	
+  183F 09      	ADD	HL,BC
+  1840 00      	NOP	
+  1841 09      	ADD	HL,BC
+  1842 00      	NOP	
+  1843 90      	SUB	B
+  1844 90      	SUB	B
+  1845 90      	SUB	B
+  1846 09      	ADD	HL,BC
+  1847 09      	ADD	HL,BC
+  1848 09      	ADD	HL,BC
+  1849 00      	NOP	
+  184A 1000    	DJNZ	184C
+  184C 1000    	DJNZ	184E
+  184E 1010    	DJNZ	1860
+  1850 110101  	LD	DE,0101
+  1853 010100  	LD	BC,0001 .BF_ENE
+  1856 010009  	LD	BC,0900
+  1859 00      	NOP	
+  185A 90      	SUB	B
+  185B 99      	SBC	A,C
+  185C 90      	SUB	B
+  185D 99      	SBC	A,C
+  185E 09      	ADD	HL,BC
+  185F 09      	ADD	HL,BC
+  1860 00      	NOP	
+  1861 90      	SUB	B
+  1862 09      	ADD	HL,BC
+  1863 010010  	LD	BC,1000
+  1866 00      	NOP	
+  1867 1000    	DJNZ	1869
+  1869 010001  	LD	BC,0100 .EX_TBL
+  186C 00      	NOP	
+  186D 110100  	LD	DE,0001 .BF_ENE
+  1870 00      	NOP	
+  1871 00      	NOP	
+  1872 00      	NOP	
+  1873 90      	SUB	B
+  1874 09      	ADD	HL,BC
+  1875 00      	NOP	
+  1876 90      	SUB	B
+  1877 90      	SUB	B
+  1878 09      	ADD	HL,BC
+  1879 00      	NOP	
+  187A 00      	NOP	
+  187B 1010    	DJNZ	188D
+  187D 00      	NOP	
+  187E 010000  	LD	BC,0000 .BF_KEEP
+  1881 1000    	DJNZ	1883
+  1883 00      	NOP	
+  1884 00      	NOP	
+  1885 00      	NOP	
+  1886 09      	ADD	HL,BC
+  1887 00      	NOP	
+  1888 09      	ADD	HL,BC
+  1889 00      	NOP	
+  188A 09      	ADD	HL,BC
+  188B 09      	ADD	HL,BC
+  188C 90      	SUB	B
+  188D 90      	SUB	B
+  188E 00      	NOP	
+  188F 00      	NOP	
+  1890 00      	NOP	
+  1891 00      	NOP	
+  1892 010101  	LD	BC,0101
+  1895 1010    	DJNZ	18A7
+  1897 1010    	DJNZ	18A9
+  1899 010010  	LD	BC,1000
+  189C 00      	NOP	
+  189D 00      	NOP	
+  189E 09      	ADD	HL,BC
+  189F 00      	NOP	
+  18A0 09      	ADD	HL,BC
+  18A1 09      	ADD	HL,BC
+  18A2 09      	ADD	HL,BC
+  18A3 09      	ADD	HL,BC
+  18A4 99      	SBC	A,C
+  18A5 09      	ADD	HL,BC
+  18A6 00      	NOP	
+  18A7 90      	SUB	B
+  18A8 09      	ADD	HL,BC
+  18A9 00      	NOP	
+  18AA 1000    	DJNZ	18AC
+  18AC 1010    	DJNZ	18BE
+  18AE 1010    	DJNZ	18C0
+  18B0 1000    	DJNZ	18B2
+  18B2 00      	NOP	
+  18B3 00      	NOP	
+  18B4 00      	NOP	
+  18B5 00      	NOP	
+  18B6 1001    	DJNZ	18B9
+  18B8 00      	NOP	
+  18B9 90      	SUB	B
+  18BA 09      	ADD	HL,BC
+  18BB 00      	NOP	
+  18BC 90      	SUB	B
+  18BD 09      	ADD	HL,BC
+  18BE 00      	NOP	
+  18BF 00      	NOP	
+  18C0 09      	ADD	HL,BC
+  18C1 010001  	LD	BC,0100 .EX_TBL
+  18C4 010100  	LD	BC,0001 .BF_ENE
+  18C7 1009    	DJNZ	18D2
+  18C9 00      	NOP	
+  18CA 00      	NOP	
+  18CB 09      	ADD	HL,BC
+  18CC 00      	NOP	
+  18CD 00      	NOP	
+  18CE 90      	SUB	B
+  18CF 09      	ADD	HL,BC
+  18D0 09      	ADD	HL,BC
+  18D1 00      	NOP	
+  18D2 90      	SUB	B
+  18D3 00      	NOP	
+  18D4 09      	ADD	HL,BC
+  18D5 00      	NOP	
+  18D6 00      	NOP	
+  18D7 00      	NOP	
+  18D8 1001    	DJNZ	18DB
+  18DA 010110  	LD	BC,1001
+  18DD 110100  	LD	DE,0001 .BF_ENE
+  18E0 00      	NOP	
+  18E1 1000    	DJNZ	18E3
+  18E3 00      	NOP	
+  18E4 90      	SUB	B
+  18E5 09      	ADD	HL,BC
+  18E6 09      	ADD	HL,BC
+  18E7 00      	NOP	
+  18E8 90      	SUB	B
+  18E9 99      	SBC	A,C
+  18EA 09      	ADD	HL,BC
+  18EB 09      	ADD	HL,BC
+  18EC 00      	NOP	
+  18ED 90      	SUB	B
+  18EE 00      	NOP	
+  18EF 00      	NOP	
+  18F0 00      	NOP	
+  18F1 010010  	LD	BC,1000
+  18F4 1010    	DJNZ	1906
+  18F6 1000    	DJNZ	18F8
+  18F8 1000    	DJNZ	18FA
+  18FA 00      	NOP	
+  18FB 00      	NOP	
+  18FC 91      	SUB	C
+  18FD 90      	SUB	B
+  18FE 00      	NOP	
+  18FF 00      	NOP	
+  1900 00      	NOP	
+  1901 00      	NOP	
+  1902 09      	ADD	HL,BC
+  1903 00      	NOP	
+  1904 09      	ADD	HL,BC
+  1905 00      	NOP	
+  1906 00      	NOP	
+  1907 00      	NOP	
+  1908 00      	NOP	
+  1909 010001  	LD	BC,0100 .EX_TBL
+  190C 010010  	LD	BC,1000
+  190F 00      	NOP	
+  1910 09      	ADD	HL,BC
+  1911 00      	NOP	
+  1912 90      	SUB	B
+  1913 09      	ADD	HL,BC
+  1914 00      	NOP	
+  1915 90      	SUB	B
+  1916 90      	SUB	B
+  1917 00      	NOP	
+  1918 90      	SUB	B
+  1919 00      	NOP	
+  191A 90      	SUB	B
+  191B 00      	NOP	
+  191C 1000    	DJNZ	191E
+  191E 00      	NOP	
+  191F 1010    	DJNZ	1931
+  1921 1010    	DJNZ	1933
+  1923 110100  	LD	DE,0001 .BF_ENE
+  1926 010009  	LD	BC,0900
+  1929 00      	NOP	
+  192A 09      	ADD	HL,BC
+  192B 00      	NOP	
+  192C 90      	SUB	B
+  192D 09      	ADD	HL,BC
+  192E 09      	ADD	HL,BC
+  192F 09      	ADD	HL,BC
+  1930 09      	ADD	HL,BC
+  1931 09      	ADD	HL,BC
+  1932 00      	NOP	
+  1933 00      	NOP	
+  1934 09      	ADD	HL,BC
+  1935 00      	NOP	
+  1936 00      	NOP	
+  1937 1001    	DJNZ	193A
+  1939 010100  	LD	BC,0001 .BF_ENE
+  193C 1000    	DJNZ	193E
+  193E 1000    	DJNZ	1940
+  1940 00      	NOP	
+  1941 00      	NOP	
+  1942 09      	ADD	HL,BC
+  1943 00      	NOP	
+  1944 00      	NOP	
+  1945 00      	NOP	
+  1946 90      	SUB	B
+  1947 00      	NOP	
+  1948 00      	NOP	
+  1949 00      	NOP	
+  194A 00      	NOP	
+  194B 00      	NOP	
+  194C 00      	NOP	
+  194D 00      	NOP	
+  194E 00      	NOP	
+  194F 00      	NOP	
+  1950 00      	NOP	
+  1951 1000    	DJNZ	1953
+  1953 010000  	LD	BC,0000 .BF_KEEP
+  1956 00      	NOP	
+  1957 00      	NOP	
+  1958 00      	NOP	
+  1959 90      	SUB	B
+  195A 90      	SUB	B
+  195B 99      	SBC	A,C
+  195C 00      	NOP	
+  195D 90      	SUB	B
+  195E 00      	NOP	
+  195F 90      	SUB	B
+  1960 00      	NOP	
+  1961 010001  	LD	BC,0100 .EX_TBL
+  1964 00      	NOP	
+  1965 1001    	DJNZ	1968
+  1967 00      	NOP	
+  1968 1010    	DJNZ	197A
+  196A 1010    	DJNZ	197C
+  196C 00      	NOP	
+  196D 00      	NOP	
+  196E 00      	NOP	
+  196F 00      	NOP	
+  1970 09      	ADD	HL,BC
+  1971 00      	NOP	
+  1972 90      	SUB	B
+  1973 90      	SUB	B
+  1974 90      	SUB	B
+  1975 90      	SUB	B
+  1976 90      	SUB	B
+  1977 09      	ADD	HL,BC
+  1978 00      	NOP	
+  1979 00      	NOP	
+  197A 00      	NOP	
+  197B 00      	NOP	
+  197C 00      	NOP	
+  197D 010001  	LD	BC,0100 .EX_TBL
+  1980 00      	NOP	
+  1981 1010    	DJNZ	1993
+  1983 010000  	LD	BC,0000 .BF_KEEP
+  1986 00      	NOP	
+  1987 00      	NOP	
+  1988 90      	SUB	B
+  1989 00      	NOP	
+  198A 00      	NOP	
+  198B 90      	SUB	B
+  198C 00      	NOP	
+  198D 00      	NOP	
+  198E 00      	NOP	
+  198F 90      	SUB	B
+  1990 00      	NOP	
+PC_MES00:
+  1991 010000  	LD	BC,0000 .BF_KEEP
+  1994 00      	NOP	
+  1995 1000    	DJNZ	1997
+  1997 00      	NOP	
+  1998 00      	NOP	
+  1999 00      	NOP	
+  199A 1000    	DJNZ	199C
+  199C 90      	SUB	B
+  199D 00      	NOP	
+  199E 00      	NOP	
+  199F 00      	NOP	
+  19A0 09      	ADD	HL,BC
+  19A1 00      	NOP	
+  19A2 90      	SUB	B
+  19A3 99      	SBC	A,C
+  19A4 09      	ADD	HL,BC
+  19A5 00      	NOP	
+  19A6 00      	NOP	
+  19A7 00      	NOP	
+  19A8 1001    	DJNZ	19AB
+  19AA 00      	NOP	
+  19AB 110100  	LD	DE,0001 .BF_ENE
+  19AE 1000    	DJNZ	19B0
+  19B0 1000    	DJNZ	19B2
+  19B2 010000  	LD	BC,0000 .BF_KEEP
+  19B5 09      	ADD	HL,BC
+  19B6 00      	NOP	
+  19B7 09      	ADD	HL,BC
+  19B8 00      	NOP	
+  19B9 99      	SBC	A,C
+  19BA 00      	NOP	
+  19BB 90      	SUB	B
+  19BC 90      	SUB	B
+  19BD 90      	SUB	B
+  19BE 00      	NOP	
+  19BF 00      	NOP	
+  19C0 00      	NOP	
+  19C1 00      	NOP	
+  19C2 010001  	LD	BC,0100 .EX_TBL
+  19C5 00      	NOP	
+  19C6 1000    	DJNZ	19C8
+  19C8 010000  	LD	BC,0000 .BF_KEEP
+  19CB 1000    	DJNZ	19CD
+  19CD 00      	NOP	
+  19CE 09      	ADD	HL,BC
+  19CF 00      	NOP	
+  19D0 00      	NOP	
+  19D1 90      	SUB	B
+  19D2 00      	NOP	
+  19D3 00      	NOP	
+  19D4 09      	ADD	HL,BC
+  19D5 00      	NOP	
+  19D6 00      	NOP	
+  19D7 1000    	DJNZ	19D9
+  19D9 00      	NOP	
+  19DA 00      	NOP	
+  19DB 1000    	DJNZ	19DD
+  19DD 00      	NOP	
+  19DE 00      	NOP	
+  19DF 00      	NOP	
+  19E0 00      	NOP	
+  19E1 00      	NOP	
+  19E2 00      	NOP	
+  19E3 00      	NOP	
+  19E4 00      	NOP	
+  19E5 90      	SUB	B
+  19E6 09      	ADD	HL,BC
+  19E7 00      	NOP	
+  19E8 00      	NOP	
+  19E9 09      	ADD	HL,BC
+  19EA 00      	NOP	
+  19EB 90      	SUB	B
+  19EC 00      	NOP	
+  19ED 90      	SUB	B
+  19EE 010010  	LD	BC,1000
+  19F1 1011    	DJNZ	1A04
+  19F3 010100  	LD	BC,0001 .BF_ENE
+  19F6 010009  	LD	BC,0900
+  19F9 00      	NOP	
+  19FA 00      	NOP	
+  19FB 09      	ADD	HL,BC
+  19FC 00      	NOP	
+  19FD 00      	NOP	
+  19FE 90      	SUB	B
+  19FF 09      	ADD	HL,BC
+  1A00 00      	NOP	
+  1A01 90      	SUB	B
+  1A02 09      	ADD	HL,BC
+  1A03 00      	NOP	
+  1A04 90      	SUB	B
+  1A05 00      	NOP	
+  1A06 00      	NOP	
+  1A07 010000  	LD	BC,0000 .BF_KEEP
+  1A0A 1001    	DJNZ	1A0D
+  1A0C 00      	NOP	
+  1A0D 010000  	LD	BC,0000 .BF_KEEP
+  1A10 00      	NOP	
+  1A11 00      	NOP	
+  1A12 00      	NOP	
+  1A13 00      	NOP	
+  1A14 00      	NOP	
+  1A15 00      	NOP	
+  1A16 00      	NOP	
+  1A17 09      	ADD	HL,BC
+  1A18 00      	NOP	
+  1A19 00      	NOP	
+  1A1A 09      	ADD	HL,BC
+  1A1B 00      	NOP	
+  1A1C 00      	NOP	
+  1A1D 00      	NOP	
+  1A1E 1000    	DJNZ	1A20
+  1A20 00      	NOP	
+  1A21 1000    	DJNZ	1A23
+  1A23 00      	NOP	
+  1A24 010009  	LD	BC,0900
+  1A27 00      	NOP	
+  1A28 00      	NOP	
+  1A29 90      	SUB	B
+  1A2A 00      	NOP	
+  1A2B 00      	NOP	
+  1A2C 09      	ADD	HL,BC
+  1A2D 00      	NOP	
+  1A2E 90      	SUB	B
+  1A2F 00      	NOP	
+  1A30 00      	NOP	
+  1A31 00      	NOP	
+  1A32 00      	NOP	
+  1A33 00      	NOP	
+  1A34 00      	NOP	
+  1A35 00      	NOP	
+  1A36 00      	NOP	
+  1A37 1001    	DJNZ	1A3A
+  1A39 011010  	LD	BC,1010
+  1A3C 010000  	LD	BC,0000 .BF_KEEP
+  1A3F 00      	NOP	
+  1A40 90      	SUB	B
+  1A41 09      	ADD	HL,BC
+  1A42 09      	ADD	HL,BC
+  1A43 00      	NOP	
+PC_W01:
+  1A44 90      	SUB	B
+  1A45 00      	NOP	
+  1A46 09      	ADD	HL,BC
+  1A47 00      	NOP	
+  1A48 00      	NOP	
+  1A49 90      	SUB	B
+  1A4A 00      	NOP	
+  1A4B 00      	NOP	
+  1A4C 09      	ADD	HL,BC
+  1A4D 00      	NOP	
+  1A4E 010001  	LD	BC,0100 .EX_TBL
+  1A51 010010  	LD	BC,1000
+  1A54 00      	NOP	
+  1A55 00      	NOP	
+  1A56 00      	NOP	
+  1A57 00      	NOP	
+  1A58 00      	NOP	
+  1A59 00      	NOP	
+  1A5A 00      	NOP	
+  1A5B 09      	ADD	HL,BC
+  1A5C 00      	NOP	
+  1A5D 00      	NOP	
+  1A5E 00      	NOP	
+  1A5F 00      	NOP	
+  1A60 00      	NOP	
+  1A61 00      	NOP	
+  1A62 00      	NOP	
+  1A63 00      	NOP	
+  1A64 00      	NOP	
+  1A65 00      	NOP	
+  1A66 00      	NOP	
+  1A67 1000    	DJNZ	1A69
+  1A69 00      	NOP	
+  1A6A 00      	NOP	
+  1A6B 00      	NOP	
+  1A6C 00      	NOP	
+  1A6D 00      	NOP	
+  1A6E 00      	NOP	
+  1A6F 09      	ADD	HL,BC
+  1A70 00      	NOP	
+  1A71 09      	ADD	HL,BC
+  1A72 00      	NOP	
+  1A73 00      	NOP	
+  1A74 90      	SUB	B
+  1A75 00      	NOP	
+  1A76 00      	NOP	
+  1A77 00      	NOP	
+  1A78 00      	NOP	
+  1A79 00      	NOP	
+  1A7A 00      	NOP	
+PC_W02:
+  1A7B 010001  	LD	BC,0100 .EX_TBL
+  1A7E 00      	NOP	
+  1A7F 010100  	LD	BC,0001 .BF_ENE
+  1A82 1000    	DJNZ	1A84
+  1A84 00      	NOP	
+  1A85 00      	NOP	
+  1A86 00      	NOP	
+  1A87 00      	NOP	
+  1A88 90      	SUB	B
+  1A89 90      	SUB	B
+  1A8A 09      	ADD	HL,BC
+  1A8B 09      	ADD	HL,BC
+  1A8C 09      	ADD	HL,BC
+  1A8D 00      	NOP	
+  1A8E 00      	NOP	
+  1A8F 00      	NOP	
+  1A90 00      	NOP	
+  1A91 00      	NOP	
+  1A92 00      	NOP	
+  1A93 00      	NOP	
+  1A94 00      	NOP	
+  1A95 010000  	LD	BC,0000 .BF_KEEP
+  1A98 1000    	DJNZ	1A9A
+  1A9A 1000    	DJNZ	1A9C
+  1A9C 1000    	DJNZ	1A9E
+  1A9E 90      	SUB	B
+  1A9F 00      	NOP	
+  1AA0 00      	NOP	
+  1AA1 09      	ADD	HL,BC
+  1AA2 00      	NOP	
+  1AA3 00      	NOP	
+  1AA4 00      	NOP	
+  1AA5 00      	NOP	
+  1AA6 00      	NOP	
+  1AA7 00      	NOP	
+  1AA8 00      	NOP	
+  1AA9 00      	NOP	
+  1AAA 00      	NOP	
+  1AAB 00      	NOP	
+  1AAC 00      	NOP	
+  1AAD 1000    	DJNZ	1AAF
+  1AAF 00      	NOP	
+  1AB0 00      	NOP	
+  1AB1 00      	NOP	
+  1AB2 00      	NOP	
+  1AB3 00      	NOP	
+  1AB4 00      	NOP	
+  1AB5 90      	SUB	B
+  1AB6 00      	NOP	
+  1AB7 09      	ADD	HL,BC
+  1AB8 00      	NOP	
+  1AB9 00      	NOP	
+  1ABA 09      	ADD	HL,BC
+PC_W03:
+  1ABB 00      	NOP	
+  1ABC 00      	NOP	
+  1ABD 00      	NOP	
+  1ABE 00      	NOP	
+  1ABF 00      	NOP	
+  1AC0 1000    	DJNZ	1AC2
+  1AC2 00      	NOP	
+  1AC3 1001    	DJNZ	1AC6
+  1AC5 00      	NOP	
+  1AC6 1000    	DJNZ	1AC8
+  1AC8 010000  	LD	BC,0000 .BF_KEEP
+  1ACB 00      	NOP	
+  1ACC 00      	NOP	
+  1ACD 09      	ADD	HL,BC
+  1ACE 00      	NOP	
+  1ACF 90      	SUB	B
+  1AD0 09      	ADD	HL,BC
+  1AD1 09      	ADD	HL,BC
+  1AD2 00      	NOP	
+  1AD3 90      	SUB	B
+  1AD4 00      	NOP	
+  1AD5 90      	SUB	B
+  1AD6 00      	NOP	
+  1AD7 1000    	DJNZ	1AD9
+  1AD9 1000    	DJNZ	1ADB
+  1ADB 010000  	LD	BC,0000 .BF_KEEP
+  1ADE 00      	NOP	
+  1ADF 00      	NOP	
+  1AE0 00      	NOP	
+  1AE1 010000  	LD	BC,0000 .BF_KEEP
+  1AE4 1090    	DJNZ	1A76
+  1AE6 00      	NOP	
+SND_MAIN:
+  1AE7 00      	NOP	
+  1AE8 09      	ADD	HL,BC
+  1AE9 00      	NOP	
+  1AEA 00      	NOP	
+  1AEB 09      	ADD	HL,BC
+  1AEC 00      	NOP	
+  1AED 00      	NOP	
+  1AEE 1000    	DJNZ	1AF0
+  1AF0 00      	NOP	
+  1AF1 1000    	DJNZ	1AF3
+  1AF3 00      	NOP	
+  1AF4 00      	NOP	
+  1AF5 00      	NOP	
+  1AF6 00      	NOP	
+  1AF7 00      	NOP	
+  1AF8 00      	NOP	
+LINK_INIT:
+  1AF9 00      	NOP	
+  1AFA 09      	ADD	HL,BC
+  1AFB 00      	NOP	
+  1AFC 00      	NOP	
+  1AFD 09      	ADD	HL,BC
+  1AFE 00      	NOP	
+  1AFF 00      	NOP	
+  1B00 09      	ADD	HL,BC
+  1B01 00      	NOP	
+  1B02 00      	NOP	
+  1B03 00      	NOP	
+  1B04 00      	NOP	
+  1B05 00      	NOP	
+  1B06 1000    	DJNZ	1B08
+  1B08 1000    	DJNZ	1B0A
+  1B0A 1000    	DJNZ	1B0C .IN_CHECK
+IN_CHECK:
+  1B0C 010010  	LD	BC,1000
+  1B0F 00      	NOP	
+  1B10 00      	NOP	
+  1B11 09      	ADD	HL,BC
+  1B12 00      	NOP	
+  1B13 00      	NOP	
+  1B14 00      	NOP	
+  1B15 90      	SUB	B
+  1B16 09      	ADD	HL,BC
+  1B17 09      	ADD	HL,BC
+  1B18 00      	NOP	
+  1B19 09      	ADD	HL,BC
+  1B1A 00      	NOP	
+  1B1B 00      	NOP	
+  1B1C 09      	ADD	HL,BC
+  1B1D 00      	NOP	
+  1B1E 1000    	DJNZ	1B20
+  1B20 1001    	DJNZ	1B23
+  1B22 00      	NOP	
+  1B23 010000  	LD	BC,0000 .BF_KEEP
+  1B26 00      	NOP	
+  1B27 00      	NOP	
+  1B28 00      	NOP	
+  1B29 90      	SUB	B
+  1B2A 010000  	LD	BC,0000 .BF_KEEP
+  1B2D 00      	NOP	
+  1B2E 00      	NOP	
+  1B2F 09      	ADD	HL,BC
+  1B30 00      	NOP	
+  1B31 00      	NOP	
+  1B32 09      	ADD	HL,BC
+  1B33 00      	NOP	
+  1B34 010000  	LD	BC,0000 .BF_KEEP
+  1B37 00      	NOP	
+  1B38 1000    	DJNZ	1B3A
+  1B3A 00      	NOP	
+  1B3B 00      	NOP	
+  1B3C 00      	NOP	
+  1B3D 00      	NOP	
+  1B3E 00      	NOP	
+  1B3F 90      	SUB	B
+  1B40 00      	NOP	
+  1B41 00      	NOP	
+  1B42 00      	NOP	
+  1B43 09      	ADD	HL,BC
+  1B44 00      	NOP	
+  1B45 00      	NOP	
+  1B46 09      	ADD	HL,BC
+  1B47 00      	NOP	
+  1B48 00      	NOP	
+  1B49 00      	NOP	
+  1B4A 00      	NOP	
+  1B4B 010000  	LD	BC,0000 .BF_KEEP
+  1B4E 1001    	DJNZ	1B51
+  1B50 00      	NOP	
+  1B51 010000  	LD	BC,0000 .BF_KEEP
+  1B54 00      	NOP	
+  1B55 00      	NOP	
+  1B56 00      	NOP	
+  1B57 00      	NOP	
+  1B58 00      	NOP	
+  1B59 00      	NOP	
+  1B5A 90      	SUB	B
+  1B5B 09      	ADD	HL,BC
+  1B5C 00      	NOP	
+  1B5D 09      	ADD	HL,BC
+  1B5E 00      	NOP	
+  1B5F 00      	NOP	
+  1B60 90      	SUB	B
+  1B61 00      	NOP	
+  1B62 00      	NOP	
+  1B63 00      	NOP	
+  1B64 00      	NOP	
+  1B65 00      	NOP	
+  1B66 1000    	DJNZ	1B68
+  1B68 1000    	DJNZ	1B6A
+  1B6A 1000    	DJNZ	1B6C
+  1B6C 00      	NOP	
+  1B6D 00      	NOP	
+  1B6E 00      	NOP	
+  1B6F 00      	NOP	
+  1B70 09      	ADD	HL,BC
+  1B71 00      	NOP	
+  1B72 00      	NOP	
+  1B73 00      	NOP	
+  1B74 00      	NOP	
+  1B75 00      	NOP	
+  1B76 019000  	LD	BC,0090 .CAREA_R
+  1B79 00      	NOP	
+  1B7A 00      	NOP	
+  1B7B 00      	NOP	
+  1B7C 00      	NOP	
+  1B7D 00      	NOP	
+  1B7E 00      	NOP	
+  1B7F 00      	NOP	
+  1B80 1000    	DJNZ	1B82 .OUT_CHECK
+OUT_CHECK:
+  1B82 00      	NOP	
+  1B83 00      	NOP	
+  1B84 00      	NOP	
+  1B85 09      	ADD	HL,BC
+  1B86 00      	NOP	
+  1B87 00      	NOP	
+  1B88 90      	SUB	B
+  1B89 00      	NOP	
+  1B8A 00      	NOP	
+  1B8B 00      	NOP	
+  1B8C 00      	NOP	
+  1B8D 00      	NOP	
+  1B8E 00      	NOP	
+  1B8F 09      	ADD	HL,BC
+  1B90 010000  	LD	BC,0000 .BF_KEEP
+  1B93 010001  	LD	BC,0100 .EX_TBL
+  1B96 00      	NOP	
+  1B97 00      	NOP	
+  1B98 1000    	DJNZ	1B9A
+  1B9A 00      	NOP	
+  1B9B 00      	NOP	
+  1B9C 00      	NOP	
+  1B9D 00      	NOP	
+  1B9E 00      	NOP	
+  1B9F 90      	SUB	B
+  1BA0 00      	NOP	
+  1BA1 09      	ADD	HL,BC
+  1BA2 00      	NOP	
+  1BA3 90      	SUB	B
+  1BA4 00      	NOP	
+  1BA5 00      	NOP	
+  1BA6 90      	SUB	B
+  1BA7 00      	NOP	
+  1BA8 00      	NOP	
+  1BA9 00      	NOP	
+  1BAA 00      	NOP	
+  1BAB 010000  	LD	BC,0000 .BF_KEEP
+  1BAE 1000    	DJNZ	1BB0
+  1BB0 1000    	DJNZ	1BB2
+  1BB2 00      	NOP	
+  1BB3 00      	NOP	
+  1BB4 00      	NOP	
+  1BB5 00      	NOP	
+  1BB6 00      	NOP	
+  1BB7 09      	ADD	HL,BC
+  1BB8 00      	NOP	
+  1BB9 00      	NOP	
+  1BBA 00      	NOP	
+  1BBB 00      	NOP	
+  1BBC 00      	NOP	
+  1BBD 00      	NOP	
+  1BBE 00      	NOP	
+  1BBF 00      	NOP	
+  1BC0 00      	NOP	
+  1BC1 00      	NOP	
+  1BC2 00      	NOP	
+  1BC3 00      	NOP	
+  1BC4 00      	NOP	
+  1BC5 00      	NOP	
+  1BC6 FC01FD  	CALL	M,FD01
+  1BC9 00      	NOP	
+  1BCA 80      	ADD	A,B
+  1BCB 01FF00  	LD	BC,00FF
+  1BCE 00      	NOP	
+  1BCF 02      	LD	(BC),A
+  1BD0 9E      	SBC	A,(HL)
+  1BD1 16D6    	LD	D,D6
+  1BD3 1B      	DEC	DE
+  1BD4 9E      	SBC	A,(HL)
+  1BD5 16FC    	LD	D,FC
+  1BD7 FF      	RST	38
+  1BD8 FE3B    	CP	3B
+  1BDA FD      	???
+  1BDB 00      	NOP	
+  1BDC 80      	ADD	A,B
+  1BDD 01FE4C  	LD	BC,4CFE
+  1BE0 FD      	???
+  1BE1 0B      	DEC	BC
+  1BE2 FC01FB  	CALL	M,FB01
+  1BE5 4F      	LD	C,A
+  1BE6 FAC0F9  	JP	M,F9C0
+  1BE9 00      	NOP	
+  1BEA FC809F  	CALL	M,9F80
+  1BED 00      	NOP	
+  1BEE FCFEFC  	CALL	M,FCFE
+  1BF1 01B708  	LD	BC,08B7
+  1BF4 FCFFFF  	CALL	M,FFFF
+  1BF7 00      	NOP	
+  1BF8 00      	NOP	
+  1BF9 02      	LD	(BC),A
+  1BFA 9E      	SBC	A,(HL)
+  1BFB 1600    	LD	D,00 .BF_KEEP
+  1BFD 1C      	INC	E
+  1BFE 9E      	SBC	A,(HL)
+  1BFF 16FC    	LD	D,FC
+  1C01 FF      	RST	38
+  1C02 FE3B    	CP	3B
+  1C04 FD      	???
+  1C05 00      	NOP	
+  1C06 80      	ADD	A,B
+  1C07 01FE65  	LD	BC,65FE
+  1C0A FD      	???
+  1C0B 0A      	LD	A,(BC)
+  1C0C FC00FB  	CALL	M,FB00
+  1C0F 4F      	LD	C,A
+  1C10 FAC0F9  	JP	M,F9C0
+  1C13 00      	NOP	
+  1C14 FC80A9  	CALL	M,A980
+  1C17 00      	NOP	
+  1C18 FCDBA4  	CALL	M,A4DB
+  1C1B 04      	INC	B
+  1C1C A9      	XOR	C
+  1C1D 03      	INC	BC
+  1C1E A4      	AND	H
+  1C1F 04      	INC	B
+  1C20 FCB1FC  	CALL	M,FCB1
+  1C23 01BF17  	LD	BC,17BF
+  1C26 FF      	RST	38
+  1C27 00      	NOP	
+  1C28 00      	NOP	
+  1C29 02      	LD	(BC),A
+  1C2A 9E      	SBC	A,(HL)
+  1C2B 1630    	LD	D,30 .OBJ_DASH
+  1C2D 1C      	INC	E
+  1C2E 9E      	SBC	A,(HL)
+  1C2F 16FC    	LD	D,FC
+  1C31 FF      	RST	38
+  1C32 FE3B    	CP	3B
+  1C34 FD      	???
+  1C35 00      	NOP	
+  1C36 80      	ADD	A,B
+  1C37 01FE6E  	LD	BC,6EFE
+  1C3A FD      	???
+  1C3B 0F      	RRCA	
+  1C3C FC00FB  	CALL	M,FB00
+  1C3F 4F      	LD	C,A
+  1C40 FAC0F9  	JP	M,F9C0
+  1C43 00      	NOP	
+  1C44 BF      	CP	A
+  1C45 02      	LD	(BC),A
+  1C46 46      	LD	B,(HL)
+  1C47 70      	LD	(HL),B
+  1C48 FD      	???
+  1C49 0C      	INC	C
+  1C4A 3F      	CCF	
+  1C4B 46      	LD	B,(HL)
+  1C4C 70      	LD	(HL),B
+  1C4D FD09    	ADD	IY,BC
+  1C4F 3F      	CCF	
+  1C50 46      	LD	B,(HL)
+  1C51 FF      	RST	38
+  1C52 00      	NOP	
+  1C53 00      	NOP	
+  1C54 02      	LD	(BC),A
+  1C55 9E      	SBC	A,(HL)
+  1C56 165B    	LD	D,5B
+  1C58 1C      	INC	E
+  1C59 9E      	SBC	A,(HL)
+  1C5A 16FC    	LD	D,FC
+  1C5C FF      	RST	38
+  1C5D FE3B    	CP	3B
+  1C5F FD      	???
+  1C60 00      	NOP	
+  1C61 80      	ADD	A,B
+  1C62 01FE36  	LD	BC,36FE
+  1C65 FD      	???
+  1C66 0F      	RRCA	
+  1C67 FB      	EI	
+  1C68 4F      	LD	C,A
+  1C69 FAC0F9  	JP	M,F9C0
+  1C6C 00      	NOP	
+  1C6D 80      	ADD	A,B
+  1C6E 0EF0    	LD	C,F0
+  1C70 30FF    	JR	NC,1C71
+  1C72 00      	NOP	
+  1C73 00      	NOP	
+  1C74 02      	LD	(BC),A
+  1C75 9E      	SBC	A,(HL)
+  1C76 167B    	LD	D,7B
+  1C78 1C      	INC	E
+  1C79 9E      	SBC	A,(HL)
+  1C7A 16FC    	LD	D,FC
+  1C7C FF      	RST	38
+  1C7D FE3B    	CP	3B
+  1C7F FD      	???
+  1C80 00      	NOP	
+  1C81 80      	ADD	A,B
+  1C82 01FE32  	LD	BC,32FE
+  1C85 FD      	???
+  1C86 0C      	INC	C
+  1C87 FC01FB  	CALL	M,FB01
+  1C8A 4F      	LD	C,A
+  1C8B FAC0F9  	JP	M,F9C0
+  1C8E EF      	RST	28 .HL_WORD
+  1C8F A3      	AND	E
+  1C90 00      	NOP	
+  1C91 FCFE80  	CALL	M,80FE
+  1C94 04      	INC	B
+  1C95 FCFFF0  	CALL	M,F0FF
+  1C98 18FF    	JR	1C99
+  1C9A 00      	NOP	
+  1C9B 00      	NOP	
+  1C9C 02      	LD	(BC),A
+  1C9D A3      	AND	E
+  1C9E 1C      	INC	E
+  1C9F 9E      	SBC	A,(HL)
+  1CA0 169E    	LD	D,9E
+  1CA2 16FC    	LD	D,FC
+  1CA4 FF      	RST	38
+  1CA5 FE3B    	CP	3B
+  1CA7 FD      	???
+  1CA8 00      	NOP	
+  1CA9 80      	ADD	A,B
+  1CAA 01FE2F  	LD	BC,2FFE
+  1CAD FD      	???
+  1CAE 0D      	DEC	C
+  1CAF FC01FB  	CALL	M,FB01
+  1CB2 4F      	LD	C,A
+  1CB3 FAC0F9  	JP	M,F9C0
+  1CB6 00      	NOP	
+  1CB7 80      	ADD	A,B
+  1CB8 03      	INC	BC
+  1CB9 F0      	RET	P
+  1CBA 02      	LD	(BC),A
+  1CBB AB      	XOR	E
+  1CBC 00      	NOP	
+  1CBD FCA098  	CALL	M,98A0
+  1CC0 14      	INC	D
+  1CC1 FCFFF0  	CALL	M,F0FF
+  1CC4 18FF    	JR	1CC5
+  1CC6 00      	NOP	
+  1CC7 00      	NOP	
+  1CC8 02      	LD	(BC),A
+  1CC9 CF      	RST	08 .OBJ_DVPOS
+  1CCA 1C      	INC	E
+  1CCB 9E      	SBC	A,(HL)
+  1CCC 169E    	LD	D,9E
+  1CCE 16FC    	LD	D,FC
+  1CD0 FF      	RST	38
+  1CD1 FE3B    	CP	3B
+  1CD3 FD      	???
+  1CD4 00      	NOP	
+  1CD5 80      	ADD	A,B
+  1CD6 01FE2E  	LD	BC,2EFE
+  1CD9 FD      	???
+  1CDA 0F      	RRCA	
+  1CDB FC01FB  	CALL	M,FB01
+  1CDE 4F      	LD	C,A
+  1CDF FA80F9  	JP	M,F980
+  1CE2 00      	NOP	
+  1CE3 93      	SUB	E
+  1CE4 00      	NOP	
+  1CE5 FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1CE8 0A      	LD	A,(BC)
+  1CE9 FCFFFD  	CALL	M,FDFF
+  1CEC 0C      	INC	C
+  1CED 93      	SUB	E
+  1CEE 00      	NOP	
+  1CEF FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1CF2 0A      	LD	A,(BC)
+  1CF3 FCFFFD  	CALL	M,FDFF
+  1CF6 09      	ADD	HL,BC
+  1CF7 93      	SUB	E
+  1CF8 00      	NOP	
+  1CF9 FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1CFC 0A      	LD	A,(BC)
+  1CFD FCFFFD  	CALL	M,FDFF
+  1D00 07      	RLCA	
+  1D01 93      	SUB	E
+  1D02 00      	NOP	
+  1D03 FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D06 0A      	LD	A,(BC)
+  1D07 FCFFFD  	CALL	M,FDFF
+  1D0A 04      	INC	B
+  1D0B 93      	SUB	E
+  1D0C 00      	NOP	
+  1D0D FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D10 0A      	LD	A,(BC)
+  1D11 FF      	RST	38
+  1D12 00      	NOP	
+  1D13 00      	NOP	
+  1D14 02      	LD	(BC),A
+  1D15 24      	INC	H
+  1D16 1F      	RRA	
+  1D17 1B      	DEC	DE
+  1D18 1D      	DEC	E
+  1D19 24      	INC	H
+  1D1A 1F      	RRA	
+  1D1B FCFFFE  	CALL	M,FEFF
+  1D1E 3B      	DEC	SP
+  1D1F FD      	???
+  1D20 00      	NOP	
+  1D21 80      	ADD	A,B
+  1D22 01FE2E  	LD	BC,2EFE
+  1D25 FD      	???
+  1D26 0F      	RRCA	
+  1D27 FC01FB  	CALL	M,FB01
+  1D2A 4F      	LD	C,A
+  1D2B FA40F9  	JP	M,F940
+  1D2E 00      	NOP	
+  1D2F 93      	SUB	E
+  1D30 00      	NOP	
+  1D31 FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D34 0A      	LD	A,(BC)
+  1D35 FCFFFD  	CALL	M,FDFF
+  1D38 0C      	INC	C
+  1D39 93      	SUB	E
+  1D3A 00      	NOP	
+  1D3B FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D3E 0A      	LD	A,(BC)
+  1D3F FCFFFD  	CALL	M,FDFF
+  1D42 09      	ADD	HL,BC
+  1D43 93      	SUB	E
+  1D44 00      	NOP	
+  1D45 FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D48 0A      	LD	A,(BC)
+  1D49 FCFFFD  	CALL	M,FDFF
+  1D4C 07      	RLCA	
+  1D4D 93      	SUB	E
+  1D4E 00      	NOP	
+  1D4F FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D52 0A      	LD	A,(BC)
+  1D53 FCFFFD  	CALL	M,FDFF
+  1D56 04      	INC	B
+  1D57 93      	SUB	E
+  1D58 00      	NOP	
+  1D59 FCD080  	CALL	M,80D0 .PL_YORO_RUN_TBL
+  1D5C 0A      	LD	A,(BC)
+  1D5D FF      	RST	38
+  1D5E 00      	NOP	
+  1D5F 00      	NOP	
+  1D60 01821D  	LD	BC,1D82
+  1D63 82      	ADD	A,D
+  1D64 1D      	DEC	E
+  1D65 82      	ADD	A,D
+  1D66 1D      	DEC	E
+  1D67 82      	ADD	A,D
+  1D68 1D      	DEC	E
+  1D69 82      	ADD	A,D
+  1D6A 1D      	DEC	E
+  1D6B 82      	ADD	A,D
+  1D6C 1D      	DEC	E
+  1D6D 75      	LD	(HL),L
+  1D6E 1D      	DEC	E
+  1D6F 82      	ADD	A,D
+  1D70 1D      	DEC	E
+  1D71 82      	ADD	A,D
+  1D72 1D      	DEC	E
+  1D73 82      	ADD	A,D
+  1D74 1D      	DEC	E
+  1D75 FD      	???
+  1D76 2C      	INC	L
+  1D77 FC01FB  	CALL	M,FB01
+  1D7A 00      	NOP	
+  1D7B A3      	AND	E
+  1D7C 01AF01  	LD	BC,01AF
+  1D7F FF      	RST	38
+  1D80 00      	NOP	
+  1D81 00      	NOP	
+  1D82 FF      	RST	38
+  1D83 00      	NOP	
+  1D84 00      	NOP	
+  1D85 02      	LD	(BC),A
+  1D86 9E      	SBC	A,(HL)
+  1D87 169E    	LD	D,9E
+  1D89 168C    	LD	D,8C
+  1D8B 1D      	DEC	E
+LINK_WAIT:
+  1D8C FC0196  	CALL	M,9601
+  1D8F 1E95    	LD	E,95
+  1D91 1E97    	LD	E,97
+  1D93 96      	SUB	(HL)
+  1D94 FF      	RST	38
+  1D95 00      	NOP	
+  1D96 00      	NOP	
+  1D97 02      	LD	(BC),A
+  1D98 9E      	SBC	A,(HL)
+  1D99 169E    	LD	D,9E
+  1D9B 169E    	LD	D,9E
+  1D9D 1D      	DEC	E
+  1D9E 85      	ADD	A,L
+  1D9F 14      	INC	D
+  1DA0 86      	ADD	A,(HL)
+  1DA1 14      	INC	D
+  1DA2 87      	ADD	A,A
+  1DA3 14      	INC	D
+  1DA4 88      	ADC	A,B
+  1DA5 14      	INC	D
+  1DA6 89      	ADC	A,C
+  1DA7 0C      	INC	C
+  1DA8 FF      	RST	38
+  1DA9 00      	NOP	
+  1DAA 00      	NOP	
+  1DAB 02      	LD	(BC),A
+  1DAC 9E      	SBC	A,(HL)
+  1DAD 169E    	LD	D,9E
+  1DAF 16B2    	LD	D,B2
+  1DB1 1D      	DEC	E
+  1DB2 9E      	SBC	A,(HL)
+  1DB3 14      	INC	D
+  1DB4 9F      	SBC	A,A
+  1DB5 14      	INC	D
+  1DB6 85      	ADD	A,L
+  1DB7 14      	INC	D
+  1DB8 86      	ADD	A,(HL)
+  1DB9 14      	INC	D
+  1DBA 87      	ADD	A,A
+  1DBB 0C      	INC	C
+  1DBC FF      	RST	38
+  1DBD 00      	NOP	
+  1DBE 00      	NOP	
+  1DBF 02      	LD	(BC),A
+  1DC0 9E      	SBC	A,(HL)
+  1DC1 16C6    	LD	D,C6
+  1DC3 1D      	DEC	E
+  1DC4 9E      	SBC	A,(HL)
+  1DC5 16FE    	LD	D,FE
+  1DC7 87      	ADD	A,A
+  1DC8 FD      	???
+  1DC9 0EFC    	LD	C,FC
+  1DCB 01FBE1  	LD	BC,E1FB
+  1DCE 85      	ADD	A,L
+  1DCF 07      	RLCA	
+  1DD0 FB      	EI	
+  1DD1 B1      	OR	C
+  1DD2 84      	ADD	A,H
+  1DD3 0F      	RRCA	
+  1DD4 FD      	???
+  1DD5 0A      	LD	A,(BC)
+  1DD6 84      	ADD	A,H
+  1DD7 04      	INC	B
+  1DD8 FD      	???
+  1DD9 08      	EX	AF,AF'
+  1DDA 04      	INC	B
+  1DDB FD      	???
+  1DDC 07      	RLCA	
+  1DDD 04      	INC	B
+  1DDE FF      	RST	38
+  1DDF 00      	NOP	
+  1DE0 00      	NOP	
+  1DE1 02      	LD	(BC),A
+  1DE2 9E      	SBC	A,(HL)
+  1DE3 16E8    	LD	D,E8
+  1DE5 1D      	DEC	E
+  1DE6 9E      	SBC	A,(HL)
+  1DE7 16FE    	LD	D,FE
+  1DE9 89      	ADC	A,C
+  1DEA FD      	???
+  1DEB 0F      	RRCA	
+  1DEC FC00FB  	CALL	M,FB00
+  1DEF 2AF900  	LD	HL,(00F9)
+  1DF2 83      	ADD	A,E
+  1DF3 04      	INC	B
+  1DF4 0F      	RRCA	
+  1DF5 03      	INC	BC
+  1DF6 0F      	RRCA	
+  1DF7 03      	INC	BC
+  1DF8 FD      	???
+  1DF9 0D      	DEC	C
+  1DFA 03      	INC	BC
+  1DFB 0F      	RRCA	
+  1DFC FD      	???
+  1DFD 0C      	INC	C
+  1DFE 03      	INC	BC
+  1DFF 0F      	RRCA	
+  1E00 FD      	???
+  1E01 0B      	DEC	BC
+  1E02 03      	INC	BC
+  1E03 0F      	RRCA	
+  1E04 FD      	???
+  1E05 0A      	LD	A,(BC)
+  1E06 03      	INC	BC
+  1E07 0F      	RRCA	
+  1E08 FD09    	ADD	IY,BC
+  1E0A 03      	INC	BC
+  1E0B 0F      	RRCA	
+  1E0C FD      	???
+  1E0D 08      	EX	AF,AF'
+  1E0E 03      	INC	BC
+  1E0F 0F      	RRCA	
+  1E10 FD      	???
+  1E11 07      	RLCA	
+  1E12 03      	INC	BC
+  1E13 0F      	RRCA	
+  1E14 FD      	???
+  1E15 05      	DEC	B
+  1E16 03      	INC	BC
+  1E17 0F      	RRCA	
+  1E18 F0      	RET	P
+  1E19 18FF    	JR	1E1A
+  1E1B 00      	NOP	
+  1E1C 00      	NOP	
+  1E1D 02      	LD	(BC),A
+  1E1E 24      	INC	H
+  1E1F 1E9E    	LD	E,9E
+  1E21 169E    	LD	D,9E
+  1E23 16FC    	LD	D,FC
+  1E25 FF      	RST	38
+  1E26 FE3B    	CP	3B
+  1E28 FD      	???
+  1E29 00      	NOP	
+  1E2A 80      	ADD	A,B
+  1E2B 01FE86  	LD	BC,86FE
+  1E2E FD      	???
+  1E2F 0EFC    	LD	C,FC
+  1E31 01FB4F  	LD	BC,4FFB
+  1E34 FAC0F9  	JP	M,F9C0
+  1E37 00      	NOP	
+  1E38 FC80FD  	CALL	M,FD80
+  1E3B 06AD    	LD	B,AD
+  1E3D 00      	NOP	
+  1E3E FC8EFC  	CALL	M,FC8E
+  1E41 01FD0E  	LD	BC,0EFD
+  1E44 84      	ADD	A,H
+  1E45 49      	LD	C,C
+  1E46 FCFFFE  	CALL	M,FEFF
+  1E49 03      	INC	BC
+  1E4A FD      	???
+  1E4B 0C      	INC	C
+  1E4C F8      	RET	M
+  1E4D 209C    	JR	NZ,1DEB
+  1E4F 05      	DEC	B
+  1E50 A5      	AND	L
+  1E51 02      	LD	(BC),A
+  1E52 2C      	INC	L
+  1E53 33      	INC	SP
+  1E54 3A4148  	LD	A,(4841)
+  1E57 F8      	RET	M
+  1E58 40      	LD	B,B
+  1E59 FD      	???
+  1E5A 07      	RLCA	
+  1E5B F8      	RET	M
+  1E5C A0      	AND	B
+  1E5D F8      	RET	M
+  1E5E 60      	LD	H,B
+  1E5F FD      	???
+  1E60 06F8    	LD	B,F8
+  1E62 A0      	AND	B
+  1E63 F8      	RET	M
+  1E64 80      	ADD	A,B
+  1E65 FF      	RST	38
+  1E66 00      	NOP	
+  1E67 00      	NOP	
+  1E68 02      	LD	(BC),A
+  1E69 6F      	LD	L,A
+  1E6A 1E9E    	LD	E,9E
+  1E6C 169E    	LD	D,9E
+  1E6E 16FC    	LD	D,FC
+  1E70 FF      	RST	38
+  1E71 FE3B    	CP	3B
+  1E73 FD      	???
+  1E74 00      	NOP	
+  1E75 80      	ADD	A,B
+  1E76 01FE85  	LD	BC,85FE
+  1E79 FD      	???
+  1E7A 0EFC    	LD	C,FC
+  1E7C 00      	NOP	
+  1E7D FCFFFB  	CALL	M,FBFF
+  1E80 2AFAC0  	LD	HL,(C0FA)
+  1E83 80      	ADD	A,B
+  1E84 02      	LD	(BC),A
+  1E85 00      	NOP	
+  1E86 00      	NOP	
+  1E87 84      	ADD	A,H
+  1E88 08      	EX	AF,AF'
+  1E89 FD      	???
+  1E8A 0A      	LD	A,(BC)
+  1E8B 84      	ADD	A,H
+  1E8C 08      	EX	AF,AF'
+  1E8D FD      	???
+  1E8E 07      	RLCA	
+  1E8F 84      	ADD	A,H
+  1E90 08      	EX	AF,AF'
+  1E91 FD      	???
+KEY_MAKE:
+  1E92 04      	INC	B
+  1E93 84      	ADD	A,H
+  1E94 08      	EX	AF,AF'
+  1E95 FCFFFF  	CALL	M,FFFF
+  1E98 00      	NOP	
+  1E99 00      	NOP	
+  1E9A 02      	LD	(BC),A
+  1E9B A1      	AND	C
+  1E9C 1E9E    	LD	E,9E
+  1E9E 169E    	LD	D,9E
+  1EA0 16FC    	LD	D,FC
+  1EA2 FF      	RST	38
+  1EA3 FE3B    	CP	3B
+  1EA5 FD      	???
+  1EA6 00      	NOP	
+  1EA7 80      	ADD	A,B
+  1EA8 01FE24  	LD	BC,24FE
+  1EAB FD      	???
+  1EAC 0EFC    	LD	C,FC
+  1EAE 01FB4A  	LD	BC,4AFB
+  1EB1 FAC0F9  	JP	M,F9C0
+  1EB4 00      	NOP	
+  1EB5 B4      	OR	H
+  1EB6 04      	INC	B
+  1EB7 AF      	XOR	A
+  1EB8 04      	INC	B
+  1EB9 B3      	OR	E
+  1EBA 04      	INC	B
+  1EBB B8      	CP	B
+  1EBC 04      	INC	B
+  1EBD BB      	CP	E
+  1EBE 04      	INC	B
+  1EBF BF      	CP	A
+  1EC0 04      	INC	B
+  1EC1 FD      	???
+  1EC2 0B      	DEC	BC
+  1EC3 F0      	RET	P
+  1EC4 03      	INC	BC
+  1EC5 BF      	CP	A
+  1EC6 04      	INC	B
+  1EC7 FD      	???
+  1EC8 08      	EX	AF,AF'
+  1EC9 F0      	RET	P
+  1ECA 03      	INC	BC
+  1ECB BF      	CP	A
+  1ECC 04      	INC	B
+  1ECD FD      	???
+  1ECE 05      	DEC	B
+  1ECF F0      	RET	P
+  1ED0 03      	INC	BC
+  1ED1 BF      	CP	A
+  1ED2 04      	INC	B
+  1ED3 FD      	???
+  1ED4 00      	NOP	
+  1ED5 FF      	RST	38
+  1ED6 00      	NOP	
+  1ED7 00      	NOP	
+  1ED8 02      	LD	(BC),A
+  1ED9 DF      	RST	18 .OBJ_HMOVE_B
+  1EDA 1EDF    	LD	E,DF
+  1EDC 1EDF    	LD	E,DF
+  1EDE 1EF0    	LD	E,F0
+  1EE0 01FF00  	LD	BC,00FF
+  1EE3 00      	NOP	
+  1EE4 02      	LD	(BC),A
+  1EE5 9E      	SBC	A,(HL)
+  1EE6 16EB    	LD	D,EB
+  1EE8 1E9E    	LD	E,9E
+  1EEA 16FC    	LD	D,FC
+  1EEC FF      	RST	38
+  1EED FE3B    	CP	3B
+  1EEF FD      	???
+  1EF0 00      	NOP	
+  1EF1 80      	ADD	A,B
+  1EF2 01FE70  	LD	BC,70FE
+  1EF5 FD      	???
+  1EF6 0F      	RRCA	
+  1EF7 FB      	EI	
+  1EF8 4F      	LD	C,A
+  1EF9 FAC0F9  	JP	M,F9C0
+  1EFC 00      	NOP	
+  1EFD 80      	ADD	A,B
+  1EFE 0EF0    	LD	C,F0
+  1F00 30FF    	JR	NC,1F01
+  1F02 00      	NOP	
+  1F03 00      	NOP	
+  1F04 02      	LD	(BC),A
+  1F05 9E      	SBC	A,(HL)
+  1F06 160B    	LD	D,0B .OBJ_POS
+  1F08 1F      	RRA	
+  1F09 9E      	SBC	A,(HL)
+  1F0A 16FC    	LD	D,FC
+  1F0C FF      	RST	38
+  1F0D FE3B    	CP	3B
+  1F0F FD      	???
+  1F10 00      	NOP	
+  1F11 80      	ADD	A,B
+  1F12 01FE71  	LD	BC,71FE
+  1F15 FD      	???
+  1F16 0F      	RRCA	
+  1F17 FB      	EI	
+  1F18 4F      	LD	C,A
+  1F19 FAC0F9  	JP	M,F9C0
+  1F1C 00      	NOP	
+  1F1D 80      	ADD	A,B
+  1F1E 0EF0    	LD	C,F0
+  1F20 30FF    	JR	NC,1F21
+  1F22 00      	NOP	
+  1F23 00      	NOP	
+  1F24 F0      	RET	P
+  1F25 01FF00  	LD	BC,00FF
+  1F28 00      	NOP	
+  1F29 02      	LD	(BC),A
+  1F2A 24      	INC	H
+  1F2B 1F      	RRA	
+  1F2C 24      	INC	H
+  1F2D 1F      	RRA	
+  1F2E 24      	INC	H
+  1F2F 1F      	RRA	
+  1F30 FF      	RST	38
+  1F31 FF      	RST	38
+  1F32 FF      	RST	38
+  1F33 FF      	RST	38
+  1F34 FF      	RST	38
+  1F35 FF      	RST	38
+  1F36 FF      	RST	38
+  1F37 FF      	RST	38
+  1F38 FF      	RST	38
+  1F39 FF      	RST	38
+  1F3A FF      	RST	38
+  1F3B FF      	RST	38
+  1F3C FF      	RST	38
+  1F3D FF      	RST	38
+  1F3E FF      	RST	38
+  1F3F FF      	RST	38
+  1F40 FF      	RST	38
+  1F41 FF      	RST	38
+  1F42 FF      	RST	38
+  1F43 FF      	RST	38
+  1F44 FF      	RST	38
+  1F45 FF      	RST	38
+  1F46 FF      	RST	38
+  1F47 FF      	RST	38
+  1F48 FF      	RST	38
+  1F49 FF      	RST	38
+  1F4A FF      	RST	38
+  1F4B FF      	RST	38
+  1F4C FF      	RST	38
+  1F4D FF      	RST	38
+  1F4E FF      	RST	38
+  1F4F FF      	RST	38
+  1F50 FF      	RST	38
+  1F51 FF      	RST	38
+  1F52 FF      	RST	38
+  1F53 FF      	RST	38
+  1F54 FF      	RST	38
+  1F55 FF      	RST	38
+  1F56 FF      	RST	38
+  1F57 FF      	RST	38
+  1F58 FF      	RST	38
+  1F59 FF      	RST	38
+  1F5A FF      	RST	38
+  1F5B FF      	RST	38
+  1F5C FF      	RST	38
+  1F5D FF      	RST	38
+  1F5E FF      	RST	38
+  1F5F FF      	RST	38
+  1F60 FF      	RST	38
+  1F61 FF      	RST	38
+  1F62 FF      	RST	38
+  1F63 FF      	RST	38
+  1F64 FF      	RST	38
+  1F65 FF      	RST	38
+  1F66 FF      	RST	38
+  1F67 FF      	RST	38
+  1F68 FF      	RST	38
+  1F69 FF      	RST	38
+  1F6A FF      	RST	38
+  1F6B FF      	RST	38
+  1F6C FF      	RST	38
+  1F6D FF      	RST	38
+  1F6E FF      	RST	38
+  1F6F FF      	RST	38
+  1F70 FF      	RST	38
+  1F71 FF      	RST	38
+  1F72 FF      	RST	38
+  1F73 FF      	RST	38
+  1F74 FF      	RST	38
+  1F75 FF      	RST	38
+  1F76 FF      	RST	38
+  1F77 FF      	RST	38
+  1F78 FF      	RST	38
+  1F79 FF      	RST	38
+GAME:
+  1F7A FF      	RST	38
+  1F7B FF      	RST	38
+  1F7C FF      	RST	38
+  1F7D FF      	RST	38
+  1F7E FF      	RST	38
+  1F7F FF      	RST	38
+  1F80 FF      	RST	38
+  1F81 FF      	RST	38
+  1F82 FF      	RST	38
+  1F83 FF      	RST	38
+  1F84 FF      	RST	38
+  1F85 FF      	RST	38
+  1F86 FF      	RST	38
+  1F87 FF      	RST	38
+  1F88 FF      	RST	38
+  1F89 FF      	RST	38
+  1F8A FF      	RST	38
+  1F8B FF      	RST	38
+  1F8C FF      	RST	38
+  1F8D FF      	RST	38
+  1F8E FF      	RST	38
+  1F8F FF      	RST	38
+  1F90 FF      	RST	38
+  1F91 FF      	RST	38
+  1F92 FF      	RST	38
+  1F93 FF      	RST	38
+  1F94 FF      	RST	38
+  1F95 FF      	RST	38
+  1F96 FF      	RST	38
+  1F97 FF      	RST	38
+  1F98 FF      	RST	38
+  1F99 FF      	RST	38
+  1F9A FF      	RST	38
+  1F9B FF      	RST	38
+  1F9C FF      	RST	38
+  1F9D FF      	RST	38
+  1F9E FF      	RST	38
+  1F9F FF      	RST	38
+  1FA0 FF      	RST	38
+  1FA1 FF      	RST	38
+  1FA2 FF      	RST	38
+  1FA3 FF      	RST	38
+  1FA4 FF      	RST	38
+  1FA5 FF      	RST	38
+  1FA6 FF      	RST	38
+  1FA7 FF      	RST	38
+  1FA8 FF      	RST	38
+  1FA9 FF      	RST	38
+  1FAA FF      	RST	38
+  1FAB FF      	RST	38
+  1FAC FF      	RST	38
+  1FAD FF      	RST	38
+  1FAE FF      	RST	38
+  1FAF FF      	RST	38
+  1FB0 FF      	RST	38
+  1FB1 FF      	RST	38
+  1FB2 FF      	RST	38
+  1FB3 FF      	RST	38
+  1FB4 FF      	RST	38
+  1FB5 FF      	RST	38
+  1FB6 FF      	RST	38
+  1FB7 FF      	RST	38
+  1FB8 FF      	RST	38
+  1FB9 FF      	RST	38
+  1FBA FF      	RST	38
+  1FBB FF      	RST	38
+  1FBC FF      	RST	38
+  1FBD FF      	RST	38
+  1FBE FF      	RST	38
+  1FBF FF      	RST	38
+  1FC0 FF      	RST	38
+  1FC1 FF      	RST	38
+  1FC2 FF      	RST	38
+  1FC3 FF      	RST	38
+  1FC4 FF      	RST	38
+  1FC5 FF      	RST	38
+  1FC6 FF      	RST	38
+  1FC7 FF      	RST	38
+  1FC8 FF      	RST	38
+  1FC9 FF      	RST	38
+  1FCA FF      	RST	38
+  1FCB FF      	RST	38
+  1FCC FF      	RST	38
+  1FCD FF      	RST	38
+  1FCE FF      	RST	38
+  1FCF FF      	RST	38
+  1FD0 FF      	RST	38
+  1FD1 FF      	RST	38
+  1FD2 FF      	RST	38
+  1FD3 FF      	RST	38
+  1FD4 FF      	RST	38
+  1FD5 FF      	RST	38
+  1FD6 FF      	RST	38
+  1FD7 FF      	RST	38
+  1FD8 B0      	OR	B
+  1FD9 13      	INC	DE
+  1FDA B0      	OR	B
+  1FDB 13      	INC	DE
+  1FDC B0      	OR	B
+  1FDD 13      	INC	DE
+  1FDE 61      	LD	H,C
+  1FDF 0B      	DEC	BC
+  1FE0 B0      	OR	B
+  1FE1 13      	INC	DE
+  1FE2 E0      	RET	PO
+  1FE3 00      	NOP	
+  1FE4 C7      	RST	00 .BF_KEEP
+  1FE5 12      	LD	(DE),A
+  1FE6 FF      	RST	38
+  1FE7 04      	INC	B
+  1FE8 41      	LD	B,C
+  1FE9 8E      	ADC	A,(HL)
+  1FEA BA      	CP	D
+  1FEB 0F      	RRCA	
+  1FEC 6A      	LD	L,D
+  1FED 2A2D00  	LD	HL,(002D .OBJ_FMV1)
+  1FF0 FF      	RST	38
+  1FF1 00      	NOP	
+  1FF2 00      	NOP	
+  1FF3 00      	NOP	
+  1FF4 00      	NOP	
+  1FF5 00      	NOP	
+  1FF6 00      	NOP	
+  1FF7 00      	NOP	
+  1FF8 00      	NOP	
+  1FF9 FF      	RST	38
+  1FFA 00      	NOP	
+  1FFB 00      	NOP	
+  1FFC 0F      	RRCA	
+  1FFD 00      	NOP	
+  1FFE 00      	NOP	
+  1FFF 07      	RLCA	
+  2000 F3      	DI	
+>>

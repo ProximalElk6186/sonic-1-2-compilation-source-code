@@ -1,0 +1,20 @@
+ADVA.ASM        77:     move.b  #0,plflag		;
+CONT.ASM        94:     move.b  d0,plflag		;
+ENDDEMO.ASM     98:     move.b  d0,plflag		;
+ENDDEMO.ASM     102:    lea     plflag,a2		;
+GAME.ASM        106:    tst.b   plflag			;
+GAME.ASM        183:    tst.b   plflag			;
+PLAYER.ASM      740:    clr.b   plflag			;
+SAVE.ASM        56:     move.b  plflag,d1		;
+SAVE.ASM        73:     move.b  plflag,d1		;
+SAVE.ASM        150:    move.b  userflag(a0),plflag	;
+SAVE.ASM        151:*   addq.b  #1,plflag		;
+SAVE.ASM        152:    move.b  plflag,plflag_s		;
+SAVE.ASM        173:    move.b  plflag_s,plflag		;
+SAVE.ASM        201:    tst.b   plflag			;
+SCRCHK.ASM      227:    clr.b   plflag			;
+SCROLL.ASM      119:    tst.b   plflag			;
+SCROLL.ASM      210:    tst.b   plflag			;
+ZONE.ASM        344:    clr.b   plflag			;
+
+

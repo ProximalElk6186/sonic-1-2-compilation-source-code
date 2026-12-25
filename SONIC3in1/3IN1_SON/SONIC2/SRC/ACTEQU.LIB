@@ -1,0 +1,228 @@
+;-----------------------------------------
+;	action no assign
+;-----------------------------------------
+play00_act	equ	01
+play20_act	equ	02
+colichg_act	equ	03
+water_act	equ	04
+tail_act	equ	05
+sloop_act	equ	06
+oilg_act	equ	07
+plefect_act	equ	08
+play01_act	equ	09
+plawa_act	equ	10
+kaiten_act	equ	11
+prodai_act	equ	12
+gole_act	equ	13
+advasp0_act	equ	14
+advasp1_act	equ	15
+play02_act	equ	16
+hashi_act	equ	17
+gem_act		equ	18
+wfall_act	equ	19
+sisoo_act	equ	20
+buranko_act	equ	21
+cablecar_act	equ	22
+thashi_act	equ	23
+shima_act	equ	24
+dai_act		equ	25
+break_act	equ	26
+dash_act	equ	27
+bgspr_act	equ	28
+mega_act	equ	29
+terminal_act	equ	30
+break2_act	equ	31
+ytama_act	equ	32
+rwins_act	equ	33
+sikakeya_act	equ	34
+ochi_act	equ	35
+awa_act		equ	36
+ring_act	equ	37
+item_act	equ	38
+bakuhatu_act	equ	39
+usagi_act	equ	40
+tensuu_act	equ	41
+door_act	equ	42
+nobi_act	equ	43
+leaf_act	equ	44
+door07_act	equ	45
+item2_act	equ	46
+bryuka_act	equ	47
+movescr_act	equ	48
+scopec_act	equ	49
+stone_act	equ	50
+padjet_act	equ	51
+zone_act	equ	52
+muteki_act	equ	53
+toge_act	equ	54
+flyring_act	equ	55
+baria_act	equ	56
+gameover_act	equ	57
+stclear_act	equ	58
+jyama_act	equ	59
+brkabe_act	equ	60
+cork_act	equ	61
+masin_act	equ	62
+fun_act		equ	63
+bjump_act	equ	64
+sjump_act	equ	65
+steam_act	equ	66
+spikring_act	equ	67
+bobin_act	equ	68
+spring_act	equ	69
+spball_act	equ	70
+switch_act	equ	71
+pivot_act	equ	72
+taki_act	equ	73
+
+oct_act		equ	74		;74 	new bill
+wasp_act	equ	75		;75	new bill
+bbat_act	equ	76		;76 	new bill
+stego_act	equ	77		;77	new bill
+gator_act	equ	78		;78	new bill
+redz_act	equ	79		;79 	new bill
+seahorse_act	equ	80		;80	new bill
+bboss6_act	equ	81		;81	new bill
+bboss3_act	equ	82		;86	new bill
+bb7buddy_act	equ	83		;83	new bill
+bboss7_act	equ	84		;84	new bill
+bboss8_act	equ	85		;85	new bill
+bboss2_act	equ	86		;86	new bill
+bboss5_act	equ	87		;87	new bill
+billbomb_act	equ	88		;88	new bill
+spgoal_act	equ	89		;89	new bill
+spchkpt_act	equ	90		;90	new bill
+sprngfly_act	equ	91		;91	new bill
+wfish2_act	equ	92		;92	new bill
+bboss1_act	equ	93		;93	new bill
+spstats_act	equ	94		;94	new bill
+spintro_act	equ	95		;95 	new bill
+bspring_act	equ	96		;96	new bill
+spbomb_act	equ	97		;97 	new bill
+sptime_act	equ	98		;98 	new bill	TAKE OUT
+sshadow_act	equ	99		;99	new bill
+
+hammar_act	equ	100
+tobira_act	equ	101
+bwall_act	equ	102
+shooter_act	equ	103
+spikeblk_act	equ	104
+nut_act		equ	105
+movedai_act	equ	106
+dai2_act	equ	107
+kassya_act	equ	108
+spike_act	equ	109
+crank_act	equ	110
+spclear_act	equ	111
+haguruma_act	equ	112
+bgsprp_act	equ	113
+belt_act	equ	114
+spint_act	equ	115
+scoli_act	equ	116
+tekyu_act	equ	117
+ldai_act	equ	118
+pata_act	equ	119
+step_act	equ	120
+save_act	equ	121
+rdai_act	equ	122
+fjump_act	equ	123
+hashira_act	equ	124
+bten_act	equ	125
+ssfx_act	equ	126
+tswitch_act	equ	127
+tuta_act	equ	128
+sdoor_act	equ	129
+dai3_act	equ	130
+kdai_act	equ	131
+rollc_act	equ	132
+bane_act	equ	133
+flipper_act	equ	134
+
+springcount_act	equ	135		;135	new bill
+sptail_act	equ	136		;136	new bill used to be spenemy
+bboss4_act	equ	137		;137	new bill
+staff_act	equ	138
+clselect_act	equ	139
+
+*** yama ************************************************************************
+y_fly_act	equ	140
+y_mole_act	equ	141
+y_mole0_act	equ	142
+y_renga_act	equ	143
+y_rock_act	equ	144
+y_pirania_act	equ	145
+y_yado_act	equ	146
+y_yadohd_act	equ	147
+y_ball_act	equ	148
+y_fball_act	equ	149
+y_prosio_act	equ	150
+y_proneck_act	equ	151
+y_shot_act	equ	152
+y_cup_act	equ	153
+y_gamera_act	equ	154
+y_kogame_act	equ	155
+y_jet_act	equ	156
+y_saru_act	equ	157
+y_mukade_act	equ	158
+y_kani_act	equ	159
+y_kanitume_act	equ	160
+y_kamakiri_act	equ	161
+y_kamashot_act	equ	162
+y_hotal_act	equ	163
+y_hitode_act	equ	164
+y_tuboh_act	equ	165
+y_tubov_act	equ	166
+y_kumobody_act	equ	167
+y_kumofoot_act	equ	168
+y_kumotire_act	equ	169
+y_kumoito_act	equ	170
+y_kumoshot_act	equ	171
+y_valkrie_act	equ	172
+y_coockdai_act	equ	173
+y_coock_act	equ	174
+y_msonic_act	equ	175
+y_logosonic_act	equ	176
+y_tm_act	equ	177
+y_airplan_act	equ	178
+y_sorakumo_act	equ	179
+y_propera_act	equ	180
+y_fan_act	equ	181
+y_ita_act	equ	182
+y_fire_act	equ	183
+y_cannon_act	equ	184
+y_beem_act	equ	185
+y_roll_act	equ	186
+y_chean_act	equ	187
+y_b_fire_act	equ	188
+y_elevator_act	equ	189
+y_itacan_act	equ	190
+y_haner_act	equ	191
+y_catapalt_act	equ	192
+y_hagare_act	equ	193
+y_block_act	equ	194
+y_dai_act	equ	195
+y_kemuri_act	equ	196
+y_boss10_act	equ	197
+y_eggman_act	equ	198
+y_lastboss_act	equ	199
+y_sandcrab_act	equ	200
+y_fade_act	equ	201
+y_end_act	equ	202
+y_endkumo_act	equ	203
+y_endplan_act	equ	204
+y_endflky_act	equ	205
+y_endsonic_act	equ	206
+y_endprop_act	equ	207
+*********************************************************************************
+
+hasi0c_act	equ	210
+toge0c_act	equ	211
+box0c_act	equ	212
+ele0c_act	equ	213
+tubo0c_act	equ	214
+bamper_act	equ	215
+ita0c_act	equ	216
+fixpole_act	equ	217
+cont_act	equ	218
+contplay_act	equ	219
+slot_ring_act	equ	220

@@ -1,0 +1,13 @@
+################ ADDRESS INFORMATION ###############
+ FileName           StartAddress           SIZE
+SMUNPACK.BIN          0x0000ec000           0x104c(4172)
+S2M52.COM             0x0000ed100           0x2f00(12032)
+S1SNG.COM             0x0000f0000           0x15c(348)
+SEGA.FMP              0x0000f1e8c           0x6174(24948)
+S2SNG.COM             0x0000f8000           0x6e91(28305)
+S2SE.COM              0x0000fee91           0x115b(4443)
+############# FREE ADDRESS INFORMATION #############
+StartAddress- EndAddress                   SIZE
+  0x0000ed04c - 0x0000ed0ff            0xb4(180) byte(s)
+  0x0000f015c - 0x0000f1e8b            0x1d30(7472) byte(s)
+  0x0000fffec - 0x0000fffff            0x14(20) byte(s)

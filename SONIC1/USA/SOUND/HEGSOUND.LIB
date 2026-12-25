@@ -1,0 +1,3 @@
+sound	equ	0071b4ch
+pcm_end	equ	00745dch
+pcm_top	equ	0072e7ch

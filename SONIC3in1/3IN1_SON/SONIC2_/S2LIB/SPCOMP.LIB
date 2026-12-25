@@ -1,0 +1,1422 @@
+
+;	pointer,counter,bits
+; bitStream	a0,d7,d6
+; uniqueStream	a1,d5,d4
+; runStream	a2,d3,d2
+; Celltable	a3
+; run table	a4
+; dest.		a6
+; scratch	d0,d1
+;
+writemap
+		add.w	#1,a5
+		cmp.w	#0,a5
+		beq.w	done
+
+top		moveq	#0,d1
+		subq	#1,d7
+		bpl.s	.c0
+		move.b	(a0)+,d6
+		moveq	#7,d7
+.c0		add.b	d6,d6
+		bcc.s	.run
+.unique		subq.b	#1,d5
+		bpl.s	.c1
+		move.b	(a1)+,d4
+		moveq	#7,d5
+.c1		add.b	d4,d4
+		bcc.s	.6bits
+.10bits		moveq	#10,d0
+		sub.b	d5,d0
+		subq.b	#3,d0
+		add.w	d0,d0
+		move.w	.10bittable(pc,d0.w),d0
+		jmp	.10bittable(pc,d0.w)
+.10bittable
+		dc.w	t10bit3-.10bittable,t10bit4-.10bittable
+		dc.w	t10bit5-.10bittable,t10bit6-.10bittable
+		dc.w	t10bit7-.10bittable,t10bit8-.10bittable
+		dc.w	t10bit9-.10bittable,t10bit10-.10bittable
+
+.6bits		moveq	#6,d0
+		sub.b	d5,d0
+		addq.b	#1,d0
+		add.w	d0,d0
+		move.w	.6bittable(pc,d0.w),d0
+		jmp	.6bittable(pc,d0.w)
+.6bittable
+		dc.w	s6bitextra-.6bittable,s6bit0-.6bittable
+		dc.w	s6bit1-.6bittable,s6bit2-.6bittable
+		dc.w	s6bit3-.6bittable,s6bit4-.6bittable
+		dc.w	s6bit5-.6bittable,s6bit6-.6bittable
+.run
+		subq.b	#1,d3
+		bpl.s	.c2
+		move.b	(a2)+,d2
+		cmpi.b	#$ff,d2
+		bne.s	.c15
+		moveq	#0,d3
+		bra.w	writemap
+.c15		moveq	#7,d3
+.c2		add.b	d2,d2
+		bcc.s	.r6bits
+.7bits		moveq	#7,d0
+		sub.b	d3,d0
+		add.b	d0,d0
+		move.w	.7bittable(pc,d0.w),d0
+		jmp	.7bittable(pc,d0)
+.7bittable
+		dc.w	v7bit0-.7bittable,v7bit1-.7bittable
+		dc.w	v7bit2-.7bittable,v7bit3-.7bittable
+		dc.w	v7bit4-.7bittable,v7bit5-.7bittable
+		dc.w	v7bit6-.7bittable,v7bit7-.7bittable
+
+.r6bits		moveq	#6,d0	
+		sub.b	d3,d0
+		addq.b	#1,d0
+		add.b	d0,d0
+		move.w	.r6bittable(pc,d0.w),d0
+		jmp	.r6bittable(pc,d0.w)
+.r6bittable
+		dc.w	r6bitextra-.r6bittable,r6bit0-.r6bittable
+		dc.w	r6bit1-.r6bittable,r6bit2-.r6bittable
+		dc.w	r6bit3-.r6bittable,r6bit4-.r6bittable
+		dc.w	r6bit5-.r6bittable,r6bit6-.r6bittable
+
+
+;	pointer,counter,bits
+; bitStream	a0,d7,d6
+; uniqueStream	a1,d5,d4
+; runStream	a2,d3,d2
+; unique table	a3
+; run table dat	a4
+; dest.		a6
+; scratch	d0,d1
+;
+
+ ; Unique routines
+t10bit10:
+		moveq	#0,d0
+		move.b	(a1)+,d0
+		lsl.w	#2,d0
+		move.b	(a1)+,d4
+		rol.b	#2,d4
+		move.b	d4,d1
+		and.b	#$3,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#6,d5
+		bra.w	top
+		
+t10bit9:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$200,d0
+		move.b	(a1)+,d1
+		lsl.w	#1,d1
+		or.w	d1,d0
+		move.b	(a1)+,d4
+		rol.b	#1,d4
+		move.b	d4,d1
+		and.b	#$1,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#7,d5
+		bra.w	top
+t10bit8:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$300,d0
+		move.b	(a1)+,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#0,d5
+		bra.w	top	
+		
+t10bit7:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$380,d0
+		move.b	(a1)+,d4
+		ror.b	#1,d4
+		move.b	d4,d1
+		and.b	#$7f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#1,d5
+		bra.w	top
+
+t10bit6:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3c0,d0
+		move.b	(a1)+,d4
+		ror.b	#2,d4
+		move.b	d4,d1
+		and.b	#$3f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#2,d5
+		bra.w	top
+t10bit5:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3e0,d0
+		move.b	(a1)+,d4
+		ror.b	#3,d4
+		move.b	d4,d1
+		and.b	#$1f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#3,d5
+		bra.w	top
+
+t10bit4:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3f0,d0
+		move.b	(a1)+,d4
+		ror.b	#4,d4
+		move.b	d4,d1
+		and.b	#$f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#4,d5
+		bra.w	top
+t10bit3:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3f8,d0
+		move.b	(a1)+,d4
+		rol.b	#3,d4
+		move.b	d4,d1
+		and.b	#$7,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#5,d5
+		bra.w	top
+
+s6bit6:	
+		move.b	(a1)+,d4		
+		ror.b	#2,d4
+		move.b	d4,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#2,d5
+		bra.w	top	
+		
+s6bit5:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$20,d0
+		move.b	(a1)+,d4
+		ror.b	#3,d4
+		move.b	d4,d1
+		and.b	#$1f,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#3,d5
+		bra.w	top
+		
+s6bit4:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$30,d0
+		move.b	(a1)+,d4
+		ror.b	#4,d4
+		move.b	d4,d1
+		and.b	#$f,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#4,d5
+		bra.w	top
+s6bit3:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$38,d0
+		move.b	(a1)+,d4
+		rol.b	#3,d4
+		move.b	d4,d1
+		and.b	#$7,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#5,d5
+		bra.w	top
+
+s6bit2:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$3c,d0
+		move.b	(a1)+,d4
+		rol.b	#2,d4
+		move.b	d4,d1
+		and.b	#$3,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#6,d5
+		bra.w	top
+
+s6bit1:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$3e,d0
+		move.b	(a1)+,d4
+		rol.b	#1,d4
+		move.b	d4,d1
+		and.b	#$1,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#7,d5
+		bra.w	top
+
+s6bit0:
+		lsr.b	#2,d4
+		and.w	#$3f,d4
+		add.w	d4,d4
+		move.w	0(a3,d4.w),d4
+		or.w	#$6000,d4
+		move.w	d4,(a6)
+		moveq	#0,d5
+		bra.w	top
+s6bitextra:
+		ror.b	#2,d4
+		move.b	d4,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		or.w	#$6000,d0
+		move.w	d0,(a6)
+		moveq	#1,d5
+		bra.w	top
+
+ ; Run routines
+v7bit7:
+		move.b	(a2)+,d2
+		ror.b	#1,d2
+		move.b	d2,d0
+		and.w	#$7f,d0
+		moveq	#1,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+v7bit6:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$40,d1
+		move.b	(a2)+,d2
+		ror.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3f,d0
+		or.b	d1,d0
+		moveq	#2,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+v7bit5:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$60,d1
+		move.b	(a2)+,d2
+		ror.b	#3,d2
+		move.b	d2,d0
+		and.w	#$1f,d0
+		or.b	d1,d0
+		moveq	#3,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+	
+v7bit4:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$70,d1
+		move.b	(a2)+,d2
+		ror.b	#4,d2
+		move.b	d2,d0
+		and.w	#$f,d0
+		or.b	d1,d0
+		moveq	#4,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+v7bit3:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$78,d1
+		move.b	(a2)+,d2
+		rol.b	#3,d2
+		move.b	d2,d0
+		and.w	#$7,d0
+		or.b	d1,d0
+		moveq	#5,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+v7bit2:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$7c,d1
+		move.b	(a2)+,d2
+		rol.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3,d0
+		or.b	d1,d0
+		moveq	#6,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+v7bit1:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$7e,d1
+		move.b	(a2)+,d2
+		rol.b	#1,d2
+		move.b	d2,d0
+		and.w	#$1,d0
+		or.b	d1,d0
+		moveq	#7,d3
+		cmp.b	#$7f,d0
+		beq.w	writemap
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+
+v7bit0:
+		lsr.b	#1,d2
+		and.w	#$7f,d2
+		moveq	#0,d3
+		cmp.b	#$7f,d2
+		beq.w	writemap
+		add.w	#64,d2
+		add.w	d2,d2
+		add.w	d2,d2
+		move.w	0(a4,d2.w),d1		; color
+		move.w	2(a4,d2.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+
+r6bit6:
+		move.b	(a2)+,d2		
+		ror.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#2,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bit5:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$20,d0
+		move.b	(a2)+,d2
+		ror.b	#3,d2
+		move.b	d2,d1
+		and.b	#$1f,d1
+		or.b	d1,d0
+		moveq	#3,d3
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bit4:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$30,d0
+		move.b	(a2)+,d2
+		ror.b	#4,d2
+		move.b	d2,d1
+		and.b	#$f,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#4,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bit3:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$38,d0
+		move.b	(a2)+,d2
+		rol.b	#3,d2
+		move.b	d2,d1
+		and.b	#$7,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#5,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bit2:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$3c,d0
+		move.b	(a2)+,d2
+		rol.b	#2,d2
+		move.b	d2,d1
+		and.b	#$3,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#6,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bit1:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$3e,d0
+		move.b	(a2)+,d2
+		rol.b	#1,d2
+		move.b	d2,d1
+		and.b	#$1,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#7,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bit0:
+		lsr.b	#2,d2
+		and.w	#$3f,d2
+		add.w	d2,d2
+		add.w	d2,d2
+		moveq	#0,d3
+		move.w	0(a4,d2.w),d1		; color
+		move.w	2(a4,d2.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+r6bitextra:
+		ror.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#1,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,(a6)
+		dbra	d0,.loop
+		bra.w	top
+
+;-------------------------------------------------------------------------------
+done
+	cmpi.b	#3,btimer		; 3,4
+	beq.s	.doneh
+
+	move.l	a0,bga0save
+	move.l	a1,bga1save
+	move.l	a2,bga2save
+	lea	bgd2save+12,a3
+	movem.w	d2-d7,-(a3)
+	rts
+.doneh
+;;;;	move.l	a0,bga0save
+	lea	bgd2save,a2
+	moveq	#0,d0
+	move.w	d0,(a2)+
+	move.w	d0,(a2)+
+	move.w	d0,(a2)+	
+	move.w	d0,(a2)+
+	move.w	d0,(a2)+	
+	move.w	d0,(a2)+
+	rts
+
+;-------------------------------------------------------------------------------
+
+;	pointer,counter,bits
+; bitStream	a0,d7,d6
+; uniqueStream	a1,d5,d4
+; runStream	a2,d3,d2
+; Celltable	a3
+; run table	a4
+; dest.		a6
+; scratch	d0,d1
+;
+writemapflipped
+		add.w	#1,a5
+		cmp.w	#0,a5
+		beq.w	done
+
+		lea	flipbuffer,a6
+		swap	d0
+		add.w	#$100,d0
+		and.w	#$0f00,d0
+		add.w	d0,a6
+		swap	d0
+
+ftop		moveq	#0,d1
+		subq	#1,d7
+		bpl.s	.c0
+		move.b	(a0)+,d6
+		moveq	#7,d7
+.c0		add.b	d6,d6
+		bcc.s	.run
+.unique		subq.b	#1,d5
+		bpl.s	.c1
+		move.b	(a1)+,d4
+		moveq	#7,d5
+.c1		add.b	d4,d4
+		bcc.s	.6bits
+.10bits		move.w	#10,d0
+		sub.b	d5,d0
+		subq.b	#3,d0
+		add.w	d0,d0
+		move.w	.10bittable(pc,d0.w),d0
+		jmp	.10bittable(pc,d0.w)
+.10bittable
+		dc.w	ft10bit3-.10bittable,ft10bit4-.10bittable
+		dc.w	ft10bit5-.10bittable,ft10bit6-.10bittable
+		dc.w	ft10bit7-.10bittable,ft10bit8-.10bittable
+		dc.w	ft10bit9-.10bittable,ft10bit10-.10bittable
+
+.6bits		move.w	#6,d0
+		sub.b	d5,d0
+		addq.b	#1,d0
+		add.w	d0,d0
+		move.w	.6bittable(pc,d0.w),d0
+		jmp	.6bittable(pc,d0.w)
+.6bittable
+		dc.w	fs6bitextra-.6bittable,fs6bit0-.6bittable
+		dc.w	fs6bit1-.6bittable,fs6bit2-.6bittable
+		dc.w	fs6bit3-.6bittable,fs6bit4-.6bittable
+		dc.w	fs6bit5-.6bittable,fs6bit6-.6bittable
+.run
+		subq.b	#1,d3
+		bpl.s	.c2
+		move.b	(a2)+,d2
+		cmpi.b	#$ff,d2
+		bne.s	.c15
+		moveq	#0,d3
+		bra.w	writemapflipped
+.c15		moveq	#7,d3
+.c2		add.b	d2,d2
+		bcc.s	.r6bits
+.7bits		move.w	#7,d0
+		sub.b	d3,d0
+		add.b	d0,d0
+		move.w	.7bittable(pc,d0.w),d0
+		jmp	.7bittable(pc,d0.w)
+.7bittable
+		dc.w	fv7bit0-.7bittable,fv7bit1-.7bittable
+		dc.w	fv7bit2-.7bittable,fv7bit3-.7bittable
+		dc.w	fv7bit4-.7bittable,fv7bit5-.7bittable
+		dc.w	fv7bit6-.7bittable,fv7bit7-.7bittable
+
+.r6bits		move.w	#6,d0	
+		sub.b	d3,d0
+		addq.b	#1,d0
+		add.b	d0,d0
+		move.w	.r6bittable(pc,d0.w),d0
+		jmp	.r6bittable(pc,d0.w)
+.r6bittable
+		dc.w	fr6bitextra-.r6bittable,fr6bit0-.r6bittable
+		dc.w	fr6bit1-.r6bittable,fr6bit2-.r6bittable
+		dc.w	fr6bit3-.r6bittable,fr6bit4-.r6bittable
+		dc.w	fr6bit5-.r6bittable,fr6bit6-.r6bittable
+
+
+;	pointer,counter,bits
+; bitStream	a0,d7,d6
+; uniqueStream	a1,d5,d4
+; runStream	a2,d3,d2
+; unique table	a3
+; run table dat	a4
+; dest.		a6
+; scratch	d0,d1
+;
+
+ ; Unique routines
+ft10bit10:
+		move.w	#0,d0
+		move.b	(a1)+,d0
+		lsl.w	#2,d0
+		move.b	(a1)+,d4
+		rol.b	#2,d4
+		move.b	d4,d1
+		and.b	#$3,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#6,d5
+		bra.w	ftop
+		
+ft10bit9:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$200,d0
+		move.b	(a1)+,d1
+		lsl.w	#1,d1
+		or.w	d1,d0
+		move.b	(a1)+,d4
+		rol.b	#1,d4
+		move.b	d4,d1
+		and.b	#$1,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#7,d5
+		bra.w	ftop
+ft10bit8:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$300,d0
+		move.b	(a1)+,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#0,d5
+		bra.w	ftop	
+		
+ft10bit7:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$380,d0
+		move.b	(a1)+,d4
+		ror.b	#1,d4
+		move.b	d4,d1
+		and.b	#$7f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#1,d5
+		bra.w	ftop
+
+ft10bit6:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3c0,d0
+		move.b	(a1)+,d4
+		ror.b	#2,d4
+		move.b	d4,d1
+		and.b	#$3f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#2,d5
+		bra.w	ftop
+ft10bit5:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3e0,d0
+		move.b	(a1)+,d4
+		ror.b	#3,d4
+		move.b	d4,d1
+		and.b	#$1f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#3,d5
+		bra.w	ftop
+
+ft10bit4:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3f0,d0
+		move.b	(a1)+,d4
+		ror.b	#4,d4
+		move.b	d4,d1
+		and.b	#$f,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#4,d5
+		bra.w	ftop
+ft10bit3:
+		move.b	d4,d0
+		lsl.w	#2,d0
+		and.w	#$3f8,d0
+		move.b	(a1)+,d4
+		rol.b	#3,d4
+		move.b	d4,d1
+		and.b	#$7,d1
+		or.b	d1,d0
+		add.w	#64,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#5,d5
+		bra.w	ftop
+
+fs6bit6:	
+		move.b	(a1)+,d4		
+		ror.b	#2,d4
+		move.b	d4,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#2,d5
+		bra.w	ftop	
+		
+fs6bit5:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$20,d0
+		move.b	(a1)+,d4
+		ror.b	#3,d4
+		move.b	d4,d1
+		and.b	#$1f,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#3,d5
+		bra.w	ftop
+		
+fs6bit4:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$30,d0
+		move.b	(a1)+,d4
+		ror.b	#4,d4
+		move.b	d4,d1
+		and.b	#$f,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#4,d5
+		bra.w	ftop
+fs6bit3:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$38,d0
+		move.b	(a1)+,d4
+		rol.b	#3,d4
+		move.b	d4,d1
+		and.b	#$7,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#5,d5
+		bra.w	ftop
+
+fs6bit2:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$3c,d0
+		move.b	(a1)+,d4
+		rol.b	#2,d4
+		move.b	d4,d1
+		and.b	#$3,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#6,d5
+		bra.w	ftop
+
+fs6bit1:
+		move.b	d4,d0
+		lsr.b	#2,d0
+		and.w	#$3e,d0
+		move.b	(a1)+,d4
+		rol.b	#1,d4
+		move.b	d4,d1
+		and.b	#$1,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#7,d5
+		bra.w	ftop
+
+fs6bit0:
+		lsr.b	#2,d4
+		and.w	#$3f,d4
+		add.w	d4,d4
+		move.w	0(a3,d4.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#0,d5
+		bra.w	ftop
+fs6bitextra:
+		ror.b	#2,d4
+		move.b	d4,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		move.w	0(a3,d0.w),d0
+		eor.w	#$6800,d0
+		move.w	d0,-(a6)
+		moveq	#1,d5
+		bra.w	ftop
+
+ ; Run routines
+fv7bit7:
+		move.b	(a2)+,d2
+		ror.b	#1,d2
+		move.b	d2,d0
+		and.w	#$7f,d0
+		moveq	#1,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fv7bit6:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$40,d1
+		move.b	(a2)+,d2
+		ror.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3f,d0
+		or.b	d1,d0
+		moveq	#2,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fv7bit5:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$60,d1
+		move.b	(a2)+,d2
+		ror.b	#3,d2
+		move.b	d2,d0
+		and.w	#$1f,d0
+		or.b	d1,d0
+		moveq	#3,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+	
+fv7bit4:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$70,d1
+		move.b	(a2)+,d2
+		ror.b	#4,d2
+		move.b	d2,d0
+		and.w	#$f,d0
+		or.b	d1,d0
+		moveq	#4,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fv7bit3:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$78,d1
+		move.b	(a2)+,d2
+		rol.b	#3,d2
+		move.b	d2,d0
+		and.w	#$7,d0
+		or.b	d1,d0
+		moveq	#5,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fv7bit2:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$7c,d1
+		move.b	(a2)+,d2
+		rol.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3,d0
+		or.b	d1,d0
+		moveq	#6,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fv7bit1:
+		move.b	d2,d1
+		lsr.b	#1,d1
+		and.b	#$7e,d1
+		move.b	(a2)+,d2
+		rol.b	#1,d2
+		move.b	d2,d0
+		and.w	#$1,d0
+		or.b	d1,d0
+		moveq	#7,d3
+		cmp.b	#$7f,d0
+		beq.w	writemapflipped
+		add.w	#64,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+
+fv7bit0:
+		lsr.b	#1,d2
+		and.w	#$7f,d2
+		moveq	#0,d3
+		cmp.b	#$7f,d2
+		beq.w	writemapflipped
+		add.w	#64,d2
+		add.w	d2,d2
+		add.w	d2,d2
+		move.w	0(a4,d2.w),d1		; color
+		move.w	2(a4,d2.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+
+fr6bit6:
+		move.b	(a2)+,d2		
+		ror.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#2,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bit5:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$20,d0
+		move.b	(a2)+,d2
+		ror.b	#3,d2
+		move.b	d2,d1
+		and.b	#$1f,d1
+		or.b	d1,d0
+		moveq	#3,d3
+		add.w	d0,d0
+		add.w	d0,d0
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bit4:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$30,d0
+		move.b	(a2)+,d2
+		ror.b	#4,d2
+		move.b	d2,d1
+		and.b	#$f,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#4,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bit3:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$38,d0
+		move.b	(a2)+,d2
+		rol.b	#3,d2
+		move.b	d2,d1
+		and.b	#$7,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#5,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bit2:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$3c,d0
+		move.b	(a2)+,d2
+		rol.b	#2,d2
+		move.b	d2,d1
+		and.b	#$3,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#6,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bit1:
+		move.b	d2,d0
+		lsr.b	#2,d0
+		and.w	#$3e,d0
+		move.b	(a2)+,d2
+		rol.b	#1,d2
+		move.b	d2,d1
+		and.b	#$1,d1
+		or.b	d1,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#7,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bit0:
+		lsr.b	#2,d2
+		and.w	#$3f,d2
+		add.w	d2,d2
+		add.w	d2,d2
+		moveq	#0,d3
+		move.w	0(a4,d2.w),d1		; color
+		move.w	2(a4,d2.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+fr6bitextra:
+		ror.b	#2,d2
+		move.b	d2,d0
+		and.w	#$3f,d0
+		add.w	d0,d0
+		add.w	d0,d0
+		moveq	#1,d3
+		move.w	0(a4,d0.w),d1		; color
+		move.w	2(a4,d0.w),d0		; # of times
+		or.w	#$e000,d1
+.loop		move.w	d1,-(a6)
+		dbra	d0,.loop
+		bra.w	ftop
+
+
+
+;-------------------------------------------------------------------------------
+b08	equ	0
+b09	equ	1
+b10	equ	2
+b11	equ	3
+b12	equ	4
+b13	equ	5
+b14	equ	6
+b15	equ	7
+b16	equ	8
+b17	equ	9
+b18	equ	10
+b19	equ	11
+b20	equ	12
+b21	equ	13
+b22	equ	14
+b23	equ	15
+b24	equ	16
+c14	equ	17
+c15	equ	18
+c16	equ	19
+c17	equ	20
+d08	equ	21
+d09	equ	22
+d10	equ	23
+d11	equ	24
+d12	equ	25
+d13	equ	26
+d14	equ	27
+d15	equ	28
+d16	equ	29
+d17	equ	30
+d18	equ	31
+d19	equ	32
+d20	equ	33
+d21	equ	34
+d22	equ	35
+d23	equ	36
+d24	equ	37
+
+i01	equ	38
+i02	equ	39
+i03	equ	40
+i04	equ	41
+i05	equ	42
+i06	equ	43
+i08	equ	44
+i09	equ	45
+i10	equ	46
+i11	equ	47
+i12	equ	48
+i22	equ	49
+i23	equ	50
+i24	equ	51
+i25	equ	52
+i26	equ	53
+i27	equ	54
+i28	equ	55
+
+SetFramesTable:
+	dc.w	BumpSetFrames-SetFramesTable,DropSetFrames-SetFramesTable
+	dc.w	In-SetFramesTable,Strait-SetFramesTable,Out-SetFramesTable
+
+BumpSetFrames:
+	dc.b	i01,i02,i03,i04,i05,i06,i01,b08,b09,b10,b11,b12,b13,b14,b15
+	dc.b	b16,b17,b18,b19,b20,b21,b22,b23,b24
+
+DropSetFrames:
+	dc.b	i01,i02,i03,i04,i05,i06,i01,d08,d09,d10,d11,d12,d13,d14,d15
+	dc.b	d16,d17,d18,d19,d20,d21,d22,d23,d24
+In:
+	dc.b	i01,i02,i03,i04,i05,i06,i01,i08,i09,i10,i11,i12
+Strait:
+	dc.b	c14,c15,c16,c17,c14,c15,c16,c17,c14,c15,c16,c17,c14,c15,c16,c17
+Out:
+	dc.b	c14,c15,c16,c17,i22,i23,i24,i25,i26,i27,i28
+	even		
+
+
+frameTable:
+	dc.l	bump08,bump09,bump10,bump11,bump12,bump13,bump14,bump15,bump16
+	dc.l	bump17,bump18,bump19,bump20,bump21,bump22,bump23,bump24
+
+	dc.l	cycle14,cycle15,cycle16,cycle17
+
+	dc.l	drop08,drop09,drop10,drop11,drop12,drop13,drop14,drop15,drop16
+	dc.l	drop17,drop18,drop19,drop20,drop21,drop22,drop23,drop24
+
+	dc.l	intro01,intro02,intro03,intro04,intro05,intro06,intro08,intro09,intro10
+	dc.l	intro11,intro12,intro22,intro23,intro24,intro25,intro26,intro27,intro28
+
+CellTable
+	incbin	"data/bonus/newcells"
+RunTable
+	incbin	"data/bonus/RunTable"
+
+ IFNE 0
+fit:
+frameItemTable:
+	dc.w	bump08item-fit,bump09item-fit,bump10item-fit,bump11item-fit
+	dc.w	bump12item-fit,bump13item-fit,bump14item-fit,bump15item-fit
+	dc.w	bump16item-fit,bump17item-fit,bump18item-fit,bump19item-fit
+	dc.w	bump20item-fit,bump21item-fit,bump22item-fit,bump23item-fit
+	dc.w	bump24item-fit
+
+	dc.w	cycle14item-fit,cycle15item-fit,cycle16item-fit,cycle17item-fit
+
+	dc.w	drop08item-fit,drop09item-fit,drop10item-fit,drop11item-fit
+	dc.w	drop12item-fit,drop13item-fit,drop14item-fit,drop15item-fit
+	dc.w	drop16item-fit,drop17item-fit,drop18item-fit,drop19item-fit
+	dc.w	drop20item-fit,drop21item-fit,drop22item-fit,drop23item-fit
+	dc.w	drop24item-fit
+
+	dc.w	intro01item-fit,intro02item-fit,intro03item-fit,intro04item-fit
+	dc.w	intro05item-fit,intro06item-fit,intro08item-fit,intro09item-fit
+	dc.w	intro10item-fit,intro11item-fit,intro12item-fit,intro22item-fit
+	dc.w	intro23item-fit,intro24item-fit,intro25item-fit,intro26item-fit
+	dc.w	intro27item-fit,intro28item-fit
+
+ ; temp. Will Be compacted in bonus.lib and uncompacted to ram!
+	include	"bump.dat"
+	include	"drop.dat"
+	include	"intro.dat"
+	include	"cycle.dat"
+ ENDC

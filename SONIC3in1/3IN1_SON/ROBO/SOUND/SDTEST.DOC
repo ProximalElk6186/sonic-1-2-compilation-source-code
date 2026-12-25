@@ -1,0 +1,18 @@
+bgm_scenario2	equ	1			; サタンのgameBGM
+bgm_scenario0	equ	2			; ゲーム
+bgm_title	equ	3			; タイトル
+bgm_lanking	equ	4			; ランキング表示
+bgm_battle	equ	5			; ２人対戦
+bgm_endless	equ	6			; エンドレスモード
+bgm_gameover	equ	7			; ゲームオーバー
+bgm_scenario1	equ	8
+bgm_staff	equ	10			; スタッフロール
+bgm_half	equ	11			; 中間デモ
+bgm_field0	equ	12			; 地上demo #0
+ﾓbgm_harp	equ	13			; ハーピー
+bgm_warning	equ	14			; 苦しい
+bgm_field2	equ	15			; 地上demo #2
+bgm_field1	equ	16			; 地上demo #1
+bgm_cast	equ	17			; 敵キャラクタ紹介(魔導音頭)
+bgm_ending	equ	18			; エンディング(fanfare)
+

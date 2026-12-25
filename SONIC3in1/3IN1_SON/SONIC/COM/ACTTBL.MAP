@@ -1,0 +1,24 @@
+
+Global Symbol Name             Global Value     Global Filename
+
+asettbl                          0006B000        .\OBJ\ACTTBL.obj
+
+
+******************************************************************************
+*                             L O A D      M A P                             *
+******************************************************************************
+*    Section Name              Starting Address    Ending Address    Size    *
+******************************************************************************
+* .\OBJ\ACTTBL.obj                                                           *
+*    CODE                           06B000             071365       006366   *
+******************************************************************************
+
+                  Linker Output Filename : .\COM\ACTTBL.s28
+                  Disk Listing  Filename : .\COM\ACTTBL.map
+                  Symbol Table  Filename : .\COM\ACTTBL.sym
+                                Format   : 2500 A.D.
+
+
+         Link Errors :  0             Output Format :  Motorola S28
+
+

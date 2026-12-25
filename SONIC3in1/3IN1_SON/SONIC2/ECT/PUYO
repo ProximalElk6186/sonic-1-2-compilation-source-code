@@ -1,0 +1,5 @@
+remotemount naka1:
+cd naka1:game
+ri 0 80000 puyo.bin
+re
+go

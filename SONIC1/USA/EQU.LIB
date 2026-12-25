@@ -1,0 +1,916 @@
+;======================================================
+;	assign
+;======================================================
+
+;-----------------------------------------
+;	i/o area assign
+;-----------------------------------------
+
+vdp_data	equ	$c00000		;
+vdp_cmd		equ	$c00004		;
+v_read		equ	$c00008		;
+
+vdpstatus	equ	$a10001		; vdp status (version no,etc..)
+port_a		equ	$a10003		; port A
+port_b		equ	$a10005		; port B
+port_c		equ	$a10007		; port C
+cont_a		equ	$a10009		; cont A
+cont_b		equ	$a1000b		; cont B
+cont_c		equ	$a1000d		; cont C
+
+z80busreq	equ	$a11100		; z80 bus request
+z80reset	equ	$a11200		; z80 reset
+
+mdprotect	equ	$a14000		; mega drive protect
+
+;-----------------------------------------
+;	z80 area assign
+;-----------------------------------------
+z80sram		equ	$a00000		; z80 s-ram top address
+
+*soundram	equ	z80sram+$1c00	; sound work ram
+*kyflag		equ	soundram+10	; key flag work
+
+;-----------------------------------------
+;	mode number (gmmode)
+;-----------------------------------------
+
+logomd		equ	000
+advamd		equ	004
+demomd		equ	008
+gamemd		equ	012
+spgamemd	equ	016
+continuemd	equ	020
+endingmd	equ	024
+enddemomd	equ	028
+
+;-----------------------------------------
+;	mode number (intflg)
+;-----------------------------------------
+logoint_fl	equ	002
+advaint_fl	equ	004
+demoint_fl	equ	006
+gameint1_fl	equ	008
+gameint2_fl	equ	010
+gameint3_fl	equ	012
+gameint4_fl	equ	014
+pauseint_fl	equ	016
+fadeint_fl	equ	018
+stopint_fl	equ	020
+contint_fl	equ	022
+endingint_fl	equ	024
+
+;-----------------------------------------
+;	vdp assign
+;-----------------------------------------
+
+cgptbase	equ	$0000
+windbase	equ	$a000
+sprbbase	equ	$f800
+hscrbase	equ	$fc00
+scrabase	equ	$c000
+scrbbase	equ	$e000
+
+;-----------------------------------------
+;	actwk assign
+;-----------------------------------------
+
+actcnt		equ	64
+actwide		equ	$40
+
+byte		equ	1
+word		equ	2
+
+actno		equ	$00		;1: action jump number
+actflg		equ	$01		;1: action flag
+sproffset	equ	$02		;2: color & priority set
+patbase		equ	$04		;4: pattern base address
+
+hposi		equ	$08		;2: h_position
+vposi		equ	$0a		;2: v_position
+xposi		equ	$08		;4: x_position
+yposi		equ	$0c		;4: y_position
+xspeed		equ	$10		;2: x_speed
+yspeed		equ	$12		;2: y_speed
+mspeed		equ	$14		;2: my_speed
+
+sprvs		equ	$16		;1: v_size
+sprhs		equ	$17		;1: h_size
+sprpri		equ	$18		;1: priority
+sprhsize	equ	$19		;1: sprite hsize
+sprvsize	equ	$16		;1: sprite vsize
+
+patno		equ	$1a		;1: pattern no
+patcnt		equ	$1b		;1: pattern change counter
+mstno		equ	$1c		;2: master no
+pattim		equ	$1e		;1: pattern timer
+pattimm		equ	$1f		;1: pattern timer master
+colino		equ	$20		;1: collision no
+colicnt		equ	$21		;1: collision counter
+cddat		equ	$22		;1: condition data
+cdsts		equ	$23		;1: condition status
+
+r_no0		equ	$24		;1: routin no 0
+r_no1		equ	$25		;1: routin no 1
+direc		equ	$26		;2: direction
+userflag	equ	$28		;2: userflag
+
+;$2a~$3f	free
+
+*cddat assign
+cd_right	equ	0	* 0 = right	1 = left
+cd_left		equ	0	* 0 = right	1 = left
+cd_walk		equ	1	* 0 = walk	1 = jump
+cd_jump		equ	1	* 0 = walk	1 = jump
+cd_ball		equ	2	* 0 = walk	1 = ball
+cd_rideon	equ	3	* 0 = nomal	1 = sprite ride on
+cd_ballj	equ	4	* 0 = nomal	1 = ball jump
+cd_push		equ	5	* 0 = nomal	1 = push
+cd_water	equ	6	* 0 = nomal	1 = water
+cd_die		equ	7	* 0 = nomal	1 = die
+
+cd_down		equ	1	* 
+cd_up		equ	1	* 
+
+*actflg assign
+af_screen	equ	7	* 0 = no screen 1 = on screen
+af_loop		equ	6	* 0 = loop left 1 = loop right
+af_onespr	equ	5	* 0 = nomal     1 = one sprite
+af_onespr_d	equ	32	* 0 = nomal     1 = one sprite
+af_sprvsize	equ	4	* 0 = nomal     1 = sprvsize check
+af_udrev	equ	1	* 0 = nomal     1 = up&down revers
+af_lrrev	equ	0	* 0 = nomal     1 = left&right revers
+
+af_nomal	equ	0	* scroll ride mode   0_nomal
+af_scra		equ	4	* scroll ride mode   1_scrolla
+af_scrb		equ	8	* scroll ride mode   2_scrollb
+af_scrz		equ	12	* scroll ride mode   3_scrollz
+
+pc_lrrev	equ	$20	* 0 = nomal     1 = left&right revers
+pc_udrev	equ	$40	* 0 = nomal     1 = up&down revers
+pc_alrev	equ	$60	* 0 = nomal     1 = up&down&left&right revers
+
+;-----------------------------------------
+;	action no assign
+;-----------------------------------------
+
+play00_act	equ	01
+act01_act	equ	02
+act02_act	equ	03
+act03_act	equ	04
+act04_act	equ	05
+act05_act	equ	06
+act06_act	equ	07
+mizuhane_act	equ	08
+play01_act	equ	09
+plawa_act	equ	10
+bou_act		equ	11
+ben_act		equ	12
+gole_act	equ	13
+advasp0_act	equ	14
+advasp1_act	equ	15
+play02_act	equ	16
+hashi_act	equ	17
+signal_act	equ	18
+mfire_act	equ	19
+fire_act	equ	20
+buranko_act	equ	21
+yari_act	equ	22
+thashi_act	equ	23
+shima_act	equ	24
+ball_act	equ	25
+break_act	equ	26
+water_act	equ	27
+bgspr_act	equ	28
+switch_act	equ	29
+buta_act	equ	30
+kani_act	equ	31
+bbomb_act	equ	32
+score_act	equ	33
+hachi_act	equ	34
+htama_act	equ	35
+bakuha_act	equ	36
+ring_act	equ	37
+item_act	equ	38
+yarare_act	equ	39
+usagi_act	equ	40
+tensuu_act	equ	41
+door_act	equ	42
+fish_act	equ	43
+fish2_act	equ	44
+mogura_act	equ	45
+item2_act	equ	46
+yuka_act	equ	47
+ochi_act	equ	48
+turi_act	equ	49
+switch2_act	equ	50
+box_act		equ	51
+zone_act	equ	52
+yfire_act	equ	53
+toge_act	equ	54
+flyring_act	equ	55
+baria_act	equ	56
+gameover_act	equ	57
+stclear_act	equ	58
+jyama_act	equ	59
+brkabe_act	equ	60
+boss1_act	equ	61
+masin_act	equ	62
+yarare2_act	equ	63
+musi_act	equ	64
+sjump_act	equ	65
+kamere_act	equ	66
+aruma_act	equ	67
+kageb_act	equ	68
+yturi_act	equ	69
+fblock_act	equ	70
+bobin_act	equ	71
+btama_act	equ	72
+taki_act	equ	73
+backto_act	equ	74
+bigring_act	equ	75
+myogan_act	equ	76
+yogan_act	equ	77
+yogan2_act	equ	78
+usa_act		equ	79
+yado_act	equ	80
+bryuka_act	equ	81
+dai_act		equ	82
+break2_act	equ	83
+yoganc_act	equ	84
+bat_act		equ	85
+dai2_act	equ	86
+tekyu_act	equ	87
+fetama_act	equ	88
+elev_act	equ	89
+pedal_act	equ	90
+step_act	equ	91
+hashira_act	equ	92
+fun_act		equ	93
+sisoo_act	equ	94
+brobo_act	equ	95
+uni_act		equ	96
+dai3_act	equ	97
+kazari_act	equ	98
+kassya_act	equ	99
+awa_act		equ	100
+mizu_act	equ	101
+mawaru_act	equ	102
+haguruma_act	equ	103
+belt_act	equ	104
+pata_act	equ	105
+noko_act	equ	106
+dai4_act	equ	107
+yukae_act	equ	108
+fire6_act	equ	109
+ele_act		equ	110
+beltc_act	equ	111
+yukai_act	equ	112
+scoli_act	equ	113
+shooter_act	equ	114
+boss3_act	equ	115
+b3fire_act	equ	116
+boss5_act	equ	117
+b5blk_act	equ	118
+boss2_act	equ	119
+imo_act		equ	120
+save_act	equ	121
+boss4_act	equ	122
+b4sball_act	equ	123
+ebigring_act	equ	124
+bten_act	equ	125
+spclear_act	equ	126
+chaos_act	equ	127
+cont_act	equ	128
+contplay_act	equ	129
+boss6_act	equ	130
+b6blk_act	equ	131
+piston_act	equ	132
+boss7_act	equ	133
+lamp_act	equ	134
+endpl_act	equ	135
+edchaos_act	equ	136
+rogo_act	equ	137
+staff_act	equ	138
+endboss_act	equ	139
+edchaos2_act	equ	140
+
+;======================================================
+;	data label assign
+;======================================================
+; sound data
+sound	equ	0071b4ch
+pcm_end	equ	00745dch
+pcm_top	equ	0072e7ch
+
+;======================================================
+;	ram assign ($ff0000 - $ff7fff)
+;======================================================
+
+stack		equ	$fffe00		;-$200: stack area
+
+ram00		equ	$ff0000
+ram10		equ	$ff1000
+ram20		equ	$ff2000
+ram30		equ	$ff3000
+ram40		equ	$ff4000
+ram50		equ	$ff5000
+ram60		equ	$ff6000
+ram68		equ	$ff6800
+ram70		equ	$ff7000
+
+;------------------------------------------------------------------------------
+;	ram00 ~ ram9f
+workram		equ	ram00		;
+workcg		equ	ram00		;$2000
+
+;------------------------------------------------------------------------------
+;	ram00 ~ ram5f
+rotmapwk	equ	ram00		;$4000
+rotcgdt		equ	ram40		;$2000
+
+;------------------------------------------------------------------------------
+;	ram00 ~ rama3	map work ram		82 gamen max
+mapwk		equ	ram00+$000
+scractwk	equ	ram40+$000
+scrcntwk	equ	ram40+$400
+
+;======================================================
+;	ram assign ($ff8000 - $ffffff)
+;======================================================
+
+word_adr	.section	high32k
+
+ram80		equ	$ff8000
+ram90		equ	$ff9000
+rama0		equ	$ffa000
+ramb0		equ	$ffb000
+ramc0		equ	$ffc000
+ramd0		equ	$ffd000
+rame0		equ	$ffe000
+ramf0		equ	$fff000
+ramf1		equ	$fff100
+ramf2		equ	$fff200
+ramf3		equ	$fff300
+ramf4		equ	$fff400
+ramf5		equ	$fff500
+ramf6		equ	$fff600
+ramf7		equ	$fff700
+ramf8		equ	$fff800
+ramf9		equ	$fff900
+ramfa		equ	$fffa00
+ramfb		equ	$fffb00
+ramfc		equ	$fffc00		;stack
+ramfd		equ	$fffd00		;stack
+ramfe		equ	$fffe00		;just power_on clear
+ramff		equ	$ffff00		;just power_on clear
+
+;------------------------------------------------------------------------------
+;	ram00 ~ rama3	map work ram		82 gamen max
+
+;------------------------------------------------------------------------------
+;	rama0 ~ rama3
+;	switch buffer
+*swbuffer	equ	rama0+$000	;$400:
+
+*4e 4f 50 51 52		$9a00-$a3ff	$a00
+;------------------------------------------------------------------------------
+;	rama4 ~ ramab	map work ram	( 128*8 gamen *2 )
+mapwka		equ	rama0+$400	; 64*8 gamen
+mapwkb		equ	rama0+$440	; 64*8 gamen
+*mapwkz		equ	rama0+$800	;128*8 gamen
+;------------------------------------------------------------------------------
+;	rama8 ~ rama9
+;	h scroll work
+hscrollwork	equ	rama0+$800	;$200:
+
+;------------------------------------------------------------------------------
+;	ramaa ~ ramab
+;	cg save buffer (32 byte * 16 cell)
+
+bitdevwk	equ	rama0+$a00		;$200 scratch RAM
+windowwk	equ	rama0+$a00		;$200
+spbgscrwk	equ	rama0+$a00		;40:
+spbgscrwk2	equ	rama0+$b00		;40:
+
+;------------------------------------------------------------------------------
+;	ramac ~ ramaf
+;	pbuffer	= action work address low 2byte save
+
+pbuffer		equ	rama0+$c00	;2*64*8($400): sprite priority buffer
+
+;------------------------------------------------------------------------------
+;	ramc4 ~ ramc7
+;	rot data buffer
+*rotbuf		equ	ramc0+$400		;256*4:
+
+;------------------------------------------------------------------------------
+;	ram80 ~ ram9f
+;	scd table work
+*scdtblwk	equ	ram80+$000	;$1000
+*scdtblwk2	equ	ram90+$000	;$1000
+
+;------------------------------------------------------------------------------
+;	ramb0 ~ ramc7
+;	block map work  (768 block max)
+blockwk		equ	ramb0+$000	;$1800: block map work
+
+;------------------------------------------------------------------------------
+;	ramc8 ~ ramcb
+;	player cg work  (DMA send buffer)
+playcgwk	equ	ramc0+$800	;23*$20:($2e0)	($400)
+
+playposiwk	equ	ramc0+$b00	;$100:
+;------------------------------------------------------------------------------
+;	ramcc ~ ramcf
+;	h scroll buffer
+hscrollbuff	equ	ramc0+$c00	;$400:
+
+;------------------------------------------------------------------------------
+;	ramd0 ~ ramef (128 action)
+
+actwk		equ	ramd0
+actwk00		equ	actwk+$000
+actwk01		equ	actwk+$040
+actwk02		equ	actwk+$080
+actwk03		equ	actwk+$0c0
+actwk04		equ	actwk+$100
+actwk05		equ	actwk+$140
+actwk06		equ	actwk+$180
+actwk07		equ	actwk+$1c0
+actwk08		equ	actwk+$200
+actwk09		equ	actwk+$240
+actwk0a		equ	actwk+$280
+actwk0b		equ	actwk+$2c0
+actwk0c		equ	actwk+$300
+actwk0d		equ	actwk+$340
+actwk0e		equ	actwk+$380
+actwk0f		equ	actwk+$3c0
+actwk10		equ	actwk+$400
+actwk11		equ	actwk+$440
+actwk12		equ	actwk+$480
+actwk13		equ	actwk+$4c0
+actwk14		equ	actwk+$500
+actwk15		equ	actwk+$540
+actwk16		equ	actwk+$580
+actwk17		equ	actwk+$5c0
+actwk18		equ	actwk+$600
+actwk19		equ	actwk+$640
+actwk1a		equ	actwk+$680
+actwk1b		equ	actwk+$6c0
+actwk1c		equ	actwk+$700
+actwk1d		equ	actwk+$740
+actwk1e		equ	actwk+$780
+actwk1f		equ	actwk+$7c0
+actwk20		equ	actwk+$800
+actwk21		equ	actwk+$840
+actwk22		equ	actwk+$880
+actwk23		equ	actwk+$8c0
+actwk24		equ	actwk+$900
+actwk25		equ	actwk+$940
+actwk26		equ	actwk+$980
+actwk27		equ	actwk+$9c0
+actwk28		equ	actwk+$a00
+actwk29		equ	actwk+$a40
+actwk2a		equ	actwk+$a80
+actwk2b		equ	actwk+$ac0
+actwk2c		equ	actwk+$b00
+actwk2d		equ	actwk+$b40
+actwk2e		equ	actwk+$b80
+actwk2f		equ	actwk+$bc0
+actwk30		equ	actwk+$c00
+actwk31		equ	actwk+$c40
+actwk32		equ	actwk+$c80
+actwk33		equ	actwk+$cc0
+actwk34		equ	actwk+$d00
+actwk35		equ	actwk+$d40
+actwk36		equ	actwk+$d80
+actwk37		equ	actwk+$dc0
+actwk38		equ	actwk+$e00
+actwk39		equ	actwk+$e40
+actwk3a		equ	actwk+$e80
+actwk3b		equ	actwk+$ec0
+actwk3c		equ	actwk+$f00
+actwk3d		equ	actwk+$f40
+actwk3e		equ	actwk+$f80
+actwk3f		equ	actwk+$fc0
+actwk40		equ	actwk+$1000
+actwk41		equ	actwk+$1040
+
+playerwk	equ	actwk00
+
+;------------------------------------------------------------------------------
+;	ramf0 ~ ramf5
+;	sound work ram
+
+soundwk		equ	ramf0+$00		;$400: sound work ram
+pause_flg	equ	ramf0+$03
+t_flg		equ	ramf0+$07		; timing flag 
+kyflag		equ	ramf0+$0a
+
+;------------------------------------------------------------------------------
+;	ramf6 ~ ramf7 (word,longword,etc.)
+
+gmmode		equ	ramf6+$00	;2: game mode number
+swdata		equ	ramf6+$02	;2: joy_stick now player switch data
+swdata1		equ	ramf6+$04	;2: joy_stick 1 switch data (+1 edge)
+swdata2		equ	ramf6+$06	;2: joy_stick 2 switch data (+1 edge)
+sbufadr		equ	ramf6+$08	;4: now sprite buffer address save
+*vscrbufadr	equ	ramf6+$0c	;4: v scroll buffer address
+reg1		equ	ramf6+$0c	;2: reg.1 data save
+stacksave	equ	ramf6+$0e	;4: use screen clear routine (action)
+*cellno		equ	ramf6+$12	;2: cell no
+sprpage		equ	ramf6+$12	;2: sprite set number ( max.80 )
+waittimer	equ	ramf6+$14	;2: wait timer
+vscroll		equ	ramf6+$16	;4: vscroll data
+hscroll		equ	ramf6+$1a	;4: hscroll data
+vscroll3	equ	ramf6+$1e	;2: vscroll data 3
+hscroll3	equ	ramf6+$20	;2: hscroll data 3
+vscroll3stk	equ	ramf6+$22	;2: vscroll data 3 stack
+hintposi	equ	ramf6+$24	;2: h-int position
+
+startcolor	equ	ramf6+$26	;1: start color no
+colorcnt	equ	ramf6+$27	;1: color counter
+intcnt		equ	ramf6+$28	;2: int counter
+int_flg		equ	ramf6+$2a	;1: int. syncro flag
+linkdata	equ	ramf6+$2c	;1: link_data save
+cltbladr	equ	ramf6+$2e	;4: color table address
+clchgcnt	equ	ramf6+$32	;2: color change counter
+clchgtim	equ	ramf6+$34	;2: color change timer
+ranum		equ	ramf6+$36	;4: random number
+pauseflag	equ	ramf6+$3a	;2: pause flag
+cgwrtcnt	equ	ramf6+$3c	;2: cg write counter
+cgwrttim	equ	ramf6+$3e	;2: cg write timer
+dmastack	equ	ramf6+$40	;4: dma write address stack
+hintflag	equ	ramf6+$44	;2: h int flag
+waterposi	equ	ramf6+$46	;2: water position
+waterposi_m	equ	ramf6+$48	;2: water position master
+watermoveposi	equ	ramf6+$4a	;2: water move position
+waterspeed	equ	ramf6+$4c	;1: water speed
+water_flag	equ	ramf6+$4d	;1: water flag
+waterflag	equ	ramf6+$4e	;1: water flag
+waterflag2	equ	ramf6+$4f	;1: water flag 2
+
+clchgcnt1	equ	ramf6+$50	;2: color change counter 1
+clchgcnt2	equ	ramf6+$52	;2: color change counter 2
+clchgcnt3	equ	ramf6+$54	;2: color change counter 3
+clchgflag1	equ	ramf6+$56	;2: color change flag 1
+clchgflag2	equ	ramf6+$58	;2: color change flag 2
+clchgflag3	equ	ramf6+$5a	;2: color change flag 3
+
+logotimer	equ	ramf6+$60	;2: logo timer
+logocnt		equ	ramf6+$62	;2: logo counter
+sprflip		equ	ramf6+$64	;2: sprite flip flag
+
+divdevwk	equ	ramf6+$80	;(16-1)*6:division development work
+bitdev_a0	equ	ramf6+$80	;4: bitdev stack work a0
+bitdevadr	equ	ramf6+$84	;2: bitdev vdp address
+
+bitdev_a3	equ	ramf6+$e0	;4: bitdev stack work a3
+bitdev_d0	equ	ramf6+$e4	;4: bitdev stack work d0
+bitdev_d1	equ	ramf6+$e8	;4: bitdev stack work d1
+bitdev_d2	equ	ramf6+$ec	;4: bitdev stack work d2
+bitdev_d5	equ	ramf6+$f0	;4: bitdev stack work d5
+bitdev_d6	equ	ramf6+$f4	;4: bitdev stack work d6
+bitdevcnt	equ	ramf6+$f8	;2: bitdev counter
+bitdevcnt2	equ	ramf6+$fa	;2: bitdev counter 2
+
+;------------------------------------------------------------------------------
+scra_h_posit	equ	ramf7+$00	;4:
+scra_v_posit	equ	ramf7+$04	;4:
+scrb_h_posit	equ	ramf7+$08	;4:
+scrb_v_posit	equ	ramf7+$0c	;4:
+scrc_h_posit	equ	ramf7+$10	;4:
+scrc_v_posit	equ	ramf7+$14	;4:
+scrz_h_posit	equ	ramf7+$18	;4:
+scrz_v_posit	equ	ramf7+$1c	;4:
+
+scralim_n_left	equ	ramf7+$20	;2:
+scralim_n_right	equ	ramf7+$22	;2:
+scralim_n_up	equ	ramf7+$24	;2:
+scralim_n_down	equ	ramf7+$26	;2:
+scralim_left	equ	ramf7+$28	;2:
+scralim_right	equ	ramf7+$2a	;2:
+scralim_up	equ	ramf7+$2c	;2:
+scralim_down	equ	ramf7+$2e	;2:
+scrar_no	equ	ramf7+$30	;2:
+scra_h_keep	equ	ramf7+$32	;2:
+scra_v_keep	equ	ramf7+$34	;2:
+scra_v_moving	equ	ramf7+$36	;2:
+scra_v_speed	equ	ramf7+$38	;2:
+scra_hz		equ	ramf7+$3a	;2:
+scra_vz		equ	ramf7+$3c	;2:
+scra_vline	equ	ramf7+$3e	;2:
+scrh_flag	equ	ramf7+$40	;1:
+scrv_flag	equ	ramf7+$41	;1:
+zone_flag	equ	ramf7+$42	;2:
+scroll_start	equ	ramf7+$44	;2:
+scr_die		equ	ramf7+$46	;2:
+scr_timer	equ	ramf7+$48	;2:
+scra_h_count	equ	ramf7+$4a	;1:
+scra_v_count	equ	ramf7+$4b	;1:
+scrb_h_count	equ	ramf7+$4c	;1:
+scrb_v_count	equ	ramf7+$4d	;1:
+scrc_h_count	equ	ramf7+$4e	;1:
+scrc_v_count	equ	ramf7+$4f	;1:
+scrz_h_count	equ	ramf7+$50	;1:
+scrz_v_count	equ	ramf7+$51	;1:
+
+*scrhithz	equ	ramf7+$52	;2:
+scrb_vz		equ	ramf7+$52	;2:
+
+scrflaga	equ	ramf7+$54	;2:
+scrflagb	equ	ramf7+$56	;2:
+scrflagc	equ	ramf7+$58	;2:
+scrflagz	equ	ramf7+$5a	;2:
+
+limmoveflag	equ	ramf7+$5c	;1:
+
+plmaxspdwk	equ	ramf7+$60	;2: player max speed work
+pladdspdwk	equ	ramf7+$62	;2: player add speed work
+plretspdwk	equ	ramf7+$64	;2: player ret speed work
+*plleverspd	equ	ramf7+$60	;2: player lever speed
+*plmovespd	equ	ramf7+$62	;2: player move speed
+*plmvcond	equ	ramf7+$64	;2: player move condition
+playpatno	equ	ramf7+$66	;1: player pattern no
+playwrtflag	equ	ramf7+$67	;1: player write flag
+dirstk		equ	ramf7+$68	;4: direction stack
+
+actset_rno	equ	ramf7+$6c	;2: action set check r no
+asetposi	equ	ramf7+$6e	;2: action set position
+asetadr		equ	ramf7+$70	;4: action set address
+asetadr2	equ	ramf7+$74	;4: action set address
+asetadrz	equ	ramf7+$78	;4: action set address z
+asetadrz2	equ	ramf7+$7c	;4: action set address z
+
+rotdir		equ	ramf7+$80	;2:
+rotspd		equ	ramf7+$82	;2:
+zoomsize	equ	ramf7+$84	;2:
+screenx		equ	ramf7+$86	;4:
+screeny		equ	ramf7+$8a	;4:
+rottimer	equ	ramf7+$8e	;2:
+
+swbufcnt	equ	ramf7+$90	;2:
+replaycnt	equ	ramf7+$92	;2:
+fouttimer	equ	ramf7+$94	;2:
+fintimer	equ	ramf7+$94	;2:
+scdadr		equ	ramf7+$96	;4:
+
+spbgno		equ	ramf7+$9a	;2:
+spbgtim		equ	ramf7+$9c	;2:
+spbgcol		equ	ramf7+$9e	;2:
+spbgflag	equ	ramf7+$a0	;2:
+photoflag	equ	ramf7+$a2	;2:
+rideposi	equ	ramf7+$a4	;2:
+clearflag	equ	ramf7+$a6	;1:
+bossflag	equ	ramf7+$a7	;1:
+plposiwkadr	equ	ramf7+$a8	;2:
+bossstart	equ	ramf7+$aa	;1:
+
+loopmapno	equ	ramf7+$ac	;1:
+loopmapno2	equ	ramf7+$ad	;1:
+ballmapno	equ	ramf7+$ae	;1:
+ballmapno2	equ	ramf7+$af	;1:
+
+takicnt		equ	ramf7+$b0	;1: zone1
+takitimer	equ	ramf7+$b1	;1:
+himacnt		equ	ramf7+$b2	;1:
+himatimer	equ	ramf7+$b3	;1:
+hanacnt		equ	ramf7+$b4	;1:
+hanatimer	equ	ramf7+$b5	;1:
+
+yogancnt	equ	ramf7+$b0	;1: zone3
+yogantimer	equ	ramf7+$b1	;1:
+yoganposi	equ	ramf7+$b2	;1:
+yogantimer2	equ	ramf7+$b3	;1:
+bakyuracnt	equ	ramf7+$b4	;1:
+bakyuratimer	equ	ramf7+$b5	;1:
+efirecnt	equ	ramf7+$b6	;1:
+efiretimer	equ	ramf7+$b7	;1:
+
+bomcnt		equ	ramf7+$b0	;1: zone6
+bomtimer	equ	ramf7+$b1	;1:
+bomcnt2		equ	ramf7+$b2	;1:
+bomtimer2	equ	ramf7+$b3	;1:
+bomtimer_m	equ	ramf7+$b4	;1:
+bomtimer2_m	equ	ramf7+$b5	;1:
+
+*takicnt	equ	ramf7+$b0	;1: zone7
+*takitimer	equ	ramf7+$b1	;1:
+*himacnt	equ	ramf7+$b2	;1:
+*himatimer	equ	ramf7+$b3	;1:
+*hanacnt	equ	ramf7+$b4	;1:
+*hanatimer	equ	ramf7+$b5	;1:
+hanaacnt	equ	ramf7+$b6	;1:
+hanaatimer	equ	ramf7+$b7	;1:
+hanabcnt	equ	ramf7+$b8	;1:
+hanabtimer	equ	ramf7+$b9	;1:
+hanaccnt	equ	ramf7+$ba	;1:
+hanactimer	equ	ramf7+$bb	;1:
+
+bigringcnt	equ	ramf7+$be	;2: bigring only
+
+kassyaflag	equ	ramf7+$c0	;1:
+kassyaflag0	equ	ramf7+$c1	;6:
+beltcflag	equ	ramf7+$c0	;1:
+beltcflag0	equ	ramf7+$c1	;6:
+watercoliflag	equ	ramf7+$c7	;1:
+playerflag	equ	ramf7+$c8	;1:
+waterstop	equ	ramf7+$c9	;1:
+mizuflag	equ	ramf7+$ca	;1:
+sekichyuflag	equ	ramf7+$cb	;1:
+plautoflag	equ	ramf7+$cc	;1:
+specflag	equ	ramf7+$cd	;1:
+
+emyscorecnt	equ	ramf7+$d0	;2:
+timebonus	equ	ramf7+$d2	;2: time bonus
+ringbonus	equ	ramf7+$d4	;2: ring bonus
+bonus_f		equ	ramf7+$d6	;1: bonus flag
+edplayflag	equ	ramf7+$d7	;1: ending player controle flag
+
+switchflag	equ	ramf7+$e0	;16:
+hscrollwk	equ	ramf7+$f0	;16:
+;------------------------------------------------------------------------------
+;	ramf8 ~ ramfa	sprite data buffer
+
+sprbuf		equ	ramf8+$00	;8*80($280): sprite data buffer
+sprbuf2		equ	ramc0+$500	;8*80($280): sprite data buffer
+
+;------------------------------------------------------------------------------
+;	ramfb ~ ramfb	color work
+
+colorwk		equ	ramfb+$00	;32*4($80):
+colorwk2	equ	ramfb+$80	;32*4($80):
+colorwk3	equ	ramfa+$80	;32*4($80):
+colorwk4	equ	ramfa+$00	;32*4($80):
+
+;------------------------------------------------------------------------------
+;	ramfc ~ ramfc	event flag work buffer
+
+flagworkcnt	equ	ramfc+$00	;1: 
+flagworkcnt2	equ	ramfc+$01	;1: 
+flagwork	equ	ramfc+$02	;126: 
+
+;------------------------------------------------------------------------------
+;	ramfc ~ ramfd ( stack use )
+
+;------------------------------------------------------------------------------
+;	no clear ram ( clear is only power_on )
+
+play_status	equ	ramfe+$00	;1: 1P or 2P  ?
+gameflag	equ	ramfe+$02	;2: gameflag
+gametimer	equ	ramfe+$04	;2: gametimer
+*gametype	equ	ramfe+$04	;2: game type
+editno		equ	ramfe+$06	;2: editno
+editmode	equ	ramfe+$08	;2: editmode
+edittimer	equ	ramfe+$0a	;2: edittimer
+systemtimer	equ	ramfe+$0c	;4: system timer
+
+*1 player use
+stageno		equ	ramfe+$10	;2: stage number
+pl_suu		equ	ramfe+$12	;1: player suu
+pl_air		equ	ramfe+$14	;2: player air
+spstageno	equ	ramfe+$16	;2: special stage number
+continue_suu	equ	ramfe+$18	;1: continue suu
+
+pltimeover_f	equ	ramfe+$1a	;1: player time over flag
+plring_f2	equ	ramfe+$1b	;1: player ring flag 1up check flag
+pl_suu_f	equ	ramfe+$1c	;1: player suu flag
+plring_f	equ	ramfe+$1d	;1: player ring flag
+pltime_f	equ	ramfe+$1e	;1: player time flag
+plscore_f	equ	ramfe+$1f	;1: player score flag
+
+plring		equ	ramfe+$20	;2: player ring
+pltime		equ	ramfe+$22	;4: player time
+plscore		equ	ramfe+$26	;4: player score
+
+plpower_b	equ	ramfe+$2c	;1: player power baria
+plpower_m	equ	ramfe+$2d	;1: player power muteki
+plpower_s	equ	ramfe+$2e	;1: player power speedup
+plpower_a	equ	ramfe+$2f	;1: player power akuarangu
+
+plflag		equ	ramfe+$30	;1: player flag
+plflag_s	equ	ramfe+$31	;1: player flag
+plxposi_s	equ	ramfe+$32	;2: player xposi
+plyposi_s	equ	ramfe+$34	;2: player yposi
+plring_s	equ	ramfe+$36	;2: player ring
+pltime_s	equ	ramfe+$38	;4: player time
+zone_flag_s	equ	ramfe+$3c	;1: zone flag
+
+scralim_down_s	equ	ramfe+$3e	;2:
+
+scra_h_posit_s	equ	ramfe+$40	;2:
+scra_v_posit_s	equ	ramfe+$42	;2:
+scrb_h_posit_s	equ	ramfe+$44	;2:
+scrb_v_posit_s	equ	ramfe+$46	;2:
+scrc_h_posit_s	equ	ramfe+$48	;2:
+scrc_v_posit_s	equ	ramfe+$4a	;2:
+scrz_h_posit_s	equ	ramfe+$4c	;2:
+scrz_v_posit_s	equ	ramfe+$4e	;2:
+
+waterposi_m_s	equ	ramfe+$50	;2: water position master
+water_flag_s	equ	ramfe+$52	;1: water flag
+waterflag_s	equ	ramfe+$53	;1: water flag
+plring_f2_s	equ	ramfe+$54	;1: player ring flag 1up check flag
+
+chaoscnt	equ	ramfe+$57	;1:
+chaosflag	equ	ramfe+$58	;6:
+
+sysdirflag	equ	ramfe+$5e	;2:
+sysdirec0	equ	ramfe+$60	;2:
+sysdirspd0	equ	ramfe+$62	;2:
+sysdirec1	equ	ramfe+$64	;2:
+sysdirspd1	equ	ramfe+$66	;2:
+sysdirec2	equ	ramfe+$68	;2:
+sysdirspd2	equ	ramfe+$6a	;2:
+sysdirec3	equ	ramfe+$6c	;2:
+sysdirspd3	equ	ramfe+$6e	;2:
+sysdirec4	equ	ramfe+$70	;2:
+sysdirspd4	equ	ramfe+$72	;2:
+sysdirec5	equ	ramfe+$74	;2:
+sysdirspd5	equ	ramfe+$76	;2:
+sysdirec6	equ	ramfe+$78	;2:
+sysdirspd6	equ	ramfe+$7a	;2:
+sysdirec7	equ	ramfe+$7c	;2:
+sysdirspd7	equ	ramfe+$7e	;2:
+sysdirec8	equ	ramfe+$80	;2:
+sysdirspd8	equ	ramfe+$82	;2:
+sysdirec9	equ	ramfe+$84	;2:
+sysdirspd9	equ	ramfe+$86	;2:
+sysdirec10	equ	ramfe+$88	;2:
+sysdirspd10	equ	ramfe+$8a	;2:
+sysdirec11	equ	ramfe+$8c	;2:
+sysdirspd11	equ	ramfe+$8e	;2:
+sysdirec12	equ	ramfe+$90	;2:
+sysdirspd12	equ	ramfe+$92	;2:
+sysdirec13	equ	ramfe+$94	;2:
+sysdirspd13	equ	ramfe+$96	;2:
+sysdirec14	equ	ramfe+$98	;2:
+sysdirspd14	equ	ramfe+$9a	;2:
+sysdirec15	equ	ramfe+$9c	;2:
+sysdirspd15	equ	ramfe+$9e	;2:
+
+sys_pattim	equ	ramfe+$c0	;1:
+sys_patno	equ	ramfe+$c1	;1:
+sys_pattim2	equ	ramfe+$c2	;1:
+sys_patno2	equ	ramfe+$c3	;1:
+sys_pattim3	equ	ramfe+$c4	;1:
+sys_patno3	equ	ramfe+$c5	;1:
+sys_pattim4	equ	ramfe+$c6	;1:
+sys_patno4	equ	ramfe+$c7	;1:
+sys_ringtimer	equ	ramfe+$c8	;2:
+
+editstack	equ	ramfe+$f0	;2: edit stack
+editstack2	equ	ramfe+$f2	;2: edit stack
+
+mapcheck	equ	ramff+$00	;2: $0000 only
+
+scra_h_posiw	equ	ramff+$10	;4:
+scra_v_posiw	equ	ramff+$14	;4:
+scrb_h_posiw	equ	ramff+$18	;4:
+scrb_v_posiw	equ	ramff+$1c	;4:
+scrc_h_posiw	equ	ramff+$20	;4:
+scrc_v_posiw	equ	ramff+$24	;4:
+scrz_h_posiw	equ	ramff+$28	;4:
+scrz_v_posiw	equ	ramff+$2c	;4:
+
+scrflagaw	equ	ramff+$30	;2:
+scrflagbw	equ	ramff+$32	;2:
+scrflagcw	equ	ramff+$34	;2:
+scrflagzw	equ	ramff+$36	;2:
+
+advatimer	equ	ramff+$80	;2: adva timer
+advacnt		equ	ramff+$82	;2: adva counter
+soundcnt	equ	ramff+$84	;2: sound counter
+
+hiscore		equ	ramff+$c0	;4: high score			
+;-----------------------------------------------------------------------
+;	Event Ram for S.O.A.	1991/06/11 H.Okamoto
+;	from 	$ffffc8	
+;	  to	$ffffde	length $18
+;
+three_timer_flag	equ	ramff+$c8	;1:３分間タイマーのスイッチ
+pl_tm_f_buf		equ	ramff+$c9	;1:pltime_f のエッジ判定用
+three_timer		equ	ramff+$ca	;2:３分間タイマー
+
+
+kakureflag	equ	ramff+$e0	;4:
+kakurecnt	equ	ramff+$e4	;2: kakure counter
+kakurecnt2	equ	ramff+$e6	;2: kakure counter 2
+
+dualmode	equ	ramff+$e8	;2: dual mode flag
+yu2		equ	ramff+$ea	;2: yu2
+
+debugwork	equ	ramff+$ec	;4: debug work
+
+demoflag	equ	ramff+$f0	;2: demo flag
+demono		equ	ramff+$f2	;2: demo no
+enddemono	equ	ramff+$f4	;2: end demo no
+mdstatus	equ	ramff+$f8	;1: mega drive status
+debugflag	equ	ramff+$fa	;2: debug flag
+resetflg	equ	ramff+$fc	;4: reset check flag
+;------------------------------------------------------------------------------
+
+	.CODE
+
+

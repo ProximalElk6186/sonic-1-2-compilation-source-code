@@ -1,0 +1,1236 @@
+;------------------------------------------------------------------------------
+
+;	zone 030 action set table
+
+;bamper
+;	dc.w	$0100,$0280+norv+sflag
+;	dc.b	bamper_act,$00
+;hasi0c
+;	dc.w	$0080,$0280+norv+nflag
+;	dc.b	hasi0c_act,$01		;off timer
+;baneb
+;	dc.w	$0e3c,$072c+norv+nflag
+;	dc.b	bane_act,$81
+;bane
+;	dc.w	$1070,$06f0+norv+nflag
+;	dc.b	bane_act,$00
+;bobin
+;	dc.w	$0200,$0300+norv+nflag
+;	dc.b	bobin_act,$00
+;flipper
+;	dc.w	$0200,$0300+norv+nflag
+;	dc.b	flipper_act,$00
+;toge0c
+;	dc.w	$0200,$0300+norv+nflag
+;	dc.b	toge0c_act,$00
+;box0c
+;	dc.w	$0200,$0300+norv+nflag	;this can be used for lrrv & udrv
+;	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;ele0c
+;	dc.w	$0200,$0300+norv+nflag
+;	dc.b	ele0c_act,$00
+;tubo0c
+;	dc.w	$0200,$0300+norv+nflag
+;	dc.b	tubo0c_act,$00
+;ita0c
+;	dc.w	$0200,$0300+norv+nflag
+;	dc.b	ita0c_act,$00
+;belt
+;	dc.w	$12c0,$02d0+norv+nflag
+;	dc.b	belt_act,$08		;belt speed
+
+
+
+*asettbl0c0:
+asettbl030:
+
+
+
+
+
+
+;bobin
+	dc.w	$0040,$0158+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$0068,$01a8+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$0090,$0158+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$00b8,$01a8+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$00e0,$0158+norv+sflag
+	dc.b	bobin_act,$00
+
+;flipper
+	dc.w	$0250,$02f0+lrrv+nflag
+	dc.b	flipper_act,$00
+;bamper
+	dc.w	$0280,$02f0+norv+sflag
+	dc.b	bamper_act,$00
+;flipper
+	dc.w	$0280,$0368+norv+nflag
+	dc.b	flipper_act,$01
+;flipper
+	dc.w	$02b0,$02f0+norv+nflag
+	dc.b	flipper_act,$00
+
+;item
+	dc.w	$0340,$02f1+norv+sflag
+	dc.b	item_act,$05
+;bobin
+	dc.w	$03c0,$02d4+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$03c0,$0300+norv+sflag
+	dc.b	bobin_act,$00
+
+;bobin
+	dc.w	$0450,$0610+norv+sflag
+	dc.b	bobin_act,$00
+;belt
+	dc.w	$0480,$0310+lrrv+nflag
+	dc.b	belt_act,$09
+;flipper
+	dc.w	$0480,$0668+norv+nflag
+	dc.b	flipper_act,$01
+;bamper
+	dc.w	$04a8,$0548+norv+sflag
+	dc.b	bamper_act,$01
+;bobin
+	dc.w	$04b0,$0610+norv+sflag
+	dc.b	bobin_act,$00
+;tubo0c
+	dc.w	$04c0,$0460+norv+nflag
+	dc.b	tubo0c_act,$01
+
+;flipper
+	dc.w	$0528,$05b8+lrrv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$0578,$02e8+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$05a8,$019c+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$05b0,$0410+lrrv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$05b8,$02e8+norv+sflag
+	dc.b	bobin_act,$00
+
+;bobin
+	dc.w	$062c,$06a8+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$0638,$030c+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$0664,$06a8+norv+sflag
+	dc.b	bobin_act,$00
+;tubo0c
+	dc.w	$06c0,$01e0+norv+nflag
+	dc.b	tubo0c_act,$01
+;bamper
+	dc.w	$06c0,$0290+norv+sflag
+	dc.b	bamper_act,$00
+
+;box0c
+	dc.w	$0760,$0680+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+;bobin
+	dc.w	$0768,$02bc+norv+sflag
+	dc.b	bobin_act,$00
+;box0c
+	dc.w	$07e0,$0680+udrv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+;rollc
+	dc.w	$07f8,$0330+norv+nflag
+	dc.b	rollc_act,$01
+
+;scoli
+	dc.w	$0810,$0600+norv+nflag
+	dc.b	scoli_act,$17
+;scoli
+	dc.w	$0810,$06c0+norv+nflag
+	dc.b	scoli_act,$17
+;scoli
+	dc.w	$0870,$06d0+norv+nflag
+	dc.b	scoli_act,$17
+;bobin
+	dc.w	$0880,$0398+norv+sflag
+	dc.b	bobin_act,$00
+;tubo0c
+	dc.w	$0880,$0494+norv+nflag
+	dc.b	tubo0c_act,$00
+;rollc
+	dc.w	$0880,$0500+lrrv+nflag
+	dc.b	rollc_act,$06
+;bamper
+	dc.w	$0880,$0510+norv+sflag
+	dc.b	bamper_act,$01
+;flipper
+	dc.w	$08e8,$04e0+lrrv+nflag
+	dc.b	flipper_act,$00
+
+;box0c
+	dc.w	$0900,$06e0+lrrv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;rollc
+	dc.w	$0908,$0330+lrrv+nflag
+	dc.b	rollc_act,$01
+;toge
+	dc.w	$0940,$0770+norv+nflag
+	dc.b	toge_act,$20
+;item
+	dc.w	$0990,$0371+norv+sflag
+	dc.b	item_act,$04
+;flipper
+	dc.w	$0998,$05c8+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$09c8,$04e0+norv+sflag
+	dc.b	bobin_act,$00
+
+;item
+	dc.w	$0a10,$0771+norv+sflag
+	dc.b	item_act,$04
+;flipper
+	dc.w	$0a18,$0208+norv+nflag
+	dc.b	flipper_act,$00
+;box0c
+	dc.w	$0a20,$0340+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+;sjump
+	dc.w	$0a30,$0778+norv+nflag
+	dc.b	sjump_act,$00
+;sjump
+	dc.w	$0a70,$02b8+norv+nflag
+	dc.b	sjump_act,$00
+;sjump
+	dc.w	$0a70,$0578+norv+sflag
+	dc.b	sjump_act,$02
+;item
+	dc.w	$0a92,$03d1+norv+sflag
+	dc.b	item_act,$07
+;scoli
+	dc.w	$0af0,$0600+norv+nflag
+	dc.b	scoli_act,$17
+
+;box0c
+	dc.w	$0b20,$0640+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+;hasi0c
+	dc.w	$0b40,$04b0+norv+nflag
+	dc.b	hasi0c_act,$01
+;scoli
+	dc.w	$0b60,$05e0+norv+nflag
+	dc.b	scoli_act,$33
+;toge
+	dc.w	$0ba0,$0630+norv+nflag
+	dc.b	toge_act,$10
+
+;item
+	dc.w	$0c10,$0231+norv+sflag
+	dc.b	item_act,$04
+;flipper
+	dc.w	$0c18,$0148+norv+nflag
+	dc.b	flipper_act,$00
+;item
+	dc.w	$0c70,$0551+norv+sflag
+	dc.b	item_act,$05
+;ele0c
+	dc.w	$0cb0,$0368+lrrv+nflag
+	dc.b	ele0c_act,$48
+;scoli
+	dc.w	$0ce0,$0460+norv+nflag
+	dc.b	scoli_act,$33
+
+;item
+	dc.w	$0d10,$0671+norv+sflag
+	dc.b	item_act,$04
+;ele0c
+	dc.w	$0d30,$05e8+norv+nflag
+	dc.b	ele0c_act,$28
+;bobin
+	dc.w	$0d60,$0110+norv+sflag
+	dc.b	bobin_act,$00
+;scoli
+	dc.w	$0d60,$0520+norv+nflag
+	dc.b	scoli_act,$33
+;bobin
+	dc.w	$0d90,$00c8+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$0dc0,$0110+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$0de0,$00a8+norv+sflag
+	dc.b	bobin_act,$00
+
+;bobin
+	dc.w	$0e00,$0110+norv+sflag
+	dc.b	bobin_act,$00
+;rollc
+	dc.w	$0e00,$06a0+norv+nflag
+	dc.b	rollc_act,$00
+;flipper
+	dc.w	$0e18,$03f8+norv+nflag
+	dc.b	flipper_act,$00
+;baneb
+	dc.w	$0e25,$0744+norv+nflag
+	dc.b	bane_act,$81
+;bobin
+	dc.w	$0e30,$00c8+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$0e60,$0110+norv+sflag
+	dc.b	bobin_act,$00
+;sandcrab
+	dc.w	$0e80,$0270+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+
+;box0c
+	dc.w	$0f00,$03a0+lrrv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;colichg
+	dc.w	$0f00,$05c0+norv+nflag
+	dc.b	colichg_act,pnbav+$80
+;belt
+	dc.w	$0f80,$0290+lrrv+nflag
+	dc.b	belt_act,$08
+;colichg
+	dc.w	$0f80,$05f0+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+;item
+	dc.w	$0f90,$0191+norv+sflag
+	dc.b	item_act,$06
+
+;rollc
+	dc.w	$1040,$04e8+norv+nflag
+	dc.b	rollc_act,$05
+;hasi0c
+	dc.w	$1060,$01d0+norv+nflag
+	dc.b	hasi0c_act,$01
+;bane
+	dc.w	$1070,$06f0+norv+nflag
+	dc.b	bane_act,$00
+;hasi0c
+	dc.w	$10c0,$01e0+norv+nflag
+	dc.b	hasi0c_act,$01
+;box0c
+	dc.w	$1100,$0320+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+
+;hasi0c
+	dc.w	$1120,$01f0+norv+nflag
+	dc.b	hasi0c_act,$01
+;bobin
+	dc.w	$11b0,$0450+norv+sflag
+	dc.b	bobin_act,$00
+
+;bamper
+	dc.w	$1200,$0390+norv+sflag
+	dc.b	bamper_act,$01
+;tubo0c
+	dc.w	$1200,$0488+norv+nflag
+	dc.b	tubo0c_act,$00
+;bobin
+	dc.w	$1250,$0450+norv+sflag
+	dc.b	bobin_act,$00
+
+;item
+	dc.w	$1370,$04e1+norv+sflag
+	dc.b	item_act,$01
+;flipper
+	dc.w	$13b8,$03b4+norv+nflag
+	dc.b	flipper_act,$00
+;scoli
+	dc.w	$13e0,$00e0+norv+nflag
+	dc.b	scoli_act,$33
+;box0c
+	dc.w	$13e0,$0180+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+;bobin
+	dc.w	$13e0,$04d0+norv+sflag
+	dc.b	bobin_act,$00
+
+;bobin
+	dc.w	$1420,$04d0+norv+sflag
+	dc.b	bobin_act,$00
+;ita0c
+	dc.w	$1498,$04b8+norv+sflag
+	dc.b	ita0c_act,$00+10
+;ita0c
+	dc.w	$14c0,$04b8+norv+sflag
+	dc.b	ita0c_act,$00+10
+;ita0c
+	dc.w	$14e8,$04b8+norv+sflag
+	dc.b	ita0c_act,$00+10
+
+;ele0c
+	dc.w	$1530,$0228+lrrv+nflag
+	dc.b	ele0c_act,$28
+;scoli
+	dc.w	$1560,$02a0+norv+nflag
+	dc.b	scoli_act,$33
+;toge
+	dc.w	$1560,$0450+udrv+sflag
+	dc.b	toge_act,$10
+;bobin
+	dc.w	$1580,$0380+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$1598,$04ea+norv+nflag
+	dc.b	flipper_act,$00
+
+;tubo0c
+	dc.w	$1600,$058c+norv+nflag
+	dc.b	tubo0c_act,$00
+;tubo0c
+	dc.w	$1600,$0660+norv+nflag
+	dc.b	tubo0c_act,$00
+;flipper
+	dc.w	$1668,$016c+lrrv+nflag
+	dc.b	flipper_act,$00
+;flipper
+	dc.w	$1680,$0268+norv+nflag
+	dc.b	flipper_act,$01
+;belt
+	dc.w	$16c0,$0390+lrrv+nflag
+	dc.b	belt_act,$04
+;scoli
+	dc.w	$16e0,$0320+norv+nflag
+	dc.b	scoli_act,$33
+
+;save
+	dc.w	$1738,$0128+norv+sflag
+	dc.b	save_act,$01
+;save
+	dc.w	$1740,$0488+norv+sflag
+	dc.b	save_act,$02
+;box0c
+	dc.w	$1760,$0360+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;rollc
+	dc.w	$1770,$0710+norv+nflag
+	dc.b	rollc_act,$00
+;item
+	dc.w	$1790,$0151+norv+sflag
+	dc.b	item_act,$04
+;scoli
+	dc.w	$17a0,$0320+norv+nflag
+	dc.b	scoli_act,$33
+;baneb
+	dc.w	$17a5,$07c4+norv+nflag
+	dc.b	bane_act,$81
+
+;ita0c
+	dc.w	$1820,$0168+norv+nflag
+	dc.b	ita0c_act,$00+07
+;item
+	dc.w	$1870,$02d1+norv+sflag
+	dc.b	item_act,$04
+;ita0c
+	dc.w	$1880,$0168+norv+nflag
+	dc.b	ita0c_act,$00+07
+;belt
+	dc.w	$1880,$0490+lrrv+nflag
+	dc.b	belt_act,$08
+;colichg
+	dc.w	$1880,$0640+norv+nflag
+	dc.b	colichg_act,pnbav+$80
+;ita0c
+	dc.w	$18e0,$0168+norv+nflag
+	dc.b	ita0c_act,$00+08
+;scoli
+	dc.w	$18e0,$0420+norv+nflag
+	dc.b	scoli_act,$33
+
+;ita0c
+	dc.w	$1940,$0178+norv+nflag
+	dc.b	ita0c_act,$00+06
+;box0c
+	dc.w	$1940,$0460+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;colichg
+	dc.w	$1970,$0670+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+;bamper
+	dc.w	$1980,$02d0+norv+sflag
+	dc.b	bamper_act,$01
+;scoli
+	dc.w	$19a0,$0420+norv+nflag
+	dc.b	scoli_act,$33
+;rollc
+	dc.w	$19f8,$0498+norv+nflag
+	dc.b	rollc_act,$00
+
+;rollc
+	dc.w	$1a00,$0710+lrrv+nflag
+	dc.b	rollc_act,$00
+;toge
+	dc.w	$1a20,$02f0+norv+sflag
+	dc.b	toge_act,$10
+;baneb
+	dc.w	$1a25,$0543+norv+nflag
+	dc.b	bane_act,$81
+;bobin
+	dc.w	$1ab8,$01e0+norv+sflag
+	dc.b	bobin_act,$00
+
+;colichg
+	dc.w	$1b00,$03c0+norv+nflag
+	dc.b	colichg_act,pnbav+$80
+;colichg
+	dc.w	$1b70,$03f0+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+;tubo0c
+	dc.w	$1bc0,$0258+norv+nflag
+	dc.b	tubo0c_act,$01
+
+;bobin
+	dc.w	$1c00,$0220+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$1c18,$036c+norv+nflag
+	dc.b	flipper_act,$00
+;rollc
+	dc.w	$1c60,$0438+norv+nflag
+	dc.b	rollc_act,$05
+;bane
+	dc.w	$1c70,$05e8+norv+nflag
+	dc.b	bane_act,$00
+;rollc
+	dc.w	$1c88,$0560+lrrv+nflag
+	dc.b	rollc_act,$00
+;bobin
+	dc.w	$1cc0,$0288+norv+sflag
+	dc.b	bobin_act,$00
+
+;bobin
+	dc.w	$1d00,$0288+norv+sflag
+	dc.b	bobin_act,$00
+;ele0c
+	dc.w	$1db0,$0668+lrrv+nflag
+	dc.b	ele0c_act,$38
+;tubo0c
+	dc.w	$1dc0,$0158+norv+nflag
+	dc.b	tubo0c_act,$01
+;bobin
+	dc.w	$1dc0,$01fc+norv+sflag
+	dc.b	bobin_act,$00
+;scoli
+	dc.w	$1de0,$0720+norv+nflag
+	dc.b	scoli_act,$35
+
+;item
+	dc.w	$1e10,$0291+norv+sflag
+	dc.b	item_act,$07
+;item
+	dc.w	$1e30,$0291+norv+sflag
+	dc.b	item_act,$04
+;ele0c
+	dc.w	$1e30,$04a8+lrrv+nflag
+	dc.b	ele0c_act,$38
+;scoli
+	dc.w	$1e60,$0560+norv+nflag
+	dc.b	scoli_act,$35
+;rollc
+	dc.w	$1e88,$03b4+norv+nflag
+	dc.b	rollc_act,$00
+
+;flipper
+	dc.w	$1f1c,$0410+norv+nflag
+	dc.b	flipper_act,$00
+;flipper
+	dc.w	$1f98,$0648+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$1fe0,$0550+norv+sflag
+	dc.b	bobin_act,$00
+;rollc
+	dc.w	$1fe8,$0698+norv+nflag
+	dc.b	rollc_act,$04
+
+;bamper
+	dc.w	$2000,$02f8+norv+sflag
+	dc.b	bamper_act,$01
+;rollc
+	dc.w	$2010,$02f8+norv+nflag
+	dc.b	rollc_act,$06
+;baneb
+	dc.w	$2025,$0744+norv+nflag
+	dc.b	bane_act,$81
+;flipper
+	dc.w	$2028,$0648+lrrv+nflag
+	dc.b	flipper_act,$00
+;rollc
+	dc.w	$20c8,$0518+norv+nflag
+	dc.b	rollc_act,$00
+;sjump
+	dc.w	$20d0,$0478+norv+nflag
+	dc.b	sjump_act,$00
+;sjump
+	dc.w	$20f0,$0478+norv+nflag
+	dc.b	sjump_act,$00
+
+;sandcrab
+	dc.w	$2150,$0230+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+;bobin
+	dc.w	$21e4,$0292+norv+sflag
+	dc.b	bobin_act,$00
+;bane
+	dc.w	$21f0,$05e8+norv+nflag
+	dc.b	bane_act,$00
+;rollc
+	dc.w	$21fc,$01e0+norv+nflag
+	dc.b	rollc_act,$00
+;rollc
+	dc.w	$21fc,$0220+norv+nflag
+	dc.b	rollc_act,$01
+
+;flipper
+	dc.w	$2218,$0268+norv+nflag
+	dc.b	flipper_act,$00
+;flipper
+	dc.w	$2258,$0488+norv+nflag
+	dc.b	flipper_act,$00
+;flipper
+	dc.w	$22b0,$0268+lrrv+nflag
+	dc.b	flipper_act,$00
+;tubo0c
+	dc.w	$22c0,$03ce+norv+nflag
+	dc.b	tubo0c_act,$01
+;bobin
+	dc.w	$22e0,$0460+norv+sflag
+	dc.b	bobin_act,$00
+
+;bobin
+	dc.w	$2308,$0358+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$2318,$0528+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$2340,$0358+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$2360,$0528+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$23a8,$0528+lrrv+nflag
+	dc.b	flipper_act,$00
+
+;rollc
+	dc.w	$2408,$06b0+lrrv+nflag
+	dc.b	rollc_act,$00
+;rollc
+	dc.w	$2478,$05b0+lrrv+nflag
+	dc.b	rollc_act,$01
+;flipper
+	dc.w	$2498,$05ea+norv+nflag
+	dc.b	flipper_act,$00
+
+;flipper
+	dc.w	$2538,$0714+norv+nflag
+	dc.b	flipper_act,$00
+;flipper
+	dc.w	$25c0,$0767+norv+nflag
+	dc.b	flipper_act,$01
+
+
+;gole
+	dc.w	$2840,$0688+norv+nflag
+	dc.b	gole_act,$00
+
+
+
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+
+
+
+
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+
+
+;	zone 0c1 action set table
+
+
+
+*asettbl0c1:
+asettbl031:
+
+
+;sjump
+	dc.w	$0208,$05f0+norv+nflag
+	dc.b	sjump_act,$10
+;ita0c
+	dc.w	$0250,$05b0+norv+sflag
+	dc.b	ita0c_act,$00+09
+;ita0c
+	dc.w	$0280,$05a0+norv+sflag
+	dc.b	ita0c_act,$00+09
+;ita0c
+	dc.w	$02b0,$0590+norv+sflag
+	dc.b	ita0c_act,$00+09
+
+;sandcrab
+	dc.w	$0360,$0570+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+
+;rollc
+	dc.w	$0400,$05a0+norv+nflag
+	dc.b	rollc_act,$00
+;baneb
+	dc.w	$0425,$0644+norv+nflag
+	dc.b	bane_act,$81
+;item
+	dc.w	$0450,$0731+norv+sflag
+	dc.b	item_act,$04
+;item
+	dc.w	$0490,$0471+norv+sflag
+	dc.b	item_act,$05
+
+;rollc
+	dc.w	$0500,$04c0+norv+nflag
+	dc.b	rollc_act,$00
+;colichg
+	dc.w	$0500,$04c0+norv+nflag
+	dc.b	colichg_act,pnbav+$00
+;colichg
+	dc.w	$0598,$03f0+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+;colichg
+	dc.w	$0598,$04f0+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+
+;sjump
+	dc.w	$0608,$0570+norv+nflag
+	dc.b	sjump_act,$10
+
+;sandcrab
+	dc.w	$0760,$0470+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+;tubo0c
+	dc.w	$07e0,$0260+norv+nflag
+	dc.b	tubo0c_act,$00
+;tubo0c
+	dc.w	$07e0,$0290+norv+nflag
+	dc.b	tubo0c_act,$00
+;tubo0c
+	dc.w	$07e0,$02c0+norv+nflag
+	dc.b	tubo0c_act,$00
+
+;ita0c
+	dc.w	$0834,$0488+norv+sflag
+	dc.b	ita0c_act,$00+01
+;flipper
+	dc.w	$0880,$0568+norv+nflag
+	dc.b	flipper_act,$01
+;ita0c
+	dc.w	$0884,$0488+norv+sflag
+	dc.b	ita0c_act,$00+01
+;ita0c
+	dc.w	$08d4,$0488+norv+sflag
+	dc.b	ita0c_act,$00+01
+
+;flipper
+	dc.w	$0918,$0370+norv+nflag
+	dc.b	flipper_act,$00
+
+;scoli
+	dc.w	$0a10,$0560+norv+nflag
+	dc.b	scoli_act,$13
+;item
+	dc.w	$0a10,$0731+norv+sflag
+	dc.b	item_act,$04
+;ele0c
+	dc.w	$0a30,$0668+norv+nflag
+	dc.b	ele0c_act,$38
+;tubo0c
+	dc.w	$0a40,$0360+norv+nflag
+	dc.b	tubo0c_act,$01
+;rollc
+	dc.w	$0a7c,$0730+norv+nflag
+	dc.b	rollc_act,$00
+;belt
+	dc.w	$0a80,$0210+lrrv+nflag
+	dc.b	belt_act,$09
+;flipper
+	dc.w	$0ae8,$0438+lrrv+nflag
+	dc.b	flipper_act,$00
+
+;sandcrab
+	dc.w	$0b60,$0270+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+;box0c
+	dc.w	$0ba0,$04c0+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+;scoli
+	dc.w	$0bc0,$0430+norv+nflag
+	dc.b	scoli_act,$81
+;box0c
+	dc.w	$0be0,$04c0+udrv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$02		;00=left&right 02=up&down
+
+;rollc
+	dc.w	$0c00,$07a0+lrrv+nflag
+	dc.b	rollc_act,$00
+;flipper
+	dc.w	$0c38,$02dc+norv+nflag
+	dc.b	flipper_act,$00
+;ita0c
+	dc.w	$0c98,$0508+norv+sflag
+	dc.b	ita0c_act,$00+01
+;tubo0c
+	dc.w	$0cc0,$02c0+norv+nflag
+	dc.b	tubo0c_act,$00
+;ita0c
+	dc.w	$0cc0,$0508+norv+sflag
+	dc.b	ita0c_act,$00+01
+;ita0c
+	dc.w	$0ce8,$0508+norv+sflag
+	dc.b	ita0c_act,$00+01
+
+;rollc
+	dc.w	$0d80,$0600+norv+nflag
+	dc.b	rollc_act,$01
+;rollc
+	dc.w	$0dc0,$02f0+norv+nflag
+	dc.b	rollc_act,$00
+
+;flipper
+	dc.w	$0e18,$070c+norv+nflag
+	dc.b	flipper_act,$00
+;tubo0c
+	dc.w	$0e40,$05e8+norv+nflag
+	dc.b	tubo0c_act,$01
+;rollc
+	dc.w	$0e40,$0740+lrrv+nflag
+	dc.b	rollc_act,$05
+;flipper
+	dc.w	$0e68,$070c+lrrv+nflag
+	dc.b	flipper_act,$00
+;rollc
+	dc.w	$0e70,$0210+norv+nflag
+	dc.b	rollc_act,$00
+;baneb
+	dc.w	$0ea5,$02c4+norv+nflag
+	dc.b	bane_act,$81
+
+;rollc
+	dc.w	$0f04,$0600+lrrv+nflag
+	dc.b	rollc_act,$01
+;rollc
+	dc.w	$0f40,$0180+lrrv+nflag
+	dc.b	rollc_act,$04
+;colichg
+	dc.w	$0f80,$0140+norv+nflag
+	dc.b	colichg_act,pnbav+$80
+;rollc
+	dc.w	$0f88,$03b8+lrrv+nflag
+	dc.b	rollc_act,$00
+;sjump
+	dc.w	$0fb0,$05f8+norv+nflag
+	dc.b	sjump_act,$00
+;item
+	dc.w	$0ff0,$05f1+norv+sflag
+	dc.b	item_act,$07
+
+;colichg
+	dc.w	$1018,$0170+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+;scoli
+	dc.w	$1090,$05a0+norv+nflag
+	dc.b	scoli_act,$13
+;ele0c
+	dc.w	$10b0,$02e8+norv+nflag
+	dc.b	ele0c_act,$48
+;ele0c
+	dc.w	$10b0,$04e8+lrrv+nflag
+	dc.b	ele0c_act,$38
+;ele0c
+	dc.w	$10b0,$06a8+lrrv+nflag
+	dc.b	ele0c_act,$38
+;scoli
+	dc.w	$10e0,$0760+norv+nflag
+	dc.b	scoli_act,$33
+
+;item
+	dc.w	$1130,$03f1+norv+sflag
+	dc.b	item_act,$05
+;item
+	dc.w	$11b0,$06f1+norv+sflag
+	dc.b	item_act,$04
+
+;item
+	dc.w	$1210,$0471+norv+sflag
+	dc.b	item_act,$04
+;ele0c
+	dc.w	$1230,$04ec+lrrv+nflag
+	dc.b	ele0c_act,$19
+;ele0c
+	dc.w	$1230,$0668+norv+nflag
+	dc.b	ele0c_act,$18
+;sjump
+	dc.w	$1230,$06f8+norv+nflag
+	dc.b	sjump_act,$00
+;item
+	dc.w	$1270,$05f1+norv+sflag
+	dc.b	item_act,$06
+
+;bobin
+	dc.w	$1300,$0188+norv+sflag
+	dc.b	bobin_act,$00
+;scoli
+	dc.w	$1320,$0660+norv+nflag
+	dc.b	scoli_act,$33
+;box0c
+	dc.w	$1340,$06a0+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;bobin
+	dc.w	$1380,$0178+norv+sflag
+	dc.b	bobin_act,$00
+;hasi0c
+	dc.w	$1380,$0410+norv+nflag
+	dc.b	hasi0c_act,$01
+;scoli
+	dc.w	$13a0,$0670+norv+nflag
+	dc.b	scoli_act,$31
+;sjump
+	dc.w	$13b0,$04f8+norv+nflag
+	dc.b	sjump_act,$00
+
+;item
+	dc.w	$1430,$06f1+norv+sflag
+	dc.b	item_act,$01
+;flipper
+	dc.w	$1458,$040c+norv+nflag
+	dc.b	flipper_act,$00
+;sjump
+	dc.w	$14b0,$05f8+norv+nflag
+	dc.b	sjump_act,$00
+;item
+	dc.w	$14f0,$05b1+norv+sflag
+	dc.b	item_act,$06
+
+;ita0c
+	dc.w	$1540,$0160+norv+sflag
+	dc.b	ita0c_act,$00+12
+;ita0c
+	dc.w	$1580,$0140+norv+sflag
+	dc.b	ita0c_act,$00+12
+;sjump
+	dc.w	$1588,$0470+norv+nflag
+	dc.b	sjump_act,$12
+;ita0c
+	dc.w	$15c0,$0120+norv+sflag
+	dc.b	ita0c_act,$00+12
+;tubo0c
+	dc.w	$15c0,$035c+norv+nflag
+	dc.b	tubo0c_act,$01
+
+;scoli
+	dc.w	$1610,$05a0+norv+nflag
+	dc.b	scoli_act,$13
+;ele0c
+	dc.w	$1630,$06c8+norv+nflag
+	dc.b	ele0c_act,$40
+;belt
+	dc.w	$1680,$0110+lrrv+nflag
+	dc.b	belt_act,$09
+;scoli
+	dc.w	$16e0,$0300+norv+nflag
+	dc.b	scoli_act,$33
+;sandcrab
+	dc.w	$16e0,$07d0+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+
+;scoli
+	dc.w	$1710,$0460+norv+nflag
+	dc.b	scoli_act,$13
+;ele0c
+	dc.w	$1730,$0528+norv+nflag
+	dc.b	ele0c_act,$28
+;item
+	dc.w	$1770,$05b1+norv+sflag
+	dc.b	item_act,$04
+;belt
+	dc.w	$1780,$0310+lrrv+nflag
+	dc.b	belt_act,$08
+;hasi0c
+	dc.w	$17e0,$0120+norv+nflag
+	dc.b	hasi0c_act,$01
+
+;save
+	dc.w	$1840,$02e8+norv+sflag
+	dc.b	save_act,$01
+;hasi0c
+	dc.w	$1860,$0110+norv+nflag
+	dc.b	hasi0c_act,$01
+;bobin
+	dc.w	$18ac,$0478+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$18d0,$0591+lrrv+nflag
+	dc.b	flipper_act,$00
+;hasi0c
+	dc.w	$18e0,$0100+norv+nflag
+	dc.b	hasi0c_act,$01
+;bobin
+	dc.w	$18e4,$0458+norv+sflag
+	dc.b	bobin_act,$00
+
+;bamper
+	dc.w	$1900,$0590+norv+sflag
+	dc.b	bamper_act,$00
+;bobin
+	dc.w	$191c,$0458+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$1930,$0591+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$1954,$0478+norv+sflag
+	dc.b	bobin_act,$00
+
+;bane
+	dc.w	$1a30,$0428+norv+nflag
+	dc.b	bane_act,$00
+;scoli
+	dc.w	$1a38,$02a8+norv+nflag
+	dc.b	scoli_act,$13
+;box0c
+	dc.w	$1a80,$02e0+norv+nflag	;this can be used for lrrv & udrv
+	dc.b	box0c_act,$00		;00=left&right 02=up&down
+;rollc
+	dc.w	$1a80,$0520+norv+nflag
+	dc.b	rollc_act,$00
+;item
+	dc.w	$1a90,$01f1+norv+sflag
+	dc.b	item_act,$04
+;baneb
+	dc.w	$1aa5,$05c4+norv+nflag
+	dc.b	bane_act,$81
+
+;belt
+	dc.w	$1b80,$0210+lrrv+nflag
+	dc.b	belt_act,$08
+;colichg
+	dc.w	$1b80,$0440+norv+nflag
+	dc.b	colichg_act,pnbav+$80
+
+;rollc
+	dc.w	$1c00,$0270+norv+nflag
+	dc.b	rollc_act,$00
+;colichg
+	dc.w	$1c18,$0470+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+;ele0c
+	dc.w	$1c30,$06a8+lrrv+nflag
+	dc.b	ele0c_act,$38
+;scoli
+	dc.w	$1c60,$0760+norv+nflag
+	dc.b	scoli_act,$33
+;flipper
+	dc.w	$1c9c,$02cc+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$1ce4,$0190+norv+sflag
+	dc.b	bobin_act,$00
+;bane
+	dc.w	$1cf0,$0574+norv+nflag
+	dc.b	bane_act,$00
+
+;flipper
+	dc.w	$1d98,$048c+norv+nflag
+	dc.b	flipper_act,$00
+;tubo0c
+	dc.w	$1dc0,$0368+norv+nflag
+	dc.b	tubo0c_act,$01
+;ita0c
+	dc.w	$1dc0,$04a0+norv+sflag
+	dc.b	ita0c_act,$00+04
+;ita0c
+	dc.w	$1de0,$04a0+norv+sflag
+	dc.b	ita0c_act,$00+04
+;rollc
+	dc.w	$1de0,$04f8+lrrv+nflag
+	dc.b	rollc_act,$06
+;bobin
+	dc.w	$1df8,$03d4+norv+sflag
+	dc.b	bobin_act,$00
+
+;ita0c
+	dc.w	$1e00,$04a0+norv+sflag
+	dc.b	ita0c_act,$00+04
+;flipper
+	dc.w	$1e28,$048c+lrrv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$1e50,$0560+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$1e50,$058c+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$1e50,$05b8+norv+sflag
+	dc.b	bobin_act,$00
+
+;ita0c
+	dc.w	$1f18,$0268+lrrv+sflag
+	dc.b	ita0c_act,$40+14
+;ita0c
+	dc.w	$1f38,$0248+lrrv+sflag
+	dc.b	ita0c_act,$40+14
+;ita0c
+	dc.w	$1f58,$0228+lrrv+sflag
+	dc.b	ita0c_act,$40+14
+;bobin
+	dc.w	$1f58,$0628+norv+sflag
+	dc.b	bobin_act,$00
+;bane
+	dc.w	$1f71,$03e8+norv+nflag
+	dc.b	bane_act,$00
+;bobin
+	dc.w	$1fa8,$0628+norv+sflag
+	dc.b	bobin_act,$00
+
+;item
+	dc.w	$2090,$0171+norv+sflag
+	dc.b	item_act,$07
+;scoli
+	dc.w	$2090,$0360+norv+nflag
+	dc.b	scoli_act,$13
+;ele0c
+	dc.w	$20b0,$0288+lrrv+nflag
+	dc.b	ele0c_act,$40
+;ele0c
+	dc.w	$20b0,$04c8+lrrv+nflag
+	dc.b	ele0c_act,$50
+;scoli
+	dc.w	$20e0,$05e0+norv+nflag
+	dc.b	scoli_act,$33
+
+;sandcrab
+	dc.w	$2120,$0170+norv+sflag
+	dc.b	y_sandcrab_act,sandcrab_ia
+;rollc
+	dc.w	$2170,$0390+norv+nflag
+	dc.b	rollc_act,$00
+;baneb
+	dc.w	$21a5,$0444+norv+nflag
+	dc.b	bane_act,$81
+
+;colichg
+	dc.w	$2280,$02c0+norv+nflag
+	dc.b	colichg_act,pnbav+$80
+;colichg
+	dc.w	$22f8,$02f0+norv+nflag
+	dc.b	colichg_act,pnbav+$02
+
+;flipper
+	dc.w	$2348,$0370+norv+nflag
+	dc.b	flipper_act,$00
+;tubo0c
+	dc.w	$2350,$028c+norv+nflag
+	dc.b	tubo0c_act,$00
+;flipper
+	dc.w	$2390,$0408+norv+nflag
+	dc.b	flipper_act,$00
+
+;bobin
+	dc.w	$2400,$0246+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$2418,$05a8+norv+nflag
+	dc.b	flipper_act,$00
+;tubo0c
+	dc.w	$2440,$02e8+norv+nflag
+	dc.b	tubo0c_act,$01
+;rollc
+	dc.w	$2460,$05d8+lrrv+nflag
+	dc.b	rollc_act,$06
+;save
+	dc.w	$2480,$0668+norv+sflag
+	dc.b	save_act,$02
+;flipper
+	dc.w	$24e8,$05a8+lrrv+nflag
+	dc.b	flipper_act,$00
+
+;ita0c
+	dc.w	$2534,$041c+norv+sflag
+	dc.b	ita0c_act,$80+09
+;ita0c
+	dc.w	$2534,$0440+norv+sflag
+	dc.b	ita0c_act,$80+09
+;ita0c
+	dc.w	$2534,$0464+norv+sflag
+	dc.b	ita0c_act,$80+09
+
+
+
+;gole
+	dc.w	$2740,$0668+norv+nflag
+	dc.b	gole_act,$00
+
+
+
+
+;flipper
+	dc.w	$28c8,$06a8+norv+nflag
+	dc.b	flipper_act,$00
+
+;bobin
+	dc.w	$2900,$05a0+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$2910,$06a8+lrrv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$2940,$0510+norv+sflag
+	dc.b	bobin_act,$00
+;bobin
+	dc.w	$2940,$05c0+norv+sflag
+	dc.b	bobin_act,$00
+;bamper
+	dc.w	$2940,$06a8+norv+nflag
+	dc.b	bamper_act,$00
+;flipper
+	dc.w	$2970,$06a8+norv+nflag
+	dc.b	flipper_act,$00
+;bobin
+	dc.w	$2980,$05a0+norv+sflag
+	dc.b	bobin_act,$00
+;flipper
+	dc.w	$29b8,$06a8+lrrv+nflag
+	dc.b	flipper_act,$00
+
+
+;masin
+	dc.w	$2bb8,$0660+norv+sflag
+	dc.b	masin_act,$00
+
+
+
+
+
+
+;end mark & next start mark
+	dc.w	$ffff,$0000
+	dc.b	$00,$00
+
+;------------------------------------------------------------------------------

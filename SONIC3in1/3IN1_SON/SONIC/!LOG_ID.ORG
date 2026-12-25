@@ -1,0 +1,32 @@
+
+>IF .\COM\DATA.S
+.\COM\DATA.S
+1DC00 - 627FB
+Load end.
+>IF .\COM\HEGBNK.S
+.\COM\HEGBNK.S
+71990 - 7FFFF
+Load end.
+>IF .\COM\ACTTBL.S
+.\COM\ACTTBL.S
+6B000 - 71365
+Load end.
+>IF .\COM\TBL.S
+.\COM\TBL.S
+62900 - 6AF63
+Load end.
+>m 0,7ffff,200000
+>IF .\COM\HEGBNK_.S
+.\COM\HEGBNK_.S
+271990 - 279687
+Load end.
+>
+>!
+>of sonic_b.s,200000,27ffff
+SONIC_B.S
+Saved.
+>q
+ ƒTƒu ƒvƒƒZƒX‚ªI—¹‚µ‚Ä‚¢‚Ü‚¹‚
+>
+>q
+Abort (Y/N) ? y

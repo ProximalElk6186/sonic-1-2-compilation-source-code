@@ -1,0 +1,6 @@
+.KEY filename
+.BRA {
+.KET }
+echo "zone{fliename}c.bin"
+pause
+ro ff8000 ff9000 edit/maptbl/zone{fliename}c.bin

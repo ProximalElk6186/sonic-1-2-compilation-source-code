@@ -1,0 +1,111 @@
+REQSOU:
+
+		DW	PAUSE
+
+;		一応、入っている
+		DW	EFP01
+		DW	MDASD02
+		DW	MDASD03
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	MDASD09
+		DW	MDASD0A
+		DW	MDASD0B
+		DW	MDASD0C
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+		DW	EFP01
+
+;		武者アレスタ 21H～
+
+		DW	EF21		; 21
+		DW	EF22		;
+		DW	EF23		;
+		DW	EF24		;
+		DW	EF25		;
+		DW	EF26		;
+		DW	EF27		;
+		DW	EF28		;
+		DW	EF29		;
+		DW	EF2A		;
+		DW	EFP0E		; EF2B	レベルアップ
+		DW	EF2C		;
+		DW	EF2D		;	回転
+		DW	EFP06		; EF2E	着地
+		DW	EF2F		;
+		DW	EF30		;
+		DW	EF31		;
+		DW	EF32		;
+		DW	EF33		;
+		DW	EF34		;
+		DW	EF35		;
+		DW	EF36		;
+		DW	EF37		;
+		DW	EF38		;
+		DW	EF39		;
+		DW	EF3A		; EF3A	得点追加
+		DW	EF3B		;
+		DW	EF3C		;
+		DW	EF3D		;
+		DW	EF3E		;
+		DW	EF3F		;
+		DW	EF40		;
+		DW	EF41		;
+		DW	EF42		;
+		DW	EF43		;
+		DW	EF44		;
+		DW	EF45		;
+		DW	EF46		;
+		DW	EFP07		; EF47	カーバンクル歩く,ぷよ消える
+		DW	EF48		;
+		DW	EF49		;
+		DW	EFP11		; EF4A	横移動
+		DW	EF4B		;
+		DW	EFP12		; EF4C	床崩れる
+		DW	EF4D		;
+		DW	EF4E		;
+		DW	EF4E		;
+
+;		ぷよぷよ（ＭＳＸ） 50H～
+
+		DW	EFP01	;*
+		DW	EFP02	;*
+		DW	EFP03	;回転
+		DW	EFP04	;着地　１
+		DW	EFP05	;
+		DW	EFP06	;着地　３
+		DW	EFP07	;消える音 1
+		DW	EFP08	;消える音 2
+		DW	EFP09	;消える音 3
+		DW	EFP0A	;消える音 4
+		DW	EFP0B	;消える音 5
+		DW	EFP0C	;消える音 6
+		DW	EFP0D	;消える音 7
+		DW	EFP0E	;レベル　アップ
+		DW	EFP0F	;カーバンクル　歩く
+		DW	EFP10	;ビッグ　ぷよぷよ
+		DW	EFP11	;横　移動
+		DW	EFP12	;床　くずれる
+
+
+

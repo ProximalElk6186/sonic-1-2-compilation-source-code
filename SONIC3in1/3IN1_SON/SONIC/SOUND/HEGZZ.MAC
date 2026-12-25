@@ -1,0 +1,35 @@
+macro dr
+l HEGDR.hex
+
+macro dr1
+l HEGDR1.hex
+
+macro symdr
+l HEGDR.sym
+
+macro dt
+l HEGDT.hex
+
+macro vt
+l HEGVT.hex
+
+macro init
+i 2
+e 1ff8=0
+e 1ff9=80
+e 1ffa=8
+e 1ffb=0
+e 1ffc=0
+e 1ffd=0
+e 1ffe=0
+e 1fff=1
+
+macro ky
+e 1fff=%1
+g
+
+macro ti
+e 223=%1
+e 1fff=83
+g
+

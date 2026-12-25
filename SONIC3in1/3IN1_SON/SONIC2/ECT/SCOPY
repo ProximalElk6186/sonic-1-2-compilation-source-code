@@ -1,0 +1,17 @@
+copy kenr0:yasu/zone??act.lib kenr0:yasu/bak
+copy kenr0:yasu/ringact.lib kenr0:yasu/bak
+copy kenr0:yasu/ringact.libs kenr0:yasu/bak
+
+copy prog1:yasu/zone06act.lib kenr0:yasu
+copy prog1:yasu/zone0fact.lib kenr0:yasu
+copy prog1:yasu/zone10act.lib kenr0:yasu
+copy bikol2:sonic2/zone0dact.lib kenr0:yasu
+copy prog1:yasu/ringact.libs kenr0:yasu
+
+copy prog1:yasu/zone??act.lib prog1:yasu/bak
+copy prog1:yasu/ringact.lib prog1:yasu/bak
+copy prog1:yasu/ringact.libs prog1:yasu/bak
+
+copy kenr0:yasu/zone??act.lib ""
+copy kenr0:yasu/ringact.lib ""
+copy kenr0:yasu/ringact.libs ""

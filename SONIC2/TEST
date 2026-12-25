@@ -1,0 +1,15 @@
+;bryuka
+	dc.w	$1630,$01e4+norv
+	dc.b	bryuka_act+nflag,$00
+;bryuka
+	dc.w	$1630,$01ec+norv
+	dc.b	bryuka_act+nflag,$02
+;bryuka
+	dc.w	$1630,$01f4+norv
+	dc.b	bryuka_act+nflag,$04
+;bryuka
+	dc.w	$1630,$01fc+norv
+	dc.b	bryuka_act+nflag,$06
+;bryuka
+	dc.w	$1630,$0204+norv
+	dc.b	bryuka_act+nflag,$08
